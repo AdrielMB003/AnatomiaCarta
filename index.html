@@ -239,7 +239,7 @@ label.btn.camara{display:none}
 #dpdfbtn{margin-left:auto}
 .dpdf{margin:-8px 0 26px;padding:18px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .dpdf h3{margin:0 0 6px}
-.pdfcuerpo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:8px 28px;align-items:start}
+.pdfcuerpo{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:8px 28px;align-items:start}
 .pdfsec{border:0;border-top:1px solid var(--line);padding:12px 0 6px;margin:8px 0 0;min-width:0}
 .pdfsec:first-child{border-top:0;margin-top:0}
 .pdfsec legend{font-weight:600;padding:0 8px 0 0;font-size:15px}
@@ -1666,7 +1666,7 @@ const VIMG=new Map(); let VPEND=0;
 function imgVista(u){let i=VIMG.get(u); if(!i){i=new Image(); i.decoding='async'; i.onload=programarVista; i.src=u; VIMG.set(u,i)} return i.complete&&i.naturalWidth?i:null}
 function programarVista(){if(VPEND)return; VPEND=requestAnimationFrame(()=>{VPEND=0; if(!$('dpdf').hidden)resumenPdf()})}
 function dibujarVista(o,P,pg){
-  const cv=$('pdfcanvas'),k=Math.min(230/P.W,300/P.H),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(P.W*k),H=Math.round(P.H*k);
+  const cv=$('pdfcanvas'),k=Math.min(253/P.W,330/P.H),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(P.W*k),H=Math.round(P.H*k);
   if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr; cv.height=H*dpr} cv.style.width=W+'px';
   const g=cv.getContext('2d'); g.setTransform(dpr*k,0,0,dpr*k,0,0); g.clearRect(0,0,P.W,P.H);
   g.fillStyle='#fff'; g.fillRect(0,0,P.W,P.H);
