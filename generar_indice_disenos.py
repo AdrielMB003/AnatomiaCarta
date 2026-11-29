@@ -32,6 +32,7 @@ que regeneres el índice (la página lo avisa si el índice es antiguo).
 """
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -77,8 +78,13 @@ def descargar_masivos(destino, tipo="default_cards"):
     with abrir("https://api.scryfall.com/bulk-data") as r:
         info = json.load(r)
     d = next(x for x in info["data"] if x["type"] == tipo)
+    # Desde noviembre de 2026 Scryfall publica JSON Lines comprimido (jsonl_download_uri, .jsonl.gz);
+    # antes era un arreglo JSON (download_uri). Se acepta cualquiera de los dos.
+    url = d.get("jsonl_download_uri") or d.get("download_uri")
+    if not url:
+        raise RuntimeError("la respuesta de Scryfall no trae enlace de descarga (campos: %s)" % ", ".join(sorted(d)))
     print("Descargando «%s» (actualizado %s)…" % (d.get("name", tipo), d.get("updated_at", "?")))
-    with abrir(d["download_uri"]) as r, open(destino, "wb") as f:
+    with abrir(url) as r, open(destino, "wb") as f:
         total = int(r.headers.get("Content-Length") or 0)
         hecho = 0
         while True:
@@ -93,12 +99,21 @@ def descargar_masivos(destino, tipo="default_cards"):
     return d.get("updated_at", "")
 
 
+def abrir_texto(ruta):
+    """Abre el archivo masivo como texto, esté comprimido con gzip (.jsonl.gz) o no."""
+    with open(ruta, "rb") as f:
+        comprimido = f.read(2) == b"\x1f\x8b"
+    return gzip.open(ruta, "rt", encoding="utf-8") if comprimido else open(ruta, encoding="utf-8")
+
+
 def leer_tarjetas(ruta):
-    """Los archivos masivos de Scryfall traen un objeto por línea; si no, se carga entero."""
-    with open(ruta, encoding="utf-8") as f:
+    """Acepta los formatos de Scryfall: JSON Lines (una carta por línea, el actual), un arreglo JSON
+    con una carta por línea (el anterior) o un arreglo JSON cualquiera (se carga entero)."""
+    with abrir_texto(ruta) as f:
         l1, l2 = f.readline().strip(), f.readline().strip()
-        por_linea = l1 == "[" and l2.startswith("{") and (l2.endswith("}") or l2.endswith("},"))
-        f.seek(0)
+    jsonl = l1.startswith("{")
+    por_linea = jsonl or (l1 == "[" and l2.startswith("{") and (l2.endswith("}") or l2.endswith("},")))
+    with abrir_texto(ruta) as f:
         if not por_linea:
             for c in json.load(f):
                 yield c
@@ -200,7 +215,7 @@ def construir(tarjetas, idioma=None):
 def main():
     ap = argparse.ArgumentParser(description="Genera indice_disenos.js desde los datos masivos de Scryfall.")
     ap.add_argument("--idioma", choices=sorted(IDIOMAS), default="en", help="en: índice de diseños (Default Cards). es: impresiones en español (All Cards, unos 2 GB)")
-    ap.add_argument("--archivo", help="archivo masivo ya descargado (omite la descarga): default-cards.json, o all-cards.json con --idioma es")
+    ap.add_argument("--archivo", help="archivo masivo ya descargado (omite la descarga): Default Cards, o All Cards con --idioma es (.json, .jsonl o .jsonl.gz)")
     ap.add_argument("--salida", help="ruta del índice (por defecto, junto a este script)")
     ap.add_argument("--conservar", action="store_true", help="no borrar el archivo descargado")
     a = ap.parse_args()
@@ -210,7 +225,7 @@ def main():
     origen, descargado = "", None
     ruta = a.archivo
     if not ruta:
-        descargado = ruta = os.path.join(os.path.dirname(os.path.abspath(a.salida)), cfg["masivo"].replace("_", "-") + ".json")
+        descargado = ruta = os.path.join(os.path.dirname(os.path.abspath(a.salida)), cfg["masivo"].replace("_", "-") + ".descarga")
         try:
             origen = descargar_masivos(ruta, cfg["masivo"])
         except Exception as e:  # noqa: BLE001
