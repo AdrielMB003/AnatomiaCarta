@@ -3,7 +3,7 @@
    - indice_disenos.js / indice_es.js ?v=…: se guardan una vez por versión (cambian de nombre al regenerarlos).
    - indice_*_version.js: primero la red; sin conexión, la última guardada.
    - Scryfall y otros sitios no pasan por aquí. */
-const CACHE='mtg-v1';
+const CACHE='mtg-v2';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
 const BASE=['./','index.html','manifest.webmanifest','icono-192.png','icono-512.png','compartir.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

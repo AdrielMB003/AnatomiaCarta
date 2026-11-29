@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomía de una carta de Magic</title>
+<title>Anatomía de una Carta</title>
 <meta name="description" content="Identifica una carta de Magic: The Gathering, conoce su diseño y todas sus impresiones, carga tu mazo, elige el diseño de cada carta e imprímelo en PDF.">
 <meta name="theme-color" content="#ebeef4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='4' width='40' height='56' rx='5' fill='%232b5ca6'/%3E%3Crect x='17' y='9' width='30' height='46' rx='2' fill='none' stroke='%23d8ac52' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d8ac52'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<!-- Al publicar, cambia «compartir.png» por la dirección completa (https://tu-sitio/compartir.png): así la muestran WhatsApp y las redes -->
+<!-- Dirección completa de la imagen para compartir: así la muestran WhatsApp y las redes. Si cambia el sitio, actualízala -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Anatomía de una carta de Magic">
+<meta property="og:title" content="Anatomía de una Carta">
 <meta property="og:description" content="Identifica cartas de Magic, elige el diseño de cada carta de tu mazo e imprímelo en PDF a tamaño real.">
 <meta property="og:image" content="https://adrielmb003.github.io/AnatomiaCarta/compartir.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -303,7 +303,7 @@ label.btn.camara{display:none}
   <button type="button" class="ban" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="bUk1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="bUk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#bUk1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#bUk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
 </div>
 </div>
-<h1 data-i="titulo">Anatomía de una carta de Magic</h1>
+<h1 data-i="titulo">Anatomía de una Carta</h1>
 <p class="sub" data-i="sub">Identifica una carta de Magic: The Gathering y conoce su diseño: marco, borde, tipografías, set y todas sus impresiones. También puedes cargar tu mazo y elegir el diseño de cada carta.</p>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Herramientas" data-ia="herramientas">
   <button role="tab" id="tab1" aria-selected="true" aria-controls="p1"><span class="tn" data-i="tab1n">Identificador de Carta</span><span class="td" data-i="tab1d">Busca una carta por su nombre o por una foto</span></button>
@@ -503,7 +503,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
-  pagTitulo:'Anatomía de una carta de Magic',idiomaAria:'Idioma',titulo:'Anatomía de una carta de Magic',
+  pagTitulo:'Anatomía de una Carta',idiomaAria:'Idioma',titulo:'Anatomía de una Carta',
   sub:'Identifica una carta de Magic: The Gathering y conoce su diseño: marco, borde, tipografías, set y todas sus impresiones. También puedes cargar tu mazo y elegir el diseño de cada carta.',
   herramientas:'Herramientas',tab1n:'Identificador de Carta',tab1d:'Busca una carta por su nombre o por una foto',tab2n:'Carga Tu Mazo',tab2d:'Pega tu lista y elige el diseño de cada carta',
   qph:'Ingrese nombre de carta',buscar:'Buscar',adjuntar:'Adjuntar imagen',prueba:'Prueba con',vacioAria:'Cómo empezar',
@@ -632,7 +632,7 @@ es:{
   dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
 },
 en:{
-  pagTitulo:'Anatomy of a Magic Card',idiomaAria:'Language',titulo:'Anatomy of a Magic Card',
+  pagTitulo:'Anatomy of a Card',idiomaAria:'Language',titulo:'Anatomy of a Card',
   sub:'Identify a Magic: The Gathering card and learn about its design: frame, border, typefaces, set and every printing. You can also load your deck and choose the design of each card.',
   herramientas:'Tools',tab1n:'Card Identifier',tab1d:'Find a card by its name or by a photo',tab2n:'Load Your Deck',tab2d:'Paste your list and choose the design of each card',
   qph:'Enter card name',buscar:'Search',adjuntar:'Attach image',prueba:'Try',vacioAria:'How to start',

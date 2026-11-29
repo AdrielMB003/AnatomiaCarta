@@ -1,6 +1,6 @@
 {
-  "name": "Anatomía de una carta de Magic",
-  "short_name": "Anatomía MTG",
+  "name": "Anatomía de una Carta",
+  "short_name": "Anatomía",
   "description": "Identifica cartas de Magic, elige el diseño de cada carta de tu mazo e imprímelo en PDF a tamaño real.",
   "lang": "es",
   "start_url": "./",
