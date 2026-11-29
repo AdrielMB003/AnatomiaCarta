@@ -1,0 +1,28 @@
+/* Hace instalable la página y la abre aunque no haya conexión.
+   - La página: primero la red (así se ven los cambios al publicar) y, sin conexión, la última guardada.
+   - indice_disenos.js / indice_es.js ?v=…: se guardan una vez por versión (cambian de nombre al regenerarlos).
+   - indice_*_version.js: primero la red; sin conexión, la última guardada.
+   - Scryfall y otros sitios no pasan por aquí. */
+const CACHE='mtg-v1';
+const BASE=['./','index.html','manifest.webmanifest','icono-192.png','icono-512.png','compartir.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+async function redPrimero(req,clave){
+  const c=await caches.open(CACHE);
+  try{const r=await fetch(req); if(r.ok)c.put(clave||req,r.clone()); return r}
+  catch(e){const g=await c.match(clave||req); if(g)return g; throw e}
+}
+async function unaVezPorVersion(req,url){
+  const c=await caches.open(CACHE),g=await c.match(req); if(g)return g;
+  const r=await fetch(req);
+  if(r.ok){for(const k of await c.keys()){const u=new URL(k.url); if(u.pathname===url.pathname&&u.search!==url.search)c.delete(k)} c.put(req,r.clone())}
+  return r;
+}
+self.addEventListener('fetch',e=>{
+  const req=e.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==location.origin)return;
+  if(req.mode==='navigate'){e.respondWith(redPrimero(req,'index.html')); return}
+  if(/\/indice_(disenos|es)\.js$/.test(url.pathname)&&url.searchParams.has('v')){e.respondWith(unaVezPorVersion(req,url)); return}
+  if(/\/indice(_es)?_version\.js$/.test(url.pathname)){e.respondWith(redPrimero(req,url.pathname)); return}
+  e.respondWith(caches.match(req).then(g=>{const r=fetch(req).then(x=>{if(x.ok)caches.open(CACHE).then(c=>c.put(req,x.clone())); return x}).catch(()=>g); return g||r}));
+});

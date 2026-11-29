@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomía de una carta de Magic</title>
+<meta name="description" content="Identifica una carta de Magic: The Gathering, conoce su diseño y todas sus impresiones, carga tu mazo, elige el diseño de cada carta e imprímelo en PDF.">
+<meta name="theme-color" content="#ebeef4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='4' width='40' height='56' rx='5' fill='%232b5ca6'/%3E%3Crect x='17' y='9' width='30' height='46' rx='2' fill='none' stroke='%23d8ac52' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d8ac52'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Al publicar, cambia «compartir.png» por la dirección completa (https://tu-sitio/compartir.png): así la muestran WhatsApp y las redes -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anatomía de una carta de Magic">
+<meta property="og:description" content="Identifica cartas de Magic, elige el diseño de cada carta de tu mazo e imprímelo en PDF a tamaño real.">
+<meta property="og:image" content="compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{const t=localStorage.getItem('mtg-tema'); if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://api.scryfall.com" crossorigin>
+<link rel="preconnect" href="https://cards.scryfall.io" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta «cartulina y tinta»: azul Isla para acciones, dorado de rareza para lo seleccionado y el foco. */
+:root{--bad:#b3261e;--bg:#ebeef4;--card:#fff;--ink:#1d2342;--mut:#596079;--line:#cbd1de;--soft:#dfe4ee;--acc:#2b5ca6;--acc-ink:#fff;--gold:#a67a1f;--ok:#2e7d4f;
+  --idw:300px;--cw:233px;   /* Identificador: 300 px de ancho. Mazo: punto medio del intervalo [200×279 ; 266×371] px = 233×325 */
+  --serif:Alegreya,Georgia,serif;--sans:'Alegreya Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bad:#f2a49c;--bg:#131726;--card:#1b2033;--ink:#e7e9f2;--mut:#9ba2b9;--line:#2e3552;--soft:#252b43;--acc:#86a9e8;--acc-ink:#131726;--gold:#d8ac52;--ok:#6cc08f}}
+:root[data-theme=dark]{--bad:#f2a49c;--bg:#131726;--card:#1b2033;--ink:#e7e9f2;--mut:#9ba2b9;--line:#2e3552;--soft:#252b43;--acc:#86a9e8;--acc-ink:#131726;--gold:#d8ac52;--ok:#6cc08f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+main{max-width:980px;margin:0 auto;padding:40px 20px 72px}
+main:has(#p2:not([hidden])){max-width:calc(4*var(--cw) + 3*16px + 40px)}   /* la pestaña del mazo se ensancha para las 4 columnas */
+h1{font:800 clamp(30px,5vw,46px)/1.05 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
+h2{font:700 27px/1.15 var(--serif);margin:0 0 12px}
+h3{font:700 20px/1.2 var(--serif);margin:28px 0 8px}
+p.sub{color:var(--mut);margin:0 0 28px;max-width:62ch}
+a{color:var(--acc)}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Controles */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=search]{flex:1 1 260px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
+button,label.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:500 16px var(--sans);cursor:pointer;text-decoration:none}
+button.alt,label.btn{background:transparent;color:var(--acc)}
+button.mini{padding:5px 12px;font-size:15px;border-color:var(--line);color:var(--ink);background:var(--card)}
+button:disabled{opacity:.55;cursor:default}
+select{padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
+.tag{color:var(--gold);font-size:14px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){button,label.btn{transition:background-color .15s,color .15s}button:not(:disabled):hover,label.btn:hover{filter:brightness(1.08)}}
+
+/* Pestañas: nombre y para qué sirve cada una */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line);margin:0 0 26px}
+.tabs button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mut);padding:10px 16px 12px 0;margin-bottom:-1px}
+.tabs .tn{display:block;font:700 21px/1.2 var(--serif)}
+.tabs .td{display:block;font-size:15px;margin-top:2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs button[aria-selected=true] .td{color:var(--mut)}
+/* Selector de idioma (esquina superior derecha) */
+main{position:relative}
+.arriba{position:absolute;top:10px;right:20px;display:flex;gap:10px;align-items:center;z-index:2}
+.idioma{display:flex;gap:6px}
+.tema{padding:5px 8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.tema svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.tema .sol{fill:none}.tema .sol circle{fill:currentColor}
+.tema .sol{display:none}
+:root[data-theme=dark] .tema .sol{display:block}:root[data-theme=dark] .tema .luna{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tema .sol{display:block}:root:not([data-theme=light]) .tema .luna{display:none}}
+.idioma .ban{padding:4px 9px;gap:6px;font:700 13px var(--sans);background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:6px}
+.idioma .ban svg{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+.idioma .ban[aria-pressed=true]{color:var(--ink);border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:480px){main{padding-top:56px}}
+@media(max-width:480px){.tabs .tn{font-size:18px}.tabs .td{font-size:14px}}
+
+/* Avisos y estado */
+.aviso{background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:8px 12px;border-radius:8px;margin:0 0 14px;font-size:15px}
+#idxinfo{margin:-12px 0 18px}
+#msg{min-height:26px;margin:14px 0 6px;color:var(--mut)}#msg:empty{min-height:0;margin:0}#sug:empty{display:none}
+#msg.cargando::before,#dmsg.cargando::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:8px;vertical-align:-1px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){#msg.cargando::before,#dmsg.cargando::before{animation:gira .8s linear infinite}}
+@keyframes gira{to{transform:rotate(1turn)}}
+.ejemplos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--mut);font-size:15px}
+
+/* Identificador: el hueco con forma de carta es el elemento central */
+.ident,#res{grid-template-columns:minmax(0,var(--idw)) 1fr;gap:36px;align-items:start}
+.ident{display:grid;margin-top:22px}
+#res{display:none;margin-top:8px}
+@media(max-width:720px){.ident,#res{grid-template-columns:1fr}.ident .slot{max-width:240px}}
+.tactil{display:none}
+@media(hover:none) and (pointer:coarse){.tactil{display:inline}.raton{display:none}}
+.slot{position:relative;aspect-ratio:488/680;border:2px dashed var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;overflow:hidden}
+.slot::before{content:"";position:absolute;inset:14px;border:1px solid var(--soft);border-radius:8px;pointer-events:none}
+.slot .st{font:700 20px/1.25 var(--serif);color:var(--ink)}
+.slot .sd{font-size:15px;max-width:22ch}
+.slot.arrastre{border-color:var(--acc);border-style:solid;background:var(--soft)}
+.slot.foto{padding:0;border-style:solid}
+.slot.foto>:not(#thumb){display:none}.slot.foto::before{display:none}
+#thumb{display:none;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.guia h2{margin-top:4px}
+.guia ul{margin:0 0 18px;padding-left:20px;max-width:56ch}.guia li{margin:0 0 8px}
+.guia .consejo{border-left:3px solid var(--gold);padding:2px 0 2px 14px;color:var(--mut);font-size:15px;max-width:56ch}
+#res img{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+#faces{display:grid;gap:12px}#faces figure{margin:0}#faces figcaption{color:var(--mut);font-size:15px;margin-top:4px}
+.note{color:var(--gold);margin:12px 0 0;font-size:15px}
+#dcard{margin-top:14px}#dcard select{width:100%}#dcard label{display:block;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:34%;color:var(--mut);font-weight:500}
+.descargas{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.descargas p{margin:0;color:var(--mut);font-size:15px}
+.explorar{margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+.explorar summary{cursor:pointer;font:700 20px var(--serif);list-style:none;padding-left:22px;position:relative}
+.explorar summary::-webkit-details-marker{display:none}
+.explorar summary::before{content:"";position:absolute;left:2px;top:.45em;border:6px solid transparent;border-left:8px solid var(--gold);border-right:0}
+.explorar[open] summary::before{transform:rotate(90deg);transform-origin:4px 6px}
+.explorar summary span:not(.et){display:block;font:400 15px var(--sans);color:var(--mut);margin-top:2px}
+.explorar .bar{margin-top:14px}
+#dres{margin:14px 0 0}#dres h3{margin-top:6px}#dres p{margin:4px 0}.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.exs figure{margin:0}.exs img{width:100%;border-radius:8px;border:1px solid var(--line)}.exs figcaption{color:var(--mut);font-size:14px}
+
+/* Carga Tu Mazo */
+.dentrada{display:grid;grid-template-columns:756px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.dentrada{grid-template-columns:minmax(0,1fr)}}
+.dentrada>*{min-width:0}   /* sin esto, el cuadro de 756 px ensancha la columna y el celular achica toda la página */
+.dentrada label.lbl{display:block;font:700 20px var(--serif);margin-bottom:8px}
+#deck{display:block;width:756px;max-width:100%;height:189px;resize:none;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.dacciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#dcuenta{color:var(--mut);font-size:15px}
+.ayuda{font-size:15px;color:var(--mut);padding-top:36px}
+.ayuda h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.ayuda p{margin:0 0 10px}
+#dmsg{margin:20px 0 8px;font-size:15px;color:var(--mut)}
+/* Interruptor «garantizar traducción sobre diseño» */
+.trad{margin:22px 0 0;max-width:756px}
+.interruptor{display:inline-flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:500}
+.interruptor input{position:absolute;opacity:0;width:1px;height:1px}
+.interruptor .pista{flex:none;position:relative;width:44px;height:24px;margin-top:1px;border-radius:12px;background:var(--line)}
+.interruptor .pista::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.interruptor input:checked+.pista{background:var(--acc)}
+.interruptor input:checked+.pista::after{transform:translateX(20px)}
+.interruptor input:focus-visible+.pista{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.interruptor .pista::after{transition:transform .15s}}
+#tradayuda{margin:6px 0 0 56px;color:var(--mut);font-size:15px}
+.tile .idi{position:absolute;top:6px;left:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:700;padding:0 7px;border-radius:10px}
+.tile .idi.es{background:var(--gold);color:var(--card);border-color:var(--gold)}
+#dbar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:0 0 18px}
+#dbar span{display:block;height:100%;width:0;background:var(--acc)}
+@media(prefers-reduced-motion:no-preference){#dbar span{transition:width .3s}}
+.dherr{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dherr input{flex:0 1 320px}
+#dsaltos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mut);font-size:15px}
+#dvacio{color:var(--mut)}
+/* Autocompletado del nombre */
+.ac{position:relative;flex:1 1 260px;min-width:0;display:flex}
+.ac input{flex:1;min-width:0}
+#qlista{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:5;list-style:none;margin:0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(20,25,45,.16);max-height:320px;overflow:auto}
+#qlista li{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#qlista li small{color:var(--mut);font-size:13px}
+#qlista li[aria-selected=true],#qlista li:hover{background:var(--soft)}
+label.btn.camara{display:none}
+@media(hover:none) and (pointer:coarse){label.btn.camara{display:inline-flex}}
+/* Búsquedas recientes */
+.recientes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;color:var(--mut);font-size:15px}
+.recientes .limpiar{border:0;background:none;color:var(--acc);padding:4px 6px;font-size:14px;text-decoration:underline}
+/* Formatos y precio */
+.legal h3{margin:18px 0 8px}
+.legal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.legal li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--card)}
+.legal li b{font-weight:600}
+.legal .lg-legal b{color:var(--ok)}.legal .lg-banned b{color:var(--bad)}.legal .lg-restricted b{color:var(--gold)}.legal .lg-not_legal b{color:var(--mut);font-weight:500}
+#precio{margin:10px 0 0}#precio:empty{display:none}
+/* Mis mazos */
+.mismazos{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font-size:15px;color:var(--mut)}
+.mismazos select{flex:1 1 220px;min-width:0;padding:8px 10px}
+.mismazos button{padding:8px 12px;font-size:15px}
+/* Herramientas del mazo */
+.vistas{display:flex}
+.vistas button{padding:8px 12px;font-size:15px;border-radius:0}
+.vistas button:first-child{border-radius:8px 0 0 8px}.vistas button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.vistas button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.dherr2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:-10px 0 22px}
+.destilo,.dexport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--mut)}
+.destilo select{padding:8px 10px;min-width:0;max-width:100%}
+.destilo button,.dexport button{padding:8px 12px;font-size:15px}
+#dherrest{flex-basis:100%;margin:0;font-size:15px;color:var(--mut)}#dherrest:empty{display:none}
+.dstats{flex-basis:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 16px}
+.dstats summary{cursor:pointer;padding:12px 0;font-weight:600}
+.dstats[open]{padding-bottom:16px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 32px}
+.stgrid h4{margin:0 0 8px;font-size:15px;color:var(--mut);font-weight:600}
+.stfila{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;gap:8px;align-items:center;font-size:14.5px;margin:3px 0}
+.stfila .barra{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.stfila .barra i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.stfila b{text-align:right;font-weight:600}
+.punto{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.curva{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:16px}
+.curva div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px;color:var(--mut)}
+.curva i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.curva b{font-size:12.5px;color:var(--ink);font-weight:600}
+.stnota{margin:12px 0 0;font-size:14px;color:var(--mut)}
+/* Vista en lista */
+#dgrid.lista .dg4{grid-template-columns:minmax(0,1fr);gap:10px}
+#dgrid.lista .tile{display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:14px;align-items:center;grid-column:auto;contain-intrinsic-size:auto 600px auto 104px;padding:6px;border-bottom:1px solid var(--line)}
+#dgrid.lista .tile>*:not(.caras){grid-column:2}
+#dgrid.lista .tile .caras{grid-row:1/span 4;display:block}
+#dgrid.lista .tile .dorso,#dgrid.lista .tile .lado,#dgrid.lista .tile .ph{display:none}
+#dgrid.lista .tile .cw{border-radius:5px}
+#dgrid.lista .tile .qty,#dgrid.lista .tile .idi{font-size:10.5px;padding:0 5px;top:3px}
+#dgrid.lista .tile .qty{right:3px}#dgrid.lista .tile .idi{left:3px}
+#dgrid.lista .tile select{margin-top:0;max-width:640px}
+/* Carga: brillo mientras llega la imagen */
+.tile:not(.img-ok):not(.perdida) .caras>.cw:first-child{background-color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.tile:not(.img-ok):not(.perdida) .caras>.cw:first-child{background-image:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--card) 70%,transparent) 50%,transparent 70%);background-size:250% 100%;animation:brillo 1.4s linear infinite}}
+@keyframes brillo{from{background-position:100% 0}to{background-position:-150% 0}}
+.tile .caras{cursor:zoom-in}
+/* Visor de carta grande */
+.visor{border:0;border-radius:14px;padding:16px 18px 18px;background:var(--card);color:var(--ink);max-width:min(860px,94vw);width:auto;max-height:94vh}
+.visor::backdrop{background:rgba(10,12,22,.72)}
+.visorcab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.visorcab h2{margin:0;font-size:22px}
+.visorcab button{padding:4px 12px;font-size:18px}
+.visorimg{display:flex;gap:14px;justify-content:center;margin:12px 0 6px}
+.visorimg img{display:block;max-height:72vh;max-width:100%;width:auto;border-radius:16px;min-width:0}
+.visorimg.dos img{max-width:calc(50% - 7px)}
+#visorinfo{text-align:center;margin:6px 0 10px}
+.visornav{display:flex;justify-content:space-between;gap:10px}
+.visornav button{padding:8px 14px}
+/* Pie de página */
+.pie{margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.55;max-width:820px}
+.pie a{color:var(--acc)}
+/* Celular: dos columnas de cartas */
+@media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}#dgrid .tile select{font-size:13px;padding:7px 6px}.dherr2{margin-top:-4px}.vistas{order:2}}
+/* Panel de impresión */
+#dpdfbtn{margin-left:auto}
+.dpdf{margin:-8px 0 26px;padding:18px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.dpdf h3{margin:0 0 6px}
+.pdfcuerpo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:8px 28px;align-items:start}
+.pdfsec{border:0;border-top:1px solid var(--line);padding:12px 0 6px;margin:8px 0 0;min-width:0}
+.pdfsec:first-child{border-top:0;margin-top:0}
+.pdfsec legend{font-weight:600;padding:0 8px 0 0;font-size:15px}
+.pdfop{display:flex;flex-wrap:wrap;gap:10px 18px;margin:4px 0 8px}
+.pdfop label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mut);flex:1 1 240px;min-width:0}
+.pdfop select,.pdfop input{color:var(--ink)}
+.pdfesc{flex:0 1 240px!important}
+.pdfesc small{font-size:13.5px;line-height:1.35}
+.pdfnum{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.pdfnum input{width:6.5em;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.dpdf .chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.dpdf input[type=checkbox],.dpdf input[type=radio]{width:18px;height:18px;margin:3px 0 0;accent-color:var(--acc);flex:none}
+#pdfgrupos{display:flex;flex-wrap:wrap;gap:0 18px;padding-left:28px}
+.pdfmodo{margin:0 0 6px}
+.pdfmodo.elegidas #pdfgrupos{opacity:.45}
+.pdfelegir{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding-left:28px;font-size:15px;color:var(--mut)}
+.pdfelegir button{padding:6px 10px;font-size:15px}
+.pdfvista{margin:0;position:sticky;top:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pdfvista canvas{max-width:100%;height:auto;background:var(--soft);border-radius:8px}
+.pdfvista figcaption{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.pdfpag{padding:2px 10px;font-size:18px;line-height:1.2}
+.pdfpag:disabled{opacity:.35}
+#pdfres{margin:14px 0 4px;font-weight:500}
+#pdfprog{width:180px;height:10px;accent-color:var(--acc)}
+#pdfest{font-size:15px;color:var(--mut)}
+.pdfnota{margin:12px 0 0;font-size:15px;color:var(--mut)}
+/* Elegir cartas sueltas para imprimir */
+.impchk{display:none;gap:8px;align-items:center;font-size:15px;margin-top:6px;cursor:pointer;color:var(--ink)}
+.impchk input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+#dgrid.elegir .impchk{display:flex}
+#dgrid.elegir .tile.marcada .cw{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.pdfcuerpo{grid-template-columns:minmax(0,1fr)}.pdfvista{position:static;order:-1}}
+@media(max-width:600px){#dpdfbtn{margin-left:0}.dpdf{padding:16px 14px}}
+#dgrid{width:100%;max-width:calc(4*var(--cw) + 3*16px)}
+.dg4{display:grid;grid-template-columns:repeat(4,minmax(0,var(--cw)));gap:22px 16px}
+.dgrupo{scroll-margin-top:16px}
+.dgrupo h3{margin:0 0 12px}.dgrupo+.dgrupo{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+.dgrupo h3 .tag{font:400 15px var(--sans);margin-left:6px}
+.tile{min-width:0;content-visibility:auto;contain-intrinsic-size:auto 233px auto 400px}   /* las tarjetas fuera de pantalla no se dibujan hasta acercarse */.tile select{min-width:0;max-width:100%;text-overflow:ellipsis}
+/* Cartas de dos caras: la tarjeta ocupa dos columnas y muestra frente y reverso al mismo tamaño (233×325) */
+.tile .caras{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.tile.doble{grid-column:span 2}.tile.doble .caras{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile .lado{position:absolute;left:6px;bottom:6px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px}
+.tile .cw{position:relative;aspect-ratio:488/680;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tile .cw img{width:100%;height:100%;object-fit:cover;display:block}
+/* Imágenes horizontales (planos, fenómenos, batallas…): mismo marco vertical que las demás cartas,
+   girando la imagen para que se vea entera en vez de recortarla */
+.tile .cw{container-type:size}
+.tile .cw img.apaisada{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
+.tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--mut);font-size:15px}
+.tile .qty{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px}
+.tile select{width:100%;margin-top:6px;padding:8px 10px;font-size:14px}.tile .cap{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.35}.tile .retry{width:100%;margin-top:6px;padding:6px 10px;font-size:14px;justify-content:center}
+</style>
+</head>
+<body>
+<main>
+<div class="arriba">
+<button type="button" class="tema" id="tema"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
+<div class="idioma" role="group" aria-label="Idioma" data-ia="idiomaAria">
+  <button type="button" class="ban" data-lang="es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg><span>ES</span></button>
+  <button type="button" class="ban" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="bUk1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="bUk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#bUk1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#bUk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
+</div>
+</div>
+<h1 data-i="titulo">Anatomía de una carta de Magic</h1>
+<p class="sub" data-i="sub">Identifica una carta de Magic: The Gathering y conoce su diseño: marco, borde, tipografías, set y todas sus impresiones. También puedes cargar tu mazo y elegir el diseño de cada carta.</p>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Herramientas" data-ia="herramientas">
+  <button role="tab" id="tab1" aria-selected="true" aria-controls="p1"><span class="tn" data-i="tab1n">Identificador de Carta</span><span class="td" data-i="tab1d">Busca una carta por su nombre o por una foto</span></button>
+  <button role="tab" id="tab2" aria-selected="false" aria-controls="p2"><span class="tn" data-i="tab2n">Carga Tu Mazo</span><span class="td" data-i="tab2d">Pega tu lista y elige el diseño de cada carta</span></button>
+</nav>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<p class="tag" id="idxinfo" role="status" hidden></p>
+
+<div id="p1" role="tabpanel" aria-labelledby="tab1">
+<div class="bar">
+  <div class="ac"><input id="q" type="text" placeholder="Ingrese nombre de carta" aria-label="Ingrese nombre de carta" data-ip="qph" data-ia="qph" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlista"><ul id="qlista" role="listbox" hidden></ul></div>
+  <button id="go" data-i="buscar">Buscar</button>
+  <label class="btn" for="file" data-i="adjuntar">Adjuntar imagen</label>
+  <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+  <label class="btn camara" for="filecam" data-i="camara">Sacar foto</label>
+  <input id="filecam" type="file" accept="image/*" capture="environment" hidden>
+</div>
+<div class="ejemplos" id="ejemplos"><span data-i="prueba">Prueba con</span> <button class="mini" data-n="Sol Ring">Sol Ring</button> <button class="mini" data-n="Lightning Bolt">Lightning Bolt</button> <button class="mini" data-n="Delver of Secrets">Delver of Secrets</button></div>
+<div class="recientes" id="recientes" hidden></div>
+<div id="msg" role="status"></div>
+<div id="sug" class="row" style="margin:0 0 14px"></div>
+
+<section class="ident" id="vacio" aria-label="Cómo empezar" data-ia="vacioAria">
+  <label class="slot" id="slot" for="file">
+    <span class="st"><span class="raton" data-i="slotRaton">Suelta aquí la foto de tu carta</span><span class="tactil" data-i="slotTactil">Toca para subir la foto de tu carta</span></span>
+    <span class="sd"><span class="raton" data-i="slotSd">O haz clic para elegirla. También puedes pegarla con Ctrl+V. </span><span data-i="formatos">PNG, JPG, JPEG o WEBP.</span></span>
+    <img id="thumb" alt="Foto adjunta" data-ialt="thumbAlt">
+  </label>
+  <div class="guia">
+    <h2 data-i="guiaH">Dos formas de identificar una carta</h2>
+    <ul>
+      <li data-ih="guia1"><strong>Por nombre:</strong> escríbelo en inglés o en español y pulsa Buscar. No hace falta que sea exacto.</li>
+      <li data-ih="guia2"><strong>Por foto:</strong> la página lee el nombre y compara la imagen con todas las impresiones para encontrar la tuya.</li>
+      <li data-i="guia3">Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.</li>
+    </ul>
+    <p class="consejo" data-i="consejo">Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.</p>
+  </div>
+</section>
+
+<section id="res" aria-live="polite">
+  <div><div id="faces"></div><div id="dcard"></div></div>
+  <div>
+    <h2 id="nm"></h2>
+    <p class="tag" id="lnote"></p>
+    <table id="t1"></table>
+    <div id="legal" class="legal"></div>
+    <p class="tag" id="precio"></p>
+    <h3 data-i="compH">Composición del diseño</h3>
+    <table id="t2"></table>
+    <p class="note" id="note"></p>
+    <div class="descargas">
+      <p data-i="descargas">Descargas</p>
+      <div class="row" style="margin-top:8px">
+        <button class="alt" id="enlace" data-i="enlace">Copiar enlace a esta carta</button>
+        <button class="alt" id="csv" data-i="csv">Exportar carta (CSV)</button>
+        <button class="alt" id="dfc" data-i="dfc">Descargar lista de cartas de doble cara (CSV)</button>
+        <button class="alt" id="dbj" data-i="dbj">Descargar base de diseño (JSON)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<details class="explorar" id="explorar">
+  <summary><span class="et" data-i="explorarT">Explorar estilos de carta</span><span data-i="explorarD">Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, se muestran sus versiones con ese estilo.</span></summary>
+  <div class="bar">
+    <select id="dsg" aria-label="Estilo de carta" data-ia="dsgAria"><option value="">Elige un estilo de carta</option></select>
+  </div>
+  <section id="dres" style="display:none"></section>
+</details>
+</div>
+
+<div id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+  <div class="dentrada">
+    <div>
+      <label class="lbl" for="deck" data-i="deckLbl">Pega la lista de tu mazo</label>
+      <textarea id="deck" placeholder="1x Sol Ring (tle) 316&#10;3x Forest (tla) 296&#10;1x Command Tower (sld) 7063 *F*" spellcheck="false"></textarea>
+      <div class="dacciones">
+        <button id="dload" data-i="dload">Cargar mazo</button>
+        <button class="alt" id="dejemplo" data-i="dejemplo">Usar un mazo de ejemplo</button>
+        <button class="alt" id="dborrar" data-i="dborrar">Borrar lista</button>
+        <span id="dcuenta" aria-live="polite"></span>
+      </div>
+      <div class="mismazos" id="mismazos" hidden>
+        <label for="mazosel" data-i="misMazos">Mis mazos</label>
+        <select id="mazosel"></select>
+        <button class="alt" id="mazoabrir" data-i="abrir">Abrir</button>
+        <button class="alt" id="mazoquitar" data-i="quitar">Quitar</button>
+      </div>
+    </div>
+    <aside class="ayuda">
+      <h3 data-i="ayudaH">Formato</h3>
+      <p data-i="ayuda1">Una carta por línea: cantidad, nombre, set entre paréntesis y número.</p>
+      <p><code>1x Sol Ring (cmm) 395</code></p>
+      <p data-i="ayuda2">Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.</p>
+      <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
+    </aside>
+  </div>
+  <div class="trad" id="trad" hidden>
+    <label class="interruptor"><input type="checkbox" id="tradchk" role="switch" checked><span class="pista" aria-hidden="true"></span><span id="tradtxt"></span></label>
+    <p id="tradayuda"></p>
+  </div>
+  <p id="dmsg" role="status"></p>
+  <div id="dbar" hidden><span></span></div>
+  <div class="dherr" id="dherr" hidden>
+    <input id="dfiltro" type="search" placeholder="Buscar una carta en el mazo" aria-label="Buscar una carta en el mazo" data-ip="dfiltro" data-ia="dfiltro">
+    <nav id="dsaltos" aria-label="Ir a una sección" data-ia="dsaltosAria"></nav>
+    <div class="vistas" role="group" aria-label="Vista del mazo" data-ia="vistasAria"><button class="alt" data-vista="galeria" aria-pressed="true" data-i="vGaleria">Galería</button><button class="alt" data-vista="lista" aria-pressed="false" data-i="vLista">Lista</button></div>
+    <button class="alt" id="dpdfbtn" aria-expanded="false" aria-controls="dpdf" data-i="pdfBtn">Descargar PDF para imprimir</button>
+  </div>
+  <div class="dherr2" id="dherr2" hidden>
+    <div class="destilo">
+      <label for="estilosel" data-i="estiloLbl">Diseño para todo el mazo</label>
+      <select id="estilosel"></select>
+      <button class="alt" id="estiloap" data-i="aplicar">Aplicar</button>
+      <button class="alt" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
+    </div>
+    <div class="dexport">
+      <button class="alt" id="dexport" data-i="exportBtn">Copiar lista con mis diseños</button>
+      <button class="alt" id="dexptxt" data-i="exportTxt">Descargar lista (.txt)</button>
+    </div>
+    <p id="dherrest" role="status" aria-live="polite"></p>
+    <details class="dstats" id="dstats"><summary data-i="statsT">Estadísticas del mazo</summary><div id="dstatsc"></div></details>
+  </div>
+  <section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
+    <h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3>
+    <div class="pdfcuerpo">
+      <div class="pdfopc">
+        <fieldset class="pdfsec"><legend data-i="pdfSecPapel">Papel y tamaño</legend>
+          <div class="pdfop">
+            <label><span data-i="pdfHoja">Tamaño de hoja</span><select id="pdfhoja"></select></label>
+            <label><span data-i="pdfTam">Tamaño de carta</span><select id="pdftam"><option value="mtg" data-i="pdfTamMtg">63 × 88 mm (Magic)</option><option value="poker" data-i="pdfTamPoker">63,5 × 88,9 mm (2,5 × 3,5 pulg., naipe estándar)</option></select></label>
+            <label class="pdfesc"><span data-i="pdfEsc">Ajuste de escala</span><span class="pdfnum"><input id="pdfesc" type="number" min="98" max="102" step="0.1" value="100" inputmode="decimal"><span aria-hidden="true">%</span></span><small data-i="pdfEscAyuda">Si la regla impresa midió 10,1 cm, pon 99 %; si midió 9,9 cm, pon 101 %.</small></label>
+          </div>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecCorte">Corte</legend>
+          <div class="pdfop">
+            <label><span data-i="pdfSep">Separación entre cartas</span><select id="pdfsep"><option value="0" data-i="pdfSep0">Sin separación (cortes compartidos)</option><option value="2" data-i="pdfSep2">2 mm, con sangrado</option><option value="3" data-i="pdfSep3">3 mm, con sangrado</option></select></label>
+            <label><span data-i="pdfMarcas">Guías de corte</span><select id="pdfmarcas"><option value="margen" data-i="pdfMarcasMargen">Marcas en el margen (guillotina)</option><option value="lineas" data-i="pdfMarcasLineas">Líneas en toda la hoja (tijera o cúter)</option><option value="no" data-i="pdfMarcasNo">Sin guías</option></select></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="pdfregla" checked><span data-i="pdfRegla">Regla de control de 10 cm y encabezado en el margen</span></label>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecCartas">Cartas</legend>
+          <div class="pdfmodo" role="radiogroup">
+            <label class="chk"><input type="radio" name="pdfmodo" value="grupos" checked><span data-i="pdfModoGrupos">Todas las cartas de estos grupos:</span></label>
+            <div id="pdfgrupos"></div>
+            <label class="chk"><input type="radio" name="pdfmodo" value="elegidas"><span data-i="pdfModoElegidas">Solo las que marque en el mazo</span></label>
+            <div class="pdfelegir" id="pdfelegir" hidden><button class="alt" id="pdfmarcar" data-i="pdfMarcarVis">Marcar las visibles</button><button class="alt" id="pdfdesmarcar" data-i="pdfDesmarcar">Desmarcar todas</button><span id="pdfnmarc"></span></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="pdfbasicas"><span data-i="pdfBasicas">Omitir las tierras básicas</span></label>
+          <label class="chk"><input type="checkbox" id="pdfcant" checked><span data-i="pdfCant">Respetar las cantidades de la lista (8× Plains se imprime 8 veces)</span></label>
+          <div class="pdfop">
+            <label><span data-i="pdfOrden">Orden</span><select id="pdforden"><option value="lista" data-i="pdfOrdenLista">Como en la lista</option><option value="nombre" data-i="pdfOrdenNombre">Alfabético</option><option value="tipo" data-i="pdfOrdenTipo">Por tipo (tierras básicas al final)</option></select></label>
+            <label><span data-i="pdfDobles">Cartas de dos caras</span><select id="pdfdobles"><option value="lado" data-i="pdfDoblesLado">Reverso al lado del frente</option><option value="detras" data-i="pdfDoblesDetras">Reverso detrás del frente (doble faz)</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecImagen">Imagen</legend>
+          <div class="pdfop"><label><span data-i="pdfCal">Calidad de imagen</span><select id="pdfcal"><option value="large"></option><option value="png"></option></select></label></div>
+          <label class="chk"><input type="checkbox" id="pdfgris"><span data-i="pdfGris">Modo borrador: escala de grises para probar el mazo gastando menos tinta de color</span></label>
+        </fieldset>
+      </div>
+      <figure class="pdfvista">
+        <canvas id="pdfcanvas" width="240" height="320" role="img"></canvas>
+        <figcaption><button class="alt pdfpag" id="pdfant" data-ia="pdfAnt" aria-label="Hoja anterior">‹</button><span id="pdfvistapie"></span><button class="alt pdfpag" id="pdfsig" data-ia="pdfSig" aria-label="Hoja siguiente">›</button></figcaption>
+      </figure>
+    </div>
+    <p id="pdfres"></p>
+    <div class="dacciones"><button id="pdfgo" data-i="pdfGo">Generar PDF</button><progress id="pdfprog" max="100" value="0" hidden></progress><span id="pdfest" role="status" aria-live="polite"></span></div>
+    <div class="dacciones" id="pdfdespues" hidden><button class="alt" id="pdfotra" data-i="pdfOtra">Descargar de nuevo</button><button class="alt" id="pdfcomp" data-i="pdfComp" hidden>Compartir</button></div>
+    <p class="pdfnota" data-i="pdfNota">Al imprimir elige «Tamaño real» o «100 %». Con «Ajustar a la página» las cartas salen más chicas.</p>
+  </section>
+  <p id="dvacio" hidden data-i="dvacio">Ninguna carta del mazo coincide con esa búsqueda.</p>
+  <div id="dgrid"></div>
+</div>
+<dialog id="visor" class="visor" aria-labelledby="visornm">
+  <div class="visorcab"><h2 id="visornm"></h2><button class="alt" id="visorx" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
+  <div id="visorimg" class="visorimg"></div>
+  <p class="tag" id="visorinfo"></p>
+  <div class="visornav"><button class="alt" id="visorant" data-i="anterior">‹ Anterior</button><button class="alt" id="visorsig" data-i="siguiente">Siguiente ›</button></div>
+</dialog>
+<footer class="pie" data-ih="pie"></footer>
+</main>
+<script>
+const DB={"fuente":"Scryfall (datos de carta) + mtg.wiki, Wikipedia, Delve Fonts (tipografías). verificado=false indica dato de la comunidad sin confirmar en esta investigación.",
+"marcos":{
+"1993":{"nombre":"Marco original","periodo":"1993–1997","titulo":"Magic Medieval (Goudy Medieval modificada por Dave Howell)","linea_tipo":"Magic Medieval","texto_reglas":"Sin confirmar (serif clásica tipo Times)","verificado":false,"diseno":"Marco de color grueso, caja de nombre sin recuadro, símbolo de set a la derecha del tipo."},
+"1997":{"nombre":"Marco clásico actualizado","periodo":"1997–2003","titulo":"Magic Medieval (Goudy Medieval modificada)","linea_tipo":"Magic Medieval","texto_reglas":"Sin confirmar","verificado":false,"diseno":"Variante refinada del marco original; mantiene la tipografía medieval en el nombre."},
+"2003":{"nombre":"Marco moderno (Octava Edición)","periodo":"2003–2014","titulo":"Matrix Bold","linea_tipo":"Matrix Bold","texto_reglas":"Sin confirmar (MPlantin según la comunidad)","verificado":true,"diseno":"Bordes de color más delgados, recuadros alrededor del nombre y de fuerza/resistencia, tipografía más moderna."},
+"2015":{"nombre":"Marco M15","periodo":"2014–actualidad","titulo":"Beleren Bold (Delve Withrington)","linea_tipo":"Beleren (nombre y tipo de carta)","texto_reglas":"Sin confirmar (MPlantin según la comunidad)","verificado":true,"diseno":"Primer marco con Beleren; sello holofoil en raras y míticas; borde inferior reorganizado."},
+"future":{"nombre":"Marco futuro","periodo":"Variante especial","titulo":"Sin confirmar","linea_tipo":"Sin confirmar","texto_reglas":"Sin confirmar","verificado":false,"diseno":"Marco rediseñado de variante especial."}},
+"doble_cara":{"criterio_1":"El dato tipo (type_line) contiene ' // '. Si hay dos imágenes en card_faces, se muestran ambos lados.","criterio_2":"Si el tipo no contiene ' // ', se busca en la imagen un círculo negro con triángulo blanco en la esquina superior izquierda (heurística, no infalible).","layouts_dos_lados":["transform","modal_dfc","reversible_card","double_faced_token","art_series"],"layouts_una_cara_con_dos_mitades":["split","flip","adventure","aftermath"],"nota":"Las cartas divididas, de aventura y giratorias también llevan ' // ' en el tipo, pero tienen una sola cara física."},
+"disenos":[{"clave": "frame:1993","grupo": "Marco","nombre": "Marco 1993","descripcion": "Marco original de Magic.","consulta": "frame:1993"},{"clave": "frame:1997","grupo": "Marco","nombre": "Marco 1997","descripcion": "Marco clásico actualizado.","consulta": "frame:1997"},{"clave": "frame:2003","grupo": "Marco","nombre": "Marco 2003","descripcion": "Marco moderno, desde Octava Edición.","consulta": "frame:2003"},{"clave": "frame:2015","grupo": "Marco","nombre": "Marco 2015","descripcion": "Marco M15, usado hasta la actualidad.","consulta": "frame:2015"},{"clave": "frame:future","grupo": "Marco","nombre": "Marco futuro","descripcion": "Marco de cartas «del futuro» (Future Sight).","consulta": "frame:future"},{"clave": "border:black","grupo": "Borde","nombre": "Borde negro","descripcion": "Carta con borde negro.","consulta": "border:black"},{"clave": "border:white","grupo": "Borde","nombre": "Borde blanco","descripcion": "Carta con borde blanco.","consulta": "border:white"},{"clave": "border:silver","grupo": "Borde","nombre": "Borde plateado","descripcion": "Carta con borde plateado.","consulta": "border:silver"},{"clave": "border:gold","grupo": "Borde","nombre": "Borde dorado","descripcion": "Carta con borde dorado.","consulta": "border:gold"},{"clave": "border:borderless","grupo": "Borde","nombre": "Sin borde (borderless)","descripcion": "Carta sin borde: el arte llega hasta el filo.","consulta": "border:borderless"},{"clave": "full_art","grupo": "Arte","nombre": "Arte completo (full art)","descripcion": "Arte más grande de lo normal.","consulta": "is:fullart"},{"clave": "textless","grupo": "Arte","nombre": "Sin texto (textless)","descripcion": "Carta sin texto de reglas.","consulta": "is:textless"},{"clave": "fx:showcase","grupo": "Arte","nombre": "Showcase","descripcion": "Marco Showcase personalizado.","consulta": "frame:showcase"},{"clave": "fx:extendedart","grupo": "Arte","nombre": "Arte extendido","descripcion": "Marco de arte extendido.","consulta": "frame:extendedart"},{"clave": "fx:legendary","grupo": "Efecto de marco","nombre": "Corona legendaria","descripcion": "Corona legendaria sobre el marco.","consulta": "frame:legendary"},{"clave": "fx:miracle","grupo": "Efecto de marco","nombre": "Milagro","descripcion": "Marco del efecto milagro.","consulta": "frame:miracle"},{"clave": "fx:nyxtouched","grupo": "Efecto de marco","nombre": "Tocado por Nyx","descripcion": "Marco del efecto Nyx; existe en marcos 2003 y 2015.","consulta": "frame:nyxtouched"},{"clave": "fx:draft","grupo": "Efecto de marco","nombre": "Draft","descripcion": "Marco del efecto que importa en el draft.","consulta": "frame:draft"},{"clave": "fx:devoid","grupo": "Efecto de marco","nombre": "Devoid","descripcion": "Marco del efecto Devoid.","consulta": "frame:devoid"},{"clave": "fx:tombstone","grupo": "Efecto de marco","nombre": "Lápida (Odyssey)","descripcion": "Marca de lápida de Odyssey.","consulta": "frame:tombstone"},{"clave": "fx:colorshifted","grupo": "Efecto de marco","nombre": "Desplazado de color","descripcion": "Marco colorshifted.","consulta": "frame:colorshifted"},{"clave": "fx:inverted","grupo": "Efecto de marco","nombre": "Invertido (FNM)","descripcion": "Marco invertido estilo FNM, con texto mayormente invertido.","consulta": "frame:inverted"},{"clave": "fx:companion","grupo": "Efecto de marco","nombre": "Compañero","descripcion": "Marco de cartas compañero.","consulta": "frame:companion"},{"clave": "fx:etched","grupo": "Efecto de marco","nombre": "Foil grabado (etched)","descripcion": "Tratamiento de foil grabado.","consulta": "frame:etched"},{"clave": "fx:snow","grupo": "Efecto de marco","nombre": "Nevado","descripcion": "Marco con efecto nevado.","consulta": "frame:snow"},{"clave": "fx:sunmoondfc","grupo": "Doble cara: marca de transformación","nombre": "Sol y luna","descripcion": "Marcas de transformación de sol y luna.","consulta": "frame:sunmoondfc"},{"clave": "fx:compasslanddfc","grupo": "Doble cara: marca de transformación","nombre": "Brújula y tierra","descripcion": "Marcas de transformación de brújula y tierra.","consulta": "frame:compasslanddfc"},{"clave": "fx:originpwdfc","grupo": "Doble cara: marca de transformación","nombre": "Orígenes y planeswalker","descripcion": "Marcas de transformación de Orígenes y planeswalker.","consulta": "frame:originpwdfc"},{"clave": "fx:mooneldrazidfc","grupo": "Doble cara: marca de transformación","nombre": "Luna y Eldrazi","descripcion": "Marcas de transformación de luna y Eldrazi.","consulta": "frame:mooneldrazidfc"},{"clave": "fx:waxingandwaningmoondfc","grupo": "Doble cara: marca de transformación","nombre": "Lunas creciente y menguante","descripcion": "Marcas de transformación de lunas creciente y menguante.","consulta": "frame:waxingandwaningmoondfc"},{"clave": "default","grupo": "Predeterminado","nombre": "Predeterminado","descripcion": "Marco normal: sin showcase, borderless, arte extendido, full art ni textless.","consulta": "is:default"}],
+"identificadores":{"scryfall_id":"ID de Scryfall de la impresión concreta (cambia con cada edición y diseño).","oracle_id":"ID Oracle de la carta (el mismo para todas sus impresiones).","nota":"Archidekt admite ambos identificadores al importar y exportar listas."},
+"campos":["nombre_carta","scryfall_id","oracle_id","fecha_lanzamiento","set","rareza","tipo","artista","marco","borde","efectos","diseno","doble_cara","disposicion","cara_trasera","tipografia_nombre","tipografia_tipo","tipografia_reglas"]};
+const $=id=>document.getElementById(id);
+/* ---- idioma de la página: español / inglés ---- */
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
+const TX={
+es:{
+  pagTitulo:'Anatomía de una carta de Magic',idiomaAria:'Idioma',titulo:'Anatomía de una carta de Magic',
+  sub:'Identifica una carta de Magic: The Gathering y conoce su diseño: marco, borde, tipografías, set y todas sus impresiones. También puedes cargar tu mazo y elegir el diseño de cada carta.',
+  herramientas:'Herramientas',tab1n:'Identificador de Carta',tab1d:'Busca una carta por su nombre o por una foto',tab2n:'Carga Tu Mazo',tab2d:'Pega tu lista y elige el diseño de cada carta',
+  qph:'Ingrese nombre de carta',buscar:'Buscar',adjuntar:'Adjuntar imagen',prueba:'Prueba con',vacioAria:'Cómo empezar',
+  slotRaton:'Suelta aquí la foto de tu carta',slotTactil:'Toca para subir la foto de tu carta',slotSd:'O haz clic para elegirla. También puedes pegarla con Ctrl+V. ',formatos:'PNG, JPG, JPEG o WEBP.',thumbAlt:'Foto adjunta',
+  guiaH:'Dos formas de identificar una carta',
+  guia1:'<strong>Por nombre:</strong> escríbelo en inglés o en español y pulsa Buscar. No hace falta que sea exacto.',
+  guia2:'<strong>Por foto:</strong> la página lee el nombre y compara la imagen con todas las impresiones para encontrar la tuya.',
+  guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
+  consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
+  compH:'Composición del diseño',descargas:'Descargas',csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
+  explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, se muestran sus versiones con ese estilo.',
+  dsgAria:'Estilo de carta',dsg0:'Elige un estilo de carta',
+  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'Formato',
+  ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
+  ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
+  ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
+  dfiltro:'Buscar una carta en el mazo',dsaltosAria:'Ir a una sección',dvacio:'Ninguna carta del mazo coincide con esa búsqueda.',irA:'Ir a',
+  idxCargando:'Cargando el índice local de diseños…',
+  idxSin:'Sin índice local de diseños (falta indice_disenos.js junto a esta página): se usa Scryfall, que es más lento y tiene límites.',
+  idxOk:(n,c,f,d)=>'Índice local de diseños: '+n.toLocaleString('es')+' impresiones de '+c.toLocaleString('es')+' cartas, generado el '+f+'. Los diseños se cargan sin consultar a Scryfall.'+(d>45?' Tiene '+d+' días: puede faltar lo más reciente; vuelve a ejecutar generar_indice_disenos.py.':''),
+  pausa:n=>'Scryfall pidió esperar. Reanudo en '+n+' s; lo ya cargado se conserva.',
+  RAR:{common:'Común',uncommon:'Poco común',rare:'Rara',mythic:'Mítica',special:'Especial',bonus:'Bonus'},
+  LAY:{transform:'Transformable',modal_dfc:'Modal (se juega por cualquier lado)',reversible_card:'Reversible',double_faced_token:'Ficha de doble cara',art_series:'Serie de arte',split:'Dividida (una sola cara)',flip:'Giratoria (una sola cara)',adventure:'Aventura (una sola cara)',aftermath:'Secuela (una sola cara)',normal:'Normal'},
+  LENG:{en:'Inglés',es:'Español'},
+  fNombre:'Nombre de carta',fImpreso:'Nombre impreso',fIdioma:'Idioma de la carta',fFecha:'Fecha de lanzamiento',fSet:'Set',fRareza:'Rareza',fTipo:'Tipo',fArtista:'Artista',fDoble:'Doble cara',
+  dcSi:'Sí: el tipo contiene “ // ”',dcNo:'No: el tipo no contiene “ // ”',
+  dDis:'Diseño (variantes)',dMarco:'Marco',dBorde:'Borde',dEfectos:'Efectos de marco',dTipNom:'Tipografía del nombre',dTipTipo:'Tipografía del tipo',dTipTxt:'Tipografía del texto',dRasgos:'Rasgos de diseño',
+  sinVerif:'(sin verificar)',arteCompleto:'arte completo',sinTexto:'sin texto',ninguno:'ninguno',
+  dcConfirm:'Doble cara confirmada por el tipo (“ // ”): se muestran ambos lados.',
+  dcMitades:'El tipo contiene “ // ”, pero es una carta de una sola cara con dos mitades (dividida, aventura, etc.).',
+  simbSi:'Se detectó el símbolo de doble cara en la imagen, pero la base de datos no registra un segundo lado. Se muestra un solo lado.',
+  simbNo:'No hay símbolo de doble cara: carta de un solo lado.',
+  simbErr:'No pude analizar la imagen (bloqueo del navegador). Según el tipo, es una carta de un solo lado.',
+  esExacta:'Se muestra la versión en español de esta impresión.',
+  esOtra:(s,a)=>'Esta impresión no existe en español; se muestra la versión en español de '+s+' ('+a+').',
+  esNo:'Esta carta no tiene versión en español; se muestra en inglés.',
+  buscaVacio:'Escribe el nombre de una carta.',buscando:n=>'Buscando “'+n+'”…',noEncontre:'No encontré esa carta. Revisa el nombre e inténtalo de nuevo.',
+  dfcCargando:n=>'Cargando cartas de doble cara… '+n,dfcOk:n=>n+' cartas de doble cara exportadas.',dfcError:'No pude cargar la lista completa. Revisa tu conexión.',
+  disSel:'Diseño seleccionado: ',consulta:'Consulta en Scryfall: ',buscandoCartas:'Buscando cartas…',
+  conEste:n=>'«'+n+'» con este diseño:',sinEste:n=>'«'+n+'» no tiene impresiones con este diseño. ',ejemplosDis:'Ejemplos de cartas con este diseño:',sinEjemplos:'No encontré ejemplos de este diseño.',
+  masDis:(n,t)=>'⬇ Cargar más diseños ('+n+(t?' de '+t:'')+' cargadas)',
+  cargandoDis:'Cargando los diseños de esta carta…',errDis:'No se pudieron cargar los diseños de esta carta.',reintentar:'Reintentar',
+  resumenDis:(g,n,next,t)=>g+' diseños, '+n+' impresiones'+(next?(t?' de '+t:' o más'):''),
+  disLabel:r=>'Diseños de esta carta ('+r+')',
+  impNote:(i,n)=>'Impresión '+i+' de '+n,cargandoMas:'Cargando más diseños…',errMas:'No se pudieron cargar más diseños; inténtalo de nuevo.',
+  GR:{'Mazo':'Mazo','Mazo planar':'Mazo planar','Maybeboard':'Maybeboard','Fichas y extras':'Fichas y extras'},
+  grupoInfo:(n,q,ap)=>n+(n===1?' carta distinta, ':' cartas distintas, ')+q+(q===1?' copia':' copias')+(ap?'. No cuentan en el mazo':''),
+  noCartasMazo:'No encontré cartas. Usa una línea por carta, por ejemplo: 1x Sol Ring (cmm) 395. También puedes probar con «Usar un mazo de ejemplo».',
+  cargandoN:n=>'Cargando '+n+(n===1?' carta…':' cartas…'),
+  resumenMazo:(n,q,ap,miss)=>'Mazo: '+n+(n===1?' carta distinta (':' cartas distintas (')+q+(q===1?' copia)':' copias)')+(ap.length?'; aparte: '+ap.join(', '):'')+(miss?'. '+miss+' sin encontrar':'')+'.',
+  disCargados:(d,o,r,b)=>' Diseños cargados: '+d+' de '+o+(r>5?' (hasta '+r+' s restantes)':'')+(b?' ('+b+' con error: usa «Reintentar diseños»)':'')+'.',
+  noEncontrada:'No encontrada',cargandoOpt:' · cargando diseños…',errOpt:' · no se pudieron cargar los diseños',
+  reintentarDis:'Reintentar diseños',tileCargando:'Cargando…',frente:'Frente',reverso:'Reverso',disenoDe:n=>'Diseño de '+n,
+  altFrente:n=>n+' (frente)',altReverso:n=>n+' (reverso)',
+  contar:(m,ap)=>m+(m===1?' carta':' cartas')+' en el mazo'+(ap?', '+ap+' aparte':''),
+  fotoFormato:'Formato no admitido. Usa PNG, JPG, JPEG o WEBP.',leyendo:'Leyendo el nombre de la carta…',buscandoImp:'Buscando la impresión…',
+  leido:(n,p,v)=>'Nombre leído: '+n+' ('+p+' % de coincidencia). '+(v?'Impresión elegida por comparación visual.':'Impresión predeterminada de Scryfall (sin comparación visual).'),
+  resumenDisEs:(g,n)=>g+(g===1?' diseño en español, ':' diseños en español, ')+n+(n===1?' impresión':' impresiones'),sinEsMenu:'Esta carta no tiene versiones en español: se muestran sus diseños en inglés.',marcaEn:' · en inglés',
+  tradTxt:l=>'En caso de encontrar impresión en '+l+' garantizar traducción sobre diseño',
+  tradAyuda:l=>'Activado: si la impresión de tu lista no existe en '+l+', se muestra otra impresión en '+l+' de la misma carta. Desactivado: solo se traduce si existe esa misma impresión; si no, se mantiene tu diseño en inglés.',
+  LENGmin:{es:'español',en:'inglés'},
+  verGrande:n=>'Ver en grande: '+n,camara:'Sacar foto',recientesH:'Recientes:',limpiarRec:'Borrar',
+  sinRed:'No se pudo conectar con Scryfall. Revisa tu conexión; si abriste la página en una vista previa (por ejemplo, dentro de una app), ábrela en el navegador.',
+  sinRedMazo:'No se pudo conectar con Scryfall: las cartas que faltan no se pudieron buscar. ',
+  acEs:'en inglés:',
+  formatosH:'Formatos',FMT:{commander:'Commander',standard:'Estándar',pioneer:'Pioneer',modern:'Modern',legacy:'Legacy',vintage:'Vintage',pauper:'Pauper'},
+  LEG:{legal:'Legal',not_legal:'No legal',banned:'Prohibida',restricted:'Restringida'},
+  precio:p=>'Precio de referencia de esta impresión en Scryfall: '+p+'. Sirve para comparar; varía según la tienda.',
+  enlace:'Copiar enlace a esta carta',enlaceCopiado:'Enlace copiado.',enlaceNo:'No se pudo copiar el enlace. Cópialo de la barra de direcciones.',
+  misMazos:'Mis mazos',abrir:'Abrir',quitar:'Quitar',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' carta':' cartas')+' · '+f,
+  vistasAria:'Vista del mazo',vGaleria:'Galería',vLista:'Lista',
+  estiloLbl:'Diseño para todo el mazo',aplicar:'Aplicar',deshacer:'Deshacer',
+  ESTILOS:{'':'Elige una opción…',nueva:'La impresión más nueva',antigua:'La impresión más antigua',sinborde:'Sin borde, si existe',setcmd:'Del mismo set que el comandante, si existe',espanol:'Una impresión que exista en español',lista:'Volver a las de mi lista'},
+  estiloRes:(n,sin,pend)=>(n===1?'Se cambió 1 carta':'Se cambiaron '+n+' cartas')+(sin?'; '+sin+(sin===1?' no tiene esa opción y quedó igual':' no tienen esa opción y quedaron igual'):'')+(pend?'; '+pend+' todavía no cargaron sus diseños':'')+'.',
+  estiloDes:n=>n===1?'Se deshizo el cambio de 1 carta.':'Se deshizo el cambio de '+n+' cartas.',estiloElegir:'Elige primero una opción.',
+  exportBtn:'Copiar lista con mis diseños',exportTxt:'Descargar lista (.txt)',
+  exportOk:n=>'Lista copiada: '+n+(n===1?' carta lleva':' cartas llevan')+' el set y número del diseño elegido. Pégala en Moxfield, Archidekt o aquí mismo.',
+  exportErr:'No se pudo copiar: se descargó como archivo .txt.',exportArch:n=>'Lista descargada: '+n+(n===1?' carta lleva':' cartas llevan')+' el set y número del diseño elegido.',
+  statsT:'Estadísticas del mazo',stTipos:'Por tipo',stColores:'Identidad de color',stCurva:'Curva de maná (sin tierras)',
+  TIPOSN:{Creature:'Criaturas',Planeswalker:'Planeswalkers',Battle:'Batallas',Instant:'Instantáneos',Sorcery:'Conjuros',Artifact:'Artefactos',Enchantment:'Encantamientos',Land:'Tierras',otros:'Otras'},
+  COLN:{W:'Blanco',U:'Azul',B:'Negro',R:'Rojo',G:'Verde',C:'Incoloras'},
+  stProm:(x,n)=>'Coste promedio: '+x+' (de '+n+(n===1?' carta sin contar tierras)':' cartas sin contar tierras)'),
+  stSinDatos:n=>n+(n===1?' carta no tiene datos de coste o color: ':' cartas no tienen datos de coste o color: ')+'vuelve a generar el índice para incluirlos.',
+  stBasicas:n=>' (básicas: '+n+')',stNota:'Cuenta las copias del grupo «Mazo».',
+  cerrar:'Cerrar',anterior:'‹ Anterior',siguiente:'Siguiente ›',visorInfo:(set,y,n,d)=>set+' ('+y+') · #'+n+' · '+d,
+  temaOscuro:'Cambiar a tema oscuro',temaClaro:'Cambiar a tema claro',
+  pie:'Imágenes y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Esta página es contenido de fans no oficial, permitido por la <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Política de contenido de fans</a> de Wizards of the Coast; no está aprobada ni respaldada por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Los PDF son para uso personal: no vendas proxies.',
+  pdfBtn:'Descargar PDF para imprimir',pdfH:'Imprimir el mazo',pdfHoja:'Tamaño de hoja',pdfCal:'Calidad de imagen',
+  pdfSecPapel:'Papel y tamaño',pdfSecCorte:'Corte',pdfSecCartas:'Cartas',pdfSecImagen:'Imagen',
+  pdfTam:'Tamaño de carta',pdfTamMtg:'63 × 88 mm (Magic)',pdfTamPoker:'63,5 × 88,9 mm (2,5 × 3,5 pulg., naipe estándar)',
+  pdfEsc:'Ajuste de escala',pdfEscAyuda:'Si la regla impresa midió 10,1 cm, pon 99 %; si midió 9,9 cm, pon 101 %.',
+  pdfSep:'Separación entre cartas',pdfSep0:'Sin separación (cortes compartidos)',pdfSep2:'2 mm, con sangrado',pdfSep3:'3 mm, con sangrado',
+  pdfMarcas:'Guías de corte',pdfMarcasMargen:'Marcas en el margen (guillotina)',pdfMarcasLineas:'Líneas en toda la hoja (tijera o cúter)',pdfMarcasNo:'Sin guías',
+  pdfRegla:'Regla de control de 10 cm y encabezado en el margen',
+  pdfModoGrupos:'Todas las cartas de estos grupos:',pdfModoElegidas:'Solo las que marque en el mazo',pdfMarcarVis:'Marcar las visibles',pdfDesmarcar:'Desmarcar todas',
+  pdfNMarc:n=>n===1?'1 carta marcada':n+' cartas marcadas',impMarca:'Imprimir',
+  pdfBasicas:'Omitir las tierras básicas',pdfCant:'Respetar las cantidades de la lista (8× Plains se imprime 8 veces)',
+  pdfOrden:'Orden',pdfOrdenLista:'Como en la lista',pdfOrdenNombre:'Alfabético',pdfOrdenTipo:'Por tipo (tierras básicas al final)',
+  pdfDobles:'Cartas de dos caras',pdfDoblesLado:'Reverso al lado del frente',pdfDoblesDetras:'Reverso detrás del frente (doble faz)',
+  pdfCalN:mb=>'Normal: JPG, unos 270 ppp · unos '+mb+' MB',pdfCalM:mb=>'Máxima: 300 ppp · unos '+mb+' MB, tarda más',
+  pdfGris:'Modo borrador: escala de grises para probar el mazo gastando menos tinta de color',
+  pdfGo:'Generar PDF',pdfCancelar:'Cancelar',pdfOtra:'Descargar de nuevo',pdfComp:'Compartir',pdfAnt:'Hoja anterior',pdfSig:'Hoja siguiente',
+  pdfNota:'Al imprimir elige «Tamaño real» o «100 %». Con «Ajustar a la página» las cartas salen más chicas.',
+  HOJAS:{'A4':'A4','A3':'A3','A3+':'A3+ (Super B)','Carta':'Carta','Oficio':'Oficio','Legal':'Legal (oficio de EE. UU.)','Tabloide':'Tabloide (11 × 17 pulg.)'},
+  hojaOpt:(n,w,h,k)=>n+' · '+w+' × '+h+' mm · '+k+' cartas por hoja',
+  pdfEspera:'Espera a que termine de cargar el mazo.',pdfNada:'No hay cartas para imprimir con esta selección.',
+  pdfRes:(c,f,h,hoja,col,fil)=>c+(c===1?' carta':' cartas')+(f>c?' ('+f+' caras con los reversos)':'')+' → '+h+(h===1?' hoja ':' hojas ')+hoja+' de '+col+' × '+fil+'.',
+  pdfPeso:mb=>' Archivo: unos '+mb+' MB.',
+  pdfDuplex:(a,b,borde)=>' Las hojas '+a+' a '+b+' van a doble cara, volteo por el borde '+borde+'; prueba primero con una.',
+  bordeLargo:'largo',bordeCorto:'corto',
+  pdfSinRegla:' La regla no entra en el margen de esta hoja: prueba sin separación o con otra hoja.',
+  pdfFuera:n=>' '+n+(n===1?' carta no encontrada queda fuera.':' cartas no encontradas quedan fuera.'),
+  pdfEsPend:' Todavía se buscan versiones en español: si lo generas ahora, algunas cartas pueden salir en inglés.',
+  pdfVistaPie:(i,n)=>'Hoja '+i+' de '+n,pdfVistaAlt:(i,n,hoja)=>'Vista previa de la hoja '+i+' de '+n+', tamaño '+hoja,
+  pdfLib:'Preparando el generador de PDF…',pdfLibErr:'No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.',
+  pdfBajando:(i,n)=>'Descargando y preparando imágenes: '+i+' de '+n+'…',pdfArmando:(i,n)=>'Armando la hoja '+i+' de '+n+'…',pdfGuardando:'Guardando el archivo…',
+  pdfListo:(a,h,mb)=>'Listo: '+a+' ('+h+(h===1?' hoja, ':' hojas, ')+mb.toLocaleString('es',{maximumFractionDigits:1})+' MB).',
+  pdfFaltan:n=>' '+n+(n===1?' imagen no se pudo descargar: su lugar quedó con el nombre de la carta.':' imágenes no se pudieron descargar: su lugar quedó con el nombre de la carta.'),
+  pdfCancelado:'Generación cancelada.',pdfErr:'No se pudo armar el PDF. Prueba con la calidad Normal.',
+  pdfReglaTxt:(w,h)=>'Si esta línea mide 10 cm, las cartas miden '+w+' × '+h+' mm',pdfImprimir100:'Imprimir al 100 % («Tamaño real»)',
+  pdfHojaTxt:(i,n)=>'Hoja '+i+' de '+n,pdfFrenteTxt:borde=>'Frente: imprimir a doble cara, volteo por el borde '+borde,pdfDorsoTxt:i=>'Dorso de la hoja '+i,
+  pdfMazo:'mazo',pdfBorrador:'borrador',
+  idxEsOk:n=>' Índice en español: '+n.toLocaleString('es')+' impresiones.',idxEsSin:' Sin índice en español (indice_es.js): las versiones en español se consultan a Scryfall.',
+  enIdioma:(n,t,pend)=>' En español: '+n+' de '+t+(pend?' (buscando versiones en español…)':'')+'.',
+  bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
+  dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
+},
+en:{
+  pagTitulo:'Anatomy of a Magic Card',idiomaAria:'Language',titulo:'Anatomy of a Magic Card',
+  sub:'Identify a Magic: The Gathering card and learn about its design: frame, border, typefaces, set and every printing. You can also load your deck and choose the design of each card.',
+  herramientas:'Tools',tab1n:'Card Identifier',tab1d:'Find a card by its name or by a photo',tab2n:'Load Your Deck',tab2d:'Paste your list and choose the design of each card',
+  qph:'Enter card name',buscar:'Search',adjuntar:'Attach image',prueba:'Try',vacioAria:'How to start',
+  slotRaton:'Drop a photo of your card here',slotTactil:'Tap to upload a photo of your card',slotSd:'Or click to choose one. You can also paste it with Ctrl+V. ',formatos:'PNG, JPG, JPEG or WEBP.',thumbAlt:'Attached photo',
+  guiaH:'Two ways to identify a card',
+  guia1:'<strong>By name:</strong> type it in English or Spanish and press Search. It doesn’t need to be exact.',
+  guia2:'<strong>By photo:</strong> the page reads the name and compares the image with every printing to find yours.',
+  guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
+  consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
+  compH:'Design breakdown',descargas:'Downloads',csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
+  explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown.',
+  dsgAria:'Card style',dsg0:'Choose a card style',
+  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'Format',
+  ayuda1:'One card per line: quantity, name, set in parentheses and number.',
+  ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
+  ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
+  dfiltro:'Find a card in the deck',dsaltosAria:'Go to a section',dvacio:'No card in the deck matches that search.',irA:'Go to',
+  idxCargando:'Loading the local design index…',
+  idxSin:'No local design index (indice_disenos.js is missing next to this page): using Scryfall, which is slower and rate-limited.',
+  idxOk:(n,c,f,d)=>'Local design index: '+n.toLocaleString('en')+' printings of '+c.toLocaleString('en')+' cards, generated on '+f+'. Designs load without querying Scryfall.'+(d>45?' It is '+d+' days old and may miss the latest cards; run generar_indice_disenos.py again.':''),
+  pausa:n=>'Scryfall asked us to wait. Resuming in '+n+' s; everything loaded so far is kept.',
+  RAR:{common:'Common',uncommon:'Uncommon',rare:'Rare',mythic:'Mythic',special:'Special',bonus:'Bonus'},
+  LAY:{transform:'Transform',modal_dfc:'Modal (playable from either face)',reversible_card:'Reversible',double_faced_token:'Double-faced token',art_series:'Art series',split:'Split (single face)',flip:'Flip (single face)',adventure:'Adventure (single face)',aftermath:'Aftermath (single face)',normal:'Normal'},
+  LENG:{en:'English',es:'Spanish'},
+  fNombre:'Card name',fImpreso:'Printed name',fIdioma:'Card language',fFecha:'Release date',fSet:'Set',fRareza:'Rarity',fTipo:'Type',fArtista:'Artist',fDoble:'Double-faced',
+  dcSi:'Yes: the type line contains “ // ”',dcNo:'No: the type line doesn’t contain “ // ”',
+  dDis:'Design (variants)',dMarco:'Frame',dBorde:'Border',dEfectos:'Frame effects',dTipNom:'Name typeface',dTipTipo:'Type line typeface',dTipTxt:'Rules text typeface',dRasgos:'Design traits',
+  sinVerif:'(unverified)',arteCompleto:'full art',sinTexto:'textless',ninguno:'none',
+  dcConfirm:'Double-faced, confirmed by the type line (“ // ”): both faces are shown.',
+  dcMitades:'The type line contains “ // ”, but this is a single-faced card with two halves (split, adventure, etc.).',
+  simbSi:'A double-faced symbol was detected in the image, but the database has no second face for it. One face is shown.',
+  simbNo:'No double-faced symbol: single-faced card.',
+  simbErr:'The image couldn’t be analyzed (blocked by the browser). Based on its type line, it is a single-faced card.',
+  esExacta:'',esOtra:()=>'',esNo:'',
+  buscaVacio:'Type a card name.',buscando:n=>'Searching for “'+n+'”…',noEncontre:'No card matches that name. Check the spelling and try again.',
+  dfcCargando:n=>'Loading double-faced cards… '+n,dfcOk:n=>n+(n===1?' double-faced card exported.':' double-faced cards exported.'),dfcError:'The full list couldn’t be loaded. Check your connection.',
+  disSel:'Selected design: ',consulta:'Scryfall query: ',buscandoCartas:'Searching cards…',
+  conEste:n=>'“'+n+'” in this design:',sinEste:n=>'“'+n+'” has no printings in this design. ',ejemplosDis:'Example cards in this design:',sinEjemplos:'No examples of this design were found.',
+  masDis:(n,t)=>'⬇ Load more designs ('+n+(t?' of '+t:'')+' loaded)',
+  cargandoDis:'Loading this card’s designs…',errDis:'This card’s designs couldn’t be loaded.',reintentar:'Retry',
+  resumenDis:(g,n,next,t)=>g+' designs, '+n+' printings'+(next?(t?' of '+t:' or more'):''),
+  disLabel:r=>'Designs of this card ('+r+')',
+  impNote:(i,n)=>'Printing '+i+' of '+n,cargandoMas:'Loading more designs…',errMas:'More designs couldn’t be loaded; try again.',
+  GR:{'Mazo':'Deck','Mazo planar':'Planar deck','Maybeboard':'Maybeboard','Fichas y extras':'Tokens and extras'},
+  grupoInfo:(n,q,ap)=>n+(n===1?' unique card, ':' unique cards, ')+q+(q===1?' copy':' copies')+(ap?'. Not counted in the deck':''),
+  noCartasMazo:'No cards found. Use one card per line, for example: 1x Sol Ring (cmm) 395. You can also try “Use a sample deck”.',
+  cargandoN:n=>'Loading '+n+(n===1?' card…':' cards…'),
+  resumenMazo:(n,q,ap,miss)=>'Deck: '+n+(n===1?' unique card (':' unique cards (')+q+(q===1?' copy)':' copies)')+(ap.length?'; separate: '+ap.join(', '):'')+(miss?'. '+miss+' not found':'')+'.',
+  disCargados:(d,o,r,b)=>' Designs loaded: '+d+' of '+o+(r>5?' (up to '+r+' s left)':'')+(b?' ('+b+' failed: use “Retry designs”)':'')+'.',
+  noEncontrada:'Not found',cargandoOpt:' · loading designs…',errOpt:' · designs couldn’t be loaded',
+  reintentarDis:'Retry designs',tileCargando:'Loading…',frente:'Front',reverso:'Back',disenoDe:n=>'Design of '+n,
+  altFrente:n=>n+' (front)',altReverso:n=>n+' (back)',
+  contar:(m,ap)=>m+(m===1?' card':' cards')+' in the deck'+(ap?', '+ap+' separate':''),
+  fotoFormato:'Unsupported format. Use PNG, JPG, JPEG or WEBP.',leyendo:'Reading the card name…',buscandoImp:'Looking for the printing…',
+  leido:(n,p,v)=>'Name read: '+n+' ('+p+' % match). '+(v?'Printing chosen by visual comparison.':'Scryfall default printing (no visual comparison).'),
+  resumenDisEs:(g,n)=>g+(g===1?' design in Spanish, ':' designs in Spanish, ')+n+(n===1?' printing':' printings'),sinEsMenu:'This card has no Spanish versions: its English designs are shown.',marcaEn:' · in English',
+  tradTxt:l=>'If a printing is found in '+l+', guarantee translation over design',
+  tradAyuda:l=>'On: if the printing in your list doesn’t exist in '+l+', another '+l+' printing of the same card is shown. Off: a card is only translated when that same printing exists; otherwise your English design is kept.',
+  LENGmin:{es:'Spanish',en:'English'},
+  verGrande:n=>'View larger: '+n,camara:'Take photo',recientesH:'Recent:',limpiarRec:'Clear',
+  sinRed:'Could not connect to Scryfall. Check your connection; if you opened the page in a preview (for example, inside an app), open it in your browser.',
+  sinRedMazo:'Could not connect to Scryfall: the missing cards could not be looked up. ',
+  acEs:'in English:',
+  formatosH:'Formats',FMT:{commander:'Commander',standard:'Standard',pioneer:'Pioneer',modern:'Modern',legacy:'Legacy',vintage:'Vintage',pauper:'Pauper'},
+  LEG:{legal:'Legal',not_legal:'Not legal',banned:'Banned',restricted:'Restricted'},
+  precio:p=>'Reference price for this printing on Scryfall: '+p+'. Use it to compare; it varies by store.',
+  enlace:'Copy link to this card',enlaceCopiado:'Link copied.',enlaceNo:'The link could not be copied. Copy it from the address bar.',
+  misMazos:'My decks',abrir:'Open',quitar:'Remove',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' card':' cards')+' · '+f,
+  vistasAria:'Deck view',vGaleria:'Gallery',vLista:'List',
+  estiloLbl:'Design for the whole deck',aplicar:'Apply',deshacer:'Undo',
+  ESTILOS:{'':'Choose an option…',nueva:'The newest printing',antigua:'The oldest printing',sinborde:'Borderless, if there is one',setcmd:'From the commander’s set, if there is one',espanol:'A printing that exists in Spanish',lista:'Back to the ones in my list'},
+  estiloRes:(n,sin,pend)=>(n===1?'1 card changed':n+' cards changed')+(sin?'; '+sin+(sin===1?' has no such option and stayed the same':' have no such option and stayed the same'):'')+(pend?'; '+pend+' have not loaded their designs yet':'')+'.',
+  estiloDes:n=>n===1?'Undid the change to 1 card.':'Undid the change to '+n+' cards.',estiloElegir:'Choose an option first.',
+  exportBtn:'Copy list with my designs',exportTxt:'Download list (.txt)',
+  exportOk:n=>'List copied: '+n+(n===1?' card has':' cards have')+' the set and number of the chosen design. Paste it into Moxfield, Archidekt or here.',
+  exportErr:'Could not copy: it was downloaded as a .txt file instead.',exportArch:n=>'List downloaded: '+n+(n===1?' card has':' cards have')+' the set and number of the chosen design.',
+  statsT:'Deck statistics',stTipos:'By type',stColores:'Color identity',stCurva:'Mana curve (no lands)',
+  TIPOSN:{Creature:'Creatures',Planeswalker:'Planeswalkers',Battle:'Battles',Instant:'Instants',Sorcery:'Sorceries',Artifact:'Artifacts',Enchantment:'Enchantments',Land:'Lands',otros:'Other'},
+  COLN:{W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'},
+  stProm:(x,n)=>'Average mana value: '+x+' (across '+n+(n===1?' nonland card)':' nonland cards)'),
+  stSinDatos:n=>n+(n===1?' card has no mana value or color data: ':' cards have no mana value or color data: ')+'regenerate the index to include it.',
+  stBasicas:n=>' (basics: '+n+')',stNota:'Counts the copies in the “Deck” group.',
+  cerrar:'Close',anterior:'‹ Previous',siguiente:'Next ›',visorInfo:(set,y,n,d)=>set+' ('+y+') · #'+n+' · '+d,
+  temaOscuro:'Switch to dark theme',temaClaro:'Switch to light theme',
+  pie:'Card images and data: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. This page is unofficial Fan Content permitted under the Wizards of the Coast <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. PDFs are for personal use: do not sell proxies.',
+  pdfBtn:'Download PDF for printing',pdfH:'Print the deck',pdfHoja:'Paper size',pdfCal:'Image quality',
+  pdfSecPapel:'Paper and size',pdfSecCorte:'Cutting',pdfSecCartas:'Cards',pdfSecImagen:'Image',
+  pdfTam:'Card size',pdfTamMtg:'63 × 88 mm (Magic)',pdfTamPoker:'63.5 × 88.9 mm (2.5 × 3.5 in, standard playing card)',
+  pdfEsc:'Scale adjustment',pdfEscAyuda:'If the printed ruler measured 10.1 cm, enter 99%; if it measured 9.9 cm, enter 101%.',
+  pdfSep:'Space between cards',pdfSep0:'No space (shared cuts)',pdfSep2:'2 mm, with bleed',pdfSep3:'3 mm, with bleed',
+  pdfMarcas:'Cutting guides',pdfMarcasMargen:'Marks in the margin (guillotine)',pdfMarcasLineas:'Lines across the sheet (scissors or craft knife)',pdfMarcasNo:'No guides',
+  pdfRegla:'10 cm check ruler and header in the margin',
+  pdfModoGrupos:'All cards in these groups:',pdfModoElegidas:'Only the cards I mark in the deck',pdfMarcarVis:'Mark visible cards',pdfDesmarcar:'Unmark all',
+  pdfNMarc:n=>n===1?'1 card marked':n+' cards marked',impMarca:'Print',
+  pdfBasicas:'Leave out basic lands',pdfCant:'Use the quantities in the list (8× Plains prints 8 times)',
+  pdfOrden:'Order',pdfOrdenLista:'As in the list',pdfOrdenNombre:'Alphabetical',pdfOrdenTipo:'By type (basic lands last)',
+  pdfDobles:'Double-faced cards',pdfDoblesLado:'Back next to the front',pdfDoblesDetras:'Back behind the front (double-sided)',
+  pdfCalN:mb=>'Normal: JPG, about 270 ppi · about '+mb+' MB',pdfCalM:mb=>'Highest: 300 ppi · about '+mb+' MB, takes longer',
+  pdfGris:'Draft mode: grayscale, to test the deck using less color ink',
+  pdfGo:'Create PDF',pdfCancelar:'Cancel',pdfOtra:'Download again',pdfComp:'Share',pdfAnt:'Previous sheet',pdfSig:'Next sheet',
+  pdfNota:'When printing, choose “Actual size” or “100%”. “Fit to page” makes the cards smaller.',
+  HOJAS:{'A4':'A4','A3':'A3','A3+':'A3+ (Super B)','Carta':'Letter','Oficio':'Oficio (Argentina)','Legal':'Legal','Tabloide':'Tabloid (11 × 17 in)'},
+  hojaOpt:(n,w,h,k)=>n+' · '+w+' × '+h+' mm · '+k+' cards per sheet',
+  pdfEspera:'Wait until the deck finishes loading.',pdfNada:'There are no cards to print with this selection.',
+  pdfRes:(c,f,h,hoja,col,fil)=>c+(c===1?' card':' cards')+(f>c?' ('+f+' faces including backs)':'')+' → '+h+(h===1?' sheet of ':' sheets of ')+hoja+', '+col+' × '+fil+'.',
+  pdfPeso:mb=>' File: about '+mb+' MB.',
+  pdfDuplex:(a,b,borde)=>' Sheets '+a+' to '+b+' are double-sided, flip on the '+borde+' edge; try one first.',
+  bordeLargo:'long',bordeCorto:'short',
+  pdfSinRegla:' The ruler does not fit in the margin of this sheet: try no space between cards or another paper size.',
+  pdfFuera:n=>' '+n+(n===1?' card that was not found is left out.':' cards that were not found are left out.'),
+  pdfEsPend:'',
+  pdfVistaPie:(i,n)=>'Sheet '+i+' of '+n,pdfVistaAlt:(i,n,hoja)=>'Preview of sheet '+i+' of '+n+', '+hoja+' size',
+  pdfLib:'Getting the PDF maker ready…',pdfLibErr:'The PDF maker could not be loaded. Check your connection and try again.',
+  pdfBajando:(i,n)=>'Downloading and preparing images: '+i+' of '+n+'…',pdfArmando:(i,n)=>'Building sheet '+i+' of '+n+'…',pdfGuardando:'Saving the file…',
+  pdfListo:(a,h,mb)=>'Done: '+a+' ('+h+(h===1?' sheet, ':' sheets, ')+mb.toLocaleString('en',{maximumFractionDigits:1})+' MB).',
+  pdfFaltan:n=>' '+n+(n===1?' image could not be downloaded: its spot shows the card name.':' images could not be downloaded: their spots show the card name.'),
+  pdfCancelado:'Cancelled.',pdfErr:'The PDF could not be built. Try Normal quality.',
+  pdfReglaTxt:(w,h)=>'If this line measures 10 cm, the cards are '+w+' × '+h+' mm',pdfImprimir100:'Print at 100% (“Actual size”)',
+  pdfHojaTxt:(i,n)=>'Sheet '+i+' of '+n,pdfFrenteTxt:borde=>'Front: print double-sided, flip on the '+borde+' edge',pdfDorsoTxt:i=>'Back of sheet '+i,
+  pdfMazo:'deck',pdfBorrador:'draft',
+  idxEsOk:n=>' Spanish index: '+n.toLocaleString('en')+' printings.',idxEsSin:' No Spanish index (indice_es.js): Spanish versions are looked up on Scryfall.',
+  enIdioma:(n,t,pend)=>' In Spanish: '+n+' of '+t+(pend?' (looking for Spanish versions…)':'')+'.',
+  bExacta:'Spanish printing',bOtra:(s,a)=>'Spanish version from '+s+' ('+a+'): this printing doesn’t exist in Spanish',bEnNoExacta:'This printing doesn’t exist in Spanish: your design is kept',bEnNo:'This card has no Spanish version',
+  dudaNombre:'The name is unclear. Is it one of these?',noLeer:'The name couldn’t be read from the image. Type it in the text box.'
+}};
+const tx=(k,...a)=>{const v=TX[LANG][k]??TX.es[k]; return typeof v==='function'?v(...a):v};
+/* Base de diseños en inglés (la base original está en español) */
+const DB_EN={
+  marcos:{
+    '1993':{nombre:'Original frame',periodo:'1993–1997',titulo:'Magic Medieval (Goudy Medieval modified by Dave Howell)',linea_tipo:'Magic Medieval',texto_reglas:'Unconfirmed (classic Times-like serif)',diseno:'Thick colored frame, name box without outline, set symbol to the right of the type line.'},
+    '1997':{nombre:'Updated classic frame',periodo:'1997–2003',titulo:'Magic Medieval (modified Goudy Medieval)',linea_tipo:'Magic Medieval',texto_reglas:'Unconfirmed',diseno:'Refined version of the original frame; keeps the medieval typeface for the name.'},
+    '2003':{nombre:'Modern frame (Eighth Edition)',periodo:'2003–2014',titulo:'Matrix Bold',linea_tipo:'Matrix Bold',texto_reglas:'Unconfirmed (MPlantin according to the community)',diseno:'Thinner colored borders, boxes around the name and power/toughness, more modern typography.'},
+    '2015':{nombre:'M15 frame',periodo:'2014–present',titulo:'Beleren Bold (Delve Withrington)',linea_tipo:'Beleren (card name and type)',texto_reglas:'Unconfirmed (MPlantin according to the community)',diseno:'First frame with Beleren; holofoil stamp on rares and mythics; reorganized bottom border.'},
+    future:{nombre:'Future frame',periodo:'Special variant',titulo:'Unconfirmed',linea_tipo:'Unconfirmed',texto_reglas:'Unconfirmed',diseno:'Redesigned frame of a special variant.'}},
+  grupos:{'Marco':'Frame','Borde':'Border','Arte':'Art','Efecto de marco':'Frame effect','Doble cara: marca de transformación':'Double-faced: transform markers','Predeterminado':'Default'},
+  disenos:{
+    'frame:1993':['Frame 1993','Original Magic frame.'],'frame:1997':['Frame 1997','Updated classic frame.'],'frame:2003':['Frame 2003','Modern frame, from Eighth Edition.'],'frame:2015':['Frame 2015','M15 frame, still in use.'],'frame:future':['Future frame','Frame of the “future” cards (Future Sight).'],
+    'border:black':['Black border','Card with a black border.'],'border:white':['White border','Card with a white border.'],'border:silver':['Silver border','Card with a silver border.'],'border:gold':['Gold border','Card with a gold border.'],'border:borderless':['Borderless','Borderless card: the art reaches the edge.'],
+    'full_art':['Full art','Larger art than usual.'],'textless':['Textless','Card without rules text.'],'fx:showcase':['Showcase','Custom Showcase frame.'],'fx:extendedart':['Extended art','Extended art frame.'],
+    'fx:legendary':['Legendary crown','Legendary crown over the frame.'],'fx:miracle':['Miracle','Miracle frame effect.'],'fx:nyxtouched':['Nyx-touched','Nyx frame effect; exists in the 2003 and 2015 frames.'],'fx:draft':['Draft','Frame effect for cards that matter in draft.'],'fx:devoid':['Devoid','Devoid frame effect.'],'fx:tombstone':['Tombstone (Odyssey)','Odyssey tombstone mark.'],'fx:colorshifted':['Colorshifted','Colorshifted frame.'],'fx:inverted':['Inverted (FNM)','FNM-style inverted frame, with mostly inverted text.'],'fx:companion':['Companion','Companion card frame.'],'fx:etched':['Etched foil','Etched foil treatment.'],'fx:snow':['Snow','Snowy frame effect.'],
+    'fx:sunmoondfc':['Sun and moon','Sun and moon transform markers.'],'fx:compasslanddfc':['Compass and land','Compass and land transform markers.'],'fx:originpwdfc':['Origins and planeswalker','Origins and planeswalker transform markers.'],'fx:mooneldrazidfc':['Moon and Eldrazi','Moon and Eldrazi transform markers.'],'fx:waxingandwaningmoondfc':['Waxing and waning moons','Waxing and waning moon transform markers.'],
+    'default':['Default','Normal frame: no showcase, borderless, extended art, full art or textless.']}};
+const marco=f=>{const m=DB.marcos[f]||DB.marcos.future; return LANG==='en'?{...m,...DB_EN.marcos[DB.marcos[f]?f:'future']}:m};
+const disL=d=>LANG==='en'?{...d,grupo:DB_EN.grupos[d.grupo]||d.grupo,nombre:(DB_EN.disenos[d.clave]||[d.nombre])[0],descripcion:(DB_EN.disenos[d.clave]||[,d.descripcion])[1]}:d;
+const DBD=new Map(DB.disenos.map(d=>[d.clave,d]));
+const dsgn=c=>['frame:'+c.frame,'border:'+c.border_color,...(c.frame_effects||[]).map(e=>'fx:'+e),c.full_art&&'full_art',c.textless&&'textless'].filter(k=>k&&k!=='border:black').map(k=>DBD.has(k)?disL(DBD.get(k)).nombre:k).join(' · ');
+let last=null;
+function msg(t){const m=$('msg'); m.textContent=t; m.classList.toggle('cargando',/…$/.test(t))}
+// Guía inicial (hueco de carta) o resultado: nunca los dos a la vez.
+function verRes(on){$('res').style.display=on?'grid':'none'; $('vacio').hidden=on}
+function quitarFoto(){$('thumb').style.display='none'; $('thumb').removeAttribute('src'); $('slot').classList.remove('foto')}
+function esc(s){return String(s??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* ---- índice local de diseños (recomendación 7) ---- */
+/* Se descarga solo al abrir «Carga Tu Mazo» (o al cargar un mazo); antes, el Identificador usa Scryfall.
+   indice_version.js (unos pocos bytes) se pide siempre fresco y dice qué versión del índice usar:
+   así indice_disenos.js?v=… puede guardarse en caché por mucho tiempo y cambia solo al regenerarlo. */
+const cargarJs=src=>new Promise(ok=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>ok(true);sc.onerror=()=>{sc.remove();ok(false)};document.head.appendChild(sc)});
+let IDXP=null;
+function cargarIndice(){
+  if(IDXP)return IDXP;
+  IDXEST='cargando'; pintarIdx();
+  IDXP=(async()=>{
+    await cargarJs('indice_version.js?t='+Date.now());
+    const v=window.MTG_INDEX_VERSION;
+    // Sin archivo de versión no se usa la caché, para no quedarse con un índice viejo.
+    if(!await cargarJs('indice_disenos.js?'+(v?'v='+encodeURIComponent(v):'t='+Date.now())))return null;
+    return window.MTG_INDEX||null;
+  })();
+  IDXP.then(alCargarIndice); return IDXP;
+}
+let IX=null,IXSET=null;
+const nkey=n=>String(n||'').normalize('NFC').toLowerCase();
+let IDXEST='';
+function pintarIdx(){
+  const el=$('idxinfo'); if(!IDXEST)return; el.hidden=false;
+  if(IDXEST==='cargando'){el.textContent=tx('idxCargando');return}
+  if(!IX){el.textContent=tx('idxSin');return}
+  const dias=Math.floor((Date.now()-new Date(IX.fecha+'T00:00:00').getTime())/864e5);
+  el.textContent=tx('idxOk',IX.n,IX.nombres,IX.fecha,dias)+(LANG==='es'&&ESLISTO?(IXES?tx('idxEsOk',IXES.n):tx('idxEsSin')):'');
+}
+let ESTADOES='';   // '' | 'pendiente' | 'listo': búsqueda de versiones en español del mazo
+function alCargarIndice(i){IX=i&&i.v===1&&i.c?i:null; IDXEST='listo'; pintarIdx()}
+const ixImg=(id,i)=>'https://cards.scryfall.io/normal/'+(i?'back':'front')+'/'+id[0]+'/'+id[1]+'/'+id+'.jpg';
+function ixEntry(name,I=IX){let e=I.c[nkey(name)]; if(typeof e==='string')e=I.c[e]; return e||null}
+function ixCard(e,p,I=IX){
+  const T=I.T,[nm,oid,lay,tl,faces,sep]=e,[id,set,cn,rel,fr,b,r,fl,fx,a,il,u,imp,tip]=p;
+  const urls=u?(Array.isArray(u)?u:[u]):(sep?[ixImg(id,0),ixImg(id,1)]:[ixImg(id,0)]);
+  const c={object:'card',id,oracle_id:oid,name:nm,set,set_name:T.set[set]||set.toUpperCase(),collector_number:cn,released_at:rel,frame:fr,border_color:T.border[b],rarity:T.rarity[r],layout:lay,type_line:tl,artist:T.art[a],illustration_id:T.ill[il]||undefined,full_art:!!(fl&1),textless:!!(fl&2),frame_effects:fx.length?fx.map(i=>T.fx[i]):undefined};
+  if(faces)c.card_faces=faces.map((n,i)=>({name:n,artist:c.artist,illustration_id:c.illustration_id,image_uris:sep?{normal:urls[i]}:undefined}));
+  if(!sep)c.image_uris={normal:urls[0]};
+  if(e[7]!=null)c.cmc=e[7]; if(typeof e[8]==='string')c.color_identity=e[8].split('');   // índices nuevos: coste de maná e identidad de color
+  if(I.idioma&&I.idioma!=='en'){   // índice de otro idioma: nombre y tipo impresos
+    c.lang=I.idioma; c.printed_type_line=tip;
+    if(Array.isArray(imp)){if(c.card_faces)c.card_faces.forEach((f,i)=>f.printed_name=imp[i])}else if(imp)c.printed_name=imp;
+  }
+  return c;
+}
+function idxPrints(c){
+  if(!IX)return null; const e=ixEntry(fname(c)); if(!e)return null;
+  const all=e[6].map(p=>ixCard(e,p));
+  if(c.id&&!all.some(p=>p.id===c.id))return null;   // el índice no conoce esta impresión: es más nueva que el índice, que lo resuelva Scryfall
+  return {all,next:null,total:all.length};
+}
+function ixFind(e){
+  if(!IX)return null;
+  if(e.set&&e.num){
+    if(!IXSET){IXSET=new Map(); for(const v of Object.values(IX.c)){if(typeof v==='string')continue; for(const p of v[6])IXSET.set(p[1]+'|'+String(p[2]).toLowerCase(),[v,p])}}
+    const h=IXSET.get(e.set+'|'+e.num.toLowerCase()); return h?ixCard(h[0],h[1]):null;   // con set y número que el índice no tiene, responde Scryfall
+  }
+  const v=ixEntry(e.name.split(' // ')[0]); if(!v||!v[6].length)return null;
+  const b=IX.T.border; return ixCard(v,v[6].find(p=>b[p[5]]==='black'&&!p[8].length&&!p[7])||v[6][0]);
+}
+const printsUrl=n=>'/cards/search?unique=prints&include_variations=true&include_extras=true&order=released&q='+encodeURIComponent('!"'+n.replace(/"/g,'')+'" -layout:art_series');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),cache=new Map();
+const CFG={gap:500,gapRapido:100,pausa:30000,ttl:86400000,paginas:1,lote:15,maxq:600,paginasLote:12};
+let nextAt=0,pausaHasta=0,avisoT=null,run=0,cur=null;
+const oid=c=>c.oracle_id||(c.card_faces&&c.card_faces[0]&&c.card_faces[0].oracle_id)||'';
+const fname=c=>((c.card_faces&&c.card_faces[0])||c).name;
+const img0=c=>(c.image_uris||(c.card_faces&&c.card_faces[0]&&c.card_faces[0].image_uris)||{}).normal;
+const load=u=>new Promise((ok,ko)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=ko;i.src=u});
+const csvRow=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',');
+const gapDe=u=>/^\/cards\/(search|named|random|collection)/.test(u)?CFG.gap:CFG.gapRapido;
+let chain=Promise.resolve();
+const turno=g=>{const p=chain.then(async()=>{const w=Math.max(nextAt,pausaHasta)-Date.now(); if(w>0)await sleep(w); nextAt=Date.now()+g}); chain=p.catch(()=>{}); return p};
+function avisoPausa(){
+  if(avisoT)return; const el=$('aviso');
+  const t=()=>{const n=Math.ceil((pausaHasta-Date.now())/1000); if(n>0){el.hidden=false; el.textContent=tx('pausa',n)}else{el.hidden=true; clearInterval(avisoT); avisoT=null}};
+  avisoT=setInterval(t,500); t();
+}
+const RED={caida:false};   // la última petición a Scryfall no llegó (sin conexión o bloqueada)
+async function pedir(u,init){
+  const headers={Accept:'application/json;q=0.9,*/*;q=0.8',...(init&&init.headers)};
+  for(let i=0;;i++){
+    await turno(gapDe(u));
+    let r; try{r=await fetch('https://api.scryfall.com'+u,{...init,headers})}catch(e){RED.caida=true; const er=new Error('red'); er.red=true; throw er}
+    RED.caida=false;
+    if(r.status===429||r.status===503){pausaHasta=Date.now()+CFG.pausa+Math.random()*1500; avisoPausa(); if(i>=2)throw new Error(String(r.status)); continue}
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  }
+}
+const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity'];
+const slimC=c=>{
+  if(!c||c.object!=='card')return c; const o={object:'card'}; for(const k of KEYS)if(c[k]!==undefined)o[k]=c[k];
+  if(c.image_uris)o.image_uris={normal:c.image_uris.normal};
+  if(c.card_faces)o.card_faces=c.card_faces.map(f=>({name:f.name,printed_name:f.printed_name,oracle_id:f.oracle_id,artist:f.artist,illustration_id:f.illustration_id,image_uris:f.image_uris&&{normal:f.image_uris.normal}}));
+  return o;
+};
+const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?{...slimC(j),legalities:j.legalities}:slimC(j);   // la legalidad es igual en todas las impresiones: se guarda solo en la carta pedida sola
+const IDB={db:null,
+  open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
+  async get(k){const d=await this.open(); if(!d)return null; return new Promise(ok=>{try{const q=d.transaction('r').objectStore('r').get(k); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null)}catch(e){ok(null)}})},
+  async set(k,v){const d=await this.open(); if(!d)return; try{d.transaction('r','readwrite').objectStore('r').put(v,k)}catch(e){}}
+};
+function api(u,keep=true,init){
+  const ck=init&&init.body?u+'|'+init.body:u;
+  if(keep&&cache.has(ck))return cache.get(ck);
+  const p=(async()=>{
+    if(keep){const rec=await IDB.get(ck); if(rec&&Date.now()-rec.t<CFG.ttl)return rec.v}
+    if(!keep)return pedir(u,init);
+    const j=slimR(await pedir(u,init));   // en memoria y en IndexedDB solo los campos que usa la página
+    IDB.set(ck,{t:Date.now(),v:j});
+    return j;
+  })();
+  if(keep){cache.set(ck,p); p.catch(()=>cache.delete(ck))}
+  return p;
+}
+async function find(n){
+  try{return await api('/cards/named?fuzzy='+encodeURIComponent(n))}
+  catch(e){const s=await api('/cards/search?include_multilingual=true&q='+encodeURIComponent('lang:any "'+n+'"'));return s.data[0]}
+}
+function build(c){
+  const m=marco(c.frame), v=m.verificado?'':' <span class="tag">'+tx('sinVerif')+'</span>';
+  const face=(c.card_faces&&c.card_faces[0])||c;
+  const fx=(c.frame_effects||[]).concat(c.full_art?[tx('arteCompleto')]:[],c.textless?[tx('sinTexto')]:[]).join(', ')||tx('ninguno');
+  const diseno=dsgn(c);
+  const sep=(c.type_line||'').includes(' // ');
+  const fc=(c.card_faces||[]).filter(f=>f.image_uris).map(f=>({img:f.image_uris.normal,n:f.name,p:f.printed_name||f.name}));
+  const two=fc.length>1;
+  const faces=two?fc:[{img:img0(c),n:c.name,p:c.printed_name||c.name}];
+  // Nombre impreso (p. ej. en español), si es distinto del nombre en inglés
+  let imp=c.printed_name||(c.card_faces&&c.card_faces.length&&c.card_faces.every(f=>f.printed_name)?c.card_faces.map(f=>f.printed_name).join(' // '):'');
+  if(imp===c.name)imp='';
+  const LY=tx('LAY');
+  return {
+    nombre:imp?imp+' ('+c.name+')':c.name,faces,sep,two,img:faces[0].img,
+    ficha:[[tx('fNombre'),c.name],...(imp?[[tx('fImpreso'),imp]]:[]),[tx('fIdioma'),tx('LENG')[c.lang||'en']||c.lang],[tx('fFecha'),c.released_at],[tx('fSet'),c.set_name+' ('+c.set.toUpperCase()+')'],[tx('fRareza'),tx('RAR')[c.rarity]||c.rarity],[tx('fTipo'),c.printed_type_line||c.type_line],[tx('fArtista'),c.artist||face.artist],[tx('fDoble'),(sep?tx('dcSi'):tx('dcNo'))+' · '+(LY[c.layout]||c.layout)]],
+    dis:[[tx('dDis'),diseno],[tx('dMarco'),m.nombre+' · '+m.periodo],[tx('dBorde'),c.border_color],[tx('dEfectos'),fx],[tx('dTipNom'),m.titulo+v],[tx('dTipTipo'),m.linea_tipo+v],[tx('dTipTxt'),m.texto_reglas+v],[tx('dRasgos'),m.diseno]],
+    csv:{nombre_carta:c.name,scryfall_id:c.id,oracle_id:oid(c),fecha_lanzamiento:c.released_at,set:c.set_name,rareza:c.rarity,tipo:c.type_line,artista:c.artist||face.artist,marco:c.frame,borde:c.border_color,efectos:fx,diseno,doble_cara:two?'sí':'no',disposicion:c.layout,cara_trasera:two?c.card_faces[1].name:'',tipografia_nombre:m.titulo,tipografia_tipo:m.linea_tipo,tipografia_reglas:m.texto_reglas}
+  };
+}
+const rows=a=>a.map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+(String(v).includes('<span class="tag">')?v:esc(v))+'</td></tr>').join('');
+async function symbol(u){
+  try{
+    const im=await load(u);
+    const W=96,H=66,cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    const x=cv.getContext('2d',{willReadFrequently:true});
+    x.drawImage(im,im.naturalWidth*.02,im.naturalHeight*.02,im.naturalWidth*.16,im.naturalHeight*.11,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data, L=i=>.3*d[i]+.59*d[i+1]+.11*d[i+2];
+    let a=W,b=0,e=H,f=0,dark=0;
+    for(let i=0;i<d.length;i+=4){if(L(i)<50){dark++;const p=(i/4)%W,q=((i/4)/W)|0;a=Math.min(a,p);b=Math.max(b,p);e=Math.min(e,q);f=Math.max(f,q)}}
+    const bw=b-a+1,bh=f-e+1,fill=dark/(bw*bh);
+    if(dark<80||bw<12||Math.abs(bw-bh)>.25*Math.max(bw,bh)||fill<.4||fill>.8)return false;
+    let lt=0,tot=0;
+    for(let q=e+bh*.25;q<f-bh*.25;q++)for(let p=a+bw*.25;p<b-bw*.25;p++){tot++;if(L(((q|0)*W+(p|0))*4)>170)lt++}
+    return tot>0&&lt/tot>.15&&lt/tot<.7;
+  }catch(err){return null}
+}
+// Versión en español de una impresión: la misma impresión si existe; si no, la impresión en español
+// que más se le parece (misma ilustración o la más reciente). null si la carta no se imprimió en español.
+/* ---- versiones en español: índice local (indice_es.js) o búsqueda en Scryfall ---- */
+let IDXESP=null,IXES=null,ESLISTO=false;
+function cargarIndiceEs(){
+  if(IDXESP)return IDXESP;
+  IDXESP=(async()=>{
+    await cargarJs('indice_es_version.js?t='+Date.now()); const v=window.MTG_INDEX_ES_VERSION;
+    if(!v)return null;   // el índice en español es opcional: sin su archivo de versión no se intenta
+    if(!await cargarJs('indice_es.js?v='+encodeURIComponent(v)))return null;
+    const i=window.MTG_INDEX_ES; return i&&i.v===1&&i.c?i:null;
+  })();
+  IDXESP.then(i=>{IXES=i; ESLISTO=true; pintarIdx()}); return IDXESP;
+}
+const ESN=new Map();   // nombre de la carta → sus impresiones en español (lista vacía si no tiene)
+const fechaDesc=(a,b)=>(b.released_at||'').localeCompare(a.released_at||'');
+function esListaDe(name){
+  const k=nkey(name); if(ESN.has(k))return ESN.get(k);
+  if(!IXES)return null;   // todavía no se sabe
+  const e=ixEntry(name,IXES),L=e?e[6].map(p=>ixCard(e,p,IXES)):[]; ESN.set(k,L); return L;
+}
+const iluDe=p=>p.illustration_id||(p.card_faces&&p.card_faces[0]&&p.card_faces[0].illustration_id);
+// trad=true: traducción sobre diseño (la misma impresión o, si no existe, otra en español). trad=false: solo la misma impresión.
+function elegirEs(c,L,trad){
+  if(!L||!L.length)return null;
+  const ex=L.find(p=>p.set===c.set&&String(p.collector_number).toLowerCase()===String(c.collector_number).toLowerCase());
+  if(ex)return {c:ex,tipo:'exacta'};
+  if(!trad)return null;
+  const il=iluDe(c); return {c:(il&&L.find(p=>iluDe(p)===il))||L[0],tipo:'otra'};
+}
+// Búsqueda por lotes: todas las impresiones en español de varias cartas en una sola consulta
+async function pedirEs(ns){
+  let u='/cards/search?unique=prints&include_multilingual=true&order=name&q='+encodeURIComponent('('+ns.map(n=>'!"'+n.replace(/"/g,'')+'"').join(' or ')+') lang:es'),all=[],cortado=false;
+  const tope=ns.length===1?60:CFG.paginasLote;   // una sola carta (p. ej. una tierra básica) puede tener cientos de impresiones
+  for(let i=0;u&&i<tope;i++){
+    let r; try{r=await conReintentos(()=>api(u))}catch(e){if(i===0&&e.message==='404')break; if(i===0)throw e; cortado=true; break}
+    all.push(...r.data.filter(p=>p.lang==='es')); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+  }
+  if(u)cortado=true;
+  const G=new Map(ns.map(n=>[nkey(n),[]])); for(const p of all){const k=nkey(fname(p)); if(G.has(k))G.get(k).push(p)}
+  // Respuesta completa: las cartas sin resultados no tienen versión en español.
+  // Respuesta cortada: solo se dan por resueltas las cartas que llegaron enteras; las demás se vuelven a pedir solas.
+  const ult=cortado&&all.length?nkey(fname(all[all.length-1])):null;
+  for(const [k,L] of G)if(!cortado||ns.length===1||(L.length&&k!==ult))ESN.set(k,L.sort(fechaDesc));   // una sola carta cortada: se usa lo recibido
+}
+async function versionEs(c){
+  if(c.lang==='es')return {c,tipo:'exacta'};
+  if(IDXESP)await IDXESP;
+  const n=fname(c);
+  // Una sola consulta (o ninguna, si el mazo ya la hizo): todas sus impresiones en español quedan guardadas para el mazo.
+  if(GRANDES(n)&&!IXES)await asegurarBasica(c);
+  else if(!esListaDe(n)){try{await pedirEs([n])}catch(e){}}
+  const L=esListaDe(n); return L?elegirEs(c,L,true):null;
+}
+let actual=null;   // impresión elegida (en inglés) que está en pantalla, para volver a mostrarla al cambiar de idioma
+async function show(c,local,info,id=run,keep=false){
+  actual={c,local}; let vista=c,lnota='';
+  if(LANG==='es'){const v=await versionEs(c); if(id!==run)return; if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo')}
+  const d=build(vista); last=d; actual.vistaNombre=nombreVisto(vista); let note;
+  if(d.sep){
+    note=d.two?tx('dcConfirm'):tx('dcMitades');
+  }else{
+    const s=await symbol(local||d.img);
+    note=s===true?tx('simbSi'):s===false?tx('simbNo'):tx('simbErr');
+  }
+  if(id!==run)return;
+  $('nm').textContent=d.nombre; $('lnote').textContent=lnota; $('note').textContent=note;
+  $('faces').innerHTML=d.faces.map(f=>'<figure><img src="'+esc(f.img)+'" alt="'+esc(f.p)+'"><figcaption>'+esc(f.p)+'</figcaption></figure>').join('');
+  $('t1').innerHTML=rows(d.ficha); $('t2').innerHTML=rows(d.dis); pintarLegal(c);
+  verRes(true); msg(info||'');
+  if(!keep)fillDesigns(c,id);
+}
+async function search(n,local){
+  n=n.trim(); if(!n){msg(tx('buscaVacio'));return}
+  const id=++run; if(!local)quitarFoto(); msg(tx('buscando',n)); verRes(false); $('note').textContent='';
+  try{const c=await find(n); if(!c)throw 0; if(id===run){await show(c,local,'',id); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name); marcarUrl(c.name)}}}
+  catch(e){if(id===run)msg(e&&e.red||RED.caida?tx('sinRed'):tx('noEncontre'))}
+}
+async function loadDFC(){
+  const q='(layout:transform OR layout:modal_dfc OR layout:reversible_card)', R=[];
+  let u='/cards/search?unique=cards&order=name&q='+encodeURIComponent(q);
+  try{
+    while(u){
+      msg(tx('dfcCargando',R.length));
+      const r=await api(u,false); R.push(...r.data);
+      u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+    }
+    const k=['nombre_carta','scryfall_id','oracle_id','cara_frontal','cara_trasera','disposicion','tipo','rareza','set','fecha_lanzamiento'];
+    const lines=R.map(c=>{const f=c.card_faces||[{},{}];return csvRow([c.name,c.id,oid(c),f[0].name,f[1]&&f[1].name,c.layout,c.type_line,c.rarity,c.set_name,c.released_at])});
+    dl('cartas_doble_cara.csv',csvRow(k)+'\n'+lines.join('\n'),'text/csv');
+    msg(tx('dfcOk',R.length));
+  }catch(e){msg(tx('dfcError'))}
+}
+
+
+/* ---- lectura mejorada de la imagen ---- */
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+const sim=(a,b)=>{a=norm(a);b=norm(b);return 1-lev(a,b)/Math.max(a.length,b.length,1)};
+function otsu(g){
+  const h=new Array(256).fill(0); for(const v of g)h[v]++;
+  let sum=0; for(let i=0;i<256;i++)sum+=i*h[i];
+  let wB=0,sB=0,mx=0,th=128;
+  for(let t=0;t<256;t++){wB+=h[t]; if(!wB)continue; const wF=g.length-wB; if(!wF)break; sB+=t*h[t]; const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2; if(v>mx){mx=v;th=t}}
+  return th;
+}
+function strip(im,x,y,w,h,bin){
+  const W=im.naturalWidth,H=im.naturalHeight,k=Math.max(1,Math.min(5,1400/(W*w))),cv=document.createElement('canvas');
+  cv.width=Math.round(W*w*k); cv.height=Math.round(H*h*k);
+  const g=cv.getContext('2d',{willReadFrequently:true}); g.imageSmoothingQuality='high'; g.drawImage(im,W*x,H*y,W*w,H*h,0,0,cv.width,cv.height);
+  const d=g.getImageData(0,0,cv.width,cv.height),px=d.data,L=new Uint8Array(cv.width*cv.height);
+  for(let i=0;i<L.length;i++)L[i]=.3*px[i*4]+.59*px[i*4+1]+.11*px[i*4+2];
+  const th=otsu(L); let dark=0; for(const v of L)if(v<=th)dark++;
+  const inv=dark>L.length/2;
+  for(let i=0;i<L.length;i++){let v=bin?(L[i]<=th?0:255):L[i]; if(inv)v=255-v; px[i*4]=px[i*4+1]=px[i*4+2]=v}
+  g.putImageData(d,0,0); return cv;
+}
+const ATT=[[.05,.03,.72,.075,1],[.05,.04,.72,.075,0],[.05,.02,.78,.095,1],[.06,.05,.70,.07,1],[.05,.03,.72,.075,0]];
+async function names(txt){
+  const out=new Map(),add=(n,pn)=>{const v=Math.max(sim(txt,n),pn?sim(txt,pn):0); if(!out.has(n)||out.get(n)<v)out.set(n,v)};
+  try{add(fname(await api('/cards/named?fuzzy='+encodeURIComponent(txt))))}catch(e){}
+  const lw=txt.split(' ').sort((a,b)=>b.length-a.length)[0];
+  if(Math.max(0,...out.values())<.9&&lw&&lw.length>=4)
+    try{const r=await api('/cards/search?unique=cards&include_multilingual=true&q='+encodeURIComponent('lang:any "'+lw+'"')); r.data.slice(0,60).forEach(c=>add(fname(c),c.printed_name))}catch(e){}
+  return out;
+}
+function hash(im,x,y,w,h){
+  const cv=document.createElement('canvas'); cv.width=9; cv.height=8;
+  const g=cv.getContext('2d',{willReadFrequently:true}),W=im.naturalWidth,H=im.naturalHeight; g.drawImage(im,W*x,H*y,W*w,H*h,0,0,9,8);
+  const d=g.getImageData(0,0,9,8).data,b=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const i=(r*9+c)*4,j=i+4; b.push(d[i]+d[i+1]+d[i+2]>d[j]+d[j+1]+d[j+2]?1:0)}
+  return b;
+}
+const ham=(a,b)=>a.reduce((s,v,i)=>s+(v!==b[i]),0);
+const ART=[.08,.11,.84,.42],ALL=[0,0,1,1];
+const chica=u=>u&&u.replace('/normal/','/small/');   // la huella es de 9×8: la imagen chica alcanza y pesa mucho menos
+const dist=(u,h,box)=>load(chica(u)).then(i=>ham(h,hash(i,...box))).catch(()=>99);
+const closest=async(list,h,box)=>{const d=await Promise.all(list.map(c=>dist(img0(c),h,box))),m=Math.min(...d);return m>=99?-1:d.indexOf(m)};
+async function bestPrint(name,url){
+  try{
+    const me=await load(url),hArt=hash(me,...ART),hAll=hash(me,...ALL);
+    const r=await allPrints({name});
+    const P=r.all.filter(img0); if(P.length<2)return null;
+    const G=new Map();
+    for(const c of P){const k=c.illustration_id||(c.card_faces&&c.card_faces[0].illustration_id)||c.id; if(!G.has(k))G.set(k,[]); G.get(k).push(c)}
+    const gs=[...G.values()].slice(0,12),gi=await closest(gs.map(l=>l[0]),hArt,ART); if(gi<0)return null;
+    const grp=gs[gi].slice(0,10),pi=await closest(grp,hAll,ALL);
+    return pi<0?null:grp[pi];
+  }catch(e){return null}
+}
+
+/* ---- menú de diseños ---- */
+let drun=0;
+function llenarDsg(){
+  const sel=$('dsg'),v=sel.value,g=new Map(); DB.disenos.map(disL).forEach(d=>{if(!g.has(d.grupo))g.set(d.grupo,[]); g.get(d.grupo).push(d)});
+  sel.innerHTML='<option value="">'+esc(tx('dsg0'))+'</option>'+[...g].map(([n,l])=>'<optgroup label="'+esc(n)+'">'+l.map(d=>'<option value="'+esc(d.clave)+'">'+esc(d.nombre)+'</option>').join('')+'</optgroup>').join('');
+  sel.value=v;
+}
+const tryQ=async q=>{try{return (await api('/cards/search?unique=art&order=released&q='+encodeURIComponent(q))).data}catch(e){return []}};
+async function pickDesign(){
+  const o0=DB.disenos.find(d=>d.clave===$('dsg').value),box=$('dres');
+  if(!o0){box.style.display='none';return}
+  const o=disL(o0),id=++drun; box.style.display='block';
+  box.innerHTML='<h3>'+esc(tx('disSel'))+esc(o.nombre)+' <span class="tag">'+esc(o.grupo)+'</span></h3><p>'+esc(o.descripcion)+'</p><p class="tag">'+esc(tx('consulta'))+esc(o.consulta)+'</p><p id="dcap">'+esc(tx('buscandoCartas'))+'</p><div class="exs" id="dex"></div>';
+  const nm=last&&last.faces[0].n; let list=nm?await tryQ('!"'+nm.replace(/"/g,'')+'" '+o.consulta):[],cap;
+  if(list.length)cap=tx('conEste',nm);
+  else{list=(await tryQ(o.consulta)).slice(0,8); cap=(nm?tx('sinEste',nm):'')+(list.length?tx('ejemplosDis'):tx('sinEjemplos'))}
+  if(id!==drun)return;
+  $('dcap').textContent=cap;
+  $('dex').innerHTML=list.slice(0,8).map(c=>'<figure><img loading="lazy" src="'+esc(img0(c))+'" alt="'+esc(fname(c))+'"><figcaption>'+esc(fname(c))+' · '+esc(c.set.toUpperCase())+' · '+esc(c.released_at.slice(0,4))+'</figcaption></figure>').join('');
+}
+$('dsg').onchange=pickDesign;
+
+/* ---- menú con los diseños de la carta identificada ---- */
+let PR=[];
+const conReintentos=async(fn,n=3)=>{for(let i=0;;i++){try{return await fn()}catch(e){if(i>=n-1||/^(400|404)$/.test(e.message))throw e; await sleep(Math.min(8000,600*2**i)+Math.random()*400)}}};
+async function allPrints(c,paginas=CFG.paginas){
+  const h=PCACHE.get(llave(c)); if(h)return {all:h.all,next:h.next,total:h.total};
+  if(IDXP){await IDXP; const x=idxPrints(c); if(x){PCACHE.set(llave(c),x); return x}}
+  let u=printsUrl(fname(c)),all=[],total=0;
+  for(let i=0;u&&i<paginas;i++){
+    let r;
+    try{r=await conReintentos(()=>api(u))}
+    catch(e){if(i===0){if(e.message==='404')return {all:[],next:null,total:0}; throw e} break}
+    if(!i)total=r.total_cards||0;
+    all.push(...r.data); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+  }
+  return {all,next:u,total};
+}
+async function restoPrints(u){
+  const all=[];
+  for(let i=0;u&&i<11;i++){
+    let r; try{r=await conReintentos(()=>api(u))}catch(e){break}
+    all.push(...r.data); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+  }
+  return {all,next:u};
+}
+const PCACHE=new Map(),llave=c=>fname(c).toLowerCase();
+const withCur=(all,c)=>all.some(p=>p.id===c.id)?all:[...all,c];
+function groupPrints(all){
+  const G=new Map();
+  for(const p of all.filter(img0)){const k=dsgn(p); if(!G.has(k))G.set(k,[]); G.get(k).push(p)}
+  return {G,flat:[...G.values()].flat()};
+}
+const etiquetaImp=(p,marcarEn)=>p.set_name+' ('+p.released_at.slice(0,4)+') #'+p.collector_number+(marcarEn&&p.lang!=='es'?tx('marcaEn'):'');
+function optionsHtml(G,cur,marcarEn){
+  let n=0;
+  return [...G].map(([k,l])=>'<optgroup label="'+esc(k)+' ('+l.length+')">'+l.map(p=>{const i=n++; return '<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(etiquetaImp(p,marcarEn))+'</option>'}).join('')+'</optgroup>').join('');
+}
+const menuHtml=(G,cur,next,total,n,marcarEn)=>optionsHtml(G,cur,marcarEn)+(next?'<option value="mas">'+esc(tx('masDis',n,total))+'</option>':'');
+async function fillDesigns(c0,id){
+  const box=$('dcard'); box.innerHTML='<p class="tag">'+esc(tx('cargandoDis'))+'</p>';
+  try{
+    const r=await allPrints(c0); if(id!==run)return;
+    pintarDpr({c:c0,all:r.all,next:r.next,total:r.total},c0.id,id);
+  }catch(e){
+    if(id!==run)return;
+    box.innerHTML='<p class="tag">'+esc(tx('errDis'))+' <button class="alt" id="dretry">'+esc(tx('reintentar'))+'</button></p>';
+    $('dretry').onclick=()=>fillDesigns(c0,id);
+  }
+}
+function pintarDpr(S,curId,id,aviso){
+  const box=$('dcard'),{G,flat}=groupPrints(withCur(S.all,S.c)); PR=flat; if(!PR.length){box.innerHTML='';return}
+  let cur=PR.findIndex(p=>p.id===curId); if(cur<0)cur=Math.max(0,PR.findIndex(p=>dsgn(p)===dsgn(S.c)));
+  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length)+'</select><p class="tag" id="dnote"></p>';
+  const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+dsgn(p)+' · '+p.set_name+' · '+p.released_at};
+  let shown=curId; note(cur); if(aviso)$('dnote').textContent=aviso;
+  $('dpr').onchange=async e=>{
+    if(e.target.value==='mas'){
+      e.target.disabled=true; $('dnote').textContent=tx('cargandoMas');
+      let msg; try{const r=await restoPrints(S.next); if(!r.all.length&&r.next)throw 0; S.all=[...S.all,...r.all]; S.next=r.next}catch(err){msg=tx('errMas')}
+      if(id===run)pintarDpr(S,shown,id,msg); return;
+    }
+    const i=+e.target.value; shown=PR[i].id; note(i); await show(PR[i],null,'',run,true);
+  };
+}
+
+/* ---- pestañas y carga del mazo ---- */
+function tab(n){[0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()}}
+$('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1);
+$('tabs').onkeydown=e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:-1; if(k>=0){tab(k); $('tab'+(k+1)).focus()}};
+function parseDeck(txt){
+  const out=[]; let sec='';
+  const LIN=txt.split(/\r?\n/);
+  for(let linea=0;linea<LIN.length;linea++){
+    const raw=LIN[linea],l=raw.trim().replace(/\s*\^[^^]*\^/g,'').trim(); if(!l)continue;
+    const m=l.match(/^(\d+)\s*x?\s+(.+?)(?:\s+\(([A-Za-z0-9]+)\)(?:\s+(\S+))?)?(?:\s+\*\w+\*)?(?:\s+\[(.*)\])?$/);
+    if(!m){sec=l; continue}
+    const tags=(m[5]||'').split(',').map(x=>x.trim()).filter(Boolean);
+    const cat=tags.map(x=>x.replace(/\{[^}]*\}/g,'').trim()).filter(Boolean).join(' · ')||sec;
+    // Fuera del mazo: etiqueta con {noDeck} (Archidekt) o sección Maybeboard. Las fichas y extras van en su propio grupo.
+    // Planos de Planechase: etiqueta «Planar Deck{noDeck}» o sección «Planar Deck»; tienen su propio grupo.
+    const nd=tags.find(x=>/\{noDeck\}/i.test(x)),plano=/^planar/i.test(nd||'')||/^planar/i.test(sec),fuera=!!nd||plano||/^maybeboard$/i.test(sec);
+    const grupo=!fuera?'Mazo':plano?'Mazo planar':/token|extra/i.test(nd||'')?'Fichas y extras':'Maybeboard';
+    out.push({q:+m[1],name:m[2],set:(m[3]||'').toLowerCase(),num:m[4]||'',cat,grupo,linea});
+  }
+  return out;
+}
+const dkey=(set,num)=>set+'|'+String(num).toLowerCase();
+async function fetchDeck(E,id,on){
+  const hit=(i,c)=>{if(id===deckRun&&!E[i].got){E[i].got=true; on(i,c)}};
+  await cargarIndice(); if(IX)E.forEach((e,i)=>{const c=ixFind(e); if(c)hit(i,c)});
+  const pend=E.map((e,i)=>i).filter(i=>!E[i].got);
+  try{
+    for(let i=0;i<pend.length;i+=75){
+      const idx=pend.slice(i,i+75),part=idx.map(k=>E[k]);
+      const j=await api('/cards/collection',true,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(e=>e.set&&e.num?{set:e.set,collector_number:e.num}:{name:e.name.split(' // ')[0]})})});
+      const M=new Map(); j.data.forEach(c=>{M.set(dkey(c.set,c.collector_number),c); M.set('n|'+fname(c).toLowerCase(),c)});
+      part.forEach((e,k)=>{const c=M.get(e.set&&e.num?dkey(e.set,e.num):'n|'+e.name.split(' // ')[0].toLowerCase()); if(c)hit(idx[k],c)});
+    }
+  }catch(err){}
+  for(let i=0;i<E.length&&id===deckRun;i++){
+    if(E[i].got)continue; const e=E[i];
+    try{hit(i,await api(e.set&&e.num?'/cards/'+e.set+'/'+encodeURIComponent(e.num):'/cards/named?fuzzy='+encodeURIComponent(e.name.split(' // ')[0])))}catch(err){}
+  }
+}
+let deckRun=0,deckMsg='',active=0; const TL=[],HI=[],LO=[];
+function enqueue(t,pri){
+  if(!t.c||t.state==='done'||t.state==='loading'||t.state==='failed')return;
+  const l=HI.indexOf(t),k=LO.indexOf(t);
+  if(pri===0){if(l<0&&k<0)LO.push(t)}
+  else{if(k>=0)LO.splice(k,1); if(l>=0)HI.splice(l,1); pri===2?HI.unshift(t):HI.push(t)}
+  pump();
+}
+const GRANDES=n=>/^(Snow-Covered )?(Plains|Island|Swamp|Mountain|Forest)$|^Wastes$/.test(n);
+const valido=t=>t.c&&t.run===deckRun&&t.state!=='done'&&t.state!=='loading'&&t.state!=='failed';
+const sacar=(q,ok)=>{const i=q.findIndex(t=>valido(t)&&ok(t)); return i<0?null:q.splice(i,1)[0]};
+const siguiente=(ok=()=>true)=>sacar(HI,ok)||sacar(LO,ok);
+function pump(){
+  while(active<1){
+    const t=siguiente(); if(!t)return;
+    const grande=GRANDES(fname(t.c)),lote=[t]; let len=fname(t.c).length;
+    if(!grande)while(lote.length<CFG.lote&&len<CFG.maxq){
+      const n=siguiente(x=>!GRANDES(fname(x.c))&&!lote.some(y=>llave(y.c)===llave(x.c))); if(!n)break;
+      lote.push(n); len+=fname(n.c).length+8;
+    }
+    active++; (grande?loadPrints(t):loadLote(lote)).finally(()=>{active--; pump()});
+  }
+}
+const io=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target); enqueue(en.target._t,1)}}),{rootMargin:'400px'}):{observe:el=>enqueue(el._t,1),unobserve(){}};
+function mkTile(e){
+  const d=document.createElement('div'); d.className='tile';
+  d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><select><option></option></select><button class="alt retry" hidden></button><div class="cap"></div><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
+  const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
+  d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; t.cap.textContent=e.name+' · '+e.cat;
+  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; if(t.sel.value==='mas'){await masTile(t); return} elegirDelMenu(t,t.flat[+t.sel.value])};
+  t.rt.onclick=()=>{t.state='idle'; enqueue(t,2)};
+  d.addEventListener('pointerenter',()=>{enqueue(t,2); armarMenu(t)}); t.sel.addEventListener('focus',()=>{enqueue(t,2); armarMenu(t)});
+  ['pointerdown','keydown'].forEach(ev=>t.sel.addEventListener(ev,()=>armarMenu(t)));
+  t.img.addEventListener('load',()=>d.classList.add('img-ok')); t.img.addEventListener('error',()=>d.classList.add('img-ok'));
+  d._t=t; return t;
+}
+// Cartas con una imagen por cara (transformables, modales, reversibles…): se muestran las dos.
+const carasImg=c=>(c.card_faces||[]).filter(f=>f.image_uris&&f.image_uris.normal).map(f=>({img:f.image_uris.normal,n:f.name}));
+// t.c es la impresión elegida (el diseño, en inglés); t.vista es la que se ve, que puede ser su versión en español.
+const nombreVisto=c=>c.printed_name||(c.card_faces&&c.card_faces.every(f=>f.printed_name)?c.card_faces.map(f=>f.printed_name).join(' // '):c.name);
+// Marca las imágenes que llegan más anchas que altas para girarlas dentro del marco vertical
+const ponerSrc=(img,u)=>{if(img.getAttribute('src')!==u){const tl=img.closest('.tile'); if(tl&&tl._t&&tl._t.img===img)tl.classList.remove('img-ok'); img.src=u}};   // reasignar la misma dirección vuelve a decodificar
+function orientar(img){const f=()=>img.classList.toggle('apaisada',img.naturalWidth>img.naturalHeight); if(img.complete&&img.naturalWidth)f(); else img.onload=f}
+function showPrint(t,c){
+  if(LANG!=='es'&&c.lang==='es'&&t.S){const en=t.S.all.find(x=>mismaImp(x,c)); if(en)c=en}
+  t.c=c; let v=c,esq=null,L=null;
+  if(LANG==='es'){
+    L=esListaDe(fname(c)); const k=nkey(fname(c));
+    if(L&&ESPARC.has(k)&&!ESX.has(c.set+'|'+String(c.collector_number).toLowerCase()))asegurarBasica(c).then(()=>{if(t.c===c)showPrint(t,c)});
+    if(L){esq=elegirEs(c,L,TRAD); if(esq)v=esq.c}
+  }
+  // Si nada de lo que se ve cambió (misma impresión elegida y mostrada, idioma y lista en español), no se rehace la tarjeta
+  const clave=c.id+'|'+v.id+'|'+LANG+'|'+(esq?esq.tipo:'')+'|'+(L?L.length:-1);
+  if(t.clave===clave)return; t.clave=clave;
+  const idi=t.el.querySelector('.idi'); idi.hidden=!L;
+  if(L){idi.textContent=v.lang==='es'?'ES':'EN'; idi.classList.toggle('es',v.lang==='es');
+    idi.title=!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4))}
+  t.vista=v; const F=carasImg(v),dos=F.length>1,F2=v.card_faces||[];
+  ponerSrc(t.img,(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
+  t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
+  const im2=t.dorso.querySelector('img'); if(dos){ponerSrc(im2,F[1].img); im2.alt=tx('altReverso',F2[1].printed_name||F[1].n); orientar(im2)}else im2.removeAttribute('src');
+  orientar(t.img);
+  t.cap.textContent=(v.lang==='es'||dos?nombreVisto(v):fname(v))+' · '+t.e.cat;
+  if(t.S&&t.state==='done')pintarTile(t);   // el menú sigue al idioma y a lo que se muestra
+}
+/* Interruptor: verdadero (por defecto) = traducción sobre diseño; falso = diseño sobre traducción */
+let TRAD=LS.get('mtg-traduccion')!=='0';
+function pintarTrad(){
+  const ver=LANG!=='en'; $('trad').hidden=!ver; if(!ver)return;
+  const l=tx('LENGmin')[LANG]; $('tradtxt').textContent=tx('tradTxt',l); $('tradayuda').textContent=tx('tradAyuda',l); $('tradchk').checked=TRAD;
+}
+$('tradchk').addEventListener('change',e=>{TRAD=e.target.checked; LS.set('mtg-traduccion',TRAD?'1':'0'); TL.forEach(t=>{if(t.c)showPrint(t,t.c)}); prog()});
+// Distancia de una tarjeta a la zona visible (0 = en pantalla); las ocultas por el buscador van al final
+function cercania(t){if(!t.el.offsetParent)return 1e9; const r=t.el.getBoundingClientRect(),h=innerHeight; return r.bottom<0?-r.bottom:r.top>h?r.top-h:0}
+// Tierras básicas: cientos de impresiones. En vez de traerlas todas, se pide la primera página en español
+// (para elegir otra impresión si hace falta) y la impresión exacta con una consulta rápida.
+const ESX=new Set(),ESPARC=new Set();   // impresiones básicas ya consultadas (set|número) · nombres con lista parcial
+const mismaImp=(p,c)=>p.set===c.set&&String(p.collector_number).toLowerCase()===String(c.collector_number).toLowerCase();
+async function asegurarBasica(c){
+  const n=fname(c),k=nkey(n),key=c.set+'|'+String(c.collector_number).toLowerCase();
+  if(ESN.has(k)&&!ESPARC.has(k))return;
+  if(!ESN.has(k)){
+    let L=[];
+    try{const r=await conReintentos(()=>api('/cards/search?unique=prints&include_multilingual=true&order=released&dir=desc&q='+encodeURIComponent('!"'+n+'" lang:es'))); L=r.data.filter(p=>p.lang==='es')}
+    catch(e){if(e.message!=='404')return}
+    ESN.set(k,L.sort(fechaDesc)); ESPARC.add(k);
+  }
+  if(ESX.has(key))return; ESX.add(key);
+  const L=ESN.get(k); if(L.some(p=>mismaImp(p,c)))return;
+  try{const x=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number)+'/es'); if(x&&x.lang==='es'&&!L.some(p=>p.id===x.id))L.unshift(x)}catch(e){}
+}
+// Busca las versiones en español de las cartas del mazo: con el índice local al instante; si no, por lotes en Scryfall,
+// empezando por las cartas que están en pantalla. Las tierras básicas se resuelven al final.
+async function traducirMazo(){
+  if(LANG!=='es'||!TL.length)return; const run0=deckRun,vivo=()=>run0===deckRun&&LANG==='es';
+  ESTADOES='pendiente'; prog();
+  await cargarIndiceEs(); if(!vivo())return;
+  if(!IXES){
+    const refrescar=ks=>{TL.forEach(t=>{if(t.c&&ks.has(nkey(fname(t.c))))showPrint(t,t.c)}); prog()};
+    const intentos=new Map(),fallidas=new Set();
+    for(;;){
+      const pend=TL.filter(t=>{if(!t.c)return false; const n=fname(t.c),k=nkey(n); return !GRANDES(n)&&!ESN.has(k)&&!fallidas.has(k)}).sort((a,b)=>cercania(a)-cercania(b));
+      if(!pend.length)break;
+      const lote=[],vistos=new Set(); let len=0;
+      for(const t of pend){const n=fname(t.c),k=nkey(n); if(vistos.has(k))continue; if(lote.length&&(lote.length>=CFG.lote||len+n.length>CFG.maxq))break; lote.push(n); vistos.add(k); len+=n.length+8}
+      try{await pedirEs(lote)}catch(e){}
+      if(!vivo())return;
+      for(const n of lote){const k=nkey(n); if(!ESN.has(k)){const v=(intentos.get(k)||0)+1; intentos.set(k,v); if(v>=2||lote.length===1)fallidas.add(k)}}   // no se reintenta sin fin
+      refrescar(new Set(lote.map(nkey)));
+    }
+    for(const t of TL.filter(t=>t.c&&GRANDES(fname(t.c))).sort((a,b)=>cercania(a)-cercania(b))){
+      await asegurarBasica(t.c); if(!vivo())return; refrescar(new Set([nkey(fname(t.c))]));
+    }
+  }
+  TL.forEach(t=>{if(t.c)showPrint(t,t.c)}); ESTADOES='listo'; prog(); pintarIdx();
+}
+// Textos de una tarjeta en el idioma actual (al crearla y al cambiar de idioma)
+function retraducirTile(t){
+  t.rt.textContent=tx('reintentarDis'); t.sel.setAttribute('aria-label',tx('disenoDe',t.e.name)); t.el.querySelector('.caras').setAttribute('aria-label',tx('verGrande',t.e.name));
+  const L=t.el.querySelectorAll('.lado'); L[0].textContent=tx('frente'); L[1].textContent=tx('reverso');
+  if(!t.c){if(t.perdida)t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); else t.sel.innerHTML='<option>'+esc(tx('tileCargando'))+'</option>'; return}
+  showPrint(t,t.c);
+  if(!t.flat)setOpt(t,t.state==='failed'?tx('errOpt'):tx('cargandoOpt'));
+}
+const setOpt=(t,s)=>{t.sel.innerHTML='<option>'+esc(dsgn(t.c))+' — '+esc(t.c.set_name)+' ('+t.c.released_at.slice(0,4)+')'+esc(s)+'</option>'};
+function fillTile(t,c){if(!t.orig)t.orig=c; showPrint(t,c); setOpt(t,tx('cargandoOpt')); io.observe(t.el); enqueue(t,0)}
+function prog(){
+  if(!TL.length||!deckMsg)return;
+  const ok=TL.filter(t=>t.c),done=ok.filter(t=>t.state==='done').length,bad=ok.filter(t=>t.state==='failed').length,resto=Math.ceil((ok.length-done-bad)/CFG.lote)*3*CFG.gap/1000;
+  const listo=done+bad>=ok.length;
+  const esN=ok.filter(t=>t.vista&&t.vista.lang==='es').length;
+  $('dmsg').textContent=(deckMsg.t==='listo'&&RED.caida&&(deckMsg.miss||bad)?tx('sinRedMazo'):'')+resumenMazo()+tx('disCargados',done,ok.length,resto,bad)+(LANG==='es'&&ESTADOES&&deckMsg.t==='listo'?tx('enIdioma',esN,ok.length,ESTADOES==='pendiente'):'');
+  $('dmsg').classList.toggle('cargando',!listo);
+  if(typeof resumenPdf==='function')resumenPdf();
+  $('dbar').hidden=listo; $('dbar').firstChild.style.width=(ok.length?Math.round(100*(done+bad)/ok.length):0)+'%';
+}
+// deckMsg guarda el estado del mazo, no el texto, para poder escribirlo en cualquier idioma
+const resumenMazo=()=>deckMsg.t==='cargando'?tx('cargandoN',deckMsg.n):tx('resumenMazo',deckMsg.n,deckMsg.q,deckMsg.ap.map(([g,k])=>tx('GR')[g]+' '+k),deckMsg.miss);
+// El menú se muestra con una sola opción (la impresión elegida) y se arma completo recién cuando el usuario
+// se acerca o lo abre: con cientos de impresiones por carta, armar todos de entrada es lo más costoso de la página.
+// Qué impresiones ofrece el menú: en español, solo las que existen en español (más el diseño elegido si
+// no existe en español, con el interruptor desactivado); en inglés, o si la carta no tiene versiones en español, todas.
+function fuenteMenu(t){
+  const base=withCur(t.S.all,t.c);
+  if(LANG!=='es')return {L:base,es:false};
+  const Les=esListaDe(fname(t.c));
+  if(!Les||!Les.length)return {L:base,es:false,sinEs:!!Les};   // null: todavía se está buscando · []: no tiene
+  const L=[...Les],v=t.vista||t.c;
+  if(v.lang!=='es'&&!L.some(p=>p.id===v.id))L.push(v);
+  return {L,es:true};
+}
+function pintarTile(t){
+  const S=t.S,f=fuenteMenu(t),g=groupPrints(f.L),vid=(t.vista||t.c).id;
+  t.flat=g.flat; t.G=g.G; t.menuEs=f.es; t.menuListo=false;
+  t.cur=g.flat.findIndex(p=>p.id===vid); if(t.cur<0)t.cur=Math.max(0,g.flat.findIndex(p=>p.id===t.c.id));
+  const p=g.flat[t.cur]; t.sel.innerHTML=p?'<option value="'+t.cur+'" selected>'+esc(dsgn(p))+' — '+esc(etiquetaImp(p,f.es))+'</option>':''; t.sel.disabled=false;
+  t.sel.title=f.es?tx('resumenDisEs',g.G.size,g.flat.length):f.sinEs?tx('sinEsMenu'):tx('resumenDis',g.G.size,g.flat.length,S.next,S.total);
+}
+function armarMenu(t){
+  if(!t.flat||t.menuListo)return; t.menuListo=true;
+  t.sel.innerHTML=menuHtml(t.G,t.cur,t.menuEs?null:t.S.next,t.S.total,t.flat.length,t.menuEs); t.sel.value=String(t.cur);
+}
+// Elegir en el menú: una impresión en español se muestra a través de su original en inglés (mismo set y número), si existe
+function elegirDelMenu(t,p){
+  const en=p.lang==='es'&&t.S?t.S.all.find(x=>mismaImp(x,p)):null;
+  showPrint(t,en||p); if(typeof guardarMazoLuego==='function')guardarMazoLuego();
+}
+async function masTile(t){
+  const id=t.c.id; t.sel.disabled=true; t.sel.title=tx('cargandoMas');
+  try{const r=await restoPrints(t.S.next); if(t.run!==deckRun)return; if(!r.all.length&&r.next)throw 0; t.S.all=[...t.S.all,...r.all]; t.S.next=r.next; pintarTile(t,id)}
+  catch(e){pintarTile(t,id); t.sel.title=tx('errMas')}
+}
+const marcarFallo=t=>{if(t.run===deckRun){t.state='failed'; setOpt(t,tx('errOpt')); t.rt.hidden=false}};
+async function cargarUno(t){
+  try{const r=await allPrints(t.c); if(t.run!==deckRun)return; t.S={all:r.all,next:r.next,total:r.total}; t.state='done'; pintarTile(t,t.c.id)}
+  catch(e){marcarFallo(t)}
+}
+async function loadPrints(t){t.state='loading'; t.rt.hidden=true; setOpt(t,tx('cargandoOpt')); await cargarUno(t); prog()}
+const batchUrl=ns=>'/cards/search?unique=prints&include_variations=true&include_extras=true&order=name&q='+encodeURIComponent('('+ns.map(n=>'!"'+n.replace(/"/g,'')+'"').join(' or ')+') -layout:art_series');
+async function pedirLote(ns){
+  let u=batchUrl(ns),all=[],cortado=false;
+  for(let i=0;u&&i<CFG.paginasLote;i++){
+    let r;
+    try{r=await conReintentos(()=>api(u))}
+    catch(e){if(i===0){if(e.message==='404')return {all:[],cortado:false}; throw e} cortado=true; break}
+    all.push(...r.data); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+  }
+  return {all,cortado:cortado||!!u};
+}
+async function cartaEnCache(c){
+  const k=llave(c); if(PCACHE.has(k))return PCACHE.get(k);
+  if(IDXP){await IDXP; const x=idxPrints(c); if(x){PCACHE.set(k,x); return x}}
+  const rec=await IDB.get('p|'+k); if(rec&&Date.now()-rec.t<CFG.ttl){PCACHE.set(k,rec.v); return rec.v}
+  return null;
+}
+async function loadLote(ts){
+  ts.forEach(t=>{t.state='loading'; t.rt.hidden=true; setOpt(t,tx('cargandoOpt'))});
+  const listo=(t,S)=>{if(t.run===deckRun){t.S=S; t.state='done'; pintarTile(t,t.c.id)}},pend=[],sueltas=[];
+  for(const t of ts){const S=await cartaEnCache(t.c); if(S)listo(t,S); else pend.push(t)}
+  async function lote(g){
+    const ns=[...new Set(g.map(t=>fname(t.c)))]; let r;
+    try{r=await pedirLote(ns)}
+    catch(e){
+      if(e.message==='400'&&ns.length>1){const A=ns.slice(0,ns.length>>1); await lote(g.filter(t=>A.includes(fname(t.c)))); await lote(g.filter(t=>!A.includes(fname(t.c)))); return}
+      g.forEach(marcarFallo); return;
+    }
+    const L=new Map(); for(const p of r.all){const k=llave(p); if(!L.has(k))L.set(k,[]); L.get(k).push(p)}
+    const ult=r.cortado&&r.all.length?llave(r.all[r.all.length-1]):null;
+    for(const t of g){
+      const k=llave(t.c),l=L.get(k);
+      if(!l||k===ult){sueltas.push(t); continue}
+      l.sort((a,b)=>b.released_at.localeCompare(a.released_at));
+      const S={all:l,next:null,total:l.length}; PCACHE.set(k,S); IDB.set('p|'+k,{t:Date.now(),v:{all:l.map(slimC),next:null,total:l.length}}); listo(t,S);
+    }
+  }
+  if(pend.length)await lote(pend);
+  for(const t of sueltas)if(t.state==='loading')await cargarUno(t);
+  prog();
+}
+async function loadDeck(){
+  const GR=['Mazo','Mazo planar','Maybeboard','Fichas y extras'];
+  DECKTXT=$('deck').value; DESHACER=null; $('estilodes').hidden=true; $('dherrest').textContent='';
+  const E=parseDeck(DECKTXT).map((e,i)=>[e,i]).sort((a,b)=>GR.indexOf(a[0].grupo)-GR.indexOf(b[0].grupo)||a[1]-b[1]).map(x=>x[0]);   // primero el mazo
+  const id=++deckRun,g=$('dgrid'); g.innerHTML=''; PDFJOB++; $('pdfest').textContent=''; $('pdfdespues').hidden=true; PDFULT=null; VPAG=0; TL.length=0; HI.length=0; LO.length=0; deckMsg=''; delete $('dmsg').dataset.k;
+  $('dherr').hidden=true; $('dherr2').hidden=true; $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
+  if(!E.length){$('dmsg').textContent=tx('noCartasMazo'); $('dmsg').dataset.k='noCartasMazo'; return}
+  deckMsg={t:'cargando',n:E.length}; $('dmsg').textContent=resumenMazo(); $('dmsg').classList.add('cargando'); $('dbar').hidden=false; $('dbar').firstChild.style.width='0%';
+  const cuenta=gr=>{const l=E.filter(e=>e.grupo===gr); return {n:l.length,q:l.reduce((a,e)=>a+e.q,0)}};
+  const cajas=new Map(GR.filter(gr=>cuenta(gr).n).map(gr=>{
+    const c=cuenta(gr),sec=document.createElement('section'); sec.className='dgrupo'; sec.dataset.grupo=gr; sec.dataset.n=c.n; sec.dataset.q=c.q;
+    sec.id='grupo-'+GR.indexOf(gr); sec.innerHTML='<h3></h3><div class="dg4"></div>';
+    g.appendChild(sec); return [gr,sec.querySelector('.dg4')]}));
+  pintarGrupos();
+  E.forEach(e=>{const t=mkTile(e); TL.push(t); cajas.get(e.grupo).appendChild(t.el)});
+  if(!$('dpdf').hidden)pintarPdf();
+  $('dherr').hidden=false; $('dherr2').hidden=false; guardarMazo(DECKTXT,E);
+  await fetchDeck(E,id,(i,c)=>fillTile(TL[i],c));
+  if(id!==deckRun)return;
+  const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); t.sel.disabled=true});
+  const M=cuenta('Mazo');
+  deckMsg={t:'listo',n:M.n,q:M.q,ap:GR.slice(1).filter(gr=>cuenta(gr).n).map(gr=>[gr,cuenta(gr).n]),miss:miss.length}; ESTADOES=''; prog(); pintarStats();
+  traducirMazo();
+}
+// Encabezados de cada grupo y enlaces para saltar entre ellos
+function pintarGrupos(){
+  const G=tx('GR'),secs=[...document.querySelectorAll('.dgrupo')];
+  secs.forEach(s=>{s.querySelector('h3').innerHTML=esc(G[s.dataset.grupo])+' <span class="tag">'+esc(tx('grupoInfo',+s.dataset.n,+s.dataset.q,s.dataset.grupo!=='Mazo'))+'</span>'});
+  $('dsaltos').innerHTML=secs.length>1?'<span>'+esc(tx('irA'))+'</span> '+secs.map(s=>'<a href="#'+s.id+'">'+esc(G[s.dataset.grupo])+'</a>').join(' '):'';
+}
+$('dload').onclick=loadDeck;
+/* Ayudas de la pestaña del mazo */
+const EJEMPLO=`Commander
+1x Captain America, First Avenger (sld) 1726 [Commander{top}]
+
+Mainboard
+1x Sol Ring (msc) 214 [Ramp]
+1x Arcane Signet (msc) 191 [Ramp]
+1x Swords to Plowshares (frc) 37 [Removal]
+1x Halvar, God of Battle // Sword of the Realms (khm) 299 [Protection]
+1x Command Tower (msc) 233 [Land]
+8x Plains (msh) 277 [Land]
+
+Maybeboard
+1x Lightning Greaves (msc) 202 [Maybeboard{noDeck}{noPrice},Protection]
+3x Soldier (t2x2) 7 [Tokens & Extras{noDeck}]`;
+function contar(){
+  const E=parseDeck($('deck').value),m=E.filter(e=>e.grupo==='Mazo'),ap=E.length-m.length;
+  $('dcuenta').textContent=E.length?tx('contar',m.length,ap):'';
+}
+$('deck').addEventListener('input',contar);
+$('dejemplo').onclick=()=>{$('deck').value=EJEMPLO; contar(); loadDeck()};
+$('dborrar').onclick=()=>{$('deck').value=''; contar(); $('deck').focus()};
+$('dfiltro').addEventListener('input',()=>{
+  const q=norm($('dfiltro').value.trim()); let vis=0;
+  for(const t of TL){const ok=!q||norm(t.e.name).includes(q)||(t.c&&norm(fname(t.c)).includes(q))||(t.vista&&norm(nombreVisto(t.vista)).includes(q)); t.el.hidden=!ok; if(ok)vis++}
+  document.querySelectorAll('.dgrupo').forEach(s=>{s.hidden=!!q&&!s.querySelector('.tile:not([hidden])')});
+  $('dvacio').hidden=vis>0;
+});
+function dl(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4e3)}
+$('go').onclick=()=>search($('q').value);
+$('csv').onclick=()=>{if(!last)return;const k=DB.campos;dl('carta.csv',csvRow(k)+'\n'+csvRow(k.map(x=>last.csv[x])),'text/csv')};
+$('dfc').onclick=loadDFC;
+$('dbj').onclick=()=>dl('mtg_diseno_base.json',JSON.stringify(DB,null,2),'application/json');
+function loadScript(src){return new Promise((ok,ko)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+let WK=null;
+const worker=()=>WK||(WK=(async()=>{
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const w=await Tesseract.createWorker('eng+spa'); await w.setParameters({tessedit_pageseg_mode:'7'}); return w;
+})().catch(e=>{WK=null;throw e}));
+$('file').onclick=()=>worker().catch(()=>{});
+const FOTO=/^image\/(png|jpe?g|webp)$/;   // formatos aceptados: PNG, JPG, JPEG y WEBP
+async function leerFoto(f){
+  if(!f)return; tab(0);
+  // Algunos sistemas no informan el tipo de un .webp: en ese caso se mira la extensión.
+  if(!(FOTO.test(f.type)||(!f.type&&/\.(png|jpe?g|webp)$/i.test(f.name||'')))){msg(tx('fotoFormato'));return}
+  const id=++run; if(cur)URL.revokeObjectURL(cur); const url=cur=URL.createObjectURL(f); $('thumb').src=url; $('thumb').style.display='block'; $('slot').classList.add('foto'); verRes(false); $('sug').innerHTML=''; msg(tx('leyendo'));
+  try{
+    const [im,w]=await Promise.all([load(url),worker()]);
+    const S=new Map();
+    for(const [x,y,ww,h,b] of ATT){
+      const t=(await w.recognize(strip(im,x,y,ww,h,b))).data.text.replace(/[^\p{L}\s,'’-]/gu,' ').replace(/\s+/g,' ').trim();
+      if(t.replace(/[^\p{L}]/gu,'').length<3)continue;
+      for(const [n,sc] of await names(t)){const o=S.get(n)||{s:0,k:0}; o.s=Math.max(o.s,sc); o.k++; S.set(n,o)}
+      if([...S.values()].some(o=>o.s>=.93))break;
+    }
+    if(id!==run)return;
+    const R=[...S].map(([n,o])=>[n,Math.min(1,o.s+.02*(o.k-1))]).sort((a,b)=>b[1]-a[1]);
+    if(R.length&&R[0][1]>=.72){
+      const c0=await find(R[0][0]); msg(tx('buscandoImp'));
+      const v=await bestPrint(fname(c0),url); if(id!==run)return; $('q').value=R[0][0];
+      await show(v||c0,url,tx('leido',R[0][0],Math.round(R[0][1]*100),!!v),id);
+    }else{
+      const sg=R.filter(r=>r[1]>=.45).slice(0,3); if(!sg.length)throw 0;
+      msg(tx('dudaNombre'));
+      $('sug').innerHTML=sg.map(([n])=>'<button class="alt" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('');
+      $('sug').onclick=ev=>{const n=ev.target.dataset.n; if(n){$('sug').innerHTML=''; $('q').value=n; search(n,url)}};
+    }
+  }catch(err){if(id===run)msg(tx('noLeer'))}
+}
+$('file').onchange=e=>{leerFoto(e.target.files[0]); e.target.value=''};
+$('filecam').onclick=()=>worker().catch(()=>{}); $('filecam').onchange=e=>{leerFoto(e.target.files[0]); e.target.value=''};   // permite volver a elegir la misma foto
+/* Soltar o pegar una foto */
+// Se puede soltar en cualquier parte de la pestaña, también con una carta ya en pantalla.
+const slot=$('slot'),zona=$('p1');
+['dragenter','dragover'].forEach(ev=>zona.addEventListener(ev,e=>{if(![...(e.dataTransfer?.types||[])].includes('Files'))return; e.preventDefault(); slot.classList.add('arrastre'); worker().catch(()=>{})}));
+['dragleave','drop'].forEach(ev=>zona.addEventListener(ev,e=>{if(ev==='drop'||!zona.contains(e.relatedTarget))slot.classList.remove('arrastre')}));
+zona.addEventListener('drop',e=>{if(!e.dataTransfer?.files?.length)return; e.preventDefault(); leerFoto(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{
+  if($('p1').hidden)return; const it=[...(e.clipboardData?.items||[])].find(i=>FOTO.test(i.type)); if(!it)return;
+  e.preventDefault(); leerFoto(it.getAsFile());
+});
+/* Ejemplos para quien entra por primera vez */
+$('ejemplos').onclick=e=>{const n=e.target.dataset.n; if(n){$('q').value=n; search(n)}};
+/* ---- PDF para imprimir ----
+   Todo se mide en mm desde la esquina superior izquierda de la hoja. Las cartas van centradas, con al menos 5 mm de margen;
+   el ajuste de escala agranda o achica cartas, separación y regla (no la hoja). El PDF se arma en el navegador con pdf-lib,
+   que se descarga solo al usarlo; las imágenes son las que se ven en el mazo, en tamaño grande de Scryfall. */
+const HOJAS=[['A4',210,297],['A3',297,420],['A3+',329,483],['Carta',215.9,279.4],['Oficio',216,340],['Legal',215.9,355.6],['Tabloide',279.4,431.8]];
+const TAMS={mtg:[63,88],poker:[63.5,88.9]},MARGEN=5;
+const fmtMm=x=>String(+(+x).toFixed(1)).replace('.',LANG==='es'?',':'.');
+const fmtMB=x=>x>=10?String(Math.round(x)):fmtMm(Math.max(.1,x));
+const tamImg=(u,cal)=>cal==='png'?u.replace('/normal/','/png/').replace(/\.jpg(\?|$)/,'.png$1'):u.replace('/normal/','/large/');
+const aWin=s=>String(s).normalize('NFC').replace(/[^\x20-\x7E\xA0-\xFF‘’“”–—…•€]/g,'');   // la letra del PDF solo tiene caracteres latinos
+let PDFJOB=0,PDFVIVO=false,PDFULT=null,VPAG=0,OPCCARGADAS=false;
+const hojaElegida=()=>HOJAS.find(h=>h[0]===$('pdfhoja').value)||HOJAS[0];
+
+/* Opciones del panel; se recuerdan entre visitas */
+const GUARDA=['pdfhoja','pdftam','pdfesc','pdfsep','pdfmarcas','pdfregla','pdfbasicas','pdfcant','pdforden','pdfdobles','pdfcal','pdfgris'];
+function opcPdf(){
+  const esc=Math.min(102,Math.max(98,parseFloat(String($('pdfesc').value).replace(',','.'))||100))/100,[cw0,ch0]=TAMS[$('pdftam').value]||TAMS.mtg,sep=+$('pdfsep').value||0;
+  return {hoja:hojaElegida(),esc,cw0,ch0,cw:cw0*esc,ch:ch0*esc,g:sep*esc,b:sep/2*esc,bImg:sep/2,sep,
+    marcas:$('pdfmarcas').value,regla:$('pdfregla').checked,modo:(document.querySelector('input[name=pdfmodo]:checked')||{}).value||'grupos',
+    basicas:$('pdfbasicas').checked,cant:$('pdfcant').checked,orden:$('pdforden').value,dobles:$('pdfdobles').value,cal:$('pdfcal').value,gris:$('pdfgris').checked};
+}
+function guardarOpc(){const o={}; GUARDA.forEach(id=>{const e=$(id); o[id]=e.type==='checkbox'?e.checked:e.value}); LS.set('mtg-imp',JSON.stringify(o))}
+function cargarOpc(){
+  let o={}; try{o=JSON.parse(LS.get('mtg-imp')||'{}')||{}}catch(e){}
+  GUARDA.forEach(id=>{if(!(id in o)||id==='pdfhoja')return; const e=$(id); if(e.type==='checkbox')e.checked=!!o[id]; else e.value=o[id]});
+  return o.pdfhoja||LS.get('mtg-hoja')||(LANG==='en'?'Carta':'A4');
+}
+
+/* Disposición: orientación con más cartas, posición de cada lugar, largo de las marcas y la banda de la regla */
+function maqueta(o,hoja=o.hoja){
+  const [,W0,H0]=hoja,fit=(w,h)=>({c:Math.max(0,Math.floor((w-2*MARGEN+o.g)/(o.cw+o.g))),r:Math.max(0,Math.floor((h-2*MARGEN+o.g)/(o.ch+o.g)))});
+  const v=fit(W0,H0),hz=fit(H0,W0),P=hz.c*hz.r>v.c*v.r?{W:H0,H:W0,c:hz.c,r:hz.r}:{W:W0,H:H0,c:v.c,r:v.r};
+  P.porHoja=P.c*P.r; P.gw=P.c*o.cw+(P.c-1)*o.g; P.gh=P.r*o.ch+(P.r-1)*o.g; P.ox=(P.W-P.gw)/2; P.oy=(P.H-P.gh)/2; P.apaisada=P.W>P.H;
+  P.x=col=>P.ox+col*(o.cw+o.g); P.y=row=>P.oy+row*(o.ch+o.g);
+  const enMargen=o.marcas==='margen';
+  P.L=enMargen?Math.max(0,Math.min(o.regla?2.5:4,Math.min(P.ox,P.oy)-o.b-1.5)):0;
+  P.banda=null;
+  if(o.regla){   // en el margen más ancho; la línea queda después de las marcas y el texto deja 2,5 mm para el borde que la impresora no imprime
+    const lado=P.oy>=P.ox?'abajo':'izq',prof=lado==='abajo'?P.oy:P.ox,vR=o.b+1+P.L+2.5;
+    if(prof>=vR+1+2.3+2.5)P.banda={lado,vR,u0:Math.max(lado==='abajo'?P.ox:P.oy,8)};
+  }
+  return P;
+}
+
+/* Qué cartas y en qué orden */
+const caraUrls=v=>{const F=carasImg(v); return F.length>1?F.map(f=>({u:f.img,n:f.n})):[{u:img0(v),n:nombreVisto(v)}]};
+const esBasica=t=>{const tl=(t.c&&t.c.type_line)||''; return GRANDES(t.c?fname(t.c):t.e.name)||/\bBasic\b/.test(tl)&&/\bLand\b/.test(tl)};
+const TIPOS=['Creature','Planeswalker','Battle','Instant','Sorcery','Artifact','Enchantment','Land'];
+function rangoTipo(t){if(esBasica(t))return 99; const tl=((t.c&&t.c.type_line)||'').split(' // ')[0],i=TIPOS.findIndex(x=>new RegExp('\\b'+x+'\\b').test(tl)); return i<0?TIPOS.length:i}
+function listaPdf(o){
+  const sel=new Set([...document.querySelectorAll('#pdfgrupos input:checked')].map(i=>i.value));
+  let T=TL.filter(t=>o.modo==='elegidas'?t.imp:sel.has(t.e.grupo)&&!(o.basicas&&esBasica(t)));
+  const ok=t=>t.vista&&caraUrls(t.vista)[0].u,fuera=T.filter(t=>!ok(t)).length; T=T.filter(ok);
+  if(o.orden==='nombre'){const col=new Intl.Collator(LANG,{sensitivity:'base'}); T=[...T].sort((a,b)=>col.compare(nombreVisto(a.vista),nombreVisto(b.vista)))}
+  else if(o.orden==='tipo')T=T.map((t,i)=>[t,i]).sort((a,b)=>rangoTipo(a[0])-rangoTipo(b[0])||a[1]-b[1]).map(x=>x[0]);
+  const simples=[],pares=[]; let cartas=0;
+  for(const t of T){
+    const F=caraUrls(t.vista),q=o.cant?t.e.q:1; cartas+=q;
+    for(let k=0;k<q;k++){if(F.length>1&&o.dobles==='detras'){pares.push(F.slice(0,2)); simples.push(...F.slice(2))} else simples.push(...F)}
+  }
+  return {simples,pares,cartas,fuera,caras:simples.length+pares.length*2};
+}
+// Hojas: primero las de una sola cara; después, por cada hoja de frentes, su dorso con las columnas en espejo
+function paginasPdf(L,P){
+  const pg=[],n=P.porHoja; if(!n)return pg;
+  for(let i=0;i<L.simples.length;i+=n)pg.push({tipo:'simple',slots:L.simples.slice(i,i+n).map((c,k)=>({k,c}))});
+  for(let i=0;i<L.pares.length;i+=n){
+    const lote=L.pares.slice(i,i+n),fr=pg.length+1;
+    pg.push({tipo:'frente',slots:lote.map((F,k)=>({k,c:F[0]}))});
+    pg.push({tipo:'dorso',de:fr,slots:lote.map((F,k)=>({k:Math.floor(k/P.c)*P.c+(P.c-1-k%P.c),c:F[1]}))});
+  }
+  return pg;
+}
+const urlsDe=L=>[...new Set([...L.simples,...L.pares.flat()].map(c=>c.u))];
+// Peso aproximado por imagen, medido: JPG grande sin tocar 0,17 MB; vuelta a comprimir (sangrado o grises) 0,22 MB; 300 ppp 0,28 MB
+const estimarMB=(n,o)=>n*(o.cal==='png'?.28:o.bImg||o.gris?.22:.17)*(o.gris?.8:1)+.05;
+function nombreMazo(){return TL.filter(t=>/^(commander|comandante)\b/i.test(t.e.cat)).slice(0,2).map(t=>t.vista?nombreVisto(t.vista):t.e.name)}
+function nombreArchivo(o){
+  const cmd=TL.filter(t=>/^(commander|comandante)\b/i.test(t.e.cat)).slice(0,2).map(t=>t.e.name.split(' // ')[0]).join('+')||tx('pdfMazo');
+  const base=cmd.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9+]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60)||'mazo';
+  return base+'_'+o.hoja[0].replace('+','mas')+(o.gris?'_'+tx('pdfBorrador'):'')+'.pdf';
+}
+
+/* Guías de corte y banda de la regla: se dibujan igual en el PDF y en la vista previa (dib.linea / dib.texto en mm) */
+function guias(P,o,slots,dib){
+  if(!slots.length||o.marcas==='no')return;
+  const cols=[...new Set(slots.map(s=>s.k%P.c))],filas=[...new Set(slots.map(s=>Math.floor(s.k/P.c)))];
+  const xs=[...new Set(cols.flatMap(c=>[P.x(c),P.x(c)+o.cw].map(v=>+v.toFixed(3))))],ys=[...new Set(filas.flatMap(r=>[P.y(r),P.y(r)+o.ch].map(v=>+v.toFixed(3))))];
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  if(o.marcas==='margen'){
+    const L=P.L,d=o.b+1; if(L<=0)return;
+    for(const x of xs){dib.linea(x,y0-d-L,x,y0-d,'marca'); dib.linea(x,y1+d,x,y1+d+L,'marca')}
+    for(const y of ys){dib.linea(x0-d-L,y,x0-d,y,'marca'); dib.linea(x1+d,y,x1+d+L,y,'marca')}
+  }else{
+    const e=o.b+3; for(const x of xs)dib.linea(x,y0-e,x,y1+e,'guia'); for(const y of ys)dib.linea(x0-e,y,x1+e,y,'guia');
+  }
+}
+function banda(P,o,partes,dib){
+  const B=P.banda; if(!B)return;
+  const pos=(u,v)=>B.lado==='abajo'?[u,P.oy+P.gh+v]:[P.ox-v,P.H-u],len=100*o.esc;
+  const l=(u1,v1,u2,v2)=>{const a=pos(u1,v1),b=pos(u2,v2); dib.linea(a[0],a[1],b[0],b[1],'regla')};
+  l(B.u0,B.vR,B.u0+len,B.vR);
+  for(let i=0;i<=10;i++){const u=B.u0+i*len/10; l(u,B.vR,u,B.vR-(i%5?1:1.6))}
+  const [x,y]=pos(B.u0,B.lado==='abajo'?B.vR+2.7:B.vR+1);
+  dib.texto(x,y,B.lado==='abajo'?0:90,partes,(B.lado==='abajo'?P.W:P.H)-B.u0-8);
+}
+function partesBanda(o,p,i,n){
+  const nom=nombreMazo().join(' + ');
+  return [tx('pdfReglaTxt',fmtMm(o.cw0),fmtMm(o.ch0)),tx('pdfHojaTxt',i,n),p.tipo==='frente'?tx('pdfFrenteTxt',tx(maqueta(o).apaisada?'bordeCorto':'bordeLargo')):tx('pdfImprimir100'),nom].filter(Boolean);
+}
+
+/* Vista previa en el panel */
+const VIMG=new Map(); let VPEND=0;
+function imgVista(u){let i=VIMG.get(u); if(!i){i=new Image(); i.decoding='async'; i.onload=programarVista; i.src=u; VIMG.set(u,i)} return i.complete&&i.naturalWidth?i:null}
+function programarVista(){if(VPEND)return; VPEND=requestAnimationFrame(()=>{VPEND=0; if(!$('dpdf').hidden)resumenPdf()})}
+function dibujarVista(o,P,pg){
+  const cv=$('pdfcanvas'),k=Math.min(230/P.W,300/P.H),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(P.W*k),H=Math.round(P.H*k);
+  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr; cv.height=H*dpr} cv.style.width=W+'px';
+  const g=cv.getContext('2d'); g.setTransform(dpr*k,0,0,dpr*k,0,0); g.clearRect(0,0,P.W,P.H);
+  g.fillStyle='#fff'; g.fillRect(0,0,P.W,P.H);
+  const p=pg[VPAG];
+  if(p){
+    g.save(); if(o.gris)g.filter='grayscale(1)';
+    for(const s of p.slots){
+      const x=P.x(s.k%P.c),y=P.y(Math.floor(s.k/P.c)),im=imgVista(s.c.u);
+      if(!im){g.fillStyle='#d6dbe6'; g.fillRect(x,y,o.cw,o.ch); continue}
+      if(im.naturalWidth>im.naturalHeight){g.save(); g.translate(x+o.cw,y); g.rotate(Math.PI/2); g.drawImage(im,0,0,o.ch,o.cw); g.restore()}
+      else g.drawImage(im,x,y,o.cw,o.ch);
+    }
+    g.restore();
+    g.strokeStyle='rgba(0,0,0,.28)'; g.lineWidth=.35; for(const s2 of p.slots)g.strokeRect(P.x(s2.k%P.c),P.y(Math.floor(s2.k/P.c)),o.cw,o.ch);   // contorno de cada carta en la vista
+    const dib={linea:(x1,y1,x2,y2,t)=>{g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.lineWidth=t==='guia'?.35:.45; g.strokeStyle=t==='guia'?'#8a8f9c':'#000'; g.stroke()},
+      texto:(x,y,rot,partes)=>{g.save(); g.translate(x,y); g.rotate(-rot*Math.PI/180); g.fillStyle='#555'; g.font='2.3px sans-serif'; g.fillText(partes.join(' · '),0,0); g.restore()}};
+    guias(P,o,p.slots,dib); if(p.tipo!=='dorso')banda(P,o,partesBanda(o,p,VPAG+1,pg.length),dib);
+  }
+  const n=Math.max(1,pg.length),nom=tx('HOJAS')[o.hoja[0]];
+  $('pdfvistapie').textContent=tx('pdfVistaPie',Math.min(VPAG+1,n),n); cv.setAttribute('aria-label',tx('pdfVistaAlt',Math.min(VPAG+1,n),n,nom));
+  $('pdfant').disabled=VPAG<=0; $('pdfsig').disabled=VPAG>=pg.length-1;
+}
+
+/* Panel */
+function pintarHojas(o){
+  const hs=$('pdfhoja'),v=hs.value,N=tx('HOJAS');
+  const html=HOJAS.map(h=>{const [k,w,hh]=h,P=maqueta(o,h); return '<option value="'+k+'">'+esc(tx('hojaOpt',N[k],fmtMm(w),fmtMm(hh),P.porHoja))+'</option>'}).join('');
+  if(hs.dataset.html!==html){hs.innerHTML=html; hs.dataset.html=html; hs.value=v||hs.dataset.ini||'A4'}
+}
+function pintarPdf(){
+  if(!OPCCARGADAS){$('pdfhoja').dataset.ini=cargarOpc(); OPCCARGADAS=true}
+  const G=tx('GR'),prev=new Map([...document.querySelectorAll('#pdfgrupos input')].map(i=>[i.value,i.checked]));
+  $('pdfgrupos').innerHTML=[...new Set(TL.map(t=>t.e.grupo))].map(g=>{const n=TL.filter(t=>t.e.grupo===g).reduce((a,t)=>a+t.e.q,0),on=prev.has(g)?prev.get(g):g!=='Maybeboard';
+    return '<label class="chk"><input type="checkbox" value="'+esc(g)+'"'+(on?' checked':'')+'><span>'+esc(G[g])+' ('+n+')</span></label>'}).join('');
+  resumenPdf();
+  if(!PDFVIVO)$('pdfgo').textContent=tx('pdfGo');
+}
+function resumenPdf(){
+  if($('dpdf').hidden)return;
+  pintarHojas(opcPdf());
+  const o=opcPdf(),listo=deckMsg&&deckMsg.t==='listo',L=listaPdf(o),P=maqueta(o),pg=paginasPdf(L,P),n=urlsDe(L).length,eleg=o.modo==='elegidas';
+  const cal=$('pdfcal'); cal.options[0].textContent=tx('pdfCalN',fmtMB(estimarMB(n,{...o,cal:'large'}))); cal.options[1].textContent=tx('pdfCalM',fmtMB(estimarMB(n,{...o,cal:'png'})));
+  $('pdfelegir').hidden=!eleg; $('dgrid').classList.toggle('elegir',eleg); document.querySelector('.pdfmodo').classList.toggle('elegidas',eleg);
+  document.querySelectorAll('#pdfgrupos input').forEach(i=>i.disabled=eleg); $('pdfbasicas').disabled=eleg;
+  $('pdfnmarc').textContent=tx('pdfNMarc',TL.filter(t=>t.imp).reduce((a,t)=>a+(o.cant?t.e.q:1),0));
+  let s;
+  if(!listo)s=tx('pdfEspera');
+  else if(!L.caras)s=tx('pdfNada');
+  else{
+    s=tx('pdfRes',L.cartas,L.caras,pg.length,tx('HOJAS')[o.hoja[0]],P.c,P.r)+tx('pdfPeso',fmtMB(estimarMB(n,o)));
+    if(L.pares.length)s+=tx('pdfDuplex',pg.findIndex(p=>p.tipo==='frente')+1,pg.length,tx(P.apaisada?'bordeCorto':'bordeLargo'));
+    if(o.regla&&!P.banda)s+=tx('pdfSinRegla');
+    if(L.fuera)s+=tx('pdfFuera',L.fuera);
+    if(LANG==='es'&&ESTADOES==='pendiente')s+=tx('pdfEsPend');
+  }
+  $('pdfres').textContent=s;
+  if(!PDFVIVO)$('pdfgo').disabled=!listo||!L.caras;
+  VPAG=Math.max(0,Math.min(VPAG,pg.length-1)); dibujarVista(o,P,pg);
+}
+$('dpdfbtn').onclick=()=>{const ab=$('dpdf').hidden; $('dpdf').hidden=!ab; $('dpdfbtn').setAttribute('aria-expanded',String(ab)); if(ab){pintarPdf(); $('pdfhoja').focus()} else $('dgrid').classList.remove('elegir')};
+const cambioPdf=e=>{
+  if(e&&e.target.id==='pdfesc'&&e.type==='change'){const v=Math.min(102,Math.max(98,parseFloat(String(e.target.value).replace(',','.'))||100)); e.target.value=String(+v.toFixed(1))}
+  if(e&&e.target.closest&&e.target.closest('.pdfopc')){guardarOpc(); $('pdfdespues').hidden=true; PDFULT=null}
+  resumenPdf();
+};
+$('dpdf').addEventListener('change',cambioPdf); $('pdfesc').addEventListener('input',cambioPdf);
+$('pdfant').onclick=()=>{VPAG--; resumenPdf()}; $('pdfsig').onclick=()=>{VPAG++; resumenPdf()};
+const marcarTile=(t,v)=>{t.imp=v; t.el.classList.toggle('marcada',v); const c=t.el.querySelector('.impchk input'); if(c)c.checked=v};
+$('pdfmarcar').onclick=()=>{TL.forEach(t=>{if(t.vista&&!t.el.hidden)marcarTile(t,true)}); $('pdfdespues').hidden=true; resumenPdf()};
+$('pdfdesmarcar').onclick=()=>{TL.forEach(t=>marcarTile(t,false)); $('pdfdespues').hidden=true; resumenPdf()};
+$('dgrid').addEventListener('change',e=>{const c=e.target.closest('.impchk input'); if(!c)return; const t=c.closest('.tile')._t; marcarTile(t,c.checked); $('pdfdespues').hidden=true; resumenPdf()});
+
+/* Imágenes */
+// La PNG de Scryfall (745×1040, 300 ppp) trae las esquinas redondeadas transparentes: se rellenan con el color del borde vecino,
+// así la carta queda rectangular (como la JPG de calidad normal) y se recorta con cortes rectos.
+function cuadrarEsquinas(g,w,h){
+  const S=Math.min(64,Math.floor(Math.min(w,h)/8));
+  for(const [cx,cy,dx,dy] of [[0,0,1,1],[w-1,0,-1,1],[0,h-1,1,-1],[w-1,h-1,-1,-1]]){
+    const x0=dx>0?0:w-S,y0=dy>0?0:h-S,im=g.getImageData(x0,y0,S,S),d=im.data,at=(i,j)=>((cy+dy*j-y0)*S+(cx+dx*i-x0))*4;
+    // Desde la esquina hacia adentro: cada píxel transparente toma el color del primer píxel opaco en diagonal (2 más adentro,
+    // para saltar el borde suavizado). Los píxeles de más adentro todavía no se tocaron cuando se leen.
+    for(let j=0;j<S;j++)for(let i=0;i<S;i++){
+      const p=at(i,j),a=d[p+3]; if(a===255)continue;
+      let k=1; while(i+k<S&&j+k<S&&d[at(i+k,j+k)+3]<255)k++;
+      const k2=Math.min(k+2,S-1-Math.max(i,j)),q=i+k2<S&&j+k2<S?at(i+k2,j+k2):-1,f=a/255;
+      for(let c=0;c<3;c++)d[p+c]=Math.round(d[p+c]*f+(q<0?255:d[q+c])*(1-f));
+      d[p+3]=255;
+    }
+    g.putImageData(im,x0,y0);
+  }
+}
+// Pasa la imagen por un lienzo solo si hace falta: PNG (a JPG, con esquinas rectas), sangrado (se estiran los píxeles del borde) o grises
+async function prepararImg(bl,o){
+  const bm=await createImageBitmap(bl,{premultiplyAlpha:'none'}),w=bm.width,h=bm.height,p=Math.round(o.bImg*Math.min(w,h)/o.cw0);
+  const mk=(W,H)=>typeof OffscreenCanvas==='function'?new OffscreenCanvas(W,H):Object.assign(document.createElement('canvas'),{width:W,height:H});
+  const c1=mk(w,h),g1=c1.getContext('2d',{willReadFrequently:true}); g1.drawImage(bm,0,0); bm.close&&bm.close();
+  if(o.png)cuadrarEsquinas(g1,w,h);
+  if(o.gris){const im=g1.getImageData(0,0,w,h),d=im.data; for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]); d[i+3]=255} g1.putImageData(im,0,0)}
+  let c=c1;
+  if(p>0){
+    c=mk(w+2*p,h+2*p); const g=c.getContext('2d'); g.imageSmoothingEnabled=false; g.drawImage(c1,p,p);
+    g.drawImage(c1,0,0,w,1,p,0,w,p); g.drawImage(c1,0,h-1,w,1,p,h+p,w,p); g.drawImage(c1,0,0,1,h,0,p,p,h); g.drawImage(c1,w-1,0,1,h,w+p,p,p,h);
+    g.drawImage(c1,0,0,1,1,0,0,p,p); g.drawImage(c1,w-1,0,1,1,w+p,0,p,p); g.drawImage(c1,0,h-1,1,1,0,h+p,p,p); g.drawImage(c1,w-1,h-1,1,1,w+p,h+p,p,p);
+  }
+  const out=c.convertToBlob?await c.convertToBlob({type:'image/jpeg',quality:.92}):await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+  return new Uint8Array(await out.arrayBuffer());
+}
+// Descarga las imágenes de a 6 a la vez; si falta un tamaño se prueba con el siguiente
+async function bajarImagenes(U,o,job,avance){
+  const M=new Map(); let i=0,hechas=0;
+  const una=async u=>{for(const x of [...new Set([tamImg(u,o.cal),tamImg(u,'large'),u])]){
+    try{const r=await fetch(x,{mode:'cors'}); if(!r.ok)continue; const bl=await r.blob(); if(!bl.size)continue;
+      const png=/\/png\//.test(x);
+      M.set(u,png||o.bImg||o.gris?await prepararImg(bl,{...o,png}).catch(async()=>new Uint8Array(await bl.arrayBuffer())):new Uint8Array(await bl.arrayBuffer())); return}catch(e){}}};
+  await Promise.all(Array.from({length:Math.min(6,U.length)},async()=>{while(i<U.length&&job===PDFJOB){await una(U[i++]); avance(++hechas,U.length)}}));
+  return M;
+}
+
+/* Generar */
+async function generarPdf(){
+  if(PDFVIVO){PDFJOB++; return}   // el mismo botón cancela
+  const o=opcPdf(),L=listaPdf(o),P=maqueta(o),pg=paginasPdf(L,P); if(!L.caras)return;
+  const job=++PDFJOB,est=t=>{$('pdfest').textContent=t},vivo=()=>job===PDFJOB,barra=v=>{$('pdfprog').value=v};
+  PDFVIVO=true; $('pdfgo').textContent=tx('pdfCancelar'); $('pdfgo').disabled=false; $('pdfdespues').hidden=true; PDFULT=null; $('pdfprog').hidden=false; barra(0);
+  try{
+    est(tx('pdfLib'));
+    if(!window.PDFLib&&!(await cargarJs('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'))||!window.PDFLib){est(tx('pdfLibErr')); return}
+    if(!vivo())return;
+    const IM=await bajarImagenes(urlsDe(L),o,job,(i,n)=>{if(vivo()){est(tx('pdfBajando',i,n)); barra(80*i/n)}});
+    if(!vivo()){est(tx('pdfCancelado')); return}
+    const {PDFDocument,rgb,degrees,StandardFonts}=PDFLib,pt=x=>x*72/25.4,doc=await PDFDocument.create(),emb=new Map();
+    doc.setTitle(aWin(nombreMazo().join(' + ')||tx('pdfH'))); doc.setCreator(aWin(tx('pagTitulo')));
+    const letra=await doc.embedFont(StandardFonts.Helvetica); let faltan=0;
+    const incrustar=async u=>{if(!emb.has(u)){const b=IM.get(u); let x=null; if(b){try{x=b[0]===0x89?await doc.embedPng(b):await doc.embedJpg(b)}catch(e){x=null}} emb.set(u,x)} return emb.get(u)};
+    for(let pi=0;pi<pg.length;pi++){
+      if(!vivo()){est(tx('pdfCancelado')); return}
+      const p=pg[pi]; est(tx('pdfArmando',pi+1,pg.length)); barra(80+18*pi/pg.length); await new Promise(r=>setTimeout(r));   // deja respirar a la página
+      const pag=doc.addPage([pt(P.W),pt(P.H)]),b=o.b;
+      for(const s of p.slots){
+        const x=P.x(s.k%P.c),y=P.y(Math.floor(s.k/P.c)),im=await incrustar(s.c.u);   // x,y: esquina superior izquierda del corte, en mm
+        if(!im){faltan++; pag.drawRectangle({x:pt(x),y:pt(P.H-y-o.ch),width:pt(o.cw),height:pt(o.ch),borderColor:rgb(.6,.6,.6),borderWidth:.5});
+          try{pag.drawText(aWin(s.c.n).slice(0,40),{x:pt(x+4),y:pt(P.H-y-12),size:8,font:letra,maxWidth:pt(o.cw-8),color:rgb(.2,.2,.2)})}catch(e){} continue}
+        // La imagen incluye el sangrado: se dibuja b mm más grande por lado. Los planos apaisados se giran como en pantalla.
+        if(im.width>im.height)pag.drawImage(im,{x:pt(x-b),y:pt(P.H-y+b),width:pt(o.ch+2*b),height:pt(o.cw+2*b),rotate:degrees(-90)});
+        else pag.drawImage(im,{x:pt(x-b),y:pt(P.H-y-o.ch-b),width:pt(o.cw+2*b),height:pt(o.ch+2*b)});
+      }
+      const dib={
+        linea:(x1,y1,x2,y2,t)=>pag.drawLine({start:{x:pt(x1),y:pt(P.H-y1)},end:{x:pt(x2),y:pt(P.H-y2)},thickness:pt(t==='guia'?.15:t==='regla'?.25:.2),color:t==='guia'?rgb(.55,.55,.55):rgb(0,0,0)}),
+        texto:(x,y,rot,partes,max)=>{
+          const T=partes.map(aWin).filter(Boolean),ancho=s=>letra.widthOfTextAtSize(s,6.5)*25.4/72;
+          while(T.length>1&&ancho(T.join(' · '))>max)T.pop();
+          try{pag.drawText(T.join(' · '),{x:pt(x),y:pt(P.H-y),size:6.5,font:letra,color:rgb(.25,.25,.25),rotate:degrees(rot)})}catch(e){}
+        }};
+      guias(P,o,p.slots,dib);
+      if(p.tipo!=='dorso')banda(P,o,partesBanda(o,p,pi+1,pg.length),dib);
+    }
+    est(tx('pdfGuardando')); barra(99); await new Promise(r=>setTimeout(r));
+    const bytes=await doc.save(); if(!vivo()){est(tx('pdfCancelado')); return}
+    const nombre=nombreArchivo(o); dl(nombre,bytes,'application/pdf'); barra(100);
+    est(tx('pdfListo',nombre,pg.length,bytes.length/1048576)+(faltan?tx('pdfFaltan',faltan):''));
+    PDFULT={bytes,nombre}; $('pdfdespues').hidden=false;
+    let comp=false; try{comp=!!(navigator.canShare&&navigator.canShare({files:[new File([bytes],nombre,{type:'application/pdf'})]}))}catch(e){}
+    $('pdfcomp').hidden=!comp;
+  }catch(e){if(vivo())est(tx('pdfErr'))}
+  finally{PDFVIVO=false; $('pdfgo').textContent=tx('pdfGo'); $('pdfprog').hidden=true; resumenPdf()}
+}
+$('pdfgo').onclick=generarPdf;
+$('pdfotra').onclick=()=>{if(PDFULT)dl(PDFULT.nombre,PDFULT.bytes,'application/pdf')};
+$('pdfcomp').onclick=()=>{if(!PDFULT)return; const f=new File([PDFULT.bytes],PDFULT.nombre,{type:'application/pdf'}); navigator.share({files:[f],title:PDFULT.nombre}).catch(()=>{})};
+/* ---- Identificador: autocompletado ----
+   Con el índice local cargado, sugiere entre todos sus nombres (y los nombres impresos en español, si está el índice en español);
+   sin índice, pregunta a Scryfall (solo nombres en inglés). */
+let NOMBRES=null,NOMBRESES=false,ACT=0,ACI=-1,ACL=[];
+function nombresLocales(){
+  if(!IX)return null;
+  if(!NOMBRES){NOMBRES=[]; for(const v of Object.values(IX.c))if(typeof v!=='string')NOMBRES.push({t:v[0],n:v[0],k:norm(v[0])})}
+  if(IXES&&!NOMBRESES){
+    NOMBRESES=true; const vistos=new Set();
+    for(const v of Object.values(IXES.c)){if(typeof v==='string')continue; for(const p of v[6]){const imp=Array.isArray(p[12])?p[12].join(' // '):p[12]; if(!imp||imp===v[0]||vistos.has(imp))continue; vistos.add(imp); NOMBRES.push({t:imp,n:v[0],k:norm(imp),es:true})}}
+  }
+  return NOMBRES;
+}
+function sugerirLocal(q,L){
+  const k=norm(q),A=[],B=[],C=[];
+  for(const x of L){const i=x.k.indexOf(k); if(i<0)continue; (i===0?A:/[\s,'-]/.test(x.k[i-1])?B:C).push(x); if(A.length>=8)break}
+  const por=(a,b)=>a.k.length-b.k.length; return [...A.sort(por),...B.sort(por),...C.sort(por)].slice(0,8);
+}
+async function sugerencias(q){
+  const L=nombresLocales(); if(L)return sugerirLocal(q,L);
+  if(q.length<2)return [];
+  try{const r=await pedir('/cards/autocomplete?q='+encodeURIComponent(q)); return (r.data||[]).slice(0,8).map(n=>({t:n,n,k:norm(n)}))}catch(e){return []}
+}
+function cerrarAc(){$('qlista').hidden=true; $('q').setAttribute('aria-expanded','false'); $('q').removeAttribute('aria-activedescendant'); ACI=-1; ACL=[]}
+function pintarAc(){
+  const ul=$('qlista'); if(!ACL.length){cerrarAc(); return}
+  const q=norm($('q').value.trim());
+  ul.innerHTML=ACL.map((x,i)=>{const j=x.k.indexOf(q),t=j>=0?esc(x.t.slice(0,j))+'<strong>'+esc(x.t.slice(j,j+q.length))+'</strong>'+esc(x.t.slice(j+q.length)):esc(x.t);
+    return '<li role="option" id="qop'+i+'" aria-selected="'+(i===ACI)+'"><span>'+t+'</span>'+(x.es?'<small>'+esc(tx('acEs'))+' '+esc(x.n)+'</small>':'')+'</li>'}).join('');
+  ul.hidden=false; $('q').setAttribute('aria-expanded','true');
+  if(ACI>=0){$('q').setAttribute('aria-activedescendant','qop'+ACI); const li=$('qop'+ACI); li&&li.scrollIntoView({block:'nearest'})} else $('q').removeAttribute('aria-activedescendant');
+}
+function elegirAc(i){const x=ACL[i]; if(!x)return; $('q').value=x.t; cerrarAc(); search(x.n)}
+$('q').addEventListener('input',()=>{
+  const q=$('q').value.trim(),id=++ACT; if(!q){cerrarAc(); return}
+  setTimeout(async()=>{if(id!==ACT)return; const L=await sugerencias(q); if(id!==ACT||$('q').value.trim()!==q)return; ACL=L; ACI=-1; pintarAc()},nombresLocales()?60:250);
+});
+$('q').onkeydown=e=>{
+  const ab=!$('qlista').hidden&&ACL.length;
+  if(e.key==='ArrowDown'&&ab){e.preventDefault(); ACI=(ACI+1)%ACL.length; pintarAc()}
+  else if(e.key==='ArrowUp'&&ab){e.preventDefault(); ACI=ACI<=0?ACL.length-1:ACI-1; pintarAc()}
+  else if(e.key==='Escape'&&ab){e.preventDefault(); cerrarAc()}
+  else if(e.key==='Enter'){ACT++; if(ab&&ACI>=0){e.preventDefault(); elegirAc(ACI)} else {cerrarAc(); search($('q').value)}}
+};
+$('qlista').addEventListener('mousedown',e=>{const li=e.target.closest('li'); if(li){e.preventDefault(); ACT++; elegirAc(+li.id.slice(3))}});
+$('q').addEventListener('blur',()=>setTimeout(cerrarAc,120));
+$('go').addEventListener('click',()=>{ACT++; cerrarAc()});
+
+/* ---- Identificador: búsquedas recientes y enlace a la carta ---- */
+function recientes(){try{return JSON.parse(LS.get('mtg-recientes')||'[]')||[]}catch(e){return []}}
+function agregarReciente(n,t){const R=recientes().filter(x=>x.n!==n); R.unshift({n,t}); LS.set('mtg-recientes',JSON.stringify(R.slice(0,8))); pintarRecientes()}
+function pintarRecientes(){
+  const R=recientes(),el=$('recientes'); el.hidden=!R.length; if(!R.length){el.innerHTML='';return}
+  el.innerHTML='<span>'+esc(tx('recientesH'))+'</span> '+R.map(x=>'<button class="mini" data-n="'+esc(x.n)+'" data-t="'+esc(x.t)+'">'+esc(x.t)+'</button>').join(' ')+' <button class="limpiar" id="limpiarrec">'+esc(tx('limpiarRec'))+'</button>';
+}
+$('recientes').onclick=e=>{
+  if(e.target.id==='limpiarrec'){LS.set('mtg-recientes','[]'); pintarRecientes(); return}
+  const b=e.target.closest('button[data-n]'); if(b){$('q').value=b.dataset.t; search(b.dataset.n)}
+};
+const enlaceCarta=n=>location.href.split(/[?#]/)[0]+'?carta='+encodeURIComponent(n);
+function marcarUrl(n){try{history.replaceState(null,'',enlaceCarta(n))}catch(e){}}
+async function copiarTexto(t){
+  try{await navigator.clipboard.writeText(t); return true}catch(e){}
+  try{const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok}catch(e){return false}
+}
+$('enlace').onclick=async()=>{if(!actual)return; msg(await copiarTexto(enlaceCarta(actual.c.name))?tx('enlaceCopiado'):tx('enlaceNo'))};
+// Formatos y precio de referencia (de la impresión en inglés que se eligió)
+const FORMATOS=['commander','standard','pioneer','modern','legacy','vintage','pauper'],LEGAL=new Map();
+function pintarLegal(c){
+  if(c.legalities)LEGAL.set(oid(c),c.legalities);
+  const lg=c.legalities||LEGAL.get(oid(c)),F=tx('FMT'),E=tx('LEG');
+  $('legal').innerHTML=lg?'<h3>'+esc(tx('formatosH'))+'</h3><ul>'+FORMATOS.map(f=>{const v=lg[f]||'not_legal'; return '<li class="lg-'+esc(v)+'"><span>'+esc(F[f])+'</span><b>'+esc(E[v]||v)+'</b></li>'}).join('')+'</ul>':'';
+  const p=c.prices||{},num=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2}),P=[];
+  if(p.usd)P.push('USD '+num(p.usd)); if(p.usd_foil)P.push('USD foil '+num(p.usd_foil)); if(p.eur)P.push('EUR '+num(p.eur)); if(p.eur_foil)P.push('EUR foil '+num(p.eur_foil));
+  $('precio').textContent=P.length?tx('precio',P.join(' · ')):'';
+}
+
+/* ---- Carga Tu Mazo: exportar la lista con los diseños elegidos ---- */
+let DECKTXT='';
+// Reescribe una línea de la lista con el set y número elegidos; conserva cantidad, nombre, foil, etiquetas y ^…^
+function reescribirLinea(raw,c){
+  const car=(raw.match(/\s*\^[^^]*\^/g)||[]).join(''),l=raw.replace(/\s*\^[^^]*\^/g,'').trim(),lead=raw.match(/^\s*/)[0];
+  const m=l.match(/^(\d+\s*x?\s+)(.+?)(?:\s+\(([A-Za-z0-9]+)\)(?:\s+(\S+))?)?((?:\s+\*\w+\*)?(?:\s+\[.*\])?)$/); if(!m)return raw;
+  const mayus=m[3]&&/[A-Z]/.test(m[3])&&m[3]===m[3].toUpperCase();
+  return lead+m[1]+m[2]+' ('+(mayus?c.set.toUpperCase():c.set)+') '+c.collector_number+m[5]+car;
+}
+function listaExportada(){
+  const P=new Map(TL.filter(t=>t.c).map(t=>[t.e.linea,t]));
+  return DECKTXT.split(/\r?\n/).map((raw,i)=>{const t=P.get(i); return t?reescribirLinea(raw,t.c):raw}).join('\n');
+}
+const slugMazo=()=>{const cmd=TL.filter(t=>/^(commander|comandante)\b/i.test(t.e.cat)).slice(0,2).map(t=>t.e.name.split(' // ')[0]).join('+')||tx('pdfMazo');
+  return cmd.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9+]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60)||'mazo'};
+const estHerr=t=>{$('dherrest').textContent=t};
+$('dexport').onclick=async()=>{
+  const n=TL.filter(t=>t.c).length,txt=listaExportada();
+  if(await copiarTexto(txt))estHerr(tx('exportOk',n)); else {dl(slugMazo()+'.txt',txt,'text/plain'); estHerr(tx('exportErr'))}
+};
+$('dexptxt').onclick=()=>{dl(slugMazo()+'.txt',listaExportada(),'text/plain'); estHerr(tx('exportArch',TL.filter(t=>t.c).length))};
+
+/* ---- Carga Tu Mazo: un mismo criterio de diseño para todas las cartas ---- */
+let DESHACER=null;
+function pintarEstilos(){
+  const E=tx('ESTILOS'),v=$('estilosel').value;
+  $('estilosel').innerHTML=Object.keys(E).filter(k=>k!=='espanol'||LANG==='es').map(k=>'<option value="'+k+'">'+esc(E[k])+'</option>').join('');
+  $('estilosel').value=[...$('estilosel').options].some(o=>o.value===v)?v:'';
+}
+const masNueva=L=>L.reduce((a,p)=>!a||(p.released_at||'')>(a.released_at||'')?p:a,null);
+function elegirPorEstilo(t,regla,cmd){
+  const L=t.S.all;
+  if(regla==='nueva')return masNueva(L);
+  if(regla==='antigua')return L.reduce((a,p)=>!a||(p.released_at||'')<(a.released_at||'')?p:a,null);
+  if(regla==='sinborde')return masNueva(L.filter(p=>p.border_color==='borderless'));
+  if(regla==='setcmd')return cmd?L.find(p=>p.set===cmd.set)||null:null;
+  if(regla==='lista')return t.orig||null;
+  if(regla==='espanol'){const Les=esListaDe(fname(t.c)); if(!Les||!Les.length)return null; if(Les.some(p=>mismaImp(p,t.c)))return t.c;
+    for(const e of [...Les].sort(fechaDesc)){const en=L.find(p=>mismaImp(p,e)); if(en)return en} return null}
+  return null;
+}
+$('estiloap').onclick=()=>{
+  const regla=$('estilosel').value; if(!regla){estHerr(tx('estiloElegir')); return}
+  const cmdT=TL.find(t=>t.c&&/^(commander|comandante)\b/i.test(t.e.cat)),cmd=cmdT&&cmdT.c,antes=new Map(); let sin=0,pend=0;
+  for(const t of TL){
+    if(!t.c)continue; if(!t.S||t.state!=='done'){pend++; continue}
+    if(regla==='setcmd'&&t===cmdT)continue;
+    const p=elegirPorEstilo(t,regla,cmd); if(!p){sin++; continue}
+    if(p.id===t.c.id)continue;
+    antes.set(t,t.c); elegirDelMenu(t,p);
+  }
+  DESHACER=antes.size?antes:null; $('estilodes').hidden=!DESHACER;
+  estHerr(tx('estiloRes',antes.size,sin,pend)); guardarMazoLuego(); pintarStats();
+};
+$('estilodes').onclick=()=>{
+  if(!DESHACER)return; let n=0; for(const [t,c] of DESHACER)if(t.run===deckRun){showPrint(t,c); n++}
+  DESHACER=null; $('estilodes').hidden=true; estHerr(tx('estiloDes',n)); guardarMazoLuego();
+};
+
+/* ---- Carga Tu Mazo: carta en grande ---- */
+let VISOR=null;
+const grande=u=>u.replace('/normal/','/large/');
+function visibles(){return TL.filter(t=>t.vista&&!t.el.hidden&&!t.el.closest('.dgrupo').hidden)}
+function abrirVisor(t){
+  VISOR=t; const v=t.vista,F=carasImg(v),caras=F.length>1?F.map(f=>({u:f.img,n:f.n})):[{u:img0(v),n:nombreVisto(v)}];
+  $('visornm').textContent=nombreVisto(v);
+  $('visorimg').className='visorimg'+(caras.length>1?' dos':'');
+  $('visorimg').innerHTML=caras.map(c=>'<img alt="'+esc(c.n)+'" src="'+esc(grande(c.u))+'" data-chica="'+esc(c.u)+'">').join('');
+  $('visorimg').querySelectorAll('img').forEach(im=>im.onerror=()=>{if(im.src!==im.dataset.chica)im.src=im.dataset.chica});
+  $('visorinfo').textContent=tx('visorInfo',v.set_name,(v.released_at||'').slice(0,4),v.collector_number,dsgn(t.c));
+  const V=visibles(),i=V.indexOf(t); $('visorant').disabled=i<=0; $('visorsig').disabled=i<0||i>=V.length-1;
+  if(!$('visor').open)$('visor').showModal();
+}
+function moverVisor(d){const V=visibles(),i=V.indexOf(VISOR); if(i>=0&&V[i+d])abrirVisor(V[i+d])}
+$('dgrid').addEventListener('click',e=>{const c=e.target.closest('.caras'); if(!c)return; const t=c.closest('.tile')._t; if(t&&t.vista)abrirVisor(t)});
+$('dgrid').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return; const c=e.target.closest('.caras'); if(!c)return; e.preventDefault(); const t=c.closest('.tile')._t; if(t&&t.vista)abrirVisor(t)});
+$('visorx').onclick=()=>$('visor').close();
+$('visorant').onclick=()=>moverVisor(-1); $('visorsig').onclick=()=>moverVisor(1);
+$('visor').addEventListener('click',e=>{if(e.target===$('visor'))$('visor').close()});   // clic en el fondo
+$('visor').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moverVisor(-1); else if(e.key==='ArrowRight')moverVisor(1)});
+$('visor').addEventListener('close',()=>{const t=VISOR; VISOR=null; if(t&&t.el.isConnected)t.el.querySelector('.caras').focus({preventScroll:true})});
+
+/* ---- Carga Tu Mazo: mis mazos (en este navegador) ---- */
+let DECKID=null,GUARDAT=0;
+function mazos(){try{return JSON.parse(LS.get('mtg-mazos')||'[]')||[]}catch(e){return []}}
+function pintarMazos(){
+  const M=mazos(),el=$('mismazos'); el.hidden=!M.length; if(!M.length)return;
+  const v=$('mazosel').value;
+  $('mazosel').innerHTML=M.map(m=>'<option value="'+esc(m.id)+'">'+esc(tx('mazoOpt',m.nombre,m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</option>').join('');
+  if(M.some(m=>m.id===v))$('mazosel').value=v; else if(DECKID&&M.some(m=>m.id===DECKID))$('mazosel').value=DECKID;
+}
+function nombreDeMazo(E){const c=E.filter(e=>/^(commander|comandante)\b/i.test(e.cat)).slice(0,2).map(e=>e.name.split(' // ')[0]); return c.join(' + ')||(E[0]&&E[0].name)||tx('pdfMazo')}
+function guardarMazo(texto,E){
+  const M=mazos(); let m=M.find(x=>x.id===DECKID)||M.find(x=>x.texto===texto);
+  if(!m){m={id:'m'+Date.now().toString(36)}; M.unshift(m)} else {M.splice(M.indexOf(m),1); M.unshift(m)}
+  Object.assign(m,{texto,nombre:nombreDeMazo(E),n:E.filter(e=>e.grupo==='Mazo').reduce((a,e)=>a+e.q,0),fecha:Date.now()}); DECKID=m.id;
+  LS.set('mtg-mazos',JSON.stringify(M.slice(0,12))); pintarMazos();
+}
+// Al cambiar diseños se guarda la lista con los sets y números elegidos, para reabrir el mazo tal como quedó
+function guardarMazoLuego(){clearTimeout(GUARDAT); GUARDAT=setTimeout(()=>{if(!DECKID||!TL.length)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; m.texto=listaExportada(); LS.set('mtg-mazos',JSON.stringify(M))},700)}
+$('mazoabrir').onclick=()=>{const m=mazos().find(x=>x.id===$('mazosel').value); if(!m)return; DECKID=m.id; $('deck').value=m.texto; contar(); loadDeck()};
+$('mazoquitar').onclick=()=>{const id=$('mazosel').value; LS.set('mtg-mazos',JSON.stringify(mazos().filter(x=>x.id!==id))); if(DECKID===id)DECKID=null; pintarMazos()};
+
+/* ---- Carga Tu Mazo: estadísticas (copias del grupo «Mazo») ---- */
+const COLORES={W:'#f4efd2',U:'#2f6fb2',B:'#2b2622',R:'#c8382e',G:'#2f7d4a',C:'#a9a9b0'};
+function pintarStats(){
+  if(!$('dstats').open)return;
+  const T=TL.filter(t=>t.c&&t.e.grupo==='Mazo'),tipos={},col={W:0,U:0,B:0,R:0,G:0,C:0},curva=new Array(8).fill(0);
+  let bas=0,sinDatos=0,sumCmc=0,nCmc=0,total=0;
+  for(const t of T){
+    const q=t.e.q,tl=(t.c.type_line||'').split(' // ')[0],k=TIPOS.find(x=>new RegExp('\\b'+x+'\\b').test(tl))||'otros'; total+=q;
+    tipos[k]=(tipos[k]||0)+q; if(esBasica(t))bas+=q;
+    const tierra=k==='Land'||esBasica(t);
+    if(t.c.cmc==null||!Array.isArray(t.c.color_identity)){if(!tierra)sinDatos+=q; continue}
+    if(!tierra){const ci=t.c.color_identity; if(!ci.length)col.C+=q; else ci.forEach(x=>{if(x in col)col[x]+=q}); curva[Math.min(7,Math.floor(t.c.cmc))]+=q; sumCmc+=t.c.cmc*q; nCmc+=q}
+  }
+  const N=tx('TIPOSN'),CN=tx('COLN'),fila=(et,v,max,extra='')=>'<div class="stfila"><span>'+et+'</span><span class="barra"><i style="width:'+(max?Math.round(100*v/max):0)+'%"></i></span><b>'+v+'</b></div>'+extra;
+  const tv=[...TIPOS,'otros'].filter(k=>tipos[k]),tm=Math.max(1,...tv.map(k=>tipos[k])),cm=Math.max(1,...Object.values(col)),vm=Math.max(1,...curva);
+  $('dstatsc').innerHTML='<div class="stgrid">'
+    +'<div><h4>'+esc(tx('stTipos'))+'</h4>'+tv.map(k=>fila(esc(N[k])+(k==='Land'&&bas?esc(tx('stBasicas',bas)):''),tipos[k],tm)).join('')+'</div>'
+    +'<div><h4>'+esc(tx('stColores'))+'</h4>'+Object.keys(col).filter(k=>col[k]).map(k=>fila('<span class="punto" style="background:'+COLORES[k]+'"></span>'+esc(CN[k]),col[k],cm)).join('')+'</div>'
+    +'<div><h4>'+esc(tx('stCurva'))+'</h4><div class="curva">'+curva.map((v,i)=>'<div><b>'+(v||'')+'</b><i style="height:'+Math.round(80*v/vm)+'%"></i><span>'+(i===7?'7+':i)+'</span></div>').join('')+'</div>'
+    +(nCmc?'<p class="stnota">'+esc(tx('stProm',(sumCmc/nCmc).toLocaleString(LANG,{maximumFractionDigits:2}),nCmc))+'</p>':'')+'</div>'
+    +'</div><p class="stnota">'+esc(tx('stNota'))+(sinDatos?' '+esc(tx('stSinDatos',sinDatos)):'')+'</p>';
+}
+$('dstats').addEventListener('toggle',pintarStats);
+
+/* ---- Carga Tu Mazo: galería o lista ---- */
+function ponerVista(v){
+  $('dgrid').classList.toggle('lista',v==='lista'); LS.set('mtg-vista',v);
+  document.querySelectorAll('.vistas button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vista===v)));
+}
+document.querySelector('.vistas').onclick=e=>{const b=e.target.closest('button[data-vista]'); if(b)ponerVista(b.dataset.vista)};
+
+/* ---- Tema claro / oscuro ---- */
+const temaActual=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function pintarTema(){const b=$('tema'),osc=temaActual()==='dark'; b.setAttribute('aria-label',tx(osc?'temaClaro':'temaOscuro')); b.title=tx(osc?'temaClaro':'temaOscuro')}
+$('tema').onclick=()=>{const t=temaActual()==='dark'?'light':'dark'; document.documentElement.dataset.theme=t; LS.set('mtg-tema',t); pintarTema()};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',pintarTema)}catch(e){}
+
+/* ---- Instalable (solo cuando la página está publicada en un sitio) ---- */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* ---- cambio de idioma ---- */
+function aplicarIdioma(){
+  document.documentElement.lang=LANG; document.title=tx('pagTitulo');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=tx(e.dataset.ih));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=tx(e.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.ia)));
+  document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=tx(e.dataset.ialt));
+  document.querySelectorAll('.idioma .ban').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  llenarDsg(); pintarIdx();
+  // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
+  if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run);
+  if($('dsg').value)pickDesign();
+  pintarTrad(); TL.forEach(retraducirTile); pintarGrupos(); prog(); contar(); pintarRecientes(); pintarEstilos(); pintarMazos(); pintarStats(); pintarTema(); $('dherrest').textContent=''; if(!PDFVIVO)$('pdfest').textContent=''; if(!$('dpdf').hidden)pintarPdf();
+  if(LANG==='es'&&TL.length)traducirMazo(); else ESTADOES='';
+  if($('dmsg').dataset.k)$('dmsg').textContent=tx($('dmsg').dataset.k);
+}
+document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b||b.dataset.lang===LANG)return; LANG=b.dataset.lang; LS.set('mtg-idioma',LANG); aplicarIdioma()};
+aplicarIdioma();
+ponerVista(LS.get('mtg-vista')==='lista'?'lista':'galeria');
+{const n=new URLSearchParams(location.search).get('carta'); if(n){tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre
+</script>
+</body>
+</html>

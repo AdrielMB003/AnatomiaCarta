@@ -1,0 +1,72 @@
+PUBLICAR LA PÁGINA (instalable y con el índice al día)
+=====================================================
+
+Contenido de esta carpeta
+  index.html                  la página (misma que mtg_diseno_con_recomendaciones_1-7.html)
+  manifest.webmanifest        nombre, colores e íconos para instalarla en el celular
+  sw.js                       la deja abrir sin conexión y guarda el índice una vez por versión
+  icono-192.png, icono-512.png, icono-maskable-512.png
+  compartir.png               imagen que muestran WhatsApp y las redes al pegar el enlace
+  generar_indice_disenos.py   genera indice_disenos.js e indice_es.js
+  .github/workflows/indice-semanal.yml   regenera los índices cada lunes (GitHub)
+  _headers, vercel.json, .htaccess, nginx.conf   caché y compresión según el servicio
+
+Falta agregar los índices, que se generan con el script (no van en este paquete):
+  python generar_indice_disenos.py                → indice_disenos.js + indice_version.js
+  python generar_indice_disenos.py --idioma es    → indice_es.js + indice_es_version.js
+  Los índices nuevos guardan también coste de maná e identidad de color,
+  que usa «Estadísticas del mazo». Con un índice anterior, la página avisa.
+
+
+OPCIÓN RECOMENDADA: GITHUB PAGES (gratis, y el índice se regenera solo)
+-----------------------------------------------------------------------
+1. Crea una cuenta en github.com y un repositorio nuevo (por ejemplo «anatomia-mtg»).
+2. Sube TODO el contenido de esta carpeta, incluida la carpeta oculta .github
+   (con «Add file > Upload files» puedes arrastrar la carpeta entera).
+3. Settings > Actions > General > «Workflow permissions»: elige
+   «Read and write permissions» y guarda.
+4. Pestaña «Actions» > «Índice semanal» > «Run workflow». Puede tardar entre 10 y 30 minutos
+   la primera vez: genera los dos índices y los sube al repositorio.
+5. Settings > Pages > «Build and deployment»: Source «Deploy from a branch»,
+   rama «main», carpeta «/ (root)». En un par de minutos la página queda en
+   https://TU-USUARIO.github.io/anatomia-mtg/
+6. En index.html cambia  content="compartir.png"  por la dirección completa:
+   content="https://TU-USUARIO.github.io/anatomia-mtg/compartir.png"
+   (así WhatsApp y las redes muestran la imagen).
+
+Desde ahí, cada lunes a las 06:17 (hora de Argentina) GitHub vuelve a generar los
+índices y, si cambiaron, los publica. No hay que hacer nada más. Si una semana
+falla (por ejemplo, Scryfall no responde), GitHub te avisa por correo y la página
+sigue usando el índice anterior.
+GitHub Pages no permite configurar la caché, pero no hace falta: la página pide
+el índice con su versión en el nombre y el service worker lo guarda una vez.
+
+
+OTROS SERVICIOS (Netlify, Cloudflare Pages, Vercel, hosting propio)
+-------------------------------------------------------------------
+Sube la carpeta con los índices generados y usa el archivo de tu servicio:
+  _headers      Netlify o Cloudflare Pages
+  vercel.json   Vercel
+  .htaccess     Apache (la mayoría de los hostings compartidos)
+  nginx.conf    nginx (pegar dentro del bloque server { … })
+En estos servicios el índice NO se regenera solo: vuelve a ejecutar el script
+cuando salga una colección nueva y sube los cuatro archivos indice_*.js
+(la página avisa si el índice tiene más de 45 días). Netlify y Cloudflare también
+pueden publicar desde un repositorio de GitHub: así aprovechas la tarea semanal.
+
+
+INSTALAR EN EL CELULAR
+----------------------
+Con la página publicada (https), abrirla en el navegador del celular:
+  Android (Chrome): menú ⋮ > «Instalar aplicación» o «Agregar a la pantalla principal».
+  iPhone (Safari):  botón Compartir > «Agregar a inicio».
+Se abre como una app. Sin conexión abre igual y muestra el índice guardado;
+las imágenes de las cartas se siguen pidiendo a Scryfall, así que necesitan internet.
+Al abrir la página como archivo (sin publicarla) todo esto se ignora sin errores.
+
+
+COMPROBAR QUE TODO FUNCIONA
+---------------------------
+- F12 > Aplicación (Application) > Manifest: sin errores; Service workers: «activated».
+- F12 > Red: indice_disenos.js debe llegar comprimido (Content-Encoding gzip o br).
+- Pega el enlace en WhatsApp: debe aparecer la imagen y el título.
