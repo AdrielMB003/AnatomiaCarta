@@ -12,7 +12,7 @@ Después mide cuánto del texto de las cartas que NO tienen versión en español
   2. la misma frase con otros números o símbolos de maná («Draw two cards» / «Draw three cards»);
   3. renglones que son solo una lista de palabras clave («Flying, haste»), con el glosario oficial.
 Lo demás quedaría en inglés. El resultado es un informe (informe_traduccion.txt) para decidir
-si vale la pena mostrar la traducción en la página. También deja traduccion_es.js para medir su peso.
+si vale la pena mostrar la traducción en la página. También deja traduccion_es.json, el archivo que usa la página.
 
 Uso:
     python memoria_traduccion.py --archivo all-cards.descarga     # usa All Cards ya descargado
@@ -54,6 +54,7 @@ ART_NOMBRE = re.compile(r"\b(?:(del|al)|([EeLl]l|[Ll]a|[Ll]os|[Ll]as)) CARDNAME\
 # Participios más comunes, para concordar el género cuando cambia el sujeto («El CARDNAME entra girado» -> «Esta tierra entra girada»)
 PART = ["girad", "bloquead", "destruid", "exiliad", "enderezad", "sacrificad", "devuelt", "descartad", "revelad", "lanzad",
         "equipad", "encantad", "atacad", "elegid", "controlad", "puest", "apartad", "volteado", "transformad"]
+RECIENTE = "2009-07-01"
 ORACION = re.compile(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡{])")
 # Renglón que es solo una lista de palabras clave: «Flying, first strike» (en inglés sin punto) / «Vuela, dañar primero.»
 # Cada palabra clave tiene a lo sumo tres palabras (cuatro en español), para no confundirla con una oración.
@@ -112,6 +113,8 @@ def moderna(en, es):
     m = THIS.search(en)
     if not m or "CARDNAME" not in es or "CARDNAME" in en:
         return es, False
+    if re.search(r"\b[Ll]os CARDNAME\b|\b[Ll]as CARDNAME\b", es):
+        return None, False   # el verbo y los pronombres están en plural: no sirve para «esta criatura»
     frase, gen = ESTE[m.group(1).lower()]
     gen_viejo = [None]
 
@@ -155,6 +158,7 @@ class Memoria:
         self.oracle_en = {}                                             # oracle_id -> (nombre, renglones en inglés)
         self.normal = set()                                             # A: oracle_id con alguna impresión de juego normal
         self.oracion = collections.defaultdict(collections.Counter)     # C: oración en inglés -> oración en español
+        self.tipo = collections.defaultdict(collections.Counter)        # línea de tipo en inglés -> la impresa en español
         self.est = collections.Counter()
 
     def agregar(self, c):
@@ -168,11 +172,12 @@ class Memoria:
                 and c.get("border_color") not in ("silver", "gold"):
             self.normal.add(oid)
         if lang == "en" and oid and oid not in self.oracle_en:
-            porcara = []
+            porcara, tipos = [], []
             for f in F:
+                tipos.append(f.get("type_line") or (c.get("type_line") if len(F) == 1 else "") or "")
                 nombres = nombres_de(f.get("name")) + nombres_de(c.get("name"))
                 porcara.append([con_comodin(l, nombres) for l in (sin_recordatorio(x) for x in (f.get("oracle_text") or "").split("\n")) if l])
-            self.oracle_en[oid] = (c.get("name"), porcara)
+            self.oracle_en[oid] = (c.get("name"), porcara, tipos)
         if lang != "es":
             return
         if not any(f.get("printed_text") for f in F):
@@ -182,6 +187,11 @@ class Memoria:
         if oid:
             self.oracle_es.add(oid)
         fecha = c.get("released_at", "")
+        for f in (c.get("card_faces") or [c]):
+            te, ts = f.get("type_line"), f.get("printed_type_line")
+            if te and ts:
+                self.tipo[te][ts] += 1
+                self.fecha[(te, ts)] = max(self.fecha.get((te, ts), ""), fecha)
         for f in F:
             en = [sin_recordatorio(l) for l in (f.get("oracle_text") or "").split("\n")]
             es = [sin_recordatorio(l) for l in (f.get("printed_text") or "").split("\n")]
@@ -211,6 +221,7 @@ class Memoria:
                     mapa = {i + 1: ve.index(v) + 1 for i, v in enumerate(vs)}
                     ps2 = re.sub(r"<(\d+)>", lambda m: "<%d>" % mapa[int(m.group(1))], ps)
                     self.plantilla[pe][ps2] += 1
+                    self.fecha[(pe, ps2)] = max(self.fecha.get((pe, ps2), ""), fecha)
                     self.palabra[(pe, ps2)] = {ve.index(v) for v in vs if v[0] == "n" and re.search(r"\b(%s)\b" % "|".join(NUM_ES), ls, re.I)}
                 if LISTA_EN.match(le) and LISTA_ES.match(ls) and "CARDNAME" not in le:
                     a, b = le.rstrip(".").split(", "), ls.rstrip(".").split(", ")
@@ -219,22 +230,35 @@ class Memoria:
                             self.clave[x.lower()][y[:1].lower() + y[1:]] += 1
                         self.est["listas_con_punto" if ls.endswith(".") else "listas_sin_punto"] += 1
 
-    def mejor(self, contador, clave_fecha=None):
-        moderno = bool(clave_fecha and THIS.search(clave_fecha))
-        if moderno:   # B: con «this …», primero la traducción sin el nombre de la carta, y la más reciente
-            return max(contador.items(), key=lambda kv: ("CARDNAME" not in kv[0], self.fecha.get((clave_fecha, kv[0]), ""), kv[1]))[0]
-        return max(contador.items(), key=lambda kv: (kv[1], self.fecha.get((clave_fecha, kv[0]), "") if clave_fecha else ""))[0]
+    def opciones(self, contador, clave=None):
+        """Traducciones de una frase, de la preferida a la última.
+        Con «this …»: primero la que no usa el nombre de la carta y la más reciente.
+        Si no: primero las posteriores a julio de 2009 (Magic 2010 cambió la terminología: «en juego» pasó a
+        «campo de batalla»), después la más repetida."""
+        f = lambda kv: self.fecha.get((clave, kv[0]), "") if clave else ""
+        if clave and THIS.search(clave):
+            return [k for k, _ in sorted(contador.items(), key=lambda kv: ("CARDNAME" not in kv[0], f(kv), kv[1]), reverse=True)]
+        return [k for k, _ in sorted(contador.items(), key=lambda kv: (f(kv) >= RECIENTE, kv[1], f(kv)), reverse=True)]
+
+    def mejor(self, contador, clave=None):
+        return self.opciones(contador, clave)[0]
 
     def una(self, l, tabla):
         """Frase exacta o plantilla, con la forma moderna aplicada. Devuelve (texto, nivel, si se modernizó)."""
         if l in tabla:
-            t, mod = moderna(l, self.mejor(tabla[l], l))
-            return t, 1, mod
+            for o in self.opciones(tabla[l], l):
+                t, mod = moderna(l, o)
+                if t:
+                    self.est["anteriores_2009"] += self.fecha.get((l, o), "") < RECIENTE
+                    return t, 1, mod
+                self.est["plural_descartadas"] += 1
         p, v = abstraer(l)
         if v and p in self.plantilla:
-            ps = self.mejor(self.plantilla[p], p)
-            t, mod = moderna(l, rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())}))
-            return t, 2, mod
+            for ps in self.opciones(self.plantilla[p], p):
+                t, mod = moderna(l, rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())}))
+                if t:
+                    return t, 2, mod
+                self.est["plural_descartadas"] += 1
         return None, None, False
 
     def traducir(self, l):
@@ -268,7 +292,7 @@ def main():
     ap = argparse.ArgumentParser(description="Prueba de traducción no oficial: memoria con los textos oficiales en español e informe de cobertura.")
     ap.add_argument("--archivo", help="All Cards ya descargado (.json, .jsonl o .jsonl.gz)")
     ap.add_argument("--informe", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "informe_traduccion.txt"))
-    ap.add_argument("--memoria", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traduccion_es.js"))
+    ap.add_argument("--memoria", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traduccion_es.json"))
     a = ap.parse_args()
     ruta, descargado = a.archivo, None
     if not ruta:
@@ -283,14 +307,21 @@ def main():
         sys.exit("No encontré impresiones en español con texto. ¿Es «All Cards»?")
 
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
-    objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and any(v[1])}
+    objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and (any(v[1]) or any(v[2]))}
     porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter()}
     faltan, ejemplos = collections.Counter(), []
-    for oid, (nombre, porcara) in objetivo.items():
+    tipos_ok = tipos_total = 0
+    for oid, (nombre, porcara, tipos) in objetivo.items():
         renglones = [l for cara in porcara for l in cara]
         tr = [M.traducir(l) for l in renglones]
         it = iter(tr)
-        porcarta[nombre] = [[list(next(it)) for _ in cara] for cara in porcara]
+        # Para la página: por cara, [línea de tipo traducida o null, [[renglón traducido o null, nivel], …]]
+        tt = [M.mejor(M.tipo[t], t) if t in M.tipo else None for t in tipos]
+        tipos_total += sum(1 for t in tipos if t)
+        tipos_ok += sum(1 for t in tt if t)
+        caras_tr = [[tt[i] if i < len(tt) else None, [list(next(it)) for _ in cara]] for i, cara in enumerate(porcara)]
+        if any(t for t, _ in tr) or any(tt):   # las cartas sin nada traducido no se guardan
+            porcarta[nombre] = caras_tr
         grupos = ["todas"] + (["normales"] if oid in M.normal else [])
         completa = all(n for _, n in tr)
         for g in grupos:
@@ -307,11 +338,9 @@ def main():
     pc = lambda x, t: "%.1f %%" % (100.0 * x / t) if t else "—"
 
     # La página no necesita la memoria entera: solo la traducción ya hecha de cada carta sin versión en español.
-    memoria = {"v": 1, "fecha": datetime.date.today().isoformat(), "c": porcarta}
+    memoria = {"v": 2, "fecha": datetime.date.today().isoformat(), "c": porcarta}
     with open(a.memoria, "w", encoding="utf-8") as f:
-        f.write("window.MTG_TRAD_ES=")
         json.dump(memoria, f, ensure_ascii=False, separators=(",", ":"))
-        f.write(";\n")
     mb = os.path.getsize(a.memoria) / 1048576
 
     random.seed(7)
@@ -322,7 +351,7 @@ def main():
     L.append("  impresiones en español con texto: %d (sin texto cargado: %d)" % (M.est["es_con_texto"], M.est["es_sin_texto"]))
     L.append("  caras alineadas renglón por renglón: %d (descartadas por distinta cantidad de renglones: %d)" % (M.est["caras_alineadas"], M.est["caras_desalineadas"]))
     L.append("  frases oficiales distintas: %d · plantillas con números o símbolos: %d · palabras clave: %d" % (len(M.exacta), len(M.plantilla), len(M.clave)))
-    L.append("  archivo para la página (traduccion_es.js, solo las cartas sin versión en español): %.2f MB sin comprimir" % mb)
+    L.append("  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): %.2f MB sin comprimir" % mb)
     L.append("")
     for g, titulo in (("normales", "CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)"),
                       ("todas", "TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL")):
@@ -338,6 +367,10 @@ def main():
         L.append("  cartas traducidas por completo: %d de %d (%s)" % (X["completas"], X["cartas"], pc(X["completas"], X["cartas"])))
         L.append("")
     L.append("  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): %d" % M.est["modernizadas"])
+    L.append("  traducciones descartadas por venir de un nombre en plural: %d" % M.est["plural_descartadas"])
+    L.append("  renglones que solo tenían traducción anterior a 2009 (terminología vieja): %d" % M.est["anteriores_2009"])
+    L.append("  líneas de tipo traducidas: %d de %d (%s)" % (tipos_ok, tipos_total, pc(tipos_ok, tipos_total)))
+    L.append("  cartas guardadas para la página (con algo traducido): %d" % len(porcarta))
     L.append("")
     L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)")
     for l, n in faltan.most_common(40):
