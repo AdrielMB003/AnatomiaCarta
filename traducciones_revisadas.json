@@ -236,6 +236,951 @@
           "fuente": "Wizards"
         }
       ]
+    },
+    "Amateur Hero": {
+      "caras": [
+        {
+          "nombre": "Héroe novato"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "1",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_640172ab20.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Amazing Alliance": {
+      "caras": [
+        {
+          "nombre": "Alianza asombrosa"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "2",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_5114ea544b.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "MJ, Rising Star": {
+      "caras": [
+        {
+          "nombre": "MJ, estrella incipiente"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "3",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_b565cb3f7f.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Spider-Man, Peter Parker": {
+      "caras": [
+        {
+          "nombre": "Spiderman, Peter Parker"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "4",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_2ef25d837f.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Alchemax Slayer-Bots": {
+      "caras": [
+        {
+          "nombre": "Matabots de Alchemax"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "5",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_6abbabcca0.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Future Flight": {
+      "caras": [
+        {
+          "nombre": "Vuelo del futuro"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "6",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_c095ce2720.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Lyla, Holographic Assistant": {
+      "caras": [
+        {
+          "nombre": "Lyla, asistente holográfica"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "7",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_035473d7ad.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Spider-Man 2099, Miguel O'Hara": {
+      "caras": [
+        {
+          "nombre": "Spiderman 2099, Miguel O'Hara"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "8",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_489f8d77f6.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Grendel, Spawn of Knull": {
+      "caras": [
+        {
+          "nombre": "Grendel, vástago de Knull"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "9",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_2e2b4ad683.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Lethal Protection": {
+      "caras": [
+        {
+          "nombre": "Protección letal"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "10",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_d791ab666b.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Symbiote Spawn": {
+      "caras": [
+        {
+          "nombre": "Vástago de simbionte"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "11",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_0b643c19df.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Venom, Eddie Brock": {
+      "caras": [
+        {
+          "nombre": "Veneno, Eddie Brock"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "12",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_9240ff7485.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Double Trouble": {
+      "caras": [
+        {
+          "nombre": "Problemas a pares"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "13",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_ecaf536ed0.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Ghost-Spider, Gwen Stacy": {
+      "caras": [
+        {
+          "nombre": "Ghost-Spider, Gwen Stacy"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "14",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_36dbcd9ba5.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "The Mary Janes": {
+      "caras": [
+        {
+          "nombre": "Las Mary Janes"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "15",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_1cc0fe0d8f.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Rampaging Classmate": {
+      "caras": [
+        {
+          "nombre": "Compañero de clase devastador"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "16",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_60ebb10796.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Prowler, Misguided Mentor": {
+      "caras": [
+        {
+          "nombre": "Merodeador, mentor descaminado"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "17",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_7049c9ca8d.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Spider-Man, Miles Morales": {
+      "caras": [
+        {
+          "nombre": "Spiderman, Miles Morales"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "18",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_e5e0287557.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Twisted Spider-Clone": {
+      "caras": [
+        {
+          "nombre": "Spiderclon pérfido"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "19",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_d2e4d0e151.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Venom Blast": {
+      "caras": [
+        {
+          "nombre": "Rayo venenoso"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "spe",
+          "numero": "20",
+          "caras": [
+            "https://media.wizards.com/2025/spm/2be33nhsm8gj/sp_4ec93040de.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Dawn of a New Age": {
+      "imagenes": [
+        {
+          "edicion": "hoc",
+          "numero": "13",
+          "caras": [
+            "https://media.wizards.com/2026/hob/bc391fQvTa/sp_qfP0E6au2E.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Flowering of the White Tree": {
+      "imagenes": [
+        {
+          "edicion": "hoc",
+          "numero": "14",
+          "caras": [
+            "https://media.wizards.com/2026/hob/yr37DB2fhbD/sp_FRmH7M53cz.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "The Gaffer": {
+      "imagenes": [
+        {
+          "edicion": "hoc",
+          "numero": "15",
+          "caras": [
+            "https://media.wizards.com/2026/hob/u83D6r0Dn1/sp_clynIrVmoF.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Galadriel's Dismissal": {
+      "caras": [
+        {
+          "nombre": "Rechazo de Galadriel"
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "hoc",
+          "numero": "16",
+          "caras": [
+            "https://media.wizards.com/2026/hob/dvhyb1sboc/sp_RncpQr61ei.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Reprieve": {
+      "imagenes": [
+        {
+          "edicion": "hoc",
+          "numero": "17",
+          "caras": [
+            "https://media.wizards.com/2026/hob/dvhyb1sboc/sp_fX9DVL4gwV.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Ancient Tomb": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "1",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_a708751f89.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Blast Zone": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "2",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_6ec5778bba.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Blinkmoth Nexus": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "3",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_8f8071c7de.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Bonders' Enclave": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "4",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_8924772593.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Cascading Cataracts": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "5",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_e0b207cac5.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Cathedral of War": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "6",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_938c460de0.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Celestial Colonnade": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "7",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_39d7d35c6f.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Contested War Zone": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "8",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_28e55ba520.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Creeping Tar Pit": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "9",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_31d4597650.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Crystal Quarry": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "10",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_cbb99309d9.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Deserted Temple": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "11",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_17b3c21178.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Dust Bowl": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "12",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_6b18c11d3f.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Echoing Deeps": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "13",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_6a9b650657.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Eldrazi Temple": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "14",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_d7a1cf081a.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Endless Sands": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "15",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_a09b6836cf.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Gemstone Caverns": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "16",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_837d93a56e.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Grove of the Burnwillows": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "17",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_5c1a6aa412.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "High Market": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "18",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_5031ac4318.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Hissing Quagmire": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "19",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_283906b7fb.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Inkmoth Nexus": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "20",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_c12f9a8254.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Inventors' Fair": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "21",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_b4226fc8d7.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Lavaclaw Reaches": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "22",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_e7d8c52d90.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Lotus Field": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "23",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_f8f2541aa7.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Lumbering Falls": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "24",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_f65979b421.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Mana Confluence": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "25",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_a10d9b685c.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Meteor Crater": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "26",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_db5048efaf.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Mirrorpool": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "27",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_8938962ea3.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Mutavault": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "28",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/XA1J0O5SFPSH/sp_83725895bd.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Mystifying Maze": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "29",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_8e4a584304.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Needle Spires": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "30",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_b7f660d1ba.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Nesting Grounds": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "31",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_eb3e60c921.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Petrified Field": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "32",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_71ea7ece01.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Plaza of Heroes": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "33",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_31325187dc.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Power Depot": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "34",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_e10f9a6455.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Raging Ravine": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "35",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_32b05ec01b.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Reflecting Pool": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "36",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_0bce025202.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Scavenger Grounds": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "37",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_772374b346.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Shambling Vent": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "38",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_edff282cc8.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Stirring Wildwood": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "39",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_2bd5fda0ab.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Strip Mine": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "40",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_74c97ba996.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Sunken Citadel": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "41",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_63526e0662.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Swarmyard": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "42",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_82c91f9600.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Terrain Generator": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "43",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_249bb711fd.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Thespian's Stage": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "44",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_8439ddc09b.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
+    },
+    "Wandering Fumarole": {
+      "imagenes": [
+        {
+          "edicion": "eos",
+          "numero": "45",
+          "caras": [
+            "https://media.wizards.com/2025/eoe/2gys51z9yb73/sp_c4720c9020.webp"
+          ],
+          "fuente": "Wizards"
+        }
+      ]
     }
   }
 }

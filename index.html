@@ -1097,7 +1097,7 @@ function sumarImgEs(k){
     for(const [i,im] of R.L.entries()){
       const set=String(im.edicion).toLowerCase(),num=String(im.numero);
       let base=ixFind({set,num}); if(!base)try{base=await api('/cards/'+encodeURIComponent(set)+'/'+encodeURIComponent(num))}catch(e){}
-      if(base&&base.lang!=='es'&&nkey(fname(base))===k)nuevas.push(imgEsDe(base,im,R,i));
+      if(base&&base.lang!=='es'&&nkey(fname(base))===k)nuevas.push(imgEsDe(base,im,R,i,L0));
     }
     const L=ESN.get(k); if(L!==L0||!nuevas.length)return;
     for(const x of nuevas)if(!L.some(p=>p.id===x.id||mismaImp(p,x)))L.push(x);   // si Scryfall ya la tiene en español, gana la de Scryfall
@@ -1106,10 +1106,13 @@ function sumarImgEs(k){
   IMGESHECHO.set(k,p); return p;
 }
 // La impresión «ES»: la inglesa de esa edición y número, con la imagen y el nombre en español
-function imgEsDe(base,im,R,i){
+function imgEsDe(base,im,R,i,L0){
   const urls=im.caras.map(u=>urlImgOk(u)?u:null),pri=urls.find(Boolean);
+  // sin nombre ni tipo cargados, se toman de otra impresión en español de la misma carta (si la hay)
+  const otra=(L0||[]).find(p=>p&&!p._img&&p.lang==='es'),deOtra=(j,c)=>otra?((otra.card_faces&&otra.card_faces[j]&&otra.card_faces[j][c])||(otra[c]||'').split(' // ')[j]||''):'';
   const fuente=/^wizards/i.test(im.fuente||'')?'wizards':/^comunidad/i.test(im.fuente||'')?'comunidad':/^https:\/\/media\.wizards\.com\//.test(pri)?'wizards':'comunidad';
-  const noms=R.caras.map(c=>c&&c.nombre||''),tipos=R.caras.map(c=>c&&c.tipo||'');
+  const n=Math.max(R.caras.length,(base.card_faces||[]).length,1);
+  const noms=Array.from({length:n},(_,j)=>R.caras[j]&&R.caras[j].nombre||deOtra(j,'printed_name')),tipos=Array.from({length:n},(_,j)=>R.caras[j]&&R.caras[j].tipo||deOtra(j,'printed_type_line'));
   const s={...base,id:'es-img|'+base.id+'|'+i,lang:'es',_img:fuente,_base:base}; delete s.prices; delete s.legalities;
   const caras=carasImg(base);
   if(caras.length>1){s.card_faces=base.card_faces.map((f,j)=>({...f,printed_name:noms[j]||undefined,image_uris:urls[j]?{normal:urls[j]}:f.image_uris})); caras.forEach((f,j)=>urls[j]&&IMGALT.set(urls[j],f.img))}
