@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fuentes sin bloquear el primer dibujo: se ve la letra de respaldo y cambia al llegar la descarga -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap"></noscript>
 <style>
 :root{
   --idw:300px;--cw:233px;   /* Identificador: 300 px de ancho. Mazo: punto medio del intervalo [200×279 ; 266×371] px = 233×325 */
@@ -162,6 +162,27 @@ th{width:34%;color:var(--mut);font-weight:500}
 #qlista li[aria-selected=true],#qlista li:hover{background:var(--soft)}
 label.btn.camara{display:none}
 @media(hover:none) and (pointer:coarse){label.btn.camara{display:inline-flex}}
+/* Texto de la carta: un cuadro de texto como el de la carta impresa */
+.textocarta{margin:4px 0 18px}
+.txbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.segm{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.segm button{padding:5px 11px;font-size:14px;border:0;border-radius:0;background:var(--card);color:var(--mut)}
+.segm button+button{border-left:1px solid var(--line)}
+.segm button[aria-pressed=true]{background:var(--bronce);color:#fff8ec}
+#txvoz[aria-pressed=true]{background:var(--bronce);color:#fff8ec;border-color:var(--bronce)}
+.txcara{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--marco) 55%,var(--line));border-radius:10px;padding:12px 16px 14px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--card) 70%,transparent)}
+.txcara+.txcara{margin-top:10px}
+.txcab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 19px/1.25 var(--serif);margin:0}
+.txcoste{white-space:nowrap}
+.txtipo{margin:4px 0 0;padding:0 0 7px;border-bottom:1px solid var(--line);font-weight:500;font-size:15px;color:var(--mut)}
+.txreglas p{margin:8px 0 0}
+.txamb{margin:10px 0 0;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-style:italic;color:var(--mut)}
+.txamb p{margin:0}
+.rec{font-style:italic}
+.txfr{float:right;margin:10px 0 0 12px;padding:2px 10px;border:1px solid var(--marco);border-radius:8px;font:700 16px var(--serif);background:var(--card)}
+.txcara::after{content:"";display:block;clear:both}
+#res img.ms{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .04em;border:0;border-radius:50%;background:none}   /* símbolos de maná: no heredan el estilo de la imagen de la carta */
+#res .txcab img.ms{width:.95em;height:.95em}
 /* Cámara con guía: el marco tiene la proporción de una carta (63×88 mm) y la franja de arriba marca dónde va el nombre */
 .cam{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0805;color:#f1e5cf}
 .cam[open]{display:flex;flex-direction:column}
@@ -403,6 +424,12 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <div>
     <h2 id="nm"></h2>
     <p class="tag" id="lnote"></p>
+    <div id="texto" class="textocarta" hidden>
+      <div class="txbar"><div class="segm" id="txmodo" role="group" data-ia="txModo" aria-label="Versión del texto"><button data-m="impreso" aria-pressed="true" data-i="txImpreso">Texto impreso</button><button data-m="oficial" aria-pressed="false" data-i="txOficial">Texto oficial (inglés)</button></div>
+        <button class="mini" id="txvoz" aria-pressed="false" data-i="escuchar" hidden>Escuchar</button></div>
+      <div id="txcaras" aria-live="off"></div>
+      <p class="tag" id="txnota"></p>
+    </div>
     <table id="t1"></table>
     <div id="legal" class="legal"></div>
     <p class="tag" id="precio"></p>
@@ -625,7 +652,7 @@ es:{
   tradTxt:l=>'En caso de encontrar impresión en '+l+' garantizar traducción sobre diseño',
   tradAyuda:l=>'Activado: si la impresión de tu lista no existe en '+l+', se muestra otra impresión en '+l+' de la misma carta. Desactivado: solo se traduce si existe esa misma impresión; si no, se mantiene tu diseño en inglés.',
   LENGmin:{es:'español',en:'inglés'},
-  verGrande:n=>'Ver en grande: '+n,camara:'Sacar foto',camAyuda:'Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.',camTiro:'Sacar la foto',camLuz:'Linterna',cancelar:'Cancelar',camError:'No se pudo abrir la cámara. Usa la cámara del teléfono o adjunta una imagen.',recientesH:'Recientes:',limpiarRec:'Borrar',
+  verGrande:n=>'Ver en grande: '+n,camara:'Sacar foto',txImpreso:'Texto impreso',txOficial:'Texto oficial (inglés)',txModo:'Versión del texto',escuchar:'Escuchar',detener:'Detener',txCargando:'Cargando el texto de la carta…',txNoDisp:'No se pudo cargar el texto de la carta. Revisa la conexión.',txNotaImp:'Texto tal como se imprimió en esta versión en español; puede no tener las correcciones de reglas posteriores.',txNotaOf:'Texto oficial de reglas, en inglés y actualizado.',txSinEs:'Esta impresión en español no tiene su texto cargado en Scryfall: se muestra el texto oficial en inglés.',txSinTexto:'Esta carta no tiene texto de reglas.',lealtad:'Lealtad',defensa:'Defensa',ambiente:'Texto de ambientación',vozFR:(f,r)=>'Fuerza '+f+', resistencia '+r,vozCoste:'Coste',vozAmb:'Ambientación',camAyuda:'Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.',camTiro:'Sacar la foto',camLuz:'Linterna',cancelar:'Cancelar',camError:'No se pudo abrir la cámara. Usa la cámara del teléfono o adjunta una imagen.',recientesH:'Recientes:',limpiarRec:'Borrar',
   sinRed:'No se pudo conectar con Scryfall. Revisa tu conexión; si abriste la página en una vista previa (por ejemplo, dentro de una app), ábrela en el navegador.',
   sinRedMazo:'No se pudo conectar con Scryfall: las cartas que faltan no se pudieron buscar. ',
   acEs:'en inglés:',
@@ -752,7 +779,7 @@ en:{
   tradTxt:l=>'If a printing is found in '+l+', guarantee translation over design',
   tradAyuda:l=>'On: if the printing in your list doesn’t exist in '+l+', another '+l+' printing of the same card is shown. Off: a card is only translated when that same printing exists; otherwise your English design is kept.',
   LENGmin:{es:'Spanish',en:'English'},
-  verGrande:n=>'View larger: '+n,camara:'Take photo',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
+  verGrande:n=>'View larger: '+n,camara:'Take photo',txImpreso:'Printed text',txOficial:'Official text (English)',txModo:'Text version',escuchar:'Listen',detener:'Stop',txCargando:'Loading the card text…',txNoDisp:'The card text couldn’t be loaded. Check your connection.',txNotaImp:'',txNotaOf:'',txSinEs:'',txSinTexto:'This card has no rules text.',lealtad:'Loyalty',defensa:'Defense',ambiente:'Flavor text',vozFR:(f,r)=>'Power '+f+', toughness '+r,vozCoste:'Cost',vozAmb:'Flavor',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
   sinRed:'Could not connect to Scryfall. Check your connection; if you opened the page in a preview (for example, inside an app), open it in your browser.',
   sinRedMazo:'Could not connect to Scryfall: the missing cards could not be looked up. ',
   acEs:'in English:',
@@ -941,7 +968,12 @@ const slimC=c=>{
   if(c.card_faces)o.card_faces=c.card_faces.map(f=>({name:f.name,printed_name:f.printed_name,oracle_id:f.oracle_id,artist:f.artist,illustration_id:f.illustration_id,image_uris:f.image_uris&&{normal:f.image_uris.normal}}));
   return o;
 };
-const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?{...slimC(j),legalities:j.legalities}:slimC(j);   // la legalidad es igual en todas las impresiones: se guarda solo en la carta pedida sola
+// La legalidad y el texto (habilidades, ambientación, fuerza/resistencia) se guardan solo en la carta pedida sola,
+// no en las listas de impresiones: así el caché no crece con texto que el mazo no usa. _tx marca que el texto está.
+const TXK=['mana_cost','type_line','printed_type_line','oracle_text','printed_text','flavor_text','power','toughness','loyalty','defense'];
+const conTexto=(o,c)=>{for(const k of TXK)if(c[k]!==undefined)o[k]=c[k]; return o};
+const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; conTexto(o,j); o._tx=1;
+  if(j.card_faces&&o.card_faces)o.card_faces=o.card_faces.map((f,i)=>conTexto(f,j.card_faces[i])); return o})(slimC(j)):slimC(j);
 const IDB={db:null,
   open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
   async get(k){const d=await this.open(); if(!d)return null; return new Promise(ok=>{try{const q=d.transaction('r').objectStore('r').get(k); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null)}catch(e){ok(null)}})},
@@ -1088,8 +1120,75 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
   $('faces').innerHTML=d.faces.map(f=>'<figure><img src="'+esc(f.img)+'" alt="'+esc(f.p)+'"><figcaption>'+esc(f.p)+'</figcaption></figure>').join('');
   $('t1').innerHTML=rows(d.ficha); $('t2').innerHTML=rows(d.dis); pintarLegal(c);
   verRes(true); msg(info||'');
+  pintarTexto(c,vista,soloEn,id);
   if(!keep)fillDesigns(c,id);
 }
+/* ---- Texto de la carta: habilidades, ambientación y fuerza/resistencia ----
+   Sale de Scryfall (no de la foto). En español se muestra por defecto el texto impreso de la versión en español,
+   con un selector para ver el texto oficial actual (en inglés). Los símbolos {T}, {G}… se ven con los íconos de Scryfall. */
+let TXMODO=LS.get('mtg-texto')==='oficial'?'oficial':'impreso',TXEST=null;
+async function conTextoDe(c){
+  if(!c)return null; if(c._tx)return c;
+  try{let r=await api('/cards/'+c.id); if(!r._tx)r=await api('/cards/'+c.id,false); return r}catch(e){return null}   // lo de antes en el caché no traía texto
+}
+const SIMB_ES={W:'blanco',U:'azul',B:'negro',R:'rojo',G:'verde',C:'incoloro',S:'nieve',X:'equis',Y:'i griega',Z:'zeta',T:'girar',Q:'enderezar',E:'energía',P:'pirexiano',HALF:'medio',INFINITY:'infinito',CHAOS:'caos',PW:'planeswalker',TK:'ticket'};
+const SIMB_EN={W:'white',U:'blue',B:'black',R:'red',G:'green',C:'colorless',S:'snow',X:'X',Y:'Y',Z:'Z',T:'tap',Q:'untap',E:'energy',P:'Phyrexian',HALF:'half',INFINITY:'infinity',CHAOS:'chaos',PW:'planeswalker',TK:'ticket'};
+const codSimb=x=>x.replace(/½/g,'HALF').replace(/∞/g,'INFINITY').replace(/\//g,'').toUpperCase();
+const simbHtml=t=>esc(t).replace(/\{([^}]{1,12})\}/g,(m,x)=>'<img class="ms" src="https://svgs.scryfall.io/card-symbols/'+encodeURIComponent(codSimb(x))+'.svg" alt="{'+x+'}" title="{'+x+'}">');
+const reglasHtml=t=>t.split('\n').map(l=>'<p>'+simbHtml(l).replace(/\(([^()]*)\)/g,'<span class="rec">($1)</span>')+'</p>').join('');
+function simbVoz(t,en){const D=en?SIMB_EN:SIMB_ES,o=en?' or ':' o ';
+  return t.replace(/\{([^}]{1,12})\}/g,(m,x)=>' '+x.split('/').map(p=>D[codSimb(p)]||p).join(o).replace(o+(en?'Phyrexian':'pirexiano'),' '+(en?'Phyrexian':'pirexiano'))+',')
+    .replace(/,(\s*[.:;)])/g,'$1').replace(/\s+/g,' ').replace(/\s+([,.:;)])/g,'$1').trim()}
+// Las caras a mostrar: las de la carta (doble cara, partidas, aventuras) o la carta entera.
+function carasTexto(c,modo,amb){
+  const F=c.card_faces&&c.card_faces.some(f=>f.oracle_text!==undefined)?c.card_faces:[c];
+  return F.map((f,i)=>{const imp=modo==='impreso';
+    const fr=f.power!=null?[f.power,f.toughness]:null;
+    return {nombre:(imp&&f.printed_name)||f.name,coste:f.mana_cost||'',tipo:(imp&&f.printed_type_line)||f.type_line||'',texto:(imp?f.printed_text:f.oracle_text)||'',
+      amb:amb?(amb[i]||''):(f.flavor_text||''),fr,leal:f.loyalty,def:f.defense}});
+}
+const tieneImpreso=c=>c.lang!=='en'&&(c.card_faces&&c.card_faces.some(f=>f.printed_text!==undefined)?c.card_faces.some(f=>f.printed_text):!!c.printed_text);
+function caraHtml(f){
+  const pt=f.fr?esc(f.fr[0]+'/'+f.fr[1]):f.leal!=null?esc(tx('lealtad')+' '+f.leal):f.def!=null?esc(tx('defensa')+' '+f.def):'';
+  return '<article class="txcara"><h3 class="txcab"><span>'+esc(f.nombre)+'</span><span class="txcoste">'+simbHtml(f.coste)+'</span></h3>'+
+    (f.tipo?'<p class="txtipo">'+esc(f.tipo)+'</p>':'')+
+    '<div class="txreglas">'+(f.texto?reglasHtml(f.texto):'<p class="tag">'+esc(tx('txSinTexto'))+'</p>')+'</div>'+
+    (pt?'<span class="txfr">'+pt+'</span>':'')+
+    (f.amb?'<blockquote class="txamb" aria-label="'+esc(tx('ambiente'))+'">'+f.amb.split('\n').map(l=>'<p>'+esc(l)+'</p>').join('')+'</blockquote>':'')+'</article>';
+}
+// c: impresión elegida (en inglés, salvo que se haya elegido una en español); vista: la que se muestra.
+async function pintarTexto(c,vista,soloEn,id){
+  callar(); const box=$('texto'); box.hidden=false; $('txcaras').innerHTML='<p class="tag cargando">'+esc(tx('txCargando'))+'</p>'; $('txnota').textContent=''; $('txmodo').hidden=true; $('txvoz').hidden=true;
+  const v=await conTextoDe(vista); if(id!==run)return;
+  if(!v){$('txcaras').innerHTML='<p class="tag">'+esc(tx('txNoDisp'))+'</p>'; TXEST=null; return}
+  const bil=LANG==='es'&&!soloEn&&v.lang==='es',imp=bil&&tieneImpreso(v);
+  let modo=imp?TXMODO:'oficial',amb=null;
+  // El texto oficial va con la ambientación de la impresión inglesa (la de la versión en español está en español).
+  if(modo==='oficial'&&v.lang!=='en'){const en=await conTextoDe(c&&c.lang!=='es'?c:null); if(id!==run)return; amb=en?carasTexto(en,'oficial').map(f=>f.amb):[]}
+  const F=carasTexto(v,modo,amb);
+  $('txcaras').innerHTML=F.map(caraHtml).join('');
+  $('txmodo').hidden=!imp; [...$('txmodo').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===modo)));
+  $('txnota').textContent=bil?(imp?(modo==='impreso'?tx('txNotaImp'):tx('txNotaOf')):tx('txSinEs')):'';
+  TXEST={c,vista,soloEn,F,en:modo==='oficial'||LANG!=='es'};
+  $('txvoz').hidden=!('speechSynthesis' in window);
+}
+$('txcaras').addEventListener('error',e=>{const t=e.target; if(t.matches&&t.matches('img.ms'))t.replaceWith(document.createTextNode(t.alt))},true);   // sin conexión: queda «{T}»
+$('txmodo').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m; if(!m||!TXEST||m===TXMODO)return; TXMODO=m; LS.set('mtg-texto',m); pintarTexto(TXEST.c,TXEST.vista,TXEST.soloEn,run)};
+/* Escuchar: lee nombre, coste, tipo, habilidades, fuerza/resistencia y ambientación con la voz del teléfono o la computadora. */
+function callar(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){} const b=$('txvoz'); if(b){b.setAttribute('aria-pressed','false'); b.textContent=tx('escuchar')}}
+function textoVoz(F,en){const sv=t=>simbVoz(t,en);
+  return F.flatMap(f=>[f.nombre+'.',f.coste?tx('vozCoste')+': '+sv(f.coste).replace(/,\s*$/,'')+'.':'',f.tipo?f.tipo.replace(/\s*—\s*/g,', ')+'.':'',
+    ...f.texto.split('\n').map(sv),f.fr?tx('vozFR',f.fr[0],f.fr[1])+'.':f.leal!=null?tx('lealtad')+' '+f.leal+'.':f.def!=null?tx('defensa')+' '+f.def+'.':'',
+    f.amb?tx('vozAmb')+': '+f.amb.replace(/\n/g,' '):'']).map(x=>x.trim()).filter(Boolean)}
+$('txvoz').onclick=()=>{
+  const b=$('txvoz'); if(b.getAttribute('aria-pressed')==='true'){callar();return}
+  if(!TXEST)return; const en=TXEST.en,lg=en?'en':'es',vs=speechSynthesis.getVoices(),voz=vs.find(v=>v.lang.toLowerCase().startsWith(lg+'-ar'))||vs.find(v=>v.lang.toLowerCase().startsWith(lg));
+  const partes=textoVoz(TXEST.F,en); if(!partes.length)return;
+  speechSynthesis.cancel(); b.setAttribute('aria-pressed','true'); b.textContent=tx('detener');
+  partes.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t); u.lang=en?'en-US':'es-AR'; if(voz)u.voice=voz; u.rate=.95;   // por partes: algunos navegadores cortan las lecturas largas
+    if(i===partes.length-1){u.onend=u.onerror=()=>callar()} speechSynthesis.speak(u)});
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)callar()});
 async function search(n,local){
   n=n.trim(); if(!n){msg(tx('buscaVacio'));return}
   const id=++run; if(!local)quitarFoto(); msg(tx('buscando',n)); verRes(false); $('note').textContent='';
@@ -1288,7 +1387,7 @@ function pintarDpr(S,curId,id,aviso){
 }
 
 /* ---- pestañas y carga del mazo ---- */
-function tab(n){[0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()}}
+function tab(n){callar(); [0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()}}
 $('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1);
 $('tabs').onkeydown=e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:-1; if(k>=0){tab(k); $('tab'+(k+1)).focus()}};
 function parseDeck(txt){
