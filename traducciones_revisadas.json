@@ -4,17 +4,31 @@
     "_ejemplo_frase": "Living metal",
     "_ejemplo_con_numero": "Fading <1> -> Desvanecimiento <1>.",
     "_ejemplo_con_coste": "More Than Meets the Eye <*> -> Más de lo que uno cree <*>.",
-    "Living metal": "Metal Viviente",
-    "Fading <1>" : "Desvanecimiento <1>.",
-    "More Than Meets the Eye <*>" : "Más de lo que uno Cree <*>."
+    "Living metal": "Metal viviente.",
+    "Fading <1>": "Desvanecimiento <1>.",
+    "More Than Meets the Eye <*>": "Más de lo que uno cree <*>."
   },
   "mecanicas": {
     "_ejemplo": {
       "nombre": "Nombre en español",
-      "explicacion": "Qué hace, en una o dos oraciones."},
-    "Bolster" : {"nombre": "Fortalece", "explicacion": "Elige la criatura con menor resistencia entre las criaturas que controlas y pon esa cantidad de contadores +1/+1 sobre ella."},
-    "More Than Meets the Eye" : {"nombre": "Más de lo que uno Cree", "explicacion": "Puedes lanzar esta carta convertida pagando el coste de \"Más de lo que uno Cree\" en lugar de pagar su coste de maná."},
-    "Living metal": {"nombre": "Metal viviente", "explicacion": "Durante tu turno, este Vehículo también es una criatura artefacto."}
+      "explicacion": "Qué hace, en una o dos oraciones."
+    },
+    "Bolster": {
+      "nombre": "Fortalece",
+      "explicacion": "Elige una criatura con la menor resistencia entre las criaturas que controlas y pon esa cantidad de contadores +1/+1 sobre ella."
+    },
+    "More Than Meets the Eye": {
+      "nombre": "Más de lo que uno cree",
+      "explicacion": "Puedes lanzar esta carta convertida pagando el coste de «más de lo que uno cree» en lugar de su coste de maná."
+    },
+    "Living metal": {
+      "nombre": "Metal viviente",
+      "explicacion": "Mientras sea tu turno, este Vehículo también es una criatura."
+    },
+    "Convert": {
+      "nombre": "Convertir",
+      "explicacion": "Darle la vuelta a este permanente para que muestre su otra cara."
+    }
   },
   "cartas": {
     "_ejemplo": {
@@ -25,7 +39,10 @@
           "reglas": [
             "Ascender.",
             "Mientras tengas la bendición de la ciudad, …",
-            "Siempre que robes tu segunda carta cada turno, …"]}]
+            "Siempre que robes tu segunda carta cada turno, …"
+          ]
+        }
+      ]
     },
     "Detective of the Month": {
       "caras": [
@@ -35,6 +52,116 @@
           "reglas": [
             "Ascender. (Si controlas diez o más permanentes, obtienes la bendición de la ciudad por el resto de la partida.)",
             "Mientras tengas la bendición de la ciudad, los Detectives que controlas no pueden ser bloqueados.",
-            "Siempre que robes tu segunda carta cada turno, crea una ficha de criatura Detective blanca y azul 2/2."]}]}
+            "Siempre que robes tu segunda carta cada turno, crea una ficha de criatura Detective blanca y azul 2/2."
+          ]
+        }
+      ]
+    },
+    "Optimus Prime, Hero // Optimus Prime, Autobot Leader": {
+      "caras": [
+        {
+          "nombre": "Optimus Prime, héroe",
+          "tipo": "Criatura artefacto legendaria — Robot",
+          "reglas": [
+            "Más de lo que uno cree {2}{U}{R}{W}. (Puedes lanzar esta carta convertida pagando {2}{U}{R}{W}.)",
+            "Al comienzo de cada paso final, fortalece 1. (Elige una criatura con la menor resistencia entre las criaturas que controlas y pon un contador +1/+1 sobre ella.)",
+            "Cuando Optimus Prime muera, regrésalo al campo de batalla convertido bajo el control de su propietario."
+          ]
+        },
+        {
+          "nombre": "Optimus Prime, líder de los Autobots",
+          "tipo": "Artefacto legendario — Vehículo",
+          "reglas": [
+            "Metal viviente. (Mientras sea tu turno, este Vehículo también es una criatura.)",
+            "Arrolla.",
+            "Siempre que ataques, fortalece 2. La criatura elegida gana la habilidad de arrollar hasta el final del turno. Cuando esa criatura haga daño de combate a un jugador este turno, convierte a Optimus Prime."
+          ]
+        }
+      ]
+    },
+    "Megatron, Tyrant // Megatron, Destructive Force": {
+      "caras": [
+        {
+          "nombre": "Megatron, tirano",
+          "tipo": "Criatura artefacto legendaria — Robot",
+          "reglas": [
+            "Más de lo que uno cree {1}{R}{W}{B}. (Puedes lanzar esta carta convertida pagando {1}{R}{W}{B}.)",
+            "Tus oponentes no pueden lanzar hechizos durante el combate.",
+            "Al comienzo de tu fase principal poscombate, puedes convertir a Megatron. Si lo haces, agrega {C} por cada vida que tus oponentes hayan perdido este turno."
+          ]
+        },
+        {
+          "nombre": "Megatron, fuerza destructiva",
+          "tipo": "Artefacto legendario — Vehículo",
+          "reglas": [
+            "Metal viviente. (Mientras sea tu turno, este Vehículo también es una criatura.)",
+            "Siempre que Megatron ataque, puedes sacrificar otro artefacto. Cuando lo hagas, Megatron hace una cantidad de daño igual al valor de maná del artefacto sacrificado a la criatura objetivo. Si se le fuera a hacer daño sobrante a esa criatura de esta manera, en vez de eso, ese daño se le hace al controlador de esa criatura y conviertes a Megatron."
+          ]
+        }
+      ]
+    },
+    "Soundwave, Sonic Spy // Soundwave, Superior Captain": {
+      "caras": [
+        {
+          "nombre": "Soundwave, espía sónico",
+          "tipo": "Criatura artefacto legendaria — Robot",
+          "reglas": [
+            "Más de lo que uno cree {2}{W}{U}{B}. (Puedes lanzar esta carta convertida pagando {2}{W}{U}{B}.)",
+            "Siempre que una o más fichas de criatura que controlas hagan daño de combate a un jugador, exilia de su cementerio la carta de instantáneo o de conjuro objetivo con valor de maná igual al daño hecho. Cópiala. Puedes lanzar la copia sin pagar su coste de maná. Si lo haces, convierte a Soundwave."
+          ]
+        },
+        {
+          "nombre": "Soundwave, capitán superior",
+          "tipo": "Artefacto legendario",
+          "reglas": [
+            "Siempre que lances un hechizo con un valor de maná impar, convierte a Soundwave. Si lo haces, crea a Ravage, una ficha de criatura artefacto legendaria Robot negra 3/3 con las habilidades de amenaza y toque mortal.",
+            "Siempre que lances un hechizo con un valor de maná par, convierte a Soundwave. Si lo haces, crea a Laserbeak, una ficha de criatura artefacto legendaria Robot azul 2/2 con las habilidades de volar y antimaleficio."
+          ]
+        }
+      ]
+    },
+    "Arcee, Sharpshooter // Arcee, Acrobatic Coupe": {
+      "caras": [
+        {
+          "nombre": "Arcee, francotiradora",
+          "tipo": "Criatura artefacto legendaria — Robot",
+          "reglas": [
+            "Más de lo que uno cree {R}{W}. (Puedes lanzar esta carta convertida pagando {R}{W}.)",
+            "Daña primero.",
+            "{1}, remover uno o más contadores +1/+1 de Arcee: Hace esa misma cantidad de daño a la criatura objetivo. Convierte a Arcee."
+          ]
+        },
+        {
+          "nombre": "Arcee, cupé acrobática",
+          "tipo": "Artefacto legendario — Vehículo",
+          "reglas": [
+            "Metal viviente. (Mientras sea tu turno, este Vehículo también es una criatura.)",
+            "Siempre que lances un hechizo que haga objetivo a una o más criaturas o Vehículos que controlas, pon esa misma cantidad de contadores +1/+1 sobre Arcee. Convierte a Arcee."
+          ]
+        }
+      ]
+    },
+    "Ravage": {
+      "caras": [
+        {
+          "nombre": "Ravage",
+          "tipo": "Criatura artefacto legendaria ficha — Robot",
+          "reglas": [
+            "Amenaza, toque mortal."
+          ]
+        }
+      ]
+    },
+    "Laserbeak": {
+      "caras": [
+        {
+          "nombre": "Laserbeak",
+          "tipo": "Criatura artefacto legendaria ficha — Robot",
+          "reglas": [
+            "Vuela, antimaleficio."
+          ]
+        }
+      ]
+    }
   }
 }
