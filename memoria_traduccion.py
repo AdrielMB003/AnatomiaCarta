@@ -134,6 +134,11 @@ def moderna(en, es):
     return out, True
 
 
+def sin_reserva(es):
+    """Desde Ixalan (2017) las reglas no nombran la reserva de maná: «Agrega {G} a tu reserva de maná.» -> «Agrega {G}.»"""
+    return re.sub(r" (?:a|en) tu reserva de maná", "", es)
+
+
 def rellenar(plantilla_es, vals, palabra):
     """Pone en la plantilla en español los valores de la carta; los números en palabra salen en español."""
     def f(m):
@@ -247,7 +252,7 @@ class Memoria:
         """Frase exacta o plantilla, con la forma moderna aplicada. Devuelve (texto, nivel, si se modernizó)."""
         if l in tabla:
             for o in self.opciones(tabla[l], l):
-                t, mod = moderna(l, o)
+                t, mod = moderna(l, sin_reserva(o))
                 if t:
                     self.est["anteriores_2009"] += self.fecha.get((l, o), "") < RECIENTE
                     return t, 1, mod
@@ -255,7 +260,7 @@ class Memoria:
         p, v = abstraer(l)
         if v and p in self.plantilla:
             for ps in self.opciones(self.plantilla[p], p):
-                t, mod = moderna(l, rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())}))
+                t, mod = moderna(l, sin_reserva(rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())})))
                 if t:
                     return t, 2, mod
                 self.est["plural_descartadas"] += 1
@@ -323,10 +328,13 @@ def main():
         if any(t for t, _ in tr) or any(tt):   # las cartas sin nada traducido no se guardan
             porcarta[nombre] = caras_tr
         grupos = ["todas"] + (["normales"] if oid in M.normal else [])
-        completa = all(n for _, n in tr)
+        tipo_ok = all(tt[i] for i, t in enumerate(tipos) if t)
+        completa = bool(renglones) and all(n for _, n in tr) and tipo_ok
         for g in grupos:
             R[g]["cartas"] += 1
             R[g]["completas"] += completa
+            R[g]["sin_reglas"] += not renglones
+            R[g]["sin_reglas_tipo"] += (not renglones) and tipo_ok and any(tipos)
             for _, n in tr:
                 R[g][n or 0] += 1
         if oid in M.normal:
@@ -334,7 +342,7 @@ def main():
                 if not n:
                     faltan[l] += 1
             if completa:
-                ejemplos.append((nombre, renglones, [t for t, _ in tr]))
+                ejemplos.append((nombre, renglones, [t for t, _ in tr], [(t, tt[i]) for i, t in enumerate(tipos) if t]))
     pc = lambda x, t: "%.1f %%" % (100.0 * x / t) if t else "—"
 
     # La página no necesita la memoria entera: solo la traducción ya hecha de cada carta sin versión en español.
@@ -364,7 +372,9 @@ def main():
         L.append("  3. lista de palabras clave:          %7d  (%s)" % (X[3], pc(X[3], total)))
         L.append("  4. oración por oración:              %7d  (%s)" % (X[4], pc(X[4], total)))
         L.append("  quedarían en inglés:                 %7d  (%s)" % (X[0], pc(X[0], total)))
-        L.append("  cartas traducidas por completo: %d de %d (%s)" % (X["completas"], X["cartas"], pc(X["completas"], X["cartas"])))
+        con = X["cartas"] - X["sin_reglas"]
+        L.append("  cartas con texto de reglas traducidas por completo (reglas y tipo): %d de %d (%s)" % (X["completas"], con, pc(X["completas"], con)))
+        L.append("  cartas sin texto de reglas (criaturas vainilla, tierras básicas…): %d · con su tipo traducido: %d" % (X["sin_reglas"], X["sin_reglas_tipo"]))
         L.append("")
     L.append("  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): %d" % M.est["modernizadas"])
     L.append("  traducciones descartadas por venir de un nombre en plural: %d" % M.est["plural_descartadas"])
@@ -377,8 +387,11 @@ def main():
         L.append("  %5d  %s" % (n, l))
     L.append("")
     L.append("MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)")
-    for nombre, en, es in random.sample(ejemplos, min(20, len(ejemplos))):
+    for nombre, en, es, tp in random.sample(ejemplos, min(20, len(ejemplos))):
         L.append("  ■ %s" % nombre)
+        for x, y in tp:
+            L.append("      EN  %s" % x)
+            L.append("      ES  %s" % y)
         for x, y in zip(en, es):
             L.append("      EN  %s" % x)
             L.append("      ES  %s" % y)

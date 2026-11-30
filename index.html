@@ -1168,7 +1168,7 @@ function carasTraducidas(c,T){
 const tieneImpreso=c=>c.lang!=='en'&&(c.card_faces&&c.card_faces.some(f=>f.printed_text!==undefined)?c.card_faces.some(f=>f.printed_text):!!c.printed_text);
 function caraHtml(f){
   const pt=f.fr?esc(f.fr[0]+'/'+f.fr[1]):f.leal!=null?esc(tx('lealtad')+' '+f.leal):f.def!=null?esc(tx('defensa')+' '+f.def):'',en=marcaEn.replace('%T%',esc(tx('txSinTrad')));
-  const reglas=f.lineas?f.lineas.map(l=>l.es?'<p>'+lineaHtml(l.t)+'</p>':'<p class="sintrad">'+en+lineaHtml(l.t)+'</p>').join(''):f.texto?reglasHtml(f.texto):'<p class="tag">'+esc(tx('txSinTexto'))+'</p>';
+  const reglas=f.lineas&&f.lineas.length?f.lineas.map(l=>l.es?'<p>'+lineaHtml(l.t)+'</p>':'<p class="sintrad">'+en+lineaHtml(l.t)+'</p>').join(''):!f.lineas&&f.texto?reglasHtml(f.texto):'<p class="tag">'+esc(tx('txSinTexto'))+'</p>';   // sin renglones (criatura vainilla): se avisa
   return '<article class="txcara"><h3 class="txcab"><span>'+esc(f.nombre)+'</span><span class="txcoste">'+simbHtml(f.coste)+'</span></h3>'+
     (f.tipo?'<p class="txtipo'+(f.lineas&&!f.tipoEs?' sintrad':'')+'">'+(f.lineas&&!f.tipoEs?en:'')+esc(f.tipo)+'</p>':'')+
     '<div class="txreglas">'+reglas+'</div>'+
