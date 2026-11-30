@@ -1145,7 +1145,10 @@ async function conTextoDe(c){
 /* Traducción no oficial: traduccion_es.json lo genera cada semana la tarea de GitHub con los textos oficiales en español
    de otras cartas. Trae, por carta y por cara, la línea de tipo y cada renglón de reglas traducido (o null si quedó en inglés). */
 let TRADP=null;
-const cargarTrad=()=>TRADP||(TRADP=fetch('traduccion_es.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(!j)TRADP=null; return j}));
+// Se pide una sola vez por visita: si el archivo no existe (todavía no corrió la tarea semanal) no se vuelve a pedir;
+// si falló por falta de conexión, se vuelve a intentar recién cuando el navegador recupera la conexión.
+const cargarTrad=()=>TRADP||(TRADP=fetch('traduccion_es.json').then(r=>r.ok?r.json():null).catch(()=>{TRADP=Promise.resolve(null); TRADP.sinRed=true; return null}));
+window.addEventListener('online',()=>{if(TRADP&&TRADP.sinRed)TRADP=null});
 const sinRec=t=>t.replace(/\s*\([^()]*\)/g,'').trim();
 const SIMB_ES={W:'blanco',U:'azul',B:'negro',R:'rojo',G:'verde',C:'incoloro',S:'nieve',X:'equis',Y:'i griega',Z:'zeta',T:'girar',Q:'enderezar',E:'energía',P:'pirexiano',HALF:'medio',INFINITY:'infinito',CHAOS:'caos',PW:'planeswalker',TK:'ticket'};
 const SIMB_EN={W:'white',U:'blue',B:'black',R:'red',G:'green',C:'colorless',S:'snow',X:'X',Y:'Y',Z:'Z',T:'tap',Q:'untap',E:'energy',P:'Phyrexian',HALF:'half',INFINITY:'infinity',CHAOS:'chaos',PW:'planeswalker',TK:'ticket'};
