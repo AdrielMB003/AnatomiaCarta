@@ -1,0 +1,122 @@
+Informe de la prueba de traducción no oficial al español — 2026-11-30
+
+MEMORIA (aprendida de los textos oficiales en español)
+  impresiones en español con texto: 45696 (sin texto cargado: 9118)
+  caras alineadas renglón por renglón: 44568 (descartadas por distinta cantidad de renglones: 1947)
+  frases oficiales distintas: 30579 · plantillas con números o símbolos: 17037 · palabras clave: 210
+  archivo para la página (traduccion_es.js, solo las cartas sin versión en español): 0.54 MB sin comprimir
+
+COBERTURA EN CARTAS SIN VERSIÓN EN ESPAÑOL
+  cartas: 8714 · renglones de reglas: 16279
+  1. frase idéntica oficial:           4917  (30.2 %)
+  2. misma frase, otros valores:         492  (3.0 %)
+  3. lista de palabras clave:             69  (0.4 %)
+  quedarían en inglés:                 10801  (66.3 %)
+  cartas traducidas por completo: 1664 de 8714 (19.1 %)
+
+LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES (cuántas cartas las tienen)
+     28  LET'S PLAY:
+     27  Doctor's companion
+     27  TO WIN:
+     26  OBJECTIVE:
+     25  GET READY:
+     19  Double team
+     16  Assist
+     14  Banding
+     14  Cast this spell only during the declare attackers step and only if you've been attacked this step.
+     14  Hidden agenda
+     13  Draft this card face up.
+     13  Living metal
+     12  Phasing
+     12  Before the game, shuffle at least 6 unique bounty cards into a face-down pile.
+     12  As the starting player's third turn begins, reveal the top bounty card.
+     12  Claim the revealed bounty during your turn and collect your reward!
+     12  As each turn begins, if no bounty is being offered, reveal the next one. If the pile is empty, shuffle all claimed bounties and restock
+     12  If the bounty went unclaimed last turn, increase its reward to the next level.
+     12  Rewards
+     12  1 — Create a Treasure token
+     12  2 — Create two Treasure tokens
+     12  3 — Create two Treasure tokens *or* draw a card
+     12  4 — Create two Treasure tokens *and* draw a card.
+     11  When this creature enters, open an Attraction.
+     11  CARDNAME enters the battlefield tapped.
+      9  Remove this card from your deck before playing if you're not playing for ante.
+      9  At the beginning of your upkeep, you may put a verse counter on this enchantment.
+      8  Ready to run
+      7  Partner—Friends forever
+      7  Specialize {2}
+      6  You may choose not to untap this land during your untap step.
+      6  Partner—Character select
+      6  At the beginning of your end step, CARDNAME deals 1 damage to each player.
+      6  Hexproof from artifacts and enchantments
+      6  Starting intensity 1
+      5  This land enters tapped with two depletion counters on it.
+      5  {TK}{TK} — 4/1
+      5  Prize — Create two 1/1 red Balloon creature tokens with flying, then sacrifice CARDNAME and open an Attraction.
+      5  Commander enchantment
+      5  When you cast CARDNAME, draw a card.
+
+MUESTRA DE CARTAS TRADUCIDAS POR COMPLETO (para revisar la calidad)
+  ■ Amateur Hero
+      EN  When this creature enters, you gain 2 life.
+      ES  Cuando el CARDNAME entre al campo de batalla, ganas 2 vidas.
+  ■ Death Ward
+      EN  Regenerate target creature.
+      ES  Regenera la criatura objetivo.
+  ■ Viashino Grappler
+      EN  {G}: This creature gains trample until end of turn.
+      ES  {G}: El CARDNAME gana la habilidad de arrollar hasta el final del turno.
+  ■ Goblin Berserker
+      EN  First strike, haste
+      ES  Daña primero, prisa.
+  ■ River's Favor
+      EN  Enchant creature
+      ES  Encantar criatura.
+      EN  Enchanted creature gets +1/+1.
+      ES  La criatura encantada obtiene +1/+1.
+  ■ Razorclaw Bear
+      EN  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
+      ES  Siempre que el CARDNAME sea bloqueado, obtiene +2/+2 hasta el final del turno.
+  ■ Shield of the Ages
+      EN  {2}: Prevent the next 1 damage that would be dealt to you this turn.
+      ES  {2}: Prevén el siguiente 1 punto de daño que se te fuera a hacer este turno.
+  ■ Armor of Faith
+      EN  Enchant creature
+      ES  Encantar criatura.
+      EN  Enchanted creature gets +1/+1.
+      ES  La criatura encantada obtiene +1/+1.
+      EN  {W}: Enchanted creature gets +0/+1 until end of turn.
+      ES  {W}: La criatura encantada obtiene +0/+1 hasta el final del turno.
+  ■ Library
+      EN  This land enters tapped.
+      ES  El CARDNAME entra al campo de batalla girado.
+      EN  {T}: Add {U} or {R}.
+      ES  {T}: Agrega {U} o {R}.
+      EN  {4}, {T}: Investigate.
+      ES  {4}, {T}: Investiga.
+  ■ Stonehands
+      EN  Enchant creature
+      ES  Encantar criatura.
+      EN  Enchanted creature gets +0/+2.
+      ES  La criatura encantada obtiene +0/+2.
+      EN  {R}: Enchanted creature gets +1/+0 until end of turn.
+      ES  {R}: La criatura encantada obtiene +1/+0 hasta el final del turno.
+  ■ Slinking Serpent
+      EN  Forestwalk
+      ES  Cruza bosques.
+  ■ Screeching Drake
+      EN  Flying
+      ES  Vuela.
+      EN  When this creature enters, draw a card, then discard a card.
+      ES  Cuando esta criatura entre, roba una carta y luego descarta una carta.
+  ■ Carrion Ants
+      EN  {1}: This creature gets +1/+1 until end of turn.
+      ES  {1}: La CARDNAME obtiene +1/+1 hasta el final del turno.
+  ■ Mesa Falcon
+      EN  Flying
+      ES  Vuela.
+      EN  {1}{W}: This creature gets +0/+1 until end of turn.
+      ES  {1}{W}: El CARDNAME obtiene +0/+1 hasta el final del turno.
+  ■ Tsunami
+      EN  Destroy all Islands.
+      ES  Destruye todas las islas.
