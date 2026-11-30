@@ -42,6 +42,7 @@ TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
   mecánicas revisadas: 4 · usadas en 45 cartas
   cartas revisadas aplicadas: 7 — Megatron, Tyrant // Megatron, Destructive Force, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Soundwave, Sonic Spy // Soundwave, Superior Captain, Laserbeak, Optimus Prime, Hero // Optimus Prime, Autobot Leader, Detective of the Month, Ravage
+  imágenes en español: 6 — Optimus Prime, Hero // Optimus Prime, Autobot Leader (BOT #13), Megatron, Tyrant // Megatron, Destructive Force (BOT #12), Soundwave, Sonic Spy // Soundwave, Superior Captain (BOT #14), Arcee, Sharpshooter // Arcee, Acrobatic Coupe (BOT #7), Ravage (TBOT #2), Laserbeak (TBOT #1)
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
