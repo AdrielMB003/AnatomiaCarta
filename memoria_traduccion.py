@@ -39,6 +39,22 @@ ES_DE = {v: k for k, v in NUM_ES.items()}
 # Valores que pueden cambiar entre cartas con la misma frase: símbolos ({G}, {2}), números sueltos, +N/+N y números en palabras (desde dos).
 VALOR = re.compile(r"\{[^}]+\}|[+\-−]?\d+/[+\-−]?\d+|(?<![\w{])\d+(?![\w}])|\b(?:%s)\b" % "|".join(list(NUM_EN) + list(NUM_ES)), re.I)
 RECORD = re.compile(r"\s*\([^()]*\)")
+# A · cartas de juego «normales»: impresas en papel, fuera de sets humorísticos, digitales y variantes de juego
+NO_NORMAL_SET = {"funny", "memorabilia", "minigame", "alchemy", "token", "vanguard", "planechase", "archenemy", "treasure_chest"}
+NO_NORMAL_LAYOUT = {"token", "double_faced_token", "emblem", "planar", "scheme", "vanguard", "art_series", "augment", "host", "reversible_card"}
+# B · «this creature» y compañía: su forma moderna en español (género: f/m)
+ESTE = {"creature": ("esta criatura", "f"), "artifact": ("este artefacto", "m"), "enchantment": ("este encantamiento", "m"),
+        "land": ("esta tierra", "f"), "permanent": ("este permanente", "m"), "spell": ("este hechizo", "m"), "card": ("esta carta", "f"),
+        "token": ("esta ficha", "f"), "aura": ("esta Aura", "f"), "equipment": ("este Equipo", "m"), "vehicle": ("este Vehículo", "m"),
+        "planeswalker": ("este planeswalker", "m"), "battle": ("esta batalla", "f"), "saga": ("esta saga", "f"), "class": ("esta clase", "f"),
+        "room": ("esta habitación", "f"), "case": ("este caso", "m"), "siege": ("este asedio", "m"), "mount": ("esta montura", "f"),
+        "spacecraft": ("esta nave", "f"), "planet": ("este planeta", "m")}
+THIS = re.compile(r"\bthis (%s)\b" % "|".join(ESTE), re.I)
+ART_NOMBRE = re.compile(r"\b(?:(del|al)|([EeLl]l|[Ll]a|[Ll]os|[Ll]as)) CARDNAME\b|CARDNAME")
+# Participios más comunes, para concordar el género cuando cambia el sujeto («El CARDNAME entra girado» -> «Esta tierra entra girada»)
+PART = ["girad", "bloquead", "destruid", "exiliad", "enderezad", "sacrificad", "devuelt", "descartad", "revelad", "lanzad",
+        "equipad", "encantad", "atacad", "elegid", "controlad", "puest", "apartad", "volteado", "transformad"]
+ORACION = re.compile(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡{])")
 # Renglón que es solo una lista de palabras clave: «Flying, first strike» (en inglés sin punto) / «Vuela, dañar primero.»
 # Cada palabra clave tiene a lo sumo tres palabras (cuatro en español), para no confundirla con una oración.
 _K = r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ'-]+(?: [A-Za-zÁÉÍÓÚÜÑáéíóúüñ'-]+){0,%d}"
@@ -90,6 +106,31 @@ def abstraer(t):
     return "".join(out), vals
 
 
+def moderna(en, es):
+    """B. Si el inglés dice «this creature» y la traducción oficial usa el nombre de la carta («el CARDNAME»),
+    se cambia por la forma moderna («esta criatura»), concordando los participios más comunes."""
+    m = THIS.search(en)
+    if not m or "CARDNAME" not in es or "CARDNAME" in en:
+        return es, False
+    frase, gen = ESTE[m.group(1).lower()]
+    gen_viejo = [None]
+
+    def f(x):
+        contr, art = x.group(1), x.group(2)
+        if art:
+            gen_viejo[0] = gen_viejo[0] or ("f" if art.lower() in ("la", "las") else "m")
+        inicio = x.start() == 0 or es[:x.start()].rstrip().endswith((".", ":", "—"))
+        p = ("de " if contr == "del" else "a " if contr == "al" else "") + frase
+        return p[:1].upper() + p[1:] if inicio and not contr else p
+    out = ART_NOMBRE.sub(f, es)
+    if gen_viejo[0] and gen_viejo[0] != gen:
+        a, b = ("o", "a") if gen == "f" else ("a", "o")
+        for raiz in PART:
+            r = raiz[:-1] if raiz.endswith(("o", "a")) else raiz
+            out = re.sub(r"\b%s%s(s?)\b" % (re.escape(r), a), lambda y: r + b + y.group(1), out)
+    return out, True
+
+
 def rellenar(plantilla_es, vals, palabra):
     """Pone en la plantilla en español los valores de la carta; los números en palabra salen en español."""
     def f(m):
@@ -112,6 +153,8 @@ class Memoria:
         self.fecha = {}                                                 # traducción -> fecha más reciente vista
         self.oracle_es = set()                                          # cartas (oracle_id) con texto impreso en español
         self.oracle_en = {}                                             # oracle_id -> (nombre, renglones en inglés)
+        self.normal = set()                                             # A: oracle_id con alguna impresión de juego normal
+        self.oracion = collections.defaultdict(collections.Counter)     # C: oración en inglés -> oración en español
         self.est = collections.Counter()
 
     def agregar(self, c):
@@ -120,6 +163,10 @@ class Memoria:
         oid = c.get("oracle_id") or (c.get("card_faces") or [{}])[0].get("oracle_id")
         lang = c.get("lang")
         F = caras(c)
+        if lang == "en" and oid and not c.get("digital") and "paper" in (c.get("games") or ["paper"]) \
+                and c.get("set_type") not in NO_NORMAL_SET and c.get("layout") not in NO_NORMAL_LAYOUT \
+                and c.get("border_color") not in ("silver", "gold"):
+            self.normal.add(oid)
         if lang == "en" and oid and oid not in self.oracle_en:
             porcara = []
             for f in F:
@@ -152,6 +199,11 @@ class Memoria:
                 self.est["pares"] += 1
                 self.exacta[le][ls] += 1
                 self.fecha[(le, ls)] = max(self.fecha.get((le, ls), ""), fecha)
+                oe, os_ = ORACION.split(le), ORACION.split(ls)
+                if len(oe) == len(os_):   # C: también se aprende oración por oración
+                    for x, y in zip(oe, os_):
+                        self.oracion[x][y] += 1
+                        self.fecha[(x, y)] = max(self.fecha.get((x, y), ""), fecha)
                 pe, ve = abstraer(le)
                 ps, vs = abstraer(ls)
                 if ve and sorted(map(str, ve)) == sorted(map(str, vs)):
@@ -168,22 +220,47 @@ class Memoria:
                         self.est["listas_con_punto" if ls.endswith(".") else "listas_sin_punto"] += 1
 
     def mejor(self, contador, clave_fecha=None):
+        moderno = bool(clave_fecha and THIS.search(clave_fecha))
+        if moderno:   # B: con «this …», primero la traducción sin el nombre de la carta, y la más reciente
+            return max(contador.items(), key=lambda kv: ("CARDNAME" not in kv[0], self.fecha.get((clave_fecha, kv[0]), ""), kv[1]))[0]
         return max(contador.items(), key=lambda kv: (kv[1], self.fecha.get((clave_fecha, kv[0]), "") if clave_fecha else ""))[0]
 
-    def traducir(self, l):
-        """Devuelve (traducción, nivel) o (None, None). Niveles: 1 exacta, 2 plantilla, 3 palabras clave."""
-        if l in self.exacta:
-            return self.mejor(self.exacta[l], l), 1
+    def una(self, l, tabla):
+        """Frase exacta o plantilla, con la forma moderna aplicada. Devuelve (texto, nivel, si se modernizó)."""
+        if l in tabla:
+            t, mod = moderna(l, self.mejor(tabla[l], l))
+            return t, 1, mod
         p, v = abstraer(l)
         if v and p in self.plantilla:
-            ps = self.mejor(self.plantilla[p])
-            return rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())}), 2
+            ps = self.mejor(self.plantilla[p], p)
+            t, mod = moderna(l, rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())}))
+            return t, 2, mod
+        return None, None, False
+
+    def traducir(self, l):
+        """Devuelve (traducción, nivel) o (None, None). Niveles: 1 exacta, 2 plantilla, 3 palabras clave, 4 oración por oración."""
+        t, n, mod = self.una(l, self.exacta)
+        if t:
+            self.est["modernizadas"] += mod
+            return t, n
         if LISTA_EN.match(l) and "CARDNAME" not in l:
             a = l.rstrip(".").split(", ")
             if all(x.lower() in self.clave for x in a):
                 t = ", ".join(self.mejor(self.clave[x.lower()]) for x in a)
                 punto = "." if self.est["listas_con_punto"] >= self.est["listas_sin_punto"] else ""
                 return t[:1].upper() + t[1:] + punto, 3
+        partes = ORACION.split(l)
+        if len(partes) > 1:   # C: si el renglón entero no está, cada oración por su cuenta
+            out = []
+            for o in partes:
+                t, n, mod = self.una(o, self.oracion)
+                if not t:
+                    t, n, mod = self.una(o, self.exacta)
+                if not t:
+                    return None, None
+                self.est["modernizadas"] += mod
+                out.append(t)
+            return " ".join(out), 4
         return None, None
 
 
@@ -207,21 +284,26 @@ def main():
 
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
     objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and any(v[1])}
-    niveles, faltan, completas, ejemplos, porcarta = collections.Counter(), collections.Counter(), 0, [], {}
+    porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter()}
+    faltan, ejemplos = collections.Counter(), []
     for oid, (nombre, porcara) in objetivo.items():
         renglones = [l for cara in porcara for l in cara]
         tr = [M.traducir(l) for l in renglones]
-        # para la página: por carta y por cara, cada renglón traducido (o null si queda en inglés) y su nivel
         it = iter(tr)
         porcarta[nombre] = [[list(next(it)) for _ in cara] for cara in porcara]
-        for l, (t, n) in zip(renglones, tr):
-            niveles[n or 0] += 1
-            if not n:
-                faltan[l] += 1
-        if all(n for _, n in tr):
-            completas += 1
-            ejemplos.append((nombre, renglones, [t for t, _ in tr]))
-    total = sum(niveles.values())
+        grupos = ["todas"] + (["normales"] if oid in M.normal else [])
+        completa = all(n for _, n in tr)
+        for g in grupos:
+            R[g]["cartas"] += 1
+            R[g]["completas"] += completa
+            for _, n in tr:
+                R[g][n or 0] += 1
+        if oid in M.normal:
+            for l, (t, n) in zip(renglones, tr):
+                if not n:
+                    faltan[l] += 1
+            if completa:
+                ejemplos.append((nombre, renglones, [t for t, _ in tr]))
     pc = lambda x, t: "%.1f %%" % (100.0 * x / t) if t else "—"
 
     # La página no necesita la memoria entera: solo la traducción ya hecha de cada carta sin versión en español.
@@ -242,27 +324,34 @@ def main():
     L.append("  frases oficiales distintas: %d · plantillas con números o símbolos: %d · palabras clave: %d" % (len(M.exacta), len(M.plantilla), len(M.clave)))
     L.append("  archivo para la página (traduccion_es.js, solo las cartas sin versión en español): %.2f MB sin comprimir" % mb)
     L.append("")
-    L.append("COBERTURA EN CARTAS SIN VERSIÓN EN ESPAÑOL")
-    L.append("  cartas: %d · renglones de reglas: %d" % (len(objetivo), total))
-    L.append("  1. frase idéntica oficial:        %7d  (%s)" % (niveles[1], pc(niveles[1], total)))
-    L.append("  2. misma frase, otros valores:     %7d  (%s)" % (niveles[2], pc(niveles[2], total)))
-    L.append("  3. lista de palabras clave:        %7d  (%s)" % (niveles[3], pc(niveles[3], total)))
-    L.append("  quedarían en inglés:               %7d  (%s)" % (niveles[0], pc(niveles[0], total)))
-    L.append("  cartas traducidas por completo: %d de %d (%s)" % (completas, len(objetivo), pc(completas, len(objetivo))))
+    for g, titulo in (("normales", "CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)"),
+                      ("todas", "TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL")):
+        X = R[g]
+        total = sum(X[k] for k in (0, 1, 2, 3, 4))
+        L.append("COBERTURA · " + titulo)
+        L.append("  cartas: %d · renglones de reglas: %d" % (X["cartas"], total))
+        L.append("  1. frase idéntica oficial:          %7d  (%s)" % (X[1], pc(X[1], total)))
+        L.append("  2. misma frase, otros valores:       %7d  (%s)" % (X[2], pc(X[2], total)))
+        L.append("  3. lista de palabras clave:          %7d  (%s)" % (X[3], pc(X[3], total)))
+        L.append("  4. oración por oración:              %7d  (%s)" % (X[4], pc(X[4], total)))
+        L.append("  quedarían en inglés:                 %7d  (%s)" % (X[0], pc(X[0], total)))
+        L.append("  cartas traducidas por completo: %d de %d (%s)" % (X["completas"], X["cartas"], pc(X["completas"], X["cartas"])))
+        L.append("")
+    L.append("  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): %d" % M.est["modernizadas"])
     L.append("")
-    L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES (cuántas cartas las tienen)")
+    L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)")
     for l, n in faltan.most_common(40):
         L.append("  %5d  %s" % (n, l))
     L.append("")
-    L.append("MUESTRA DE CARTAS TRADUCIDAS POR COMPLETO (para revisar la calidad)")
-    for nombre, en, es in random.sample(ejemplos, min(15, len(ejemplos))):
+    L.append("MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)")
+    for nombre, en, es in random.sample(ejemplos, min(20, len(ejemplos))):
         L.append("  ■ %s" % nombre)
         for x, y in zip(en, es):
             L.append("      EN  %s" % x)
             L.append("      ES  %s" % y)
     with open(a.informe, "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
-    print("\n".join(L[:20]))
+    print("\n".join(L[:32]))
     print("…\nInforme completo en %s" % a.informe)
 
 
