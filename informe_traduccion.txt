@@ -4,27 +4,31 @@ MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45696 (sin texto cargado: 9118)
   caras alineadas renglón por renglón: 44568 (descartadas por distinta cantidad de renglones: 1947)
   frases oficiales distintas: 30579 · plantillas con números o símbolos: 17037 · palabras clave: 210
-  archivo para la página (traduccion_es.js, solo las cartas sin versión en español): 0.54 MB sin comprimir
+  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): 0.65 MB sin comprimir
 
 COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
-  cartas: 5281 · renglones de reglas: 9261
-  1. frase idéntica oficial:             3376  (36.5 %)
-  2. misma frase, otros valores:           414  (4.5 %)
+  cartas: 5642 · renglones de reglas: 9261
+  1. frase idéntica oficial:             3365  (36.3 %)
+  2. misma frase, otros valores:           412  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
-  4. oración por oración:                   90  (1.0 %)
-  quedarían en inglés:                    5367  (58.0 %)
-  cartas traducidas por completo: 1275 de 5281 (24.1 %)
+  4. oración por oración:                   92  (1.0 %)
+  quedarían en inglés:                    5378  (58.1 %)
+  cartas traducidas por completo: 1629 de 5642 (28.9 %)
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
-  cartas: 8714 · renglones de reglas: 16279
-  1. frase idéntica oficial:             4917  (30.2 %)
-  2. misma frase, otros valores:           492  (3.0 %)
+  cartas: 9753 · renglones de reglas: 16279
+  1. frase idéntica oficial:             4905  (30.1 %)
+  2. misma frase, otros valores:           491  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
-  4. oración por oración:                  107  (0.7 %)
-  quedarían en inglés:                   10694  (65.7 %)
-  cartas traducidas por completo: 1746 de 8714 (20.0 %)
+  4. oración por oración:                  109  (0.7 %)
+  quedarían en inglés:                   10705  (65.8 %)
+  cartas traducidas por completo: 2778 de 9753 (28.5 %)
 
-  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 613
+  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 596
+  traducciones descartadas por venir de un nombre en plural: 50
+  renglones que solo tenían traducción anterior a 2009 (terminología vieja): 298
+  líneas de tipo traducidas: 6774 de 9949 (68.1 %)
+  cartas guardadas para la página (con algo traducido): 7645
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
@@ -69,79 +73,75 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  Fading 2
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Yavimaya Ancients
-      EN  {G}: This creature gets +1/-2 until end of turn.
-      ES  {G}: Esta criatura obtiene +1/-2 hasta el final del turno.
-  ■ Gumato
-      EN  Vigilance
-      ES  Vigilancia.
-      EN  {T}: Add {G}{G}{G}.
-      ES  {T}: Agrega {G}{G}{G}.
-  ■ Brushwagg
-      EN  Whenever this creature blocks or becomes blocked, it gets -2/+2 until end of turn.
-      ES  Siempre que esta criatura bloquee o sea bloqueada, obtiene -2/+2 hasta el final del turno.
-  ■ Raging Gorilla
-      EN  Whenever this creature blocks or becomes blocked, it gets +2/-2 until end of turn.
-      ES  Siempre que esta criatura bloquee o sea bloqueada, obtiene +2/-2 hasta el final del turno.
-  ■ Albino Troll
-      EN  Echo {1}{G}
-      ES  Eco {1}{G}
-      EN  {1}{G}: Regenerate this creature.
-      ES  {1}{G}: Regenera esta criatura.
-  ■ Cavern Crawler
-      EN  Mountainwalk
-      ES  Cruza montañas.
-      EN  {R}: This creature gets +1/-1 until end of turn.
-      ES  {R}: Esta criatura obtiene +1/-1 hasta el final del turno.
-  ■ Pestilence
-      EN  At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
-      ES  Al comienzo del paso final, si no hay criaturas en el campo de batalla, sacrifica este encantamiento.
-      EN  {B}: This enchantment deals 1 damage to each creature and each player.
-      ES  {B}: Este encantamiento hace 1 punto de daño a cada criatura y a cada jugador.
-  ■ Mental Discipline
-      EN  {1}{U}, Discard a card: Draw a card.
-      ES  {1}{U}, descartar una carta: Roba una carta.
-  ■ Weatherseed Treefolk
-      EN  Trample
-      ES  Arrolla.
-      EN  When this creature dies, return it to its owner's hand.
-      ES  Cuando esta criatura mueran, regrésalas a la mano de su propietario.
-  ■ Black Lotus
-      EN  {T}, Sacrifice this artifact: Add three mana of any one color.
-      ES  {T}, sacrificar este artefacto: Agrega tres manás de un color cualquiera.
-  ■ Quicksilver Wall
+  ■ Archaeological Dig
+      EN  {T}: Add {C}.
+      ES  {T}: Agrega {C}.
+      EN  {T}, Sacrifice this land: Add one mana of any color.
+      ES  {T}, sacrificar esta tierra: Agrega un maná de cualquier color a tu reserva de maná.
+  ■ Order of Leitbur
+      EN  Protection from black
+      ES  Protección contra negro.
+      EN  {W}: This creature gains first strike until end of turn.
+      ES  {W}: Esta criatura gana la habilidad de dañar primero hasta el final del turno.
+      EN  {W}{W}: This creature gets +1/+0 until end of turn.
+      ES  {W}{W}: Esta criatura obtiene +1/+0 hasta el final del turno.
+  ■ Shifting Wall
       EN  Defender
       ES  Defensor.
-      EN  {4}: Return this creature to its owner's hand. Any player may activate this ability.
-      ES  {4}: Regresa esta criatura a la mano de su propietario. Cualquier jugador puede activar esta habilidad.
-  ■ Cave Sense
+      EN  This creature enters with X +1/+1 counters on it.
+      ES  Esta criatura entra con X contadores +1/+1 sobre ella.
+  ■ Leo's Guidance
+      EN  Put a +1/+1 counter on each of up to three target creatures. Untap them.
+      ES  Elige hasta tres criaturas objetivo y pon un contador +1/+1 sobre cada una. Enderézalas.
+  ■ Stonework Puma
+  ■ Goblin Piker
+  ■ Onakke Ogre
+  ■ Brass Man
+      EN  This creature doesn't untap during your untap step.
+      ES  Esta criatura no se endereza durante tu paso de enderezar.
+      EN  At the beginning of your upkeep, you may pay {1}. If you do, untap this creature.
+      ES  Al comienzo de tu mantenimiento, puedes pagar {1}. Si lo haces, endereza esta criatura.
+  ■ Meng Huo, Barbarian King
+      EN  Other green creatures you control get +1/+1.
+      ES  Las otras criaturas verdes que controlas obtienen +1/+1.
+  ■ Hook Swords
+      EN  When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.
+      ES  Cuando este Equipo entre, crea una ficha de criatura Aliado blanca 1/1 y luego anéxale este Equipo.
+      EN  During your turn, equipped creature gets +1/+1 and has first strike.
+      ES  Mientras sea tu turno, la criatura equipada obtiene +1/+1 y tiene la habilidad de dañar primero.
+      EN  Equip {3}
+      ES  Equipar {3}.
+  ■ Seagraf Skaab
+  ■ Hammerhead, Maggia Boss
+      EN  Sacrifice another creature or artifact: Put a +1/+1 counter on CARDNAME.
+      ES  Sacrificar otra criatura o artefacto: Pon un contador +1/+1 sobre CARDNAME.
+  ■ Illusionary Forces
+      EN  Flying
+      ES  Vuela.
+      EN  Cumulative upkeep {U}
+      ES  Mantenimiento acumulativo {U}.
+  ■ Terror of the Fairgrounds
+  ■ Loamdragger Giant
+  ■ Hardened-Scale Armor
       EN  Enchant creature
       ES  Encantar criatura.
-      EN  Enchanted creature gets +1/+1 and has mountainwalk.
-      ES  La criatura encantada obtiene +1/+1 y tiene la habilidad de cruzar montañas.
-  ■ Sorceress Queen
-      EN  {T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.
-      ES  {T}: La criatura objetivo que no sea esta criatura tiene una fuerza y resistencia base de 0/2 hasta el final del turno.
-  ■ Saprazzan Heir
-      EN  Whenever this creature becomes blocked, you may draw three cards.
-      ES  Siempre que esta criatura sea bloqueada, puedes robar tres cartas.
-  ■ Kismet
-      EN  Artifacts, creatures, and lands your opponents control enter tapped.
-      ES  Los artefactos, criaturas y tierras que controlan tus oponentes entran en juego girados.
-  ■ Dark Maze
-      EN  Defender
-      ES  Defensor.
-      EN  {0}: This creature can attack this turn as though it didn't have defender. Exile it at the beginning of the next end step.
-      ES  {0}: Esta criatura puede atacar este turno como si no tuviera la habilidad de defensor. Exíliala al comienzo del próximo paso final.
-  ■ Pouncing Jaguar
-      EN  Echo {G}
-      ES  Eco {G}.
-  ■ Mountain Bandit
-      EN  Haste
-      ES  Prisa.
-  ■ Vitalizing Wind
-      EN  Creatures you control get +7/+7 until end of turn.
-      ES  Las criaturas que controlas obtienen +7/+7 hasta el final del turno.
-  ■ Unnatural Selection
-      EN  {1}: Choose a creature type other than Wall. Target creature becomes that type until end of turn.
-      ES  {1}: Elige un tipo de criatura que no sea Leyenda o Muro. El tipo de la criatura objetivo es de ese tipo hasta el final del turno.
+      EN  Enchanted creature gets +3/+3.
+      ES  La criatura encantada obtiene +3/+3.
+  ■ Skyshroud Falcon
+      EN  Flying, vigilance
+      ES  Vuela, vigilancia.
+  ■ Protect // Serve
+      EN  Target creature gets +2/+4 until end of turn.
+      ES  La criatura objetivo obtiene +2/+4 hasta el final del turno.
+      EN  Fuse
+      ES  Fusionar.
+      EN  Target creature gets -6/-0 until end of turn.
+      ES  La criatura objetivo obtiene -6/-0 hasta el final del turno.
+      EN  Fuse
+      ES  Fusionar.
+  ■ Hatred
+      EN  As an additional cost to cast this spell, pay X life.
+      ES  Como coste adicional para lanzar este hechizo, paga X vidas.
+      EN  Target creature gets +X/+0 until end of turn.
+      ES  La criatura objetivo obtiene +X/+0 hasta el final del turno.
+  ■ Kami of Old Stone
