@@ -139,6 +139,39 @@ def sin_reserva(es):
     return re.sub(r" (?:a|en) tu reserva de maná", "", es)
 
 
+# Palabras muy frecuentes en cada idioma, para descubrir «traducciones» que en realidad están en inglés (errores de los datos)
+EN_W = {"the", "this", "your", "you", "target", "creature", "card", "until", "turn", "draw", "each", "of", "to", "with", "on", "gets", "sacrifice", "add"}
+ES_W = {"la", "el", "de", "las", "los", "una", "un", "tu", "objetivo", "criatura", "hasta", "turno", "roba", "cada", "con", "sobre", "obtiene", "que", "y", "agrega", "sacrificar"}
+
+
+def parece_ingles(en, es):
+    if es.strip() == en.strip():
+        return True
+    w = re.findall(r"[a-záéíóúüñ]+", es.lower())
+    return sum(x in EN_W for x in w) >= 2 and not any(x in ES_W for x in w)
+
+
+def pulir(en, es, est):
+    """Pone al día la terminología de traducciones oficiales viejas, solo cuando el inglés actual lo confirma."""
+    o = es
+    # «enters» (2024): «Cuando esta criatura entre al campo de batalla» / «entre en juego» -> «Cuando esta criatura entre»
+    if re.search(r"\benters?\b(?! the battlefield)", en):
+        es = re.sub(r"\b(entre|entra|entran|entren) (?:al campo de batalla|en juego)\b", r"\1", es)
+    # «en juego» (antes de 2009) -> «en el campo de batalla»
+    es = re.sub(r"\ben juego\b", "en el campo de batalla", es)
+    # «any target» (2018): «la criatura o jugador objetivo» -> «cualquier objetivo»
+    if "any target" in en:
+        es = re.sub(r"\b(?:a )?(?:la |una )?criatura o (?:al |el |un )?jugador objetivo", lambda m: ("a " if m.group(0).startswith("a ") else "") + "cualquier objetivo", es)
+    # Con el nombre en inglés no va artículo: «La CARDNAME hace…» -> «CARDNAME hace…»
+    if "CARDNAME" in en:
+        es = re.sub(r"\bdel CARDNAME\b", "de CARDNAME", es)
+        es = re.sub(r"\bal CARDNAME\b", "a CARDNAME", es)
+        es = re.sub(r"\b(?:[Ee]l|[Ll]a|[Ll]os|[Ll]as) CARDNAME\b", "CARDNAME", es)
+    if es != o:
+        est["pulidas"] += 1
+    return es
+
+
 def rellenar(plantilla_es, vals, palabra):
     """Pone en la plantilla en español los valores de la carta; los números en palabra salen en español."""
     def f(m):
@@ -252,16 +285,24 @@ class Memoria:
         """Frase exacta o plantilla, con la forma moderna aplicada. Devuelve (texto, nivel, si se modernizó)."""
         if l in tabla:
             for o in self.opciones(tabla[l], l):
+                if parece_ingles(l, o):
+                    self.est["en_ingles_descartadas"] += 1
+                    continue
                 t, mod = moderna(l, sin_reserva(o))
                 if t:
+                    t = pulir(l, t, self.est)
                     self.est["anteriores_2009"] += self.fecha.get((l, o), "") < RECIENTE
                     return t, 1, mod
                 self.est["plural_descartadas"] += 1
         p, v = abstraer(l)
         if v and p in self.plantilla:
             for ps in self.opciones(self.plantilla[p], p):
+                if parece_ingles(p, ps):
+                    self.est["en_ingles_descartadas"] += 1
+                    continue
                 t, mod = moderna(l, sin_reserva(rellenar(ps, v, {i: True for i in self.palabra.get((p, ps), set())})))
                 if t:
+                    t = pulir(l, t, self.est)
                     return t, 2, mod
                 self.est["plural_descartadas"] += 1
         return None, None, False
@@ -379,6 +420,8 @@ def main():
     L.append("  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): %d" % M.est["modernizadas"])
     L.append("  traducciones descartadas por venir de un nombre en plural: %d" % M.est["plural_descartadas"])
     L.append("  renglones que solo tenían traducción anterior a 2009 (terminología vieja): %d" % M.est["anteriores_2009"])
+    L.append("  renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): %d" % M.est["pulidas"])
+    L.append("  «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): %d" % M.est["en_ingles_descartadas"])
     L.append("  líneas de tipo traducidas: %d de %d (%s)" % (tipos_ok, tipos_total, pc(tipos_ok, tipos_total)))
     L.append("  cartas guardadas para la página (con algo traducido): %d" % len(porcarta))
     L.append("")
