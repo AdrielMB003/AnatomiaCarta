@@ -13,7 +13,8 @@
       "nombre": "Nombre en español",
       "explicacion": "Qué hace, en una o dos oraciones."},
     "Bolster" : {"nombre": "Fortalece", "explicacion": "Elige la criatura con menor resistencia entre las criaturas que controlas y pon esa cantidad de contadores +1/+1 sobre ella."},
-    "More Than Meets the Eye" : {"nombre": "Más de lo que uno Cree", "explicacion": "Puedes lanzar esta carta convertida pagando el coste de \"Más de lo que uno Cree\" en lugar de pagar su coste de maná."}
+    "More Than Meets the Eye" : {"nombre": "Más de lo que uno Cree", "explicacion": "Puedes lanzar esta carta convertida pagando el coste de \"Más de lo que uno Cree\" en lugar de pagar su coste de maná."},
+    "Living metal": {"nombre": "Metal viviente", "explicacion": "Durante tu turno, este Vehículo también es una criatura artefacto."}
   },
   "cartas": {
     "_ejemplo": {
