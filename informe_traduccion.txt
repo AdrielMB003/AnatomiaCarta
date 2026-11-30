@@ -13,7 +13,8 @@ COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos d
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
   quedarían en inglés:                    5378  (58.1 %)
-  cartas traducidas por completo: 1629 de 5642 (28.9 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1142 de 5281 (21.6 %)
+  cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   cartas: 9753 · renglones de reglas: 16279
@@ -22,7 +23,8 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
   quedarían en inglés:                   10705  (65.8 %)
-  cartas traducidas por completo: 2778 de 9753 (28.5 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1172 de 8714 (13.4 %)
+  cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 596
   traducciones descartadas por venir de un nombre en plural: 50
@@ -73,75 +75,123 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  Fading 2
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Archaeological Dig
-      EN  {T}: Add {C}.
-      ES  {T}: Agrega {C}.
-      EN  {T}, Sacrifice this land: Add one mana of any color.
-      ES  {T}, sacrificar esta tierra: Agrega un maná de cualquier color a tu reserva de maná.
-  ■ Order of Leitbur
-      EN  Protection from black
-      ES  Protección contra negro.
-      EN  {W}: This creature gains first strike until end of turn.
-      ES  {W}: Esta criatura gana la habilidad de dañar primero hasta el final del turno.
-      EN  {W}{W}: This creature gets +1/+0 until end of turn.
-      ES  {W}{W}: Esta criatura obtiene +1/+0 hasta el final del turno.
-  ■ Shifting Wall
-      EN  Defender
-      ES  Defensor.
-      EN  This creature enters with X +1/+1 counters on it.
-      ES  Esta criatura entra con X contadores +1/+1 sobre ella.
-  ■ Leo's Guidance
-      EN  Put a +1/+1 counter on each of up to three target creatures. Untap them.
-      ES  Elige hasta tres criaturas objetivo y pon un contador +1/+1 sobre cada una. Enderézalas.
-  ■ Stonework Puma
-  ■ Goblin Piker
-  ■ Onakke Ogre
-  ■ Brass Man
-      EN  This creature doesn't untap during your untap step.
-      ES  Esta criatura no se endereza durante tu paso de enderezar.
-      EN  At the beginning of your upkeep, you may pay {1}. If you do, untap this creature.
-      ES  Al comienzo de tu mantenimiento, puedes pagar {1}. Si lo haces, endereza esta criatura.
-  ■ Meng Huo, Barbarian King
-      EN  Other green creatures you control get +1/+1.
-      ES  Las otras criaturas verdes que controlas obtienen +1/+1.
-  ■ Hook Swords
-      EN  When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it.
-      ES  Cuando este Equipo entre, crea una ficha de criatura Aliado blanca 1/1 y luego anéxale este Equipo.
-      EN  During your turn, equipped creature gets +1/+1 and has first strike.
-      ES  Mientras sea tu turno, la criatura equipada obtiene +1/+1 y tiene la habilidad de dañar primero.
-      EN  Equip {3}
-      ES  Equipar {3}.
-  ■ Seagraf Skaab
-  ■ Hammerhead, Maggia Boss
-      EN  Sacrifice another creature or artifact: Put a +1/+1 counter on CARDNAME.
-      ES  Sacrificar otra criatura o artefacto: Pon un contador +1/+1 sobre CARDNAME.
-  ■ Illusionary Forces
+  ■ Marker Beetles
+      EN  Creature — Insect
+      ES  Criatura — Insecto
+      EN  When this creature dies, target creature gets +1/+1 until end of turn.
+      ES  Cuando esta criatura muera, la criatura objetivo obtiene +1/+1 hasta el final del turno.
+      EN  {2}, Sacrifice this creature: Draw a card.
+      ES  {2}, Sacrifice this creature: Draw a card.
+  ■ Extinguish
+      EN  Instant
+      ES  Instantáneo
+      EN  Counter target sorcery spell.
+      ES  Contrarresta el hechizo de conjuro objetivo.
+  ■ Melesse Spirit
+      EN  Creature — Angel Spirit
+      ES  Criatura — Espíritu ángel
+      EN  Flying, protection from black
+      ES  Vuela, protección contra negro.
+  ■ Razorclaw Bear
+      EN  Creature — Bear
+      ES  Criatura — Oso
+      EN  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
+      ES  Siempre que esta criatura sea bloqueada, obtiene +2/+2 hasta el final del turno.
+  ■ Dust to Dust
+      EN  Sorcery
+      ES  Conjuro
+      EN  Exile two target artifacts.
+      ES  Exilia dos artefactos objetivo.
+  ■ Ribbon Snake
+      EN  Creature — Snake
+      ES  Criatura — Víbora
       EN  Flying
       ES  Vuela.
-      EN  Cumulative upkeep {U}
-      ES  Mantenimiento acumulativo {U}.
-  ■ Terror of the Fairgrounds
-  ■ Loamdragger Giant
-  ■ Hardened-Scale Armor
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  Enchanted creature gets +3/+3.
-      ES  La criatura encantada obtiene +3/+3.
-  ■ Skyshroud Falcon
-      EN  Flying, vigilance
-      ES  Vuela, vigilancia.
-  ■ Protect // Serve
-      EN  Target creature gets +2/+4 until end of turn.
-      ES  La criatura objetivo obtiene +2/+4 hasta el final del turno.
-      EN  Fuse
-      ES  Fusionar.
-      EN  Target creature gets -6/-0 until end of turn.
-      ES  La criatura objetivo obtiene -6/-0 hasta el final del turno.
-      EN  Fuse
-      ES  Fusionar.
-  ■ Hatred
-      EN  As an additional cost to cast this spell, pay X life.
-      ES  Como coste adicional para lanzar este hechizo, paga X vidas.
-      EN  Target creature gets +X/+0 until end of turn.
-      ES  La criatura objetivo obtiene +X/+0 hasta el final del turno.
-  ■ Kami of Old Stone
+      EN  {2}: This creature loses flying until end of turn. Any player may activate this ability.
+      ES  {2}: Esta criatura pierde la habilidad de volar hasta el final del turno. Cualquier jugador puede activar esta habilidad.
+  ■ Ravages of War
+      EN  Sorcery
+      ES  Conjuro
+      EN  Destroy all lands.
+      ES  Destruye todas las tierras.
+  ■ Viashivan Dragon
+      EN  Creature — Dragon
+      ES  Criatura — Dragón
+      EN  Flying
+      ES  Vuela.
+      EN  {R}: This creature gets +1/+0 until end of turn.
+      ES  {R}: Esta criatura obtiene +1/+0 hasta el final del turno.
+      EN  {G}: This creature gets +0/+1 until end of turn.
+      ES  {G}: Esta criatura obtiene +0/+1 hasta el final del turno.
+  ■ Spike Colony
+      EN  Creature — Spike
+      ES  Criatura — Perforador
+      EN  This creature enters with four +1/+1 counters on it.
+      ES  Esta criatura entra con cuatro contadores +1/+1 sobre ella.
+      EN  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.
+      ES  {2}, remover un contador +1/+1 de esta criatura: Pon un contador +1/+1 sobre la criatura objetivo.
+  ■ Specter's Wail
+      EN  Sorcery
+      ES  Conjuro
+      EN  Target player discards a card at random.
+      ES  El jugador objetivo descarta una carta al azar.
+  ■ Transmutation
+      EN  Instant
+      ES  Instantáneo
+      EN  Switch target creature's power and toughness until end of turn.
+      ES  Intercambia la fuerza con la resistencia de la criatura objetivo hasta el final del turno.
+  ■ Yellow Scarves General
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
+      EN  Horsemanship
+      ES  Caballería.
+      EN  This creature can't block.
+      ES  Esta criatura no puede bloquear.
+  ■ Toucan-Puffin
+      EN  Creature — Bird
+      ES  Criatura — Ave
+      EN  Flying
+      ES  Vuela.
+      EN  When this creature enters, target creature you control gets +2/+0 until end of turn.
+      ES  Cuando esta criatura entre, la criatura objetivo que controlas obtiene +2/+0 hasta el final del turno.
+  ■ Wei Ambush Force
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
+      EN  Whenever this creature attacks, it gets +2/+0 until end of turn.
+      ES  Siempre que esta criatura ataque, obtiene +2/+0 hasta el final del turno.
+  ■ Wu Scout
+      EN  Creature — Human Soldier Scout
+      ES  Criatura — Soldado explorador humano
+      EN  Horsemanship
+      ES  Caballería.
+      EN  When this creature enters, look at target opponent's hand.
+      ES  Cuando esta criatura entre en juego, mira la mano del oponente objetivo.
+  ■ Phyrexian Defiler
+      EN  Creature — Phyrexian Carrier
+      ES  Criatura — Portador pirexiano
+      EN  {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn.
+      ES  {T}, sacrificar esta criatura: La criatura objetivo obtiene -3/-3 hasta el final del turno.
+  ■ Righteous Avengers
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
+      EN  Plainswalk
+      ES  Cruza llanuras.
+  ■ Ghitu Fire
+      EN  Sorcery
+      ES  Conjuro
+      EN  You may cast this spell as though it had flash if you pay {2} more to cast it.
+      ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello si pagas {2} más para lanzarlo.
+      EN  CARDNAME deals X damage to any target.
+      ES  La CARDNAME hace X puntos de daño a la criatura o jugador objetivo.
+  ■ Bloodstone Cameo
+      EN  Artifact
+      ES  Artefacto
+      EN  {T}: Add {B} or {R}.
+      ES  {T}: Agrega {B} o {R}.
+  ■ Femeref Knight
+      EN  Creature — Human Knight
+      ES  Criatura — Caballero humano
+      EN  Flanking
+      ES  Flanquea.
+      EN  {W}: This creature gains vigilance until end of turn.
+      ES  {W}: Esta criatura gana la habilidad de vigilancia hasta el final del turno.
