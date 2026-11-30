@@ -1,5 +1,5 @@
 {
-  "_formato": "Traducciones revisadas a mano; tienen prioridad sobre la traducción automática. Hay tres secciones. «frases»: un renglón en inglés tal como figura en el texto oficial (sin el texto recordatorio entre paréntesis) y su traducción; vale para todas las cartas que lo tengan. Si el renglón lleva un número que cambia entre cartas, escribe <1> en su lugar en los dos idiomas; si lleva un coste de maná u otro texto que cambia de largo, escribe <*>. «mecanicas»: el nombre en inglés de una palabra clave, con su nombre y su explicación en español; aparece en «Mecánicas de esta carta». «cartas»: una carta entera, con su nombre en inglés tal como figura en Scryfall; dentro de cada cara puedes poner \"nombre\" (el nombre en español, opcional), \"tipo\" y \"reglas\"; copia el bloque del final del reporte «Traducción: …» de GitHub, corrígelo y pégalo aquí. Las claves que empiezan con «_» son notas y no se usan. Después de editar, corre la tarea «Índice semanal» y revisa el informe: avisa si algo no coincidió.",
+  "_formato": "Traducciones revisadas a mano; tienen prioridad sobre la traducción automática. Hay tres secciones. «frases»: un renglón en inglés tal como figura en el texto oficial (sin el texto recordatorio entre paréntesis) y su traducción; vale para todas las cartas que lo tengan. Si el renglón lleva un número que cambia entre cartas, escribe <1> en su lugar en los dos idiomas; si lleva un coste de maná u otro texto que cambia de largo, escribe <*>. «mecanicas»: el nombre en inglés de una palabra clave, con su nombre y su explicación en español; aparece en «Mecánicas de esta carta». «cartas»: una carta entera, con su nombre en inglés tal como figura en Scryfall; dentro de cada cara puedes poner \"nombre\" (el nombre en español, opcional), \"tipo\" y \"reglas\"; copia el bloque del final del reporte «Traducción: …» de GitHub, corrígelo y pégalo aquí. Cada carta también puede llevar \"imagenes\": la impresión en español que Scryfall no tiene, con \"edicion\" y \"numero\" de esa impresión (los de Scryfall en inglés), \"caras\" (la dirección de la imagen de cada cara, en orden) y \"fuente\" (\"Wizards\" o \"Comunidad\"); la página la muestra con la etiqueta «ES» antes de las «EN». La dirección puede ser de otro sitio (https://…) o de un archivo subido al repositorio (por ejemplo imagenes_es/optimus_13_frente.jpg); las subidas al repositorio también salen en el PDF de proxies, las de otros sitios no siempre (si no se pueden descargar, el PDF usa la imagen en inglés). Una carta puede tener solo \"imagenes\", sin \"caras\". Las claves que empiezan con «_» son notas y no se usan. Después de editar, corre la tarea «Índice semanal» y revisa el informe: avisa si algo no coincidió.",
   "frases": {
     "_ejemplo_frase": "Living metal",
     "_ejemplo_con_numero": "Fading <1> -> Desvanecimiento <1>.",
@@ -42,6 +42,16 @@
             "Siempre que robes tu segunda carta cada turno, …"
           ]
         }
+      ],
+      "imagenes": [
+        {
+          "edicion": "mkm",
+          "numero": "0",
+          "caras": [
+            "https://… (o imagenes_es/archivo.jpg)"
+          ],
+          "fuente": "Comunidad"
+        }
       ]
     },
     "Detective of the Month": {
@@ -77,6 +87,17 @@
             "Siempre que ataques, fortalece 2. La criatura elegida gana la habilidad de arrollar hasta el final del turno. Cuando esa criatura haga daño de combate a un jugador este turno, convierte a Optimus Prime."
           ]
         }
+      ],
+      "imagenes": [
+        {
+          "edicion": "bot",
+          "numero": "13",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_lVkryNMLh2.png",
+            "https://media.wizards.com/2022/bro/sp_jHaERzH34U.png"
+          ],
+          "fuente": "Wizards"
+        }
       ]
     },
     "Megatron, Tyrant // Megatron, Destructive Force": {
@@ -95,8 +116,19 @@
           "tipo": "Artefacto legendario — Vehículo",
           "reglas": [
             "Metal viviente. (Mientras sea tu turno, este Vehículo también es una criatura.)",
-            "Siempre que Megatron ataque, puedes sacrificar otro artefacto. Cuando lo hagas, Megatron hace una cantidad de daño igual al valor de maná del artefacto sacrificado a la criatura objetivo. Si se le fuera a hacer daño sobrante a esa criatura de esta manera, en vez de eso, ese daño se le hace al controlador de esa criatura y conviertes a Megatron."
+            "Siempre que Megatron ataque, puedes sacrificar otro artefacto. Cuando lo hagas, Megatron hace una cantidad de daño igual al valor de maná del artefacto sacrificado a la criatura objetivo. Si se le fuera a hacer daño sobrante a esa criatura de esta manera, en vez de eso, ese daño se le hace al controlador de esa criatura. Convierte a Megatron."
           ]
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "bot",
+          "numero": "12",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_TeM5hju8gJ.png",
+            "https://media.wizards.com/2022/bro/sp_yyKN6eIlOw.png"
+          ],
+          "fuente": "Wizards"
         }
       ]
     },
@@ -117,6 +149,17 @@
             "Siempre que lances un hechizo con un valor de maná impar, convierte a Soundwave. Si lo haces, crea a Ravage, una ficha de criatura artefacto legendaria Robot negra 3/3 con las habilidades de amenaza y toque mortal.",
             "Siempre que lances un hechizo con un valor de maná par, convierte a Soundwave. Si lo haces, crea a Laserbeak, una ficha de criatura artefacto legendaria Robot azul 2/2 con las habilidades de volar y antimaleficio."
           ]
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "bot",
+          "numero": "14",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_SEsAZWsFhZ.png",
+            "https://media.wizards.com/2022/bro/sp_KiCksyg4mI.png"
+          ],
+          "fuente": "Wizards"
         }
       ]
     },
@@ -139,6 +182,17 @@
             "Siempre que lances un hechizo que haga objetivo a una o más criaturas o Vehículos que controlas, pon esa misma cantidad de contadores +1/+1 sobre Arcee. Convierte a Arcee."
           ]
         }
+      ],
+      "imagenes": [
+        {
+          "edicion": "bot",
+          "numero": "7",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_fHzNiu85ri.png",
+            "https://media.wizards.com/2022/bro/sp_2oQ3QxKXrt.png"
+          ],
+          "fuente": "Wizards"
+        }
       ]
     },
     "Ravage": {
@@ -150,6 +204,16 @@
             "Amenaza, toque mortal."
           ]
         }
+      ],
+      "imagenes": [
+        {
+          "edicion": "tbot",
+          "numero": "2",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_hkBTIS2JVW.png"
+          ],
+          "fuente": "Wizards"
+        }
       ]
     },
     "Laserbeak": {
@@ -160,6 +224,16 @@
           "reglas": [
             "Vuela, antimaleficio."
           ]
+        }
+      ],
+      "imagenes": [
+        {
+          "edicion": "tbot",
+          "numero": "1",
+          "caras": [
+            "https://media.wizards.com/2022/bro/sp_LvNqsQmgVv.png"
+          ],
+          "fuente": "Wizards"
         }
       ]
     }

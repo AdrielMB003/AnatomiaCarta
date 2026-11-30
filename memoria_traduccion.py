@@ -250,6 +250,7 @@ class Memoria:
         self.mec = collections.defaultdict(collections.Counter)         # palabra clave -> (renglón inglés, nombre, recordatorio) en español
         self.mec_acc = collections.defaultdict(collections.Counter)     # acción clave dentro de una oración («Investigate») -> recordatorio
         self.est = collections.Counter()
+        self.imp_en = {}                                                # «edición|número» de cada impresión en inglés -> nombre (para las imágenes)
 
     def agregar(self, c):
         if c.get("layout") in ("art_series",):
@@ -257,6 +258,8 @@ class Memoria:
         oid = c.get("oracle_id") or (c.get("card_faces") or [{}])[0].get("oracle_id")
         lang = c.get("lang")
         F = caras(c)
+        if lang == "en" and c.get("set") and c.get("collector_number"):
+            self.imp_en[c["set"].lower() + "|" + str(c["collector_number"]).lower()] = c.get("name")
         if lang == "en" and oid and not c.get("digital") and "paper" in (c.get("games") or ["paper"]) \
                 and c.get("set_type") not in NO_NORMAL_SET and c.get("layout") not in NO_NORMAL_LAYOUT \
                 and c.get("border_color") not in ("silver", "gold"):
@@ -516,19 +519,20 @@ def main():
                 fr_usadas[fk] += 1
                 fr_renglones += 1
         nn = [None] * len(porcara)   # nombre en español de cada cara (solo si la comunidad lo cargó)
-        if nombre in REV:   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
-            caras_rev = REV[nombre].get("caras") or []
-            if len(caras_rev) == len(porcara) and all(len(cr.get("reglas") or []) == len(cara) for cr, cara in zip(caras_rev, porcara)):
+        if nombre in REV and REV[nombre].get("caras"):   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
+            caras_rev = [cr if isinstance(cr, dict) else {} for cr in REV[nombre]["caras"]]
+            # una cara sin «reglas» deja sus renglones como estaban (sirve para cargar solo el nombre o el tipo)
+            if len(caras_rev) == len(porcara) and all("reglas" not in cr or len(cr.get("reglas") or []) == len(cara) for cr, cara in zip(caras_rev, porcara)):
                 k = 0
                 for i, (cr, cara) in enumerate(zip(caras_rev, porcara)):
                     if cr.get("tipo"):
                         tt[i] = cr["tipo"]
                     if cr.get("nombre"):
                         nn[i] = cr["nombre"]
-                    for t in cr.get("reglas") or []:
+                    for j, t in enumerate(cr.get("reglas") or []):
                         if t:
-                            tr[k] = (t, 5)
-                        k += 1
+                            tr[k + j] = (t, 5)
+                    k += len(cara)
                 rev_ok.append(nombre)
             else:
                 rev_mal.append((nombre, "la cantidad de caras o renglones no coincide con el texto oficial actual (%s)" % " / ".join(str(len(c)) for c in porcara)))
@@ -564,7 +568,7 @@ def main():
 
     # La página no necesita la memoria entera: solo la traducción ya hecha de cada carta sin versión en español.
     for nombre in REV:
-        if nombre not in rev_ok and not any(n == nombre for n, _ in rev_mal):
+        if REV[nombre].get("caras") and nombre not in rev_ok and not any(n == nombre for n, _ in rev_mal):
             rev_mal.append((nombre, "no es una carta sin versión en español (o el nombre no coincide con el de Scryfall en inglés)"))
     # v4: los textos y las mecánicas se guardan una sola vez y cada carta los nombra por su número
     TAB, IDX, MEC, MIDX = [], {}, [], {}
@@ -640,6 +644,29 @@ def main():
     L.append("  cartas revisadas aplicadas: %d%s" % (len(rev_ok), (" — " + ", ".join(rev_ok[:20])) if rev_ok else ""))
     for n, por in rev_mal:
         L.append("  NO aplicada: %s — %s" % (n, por))
+    # Imágenes en español: la página las lee directo de traducciones_revisadas.json; aquí solo se revisa que estén bien escritas
+    img_ok, img_mal = [], []
+    url_ok = lambda u: isinstance(u, str) and (re.match(r"^https://[^\s\"'<>]+$", u) or (re.match(r"^[\w\-/]+\.(png|jpe?g|webp)$", u, re.I) and "./" not in u))
+    for nombre, v in REV.items():
+        for im in (v.get("imagenes") or []) if isinstance(v, dict) else []:
+            if not isinstance(im, dict) or not any(u for u in (im.get("caras") or []) if u):
+                continue   # sin dirección todavía (bloque del reporte sin foto): se ignora
+            clave = "%s|%s" % (str(im.get("edicion", "")).lower(), str(im.get("numero", "")).lower())
+            et = "%s #%s" % (str(im.get("edicion", "")).upper(), im.get("numero", ""))
+            malas = [u for u in im.get("caras") or [] if u and not url_ok(u)]
+            if not im.get("edicion") or im.get("numero") in (None, ""):
+                img_mal.append((nombre, "falta «edicion» o «numero»"))
+            elif clave not in M.imp_en:
+                img_mal.append((nombre, "%s no existe en Scryfall en inglés" % et))
+            elif M.imp_en[clave] != nombre:
+                img_mal.append((nombre, "%s es de otra carta (%s)" % (et, M.imp_en[clave])))
+            elif malas:
+                img_mal.append((nombre, "dirección de imagen no válida: %s" % malas[0]))
+            else:
+                img_ok.append("%s (%s)" % (nombre, et))
+    L.append("  imágenes en español: %d%s" % (len(img_ok), (" — " + ", ".join(img_ok[:20])) if img_ok else ""))
+    for n, por in img_mal:
+        L.append("  imagen NO válida: %s — %s" % (n, por))
     L.append("")
     L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)")
     for l, n in faltan.most_common(40):

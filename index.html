@@ -636,6 +636,9 @@ es:{
   simbNo:'No hay símbolo de doble cara: carta de un solo lado.',
   simbErr:'No pude analizar la imagen (bloqueo del navegador). Según el tipo, es una carta de un solo lado.',
   esExacta:'Se muestra la versión en español de esta impresión.',
+  imgWiz:'imagen de Wizards',imgCom:'foto de la comunidad',
+  esImgWiz:' La imagen en español es la que publicó Wizards of the Coast: Scryfall solo tiene esta impresión en inglés.',
+  esImgCom:' La imagen en español es una foto aportada por la comunidad: Scryfall solo tiene esta impresión en inglés.',
   esOtra:(s,a)=>'Esta impresión no existe en español; se muestra la versión en español de '+s+' ('+a+').',
   esNo:'Esta carta no tiene versión en español; se muestra en inglés.',
   buscaVacio:'Escribe el nombre de una carta.',buscando:n=>'Buscando “'+n+'”…',noEncontre:'No encontré esa carta. Revisa el nombre e inténtalo de nuevo.',
@@ -764,7 +767,7 @@ en:{
   simbSi:'A double-faced symbol was detected in the image, but the database has no second face for it. One face is shown.',
   simbNo:'No double-faced symbol: single-faced card.',
   simbErr:'The image couldn’t be analyzed (blocked by the browser). Based on its type line, it is a single-faced card.',
-  esExacta:'',esOtra:()=>'',esNo:'',
+  esExacta:'',esOtra:()=>'',esNo:'',imgWiz:'Wizards image',imgCom:'community photo',esImgWiz:'',esImgCom:'',
   buscaVacio:'Type a card name.',buscando:n=>'Searching for “'+n+'”…',noEncontre:'No card matches that name. Check the spelling and try again.',
   dfcCargando:n=>'Loading double-faced cards… '+n,dfcOk:n=>n+(n===1?' double-faced card exported.':' double-faced cards exported.'),dfcError:'The full list couldn’t be loaded. Check your connection.',
   disSel:'Selected design: ',consulta:'Scryfall query: ',buscandoCartas:'Searching cards…',
@@ -1032,7 +1035,7 @@ function build(c){
     nombre:imp?imp+' ('+c.name+')':c.name,faces,sep,two,img:faces[0].img,
     ficha:[[tx('fNombre'),c.name],...(imp?[[tx('fImpreso'),imp]]:[]),[tx('fIdioma'),tx('LENG')[c.lang||'en']||c.lang],[tx('fFecha'),c.released_at],[tx('fSet'),c.set_name+' ('+c.set.toUpperCase()+')'],[tx('fRareza'),tx('RAR')[c.rarity]||c.rarity],[tx('fTipo'),c.printed_type_line||c.type_line],[tx('fArtista'),c.artist||face.artist],[tx('fDoble'),(sep?tx('dcSi'):tx('dcNo'))+' · '+(LY[c.layout]||c.layout)]],
     dis:[[tx('dDis'),diseno],[tx('dMarco'),m.nombre+' · '+m.periodo],[tx('dBorde'),c.border_color],[tx('dEfectos'),fx],[tx('dTipNom'),m.titulo+v],[tx('dTipTipo'),m.linea_tipo+v],[tx('dTipTxt'),m.texto_reglas+v],[tx('dRasgos'),m.diseno]],
-    csv:{nombre_carta:c.name,scryfall_id:c.id,oracle_id:oid(c),fecha_lanzamiento:c.released_at,set:c.set_name,rareza:c.rarity,tipo:c.type_line,artista:c.artist||face.artist,marco:c.frame,borde:c.border_color,efectos:fx,diseno,doble_cara:two?'sí':'no',disposicion:c.layout,cara_trasera:two?c.card_faces[1].name:'',tipografia_nombre:m.titulo,tipografia_tipo:m.linea_tipo,tipografia_reglas:m.texto_reglas}
+    csv:{nombre_carta:c.name,scryfall_id:(c._base||c).id,oracle_id:oid(c),fecha_lanzamiento:c.released_at,set:c.set_name,rareza:c.rarity,tipo:c.type_line,artista:c.artist||face.artist,marco:c.frame,borde:c.border_color,efectos:fx,diseno,doble_cara:two?'sí':'no',disposicion:c.layout,cara_trasera:two?c.card_faces[1].name:'',tipografia_nombre:m.titulo,tipografia_tipo:m.linea_tipo,tipografia_reglas:m.texto_reglas}
   };
 }
 const rows=a=>a.map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+(String(v).includes('<span class="tag">')?v:esc(v))+'</td></tr>').join('');
@@ -1057,6 +1060,7 @@ async function symbol(u){
 /* ---- versiones en español: índice local (indice_es.js) o búsqueda en Scryfall ---- */
 let IDXESP=null,IXES=null,ESLISTO=false;
 function cargarIndiceEs(){
+  cargarImgEs();
   if(IDXESP)return IDXESP;
   IDXESP=(async()=>{
     await cargarJs('indice_es_version.js?t='+Date.now()); const v=window.MTG_INDEX_ES_VERSION;
@@ -1066,7 +1070,60 @@ function cargarIndiceEs(){
   })();
   IDXESP.then(i=>{IXES=i; ESLISTO=true; pintarIdx()}); return IDXESP;
 }
-const ESN=new Map();   // nombre de la carta → sus impresiones en español (lista vacía si no tiene)
+// nombre de la carta → sus impresiones en español (lista vacía si no tiene). Al guardar una lista se le suman
+// las impresiones en español que Scryfall no tiene pero la comunidad cargó con su imagen (ver cargarImgEs).
+const ESN=new (class extends Map{set(k,L){super.set(k,L); if(IMGES.has(k)&&Array.isArray(L)){IMGESHECHO.delete(k); sumarImgEs(k)} return this}})();
+/* ---- Diseños en español que Scryfall no tiene ----
+   En traducciones_revisadas.json, cada carta puede traer «imagenes»: [{edicion, numero, caras:[url por cara], fuente}].
+   La página arma con ellas una impresión «ES» a partir de la inglesa de esa edición y número (mismo diseño y datos),
+   con la imagen en español: aparece en el menú con su etiqueta «ES», antes de las «EN», como las demás. */
+let IMGESP=null; const IMGES=new Map(),IMGESHECHO=new Map(),IMGALT=new Map();   // IMGALT: imagen en español → la inglesa (respaldo)
+const urlImgOk=u=>typeof u==='string'&&(/^https:\/\/[^\s"'<>]+$/.test(u)||/^[\w\-/]+\.(png|jpe?g|webp)$/i.test(u)&&!/(^|\/)\.\.?\//.test(u));
+const cargarImgEs=()=>IMGESP||(IMGESP=fetch('traducciones_revisadas.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+  const C=j&&j.cartas&&typeof j.cartas==='object'?j.cartas:{};
+  for(const [n,v] of Object.entries(C)){
+    if(n[0]==='_'||!v||!Array.isArray(v.imagenes))continue;
+    const L=v.imagenes.filter(i=>i&&i.edicion&&i.numero!=null&&Array.isArray(i.caras)&&i.caras.some(urlImgOk));
+    if(L.length)IMGES.set(nkey(n.split(' // ')[0]),{L,caras:Array.isArray(v.caras)?v.caras:[]});
+  }
+  for(const k of IMGES.keys())if(ESN.has(k))sumarImgEs(k);
+  return IMGES}));
+// Suma a la lista en español de la carta sus impresiones con imagen de la comunidad (una vez por lista)
+function sumarImgEs(k){
+  if(IMGESHECHO.has(k))return IMGESHECHO.get(k);
+  const R=IMGES.get(k),L0=ESN.get(k); if(!R||!Array.isArray(L0))return Promise.resolve();
+  const p=(async()=>{
+    const nuevas=[];
+    for(const [i,im] of R.L.entries()){
+      const set=String(im.edicion).toLowerCase(),num=String(im.numero);
+      let base=ixFind({set,num}); if(!base)try{base=await api('/cards/'+encodeURIComponent(set)+'/'+encodeURIComponent(num))}catch(e){}
+      if(base&&base.lang!=='es'&&nkey(fname(base))===k)nuevas.push(imgEsDe(base,im,R,i));
+    }
+    const L=ESN.get(k); if(L!==L0||!nuevas.length)return;
+    for(const x of nuevas)if(!L.some(p=>p.id===x.id||mismaImp(p,x)))L.push(x);   // si Scryfall ya la tiene en español, gana la de Scryfall
+    L.sort(fechaDesc); refrescarImgEs(k);
+  })().catch(()=>{});
+  IMGESHECHO.set(k,p); return p;
+}
+// La impresión «ES»: la inglesa de esa edición y número, con la imagen y el nombre en español
+function imgEsDe(base,im,R,i){
+  const urls=im.caras.map(u=>urlImgOk(u)?u:null),pri=urls.find(Boolean);
+  const fuente=/^wizards/i.test(im.fuente||'')?'wizards':/^comunidad/i.test(im.fuente||'')?'comunidad':/^https:\/\/media\.wizards\.com\//.test(pri)?'wizards':'comunidad';
+  const noms=R.caras.map(c=>c&&c.nombre||''),tipos=R.caras.map(c=>c&&c.tipo||'');
+  const s={...base,id:'es-img|'+base.id+'|'+i,lang:'es',_img:fuente,_base:base}; delete s.prices; delete s.legalities;
+  const caras=carasImg(base);
+  if(caras.length>1){s.card_faces=base.card_faces.map((f,j)=>({...f,printed_name:noms[j]||undefined,image_uris:urls[j]?{normal:urls[j]}:f.image_uris})); caras.forEach((f,j)=>urls[j]&&IMGALT.set(urls[j],f.img))}
+  else{s.image_uris={normal:pri}; IMGALT.set(pri,img0(base));
+    if(base.card_faces)s.card_faces=base.card_faces.map((f,j)=>({...f,printed_name:noms[j]||undefined})); else if(noms[0])s.printed_name=noms[0]}
+  if(tipos.some(Boolean))s.printed_type_line=tipos.map((t,j)=>t||(base.type_line||'').split(' // ')[j]||'').filter(Boolean).join(' // ');
+  return s;
+}
+// Cuando llega una imagen en español, se vuelven a pintar la carta del Identificador y las del mazo con ese nombre
+function refrescarImgEs(k){
+  if(LANG!=='es')return;
+  if(actual&&nkey(fname(actual.c))===k&&$('res').style.display==='grid'&&!(actual.vista&&actual.vista._img))show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
+  if(typeof TL!=='undefined')for(const t of TL)if(t.c&&nkey(fname(t.c))===k){t.clave=null; showPrint(t,t.c); if(t.S)pintarTile(t)}
+}
 const fechaDesc=(a,b)=>(b.released_at||'').localeCompare(a.released_at||'');
 function esListaDe(name){
   const k=nkey(name); if(ESN.has(k))return ESN.get(k);
@@ -1087,7 +1144,8 @@ async function pedirEs(ns){
   let u='/cards/search?unique=prints&include_multilingual=true&order=name&q='+encodeURIComponent('('+ns.map(n=>'!"'+n.replace(/"/g,'')+'"').join(' or ')+') lang:es'),all=[],cortado=false;
   const tope=ns.length===1?60:CFG.paginasLote;   // una sola carta (p. ej. una tierra básica) puede tener cientos de impresiones
   for(let i=0;u&&i<tope;i++){
-    let r; try{r=await conReintentos(()=>api(u))}catch(e){if(i===0&&e.message==='404')break; if(i===0)throw e; cortado=true; break}
+    let r; try{r=await conReintentos(()=>api(u))}catch(e){if(i===0&&e.message==='404'){u=null; break}   // 404: ninguna tiene versión en español (respuesta completa)
+      if(i===0)throw e; cortado=true; break}
     all.push(...r.data.filter(p=>p.lang==='es')); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
   }
   if(u)cortado=true;
@@ -1104,6 +1162,7 @@ async function versionEs(c){
   // Una sola consulta (o ninguna, si el mazo ya la hizo): todas sus impresiones en español quedan guardadas para el mazo.
   if(GRANDES(n)&&!IXES)await asegurarBasica(c);
   else if(!esListaDe(n)){try{await pedirEs([n])}catch(e){}}
+  await cargarImgEs(); if(IMGES.has(nkey(n)))await sumarImgEs(nkey(n));   // impresiones en español con imagen de la comunidad
   const L=esListaDe(n); return L?elegirEs(c,L,true):null;
 }
 let actual=null;   // impresión elegida (en inglés) que está en pantalla, para volver a mostrarla al cambiar de idioma
@@ -1117,13 +1176,14 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
   actual={c,local,soloEn}; let vista=c,lnota='';
   if(LANG==='es'){const v=await versionEs(c); if(id!==run)return;   // también deja lista la de español para el menú
     if(soloEn)lnota=tx('esElegidaEn');
-    else if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo')}
+    else if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo');
+    if(!soloEn&&vista._img)lnota=(lnota+tx(vista._img==='wizards'?'esImgWiz':'esImgCom')).trim()}
   actual.vista=vista;
   const d=build(vista); last=d; actual.vistaNombre=nombreVisto(vista); let note;
   if(d.sep){
     note=d.two?tx('dcConfirm'):tx('dcMitades');
   }else{
-    const s=await symbol(local||d.img);
+    const s=await symbol(local||(vista._base?img0(vista._base):d.img));   // la imagen en español puede no permitir leer sus píxeles: el diseño es el mismo
     note=s===true?tx('simbSi'):s===false?tx('simbNo'):tx('simbErr');
   }
   if(id!==run)return;
@@ -1140,7 +1200,7 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
 // Preferencia de texto: «es» (en español: el impreso o, si no hay, la traducción no oficial) u «oficial» (inglés).
 let TXMODO=LS.get('mtg-texto')==='oficial'?'oficial':'es',TXEST=null;
 async function conTextoDe(c){
-  if(!c)return null; if(c._tx)return c;
+  if(!c)return null; if(c._base)return conTextoDe(c._base); if(c._tx)return c;
   try{let r=await api('/cards/'+c.id); if(!r._tx)r=await api('/cards/'+c.id,false); return r}catch(e){return null}   // lo de antes en el caché no traía texto
 }
 /* Traducción no oficial: traduccion_es.json lo genera cada semana la tarea de GitHub con los textos oficiales en español
@@ -1239,7 +1299,12 @@ function urlSugerencia(v,T){
     txt.push('**Nombre:** '+(fe.name||nombre),'> Traducción: '+(f.nombreEn?f.nombre:''),'');
     txt.push('**Tipo:** '+(fe.type_line||''),'> Traducción: '+(f.tipoEs?f.tipo:''),'');
     f.lineas.forEach((l,k)=>{txt.push((k+1)+'. '+facesDe(v)[i].oracle_text.split('\n').filter(x=>sinRec(x))[k],'> Traducción: '+(l.es?l.t:''),'')}) });
-  const bloque={}; bloque[nombre]={caras:F.map(f=>({nombre:f.nombreEn?f.nombre:'',tipo:f.tipoEs?f.tipo:'',reglas:f.lineas.map(l=>l.es?l.t:'')}))};
+  // Foto de la carta impresa en español (opcional): GitHub la sube al arrastrarla al reporte y deja su dirección
+  const nImg=Math.max(1,carasImg(v).length),ed=String(v.set||''),num=String(v.collector_number||'');
+  txt.push('### Imagen en español (opcional)','Si tienes esta carta impresa en español, arrastra aquí una foto o un escaneo'+(nImg>1?' de cada cara (primero el frente)':'')+': de frente, recta, bien iluminada y sin reflejos.',
+    ed?'Edición: '+ed.toUpperCase()+' · Número: '+num+' (si tu carta es de otra edición, cámbialos)':'','');
+  const bloque={}; bloque[nombre]={caras:F.map(f=>({nombre:f.nombreEn?f.nombre:'',tipo:f.tipoEs?f.tipo:'',reglas:f.lineas.map(l=>l.es?l.t:'')})),
+    imagenes:[{edicion:ed,numero:num,caras:Array(nImg).fill(''),fuente:'Comunidad'}]};
   txt.push('<details><summary>Para quien revisa: bloque para traducciones_revisadas.json</summary>','','```json',JSON.stringify(bloque,null,2).slice(1,-1).trim(),'```','</details>');
   return 'https://github.com/'+REPO+'/issues/new?labels='+encodeURIComponent('traducción')+'&title='+encodeURIComponent('Traducción: '+nombre)+'&body='+encodeURIComponent(txt.join('\n'));
 }
@@ -1424,7 +1489,7 @@ function groupPrints(all,bil){
 }
 // Lista para el menú bilingüe: las inglesas (que fijan el orden de los diseños) y después las de español que falten.
 const listaBil=(base,Les)=>{const ids=new Set(base.map(p=>p.id)); return [...base,...(Les||[]).filter(p=>!ids.has(p.id))]};
-const etiquetaImp=(p,bil)=>(bil?(esEs(p)?'ES':'EN')+' · ':'')+p.set_name+' ('+p.released_at.slice(0,4)+') #'+p.collector_number;
+const etiquetaImp=(p,bil)=>(bil?(esEs(p)?'ES':'EN')+' · ':'')+p.set_name+' ('+p.released_at.slice(0,4)+') #'+p.collector_number+(p._img?' · '+tx(p._img==='wizards'?'imgWiz':'imgCom'):'');
 const cuentaGrupo=(l,bil)=>{if(!bil)return String(l.length); const e=l.filter(esEs).length,n=l.length-e; return [e&&e+' ES',n&&n+' EN'].filter(Boolean).join(' · ')};
 function optionsHtml(G,cur,bil){
   let n=0;
@@ -1449,7 +1514,7 @@ function pintarDpr(S,curId,id,aviso){
   let cur=PR.findIndex(p=>p.id===curId); if(cur<0)cur=Math.max(0,PR.findIndex(p=>dsgn(p)===dsgn(S.c)));
   const box=$('dcard'),nEs=PR.filter(esEs).length;
   box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>';
-  const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+(bil?(esEs(p)?'ES':'EN')+' · ':'')+dsgn(p)+' · '+p.set_name+' · '+p.released_at};
+  const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+(bil?(esEs(p)?'ES':'EN')+' · ':'')+dsgn(p)+' · '+p.set_name+' · '+p.released_at+(p._img?' · '+tx(p._img==='wizards'?'imgWiz':'imgCom'):'')};
   let shown=curId; note(cur); if(aviso)$('dnote').textContent=aviso;
   $('dpr').onchange=async e=>{
     if(e.target.value==='mas'){
@@ -1556,7 +1621,7 @@ function showPrint(t,c){
   if(t.clave===clave)return; t.clave=clave;
   const idi=t.el.querySelector('.idi'); idi.hidden=!L;
   if(L){idi.textContent=v.lang==='es'?'ES':'EN'; idi.classList.toggle('es',v.lang==='es');
-    idi.title=t.soloEn?tx('bEnElegida'):!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4))}
+    idi.title=t.soloEn?tx('bEnElegida'):!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):(esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4)))+(v._img?' · '+tx(v._img==='wizards'?'imgWiz':'imgCom'):'')}
   t.vista=v; const F=carasImg(v),dos=F.length>1,F2=v.card_faces||[];
   ponerSrc(t.img,(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
   t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
@@ -2287,7 +2352,7 @@ async function prepararImg(bl,o){
 // Descarga las imágenes de a 6 a la vez; si falta un tamaño se prueba con el siguiente
 async function bajarImagenes(U,o,job,avance){
   const M=new Map(); let i=0,hechas=0;
-  const una=async u=>{for(const x of [...new Set([tamImg(u,o.cal),tamImg(u,'large'),u])]){
+  const una=async u=>{const a=IMGALT.get(u); for(const x of [...new Set([tamImg(u,o.cal),tamImg(u,'large'),u,...(a?[tamImg(a,o.cal),tamImg(a,'large'),a]:[])])]){
     try{const r=await fetch(x,{mode:'cors'}); if(!r.ok)continue; const bl=await r.blob(); if(!bl.size)continue;
       const png=/\/png\//.test(x);
       M.set(u,png||o.bImg||o.gris?await prepararImg(bl,{...o,png}).catch(async()=>new Uint8Array(await bl.arrayBuffer())):new Uint8Array(await bl.arrayBuffer())); return}catch(e){}}};
