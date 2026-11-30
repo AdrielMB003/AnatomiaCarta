@@ -19,10 +19,7 @@
           "reglas": [
             "Ascender.",
             "Mientras tengas la bendición de la ciudad, …",
-            "Siempre que robes tu segunda carta cada turno, …"
-          ]
-        }
-      ]
+            "Siempre que robes tu segunda carta cada turno, …"]}]
     },
     "Detective of the Month": {
       "caras": [
@@ -32,10 +29,6 @@
           "reglas": [
             "Ascender. (Si controlas diez o más permanentes, obtienes la bendición de la ciudad por el resto de la partida.)",
             "Mientras tengas la bendición de la ciudad, los Detectives que controlas no pueden ser bloqueados.",
-            "Siempre que robes tu segunda carta cada turno, crea una ficha de criatura Detective blanca y azul 2/2."
-          ]
-        }
-      ]
-    }
+            "Siempre que robes tu segunda carta cada turno, crea una ficha de criatura Detective blanca y azul 2/2."]}]}
   }
 }
