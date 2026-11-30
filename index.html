@@ -684,7 +684,7 @@ es:{
   pdfFaltan:n=>' '+n+(n===1?' imagen no se pudo descargar: su lugar quedó con el nombre de la carta.':' imágenes no se pudieron descargar: su lugar quedó con el nombre de la carta.'),
   pdfCancelado:'Generación cancelada.',pdfErr:'No se pudo armar el PDF. Prueba con la calidad Normal.',
   pdfReglaTxt:(w,h)=>'Si esta línea mide 10 cm, las cartas miden '+w+' × '+h+' mm',pdfImprimir100:'Imprimir al 100 % («Tamaño real»)',
-  pdfHojaTxt:(i,n)=>'Hoja '+i+' de '+n,pdfFrenteTxt:borde=>'Frente: imprimir a doble cara, volteo por el borde '+borde,pdfDorsoTxt:i=>'Dorso de la hoja '+i,
+  pdfHojaTxt:(i,n)=>'Hoja '+i+' de '+n,pdfFrenteTxt:borde=>'Frente: imprimir a doble cara, volteo por el borde '+borde,
   pdfMazo:'mazo',pdfBorrador:'borrador',
   idxEsOk:n=>' Índice en español: '+n.toLocaleString('es')+' impresiones.',idxEsSin:' Sin índice en español (indice_es.js): las versiones en español se consultan a Scryfall.',
   enIdioma:(n,t,pend)=>' En español: '+n+' de '+t+(pend?' (buscando versiones en español…)':'')+'.',
@@ -811,7 +811,7 @@ en:{
   pdfFaltan:n=>' '+n+(n===1?' image could not be downloaded: its spot shows the card name.':' images could not be downloaded: their spots show the card name.'),
   pdfCancelado:'Cancelled.',pdfErr:'The PDF could not be built. Try Normal quality.',
   pdfReglaTxt:(w,h)=>'If this line measures 10 cm, the cards are '+w+' × '+h+' mm',pdfImprimir100:'Print at 100% (“Actual size”)',
-  pdfHojaTxt:(i,n)=>'Sheet '+i+' of '+n,pdfFrenteTxt:borde=>'Front: print double-sided, flip on the '+borde+' edge',pdfDorsoTxt:i=>'Back of sheet '+i,
+  pdfHojaTxt:(i,n)=>'Sheet '+i+' of '+n,pdfFrenteTxt:borde=>'Front: print double-sided, flip on the '+borde+' edge',
   pdfMazo:'deck',pdfBorrador:'draft',
   idxEsOk:n=>' Spanish index: '+n.toLocaleString('en')+' printings.',idxEsSin:' No Spanish index (indice_es.js): Spanish versions are looked up on Scryfall.',
   enIdioma:(n,t,pend)=>' In Spanish: '+n+' of '+t+(pend?' (looking for Spanish versions…)':'')+'.',
@@ -947,6 +947,14 @@ const IDB={db:null,
   async get(k){const d=await this.open(); if(!d)return null; return new Promise(ok=>{try{const q=d.transaction('r').objectStore('r').get(k); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null)}catch(e){ok(null)}})},
   async set(k,v){const d=await this.open(); if(!d)return; try{d.transaction('r','readwrite').objectStore('r').put(v,k)}catch(e){}}
 };
+// Las respuestas vencidas no se usan, pero quedaban guardadas para siempre: una vez por día se borran.
+async function limpiarCache(){
+  const hoy=new Date().toISOString().slice(0,10); if(LS.get('mtg-cache-limpio')===hoy)return;
+  const d=await IDB.open(); if(!d)return;
+  try{const c=d.transaction('r','readwrite').objectStore('r').openCursor(),lim=Date.now()-CFG.ttl;
+    c.onsuccess=()=>{const x=c.result; if(!x){LS.set('mtg-cache-limpio',hoy); return} if(!x.value||!(x.value.t>=lim))x.delete(); x.continue()}}catch(e){}
+}
+(window.requestIdleCallback||(f=>setTimeout(f,3000)))(()=>limpiarCache());
 function api(u,keep=true,init){
   const ck=init&&init.body?u+'|'+init.body:u;
   if(keep&&cache.has(ck))return cache.get(ck);
@@ -1108,7 +1116,6 @@ async function loadDFC(){
 /* ---- lectura mejorada de la imagen ---- */
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
-const sim=(a,b)=>{a=norm(a);b=norm(b);return 1-lev(a,b)/Math.max(a.length,b.length,1)};
 const nk=t=>norm(t).replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const simK=(a,b)=>{a=nk(a);b=nk(b);return 1-lev(a,b)/Math.max(a.length,b.length,1)};
 // Parecido entre lo leído y un nombre, tolerando basura a los lados: se prueba cada tramo de palabras seguidas.
@@ -1623,12 +1630,16 @@ function detectarCarta(im){
   const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0,W,H);
   const px=g.getImageData(0,0,W,H).data,N=W*H; let a=new Float32Array(N),b=new Float32Array(N);
   for(let i=0;i<N;i++)a[i]=.3*px[i*4]+.59*px[i*4+1]+.11*px[i*4+2];
-  const at=(A,x,y)=>A[Math.min(H-1,Math.max(0,y))*W+Math.min(W-1,Math.max(0,x))];
-  for(let k=0;k<2;k++){for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=0; for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)t+=at(a,x+i,y+j); b[y*W+x]=t/9} [a,b]=[b,a]}
+  // Desenfoque 3×3 dos veces, separable (fila y después columna), con el borde repetido
+  for(let k=0;k<2;k++){
+    for(let y=0;y<H;y++){const o=y*W; for(let x=0;x<W;x++)b[o+x]=a[o+(x>0?x-1:0)]+a[o+x]+a[o+(x<W-1?x+1:x)]}
+    for(let y=0;y<H;y++){const o=y*W,u=(y>0?y-1:0)*W,d=(y<H-1?y+1:y)*W; for(let x=0;x<W;x++)a[o+x]=(b[u+x]+b[o+x]+b[d+x])/9}
+  }
   const gx=new Float32Array(N),gy=new Float32Array(N),m=new Float32Array(N);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;
-    gx[i]=at(a,x+1,y-1)+2*at(a,x+1,y)+at(a,x+1,y+1)-at(a,x-1,y-1)-2*at(a,x-1,y)-at(a,x-1,y+1);
-    gy[i]=at(a,x-1,y+1)+2*at(a,x,y+1)+at(a,x+1,y+1)-at(a,x-1,y-1)-2*at(a,x,y-1)-at(a,x+1,y-1); m[i]=Math.hypot(gx[i],gy[i])}
+  for(let y=0;y<H;y++){const u=(y>0?y-1:0)*W,o=y*W,d=(y<H-1?y+1:y)*W;
+    for(let x=0;x<W;x++){const l=x>0?x-1:0,r=x<W-1?x+1:x,i=o+x;
+      const g1=a[u+r]+2*a[o+r]+a[d+r]-a[u+l]-2*a[o+l]-a[d+l],g2=a[d+l]+2*a[d+x]+a[d+r]-a[u+l]-2*a[u+x]-a[u+r];
+      gx[i]=g1; gy[i]=g2; m[i]=Math.sqrt(g1*g1+g2*g2)}}
   const th=Float32Array.from(m).sort()[Math.floor(N*.9)],E=new Uint8Array(N); for(let i=0;i<N;i++)E[i]=m[i]>th?1:0;
   const R=Math.ceil(Math.hypot(W,H))+1;
   function picos(vert){
@@ -1686,9 +1697,11 @@ function enderezar(im,q,zona=[0,0,1,1],escala=1){
   sg.drawImage(im,x0,y0,x1-x0,y1-y0,0,0,sw,sh); const S=sg.getImageData(0,0,sw,sh).data;
   const OW=Math.round(CW*(zx1-zx0)),OH=Math.round(CH*(zy1-zy0)),out=document.createElement('canvas'); out.width=OW; out.height=OH;
   const og=out.getContext('2d'),O=og.createImageData(OW,OH),D=O.data;
-  for(let y=0;y<OH;y++)for(let x=0;x<OW;x++){let [u,v]=ap(zx0*CW+x,zy0*CH+y); u=(u-x0)*k; v=(v-y0)*k; const o=(y*OW+x)*4;
+  // A lo largo de cada fila, numeradores y denominador de la homografía cambian en una cantidad fija: se suman, sin crear arreglos por píxel
+  for(let y=0;y<OH;y++){const Y=zy0*CH+y,X0=zx0*CW; let nu=h[0]*X0+h[1]*Y+h[2],nv=h[3]*X0+h[4]*Y+h[5],z=h[6]*X0+h[7]*Y+1;
+   for(let x=0;x<OW;x++,nu+=h[0],nv+=h[3],z+=h[6]){const u=(nu/z-x0)*k,v=(nv/z-y0)*k,o=(y*OW+x)*4;
     const iu=Math.min(sw-2,Math.max(0,Math.floor(u))),iv=Math.min(sh-2,Math.max(0,Math.floor(v))),fu=Math.min(1,Math.max(0,u-iu)),fv=Math.min(1,Math.max(0,v-iv));
-    for(let c=0;c<3;c++){const p=(iv*sw+iu)*4+c; D[o+c]=(S[p]*(1-fu)+S[p+4]*fu)*(1-fv)+(S[p+sw*4]*(1-fu)+S[p+sw*4+4]*fu)*fv} D[o+3]=255}
+    for(let c=0;c<3;c++){const p=(iv*sw+iu)*4+c; D[o+c]=(S[p]*(1-fu)+S[p+4]*fu)*(1-fv)+(S[p+sw*4]*(1-fu)+S[p+sw*4+4]*fu)*fv} D[o+3]=255}}
   og.putImageData(O,0,0); out.q=q; return out;
 }
 // Orientación de un candidato: de pie (o acostada hacia un lado) y, como segunda opción, al revés.
@@ -1758,7 +1771,7 @@ async function leerNombre(pasos,w,id){
         const x0=Math.max(0,r.x+r.w*p.x),y0=Math.max(0,r.y+r.h*y),x1=Math.min(1,r.x+r.w*(p.x+p.w)),y1=Math.min(1,r.y+r.h*(y+p.h)); if(x1-x0<.05||y1-y0<.005)continue;
         const d=(await w.recognize(strip(im,x0,y0,x1-x0,y1-y0,1))).data;
         const t=limpiar(d.text),k=nk(t); if(letras(t)<3||vistos.has(k))continue; vistos.add(k);
-        if((d.confidence||0)>=80){await sumar(t); if(mejorDe(S)>=.9)return orden(S)}   // lectura muy segura: se consulta en el momento
+        if((d.confidence||0)>=60){await sumar(t); if(mejorDe(S)>=.9)return orden(S)}   // lectura bastante segura: se consulta en el momento
         else L.push({t,c:d.confidence||0});
       }
       L.sort((a,b)=>b.c-a.c);
