@@ -30,13 +30,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add indice_disenos.js indice_version.js indice_es.js indice_es_version.js
           if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Índices actualizados $(date +%F)" && git push; fi
-      # Prueba de traducción no oficial: si falla, los índices ya quedaron publicados igual.
-      - name: Prueba de traducción (informe de cobertura)
+      # Traducción no oficial al español (cartas sin versión en español): si falla, los índices ya quedaron publicados igual.
+      - name: Traducción no oficial (traduccion_es.json e informe)
         continue-on-error: true
         run: |
           python memoria_traduccion.py --archivo all-cards.descarga
-          git add informe_traduccion.txt
-          if git diff --cached --quiet; then echo "Informe sin cambios"; else git commit -m "Informe de traducción $(date +%F)" && git push; fi
+          git add informe_traduccion.txt traduccion_es.json
+          if git diff --cached --quiet; then echo "Informe sin cambios"; else git commit -m "Traducción no oficial $(date +%F)" && git push; fi
       - name: Borrar la descarga
         if: always()
         run: rm -f all-cards.descarga default-cards.descarga
