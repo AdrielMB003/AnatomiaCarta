@@ -8,24 +8,24 @@ MEMORIA (aprendida de los textos oficiales en español)
 
 COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
   cartas: 5642 · renglones de reglas: 9261
-  1. frase idéntica oficial:             3363  (36.3 %)
+  1. frase idéntica oficial:             3364  (36.3 %)
   2. misma frase, otros valores:           411  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
-  5. revisada por la comunidad:              3  (0.0 %)
-  quedarían en inglés:                    5378  (58.1 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1143 de 5281 (21.6 %)
+  5. revisada por la comunidad:              0  (0.0 %)
+  quedarían en inglés:                    5380  (58.1 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1142 de 5281 (21.6 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   cartas: 9753 · renglones de reglas: 16279
-  1. frase idéntica oficial:             4900  (30.1 %)
+  1. frase idéntica oficial:             4901  (30.1 %)
   2. misma frase, otros valores:           488  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
-  5. revisada por la comunidad:              3  (0.0 %)
-  quedarían en inglés:                   10710  (65.8 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1173 de 8714 (13.5 %)
+  5. revisada por la comunidad:              0  (0.0 %)
+  quedarían en inglés:                   10712  (65.8 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1172 de 8714 (13.4 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 618
@@ -41,7 +41,7 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 0 · aplicadas en 0 renglones
   mecánicas revisadas: 0 · usadas en 0 cartas
-  cartas revisadas aplicadas: 1 — Detective of the Month
+  cartas revisadas aplicadas: 0
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
@@ -113,11 +113,13 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Conjuro
       EN  Exile two target artifacts.
       ES  Exilia dos artefactos objetivo.
-  ■ Urborg Shambler
-      EN  Creature — Horror
-      ES  Criatura — Horror
-      EN  Other black creatures get -1/-1.
-      ES  Las otras criaturas negras obtienen -1/-1.
+  ■ Ribbon Snake
+      EN  Creature — Snake
+      ES  Criatura — Víbora
+      EN  Flying
+      ES  Vuela.
+      EN  {2}: This creature loses flying until end of turn. Any player may activate this ability.
+      ES  {2}: Esta criatura pierde la habilidad de volar hasta el final del turno. Cualquier jugador puede activar esta habilidad.
   ■ Ravages of War
       EN  Sorcery
       ES  Conjuro
@@ -139,11 +141,11 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Esta criatura entra con cuatro contadores +1/+1 sobre ella.
       EN  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.
       ES  {2}, remover un contador +1/+1 de esta criatura: Pon un contador +1/+1 sobre la criatura objetivo.
-  ■ Riven Turnbull
-      EN  Legendary Creature — Human Advisor
-      ES  Criatura legendaria — Consejero humano
-      EN  {T}: Add {B}.
-      ES  {T}: Agrega {B}.
+  ■ Specter's Wail
+      EN  Sorcery
+      ES  Conjuro
+      EN  Target player discards a card at random.
+      ES  El jugador objetivo descarta una carta al azar.
   ■ Transmutation
       EN  Instant
       ES  Instantáneo
@@ -192,13 +194,11 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello si pagas {2} más para lanzarlo.
       EN  CARDNAME deals X damage to any target.
       ES  CARDNAME hace X puntos de daño a cualquier objetivo.
-  ■ Death Bomb
-      EN  Instant
-      ES  Instantáneo
-      EN  As an additional cost to cast this spell, sacrifice a creature.
-      ES  Como coste adicional para lanzar este hechizo, sacrifica una criatura.
-      EN  Destroy target nonblack creature. It can't be regenerated. Its controller loses 2 life.
-      ES  Destruye la criatura objetivo que no sea negra. No puede ser regenerada. Su controlador pierde 2 vidas.
+  ■ Bloodstone Cameo
+      EN  Artifact
+      ES  Artefacto
+      EN  {T}: Add {B} or {R}.
+      ES  {T}: Agrega {B} o {R}.
   ■ Femeref Knight
       EN  Creature — Human Knight
       ES  Criatura — Caballero humano
