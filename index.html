@@ -185,7 +185,8 @@ label.btn.camara{display:none}
 .txmec h4{margin:0 0 6px;font:600 16px/1.3 var(--serif)}
 .txmec dl{margin:0}.txmec dt{font-weight:700;margin-top:6px}.txmec dt span{font-weight:400;color:var(--mut)}.txmec dd{margin:2px 0 0}
 .txmec p{margin:8px 0 0}
-#txsug a{color:var(--bronce);font-weight:700}   /* renglones que en la traducción no oficial quedaron en inglés */
+#txsug a{color:var(--bronce);font-weight:700}
+.txmec .txrev{font:500 12px var(--sans);color:var(--mut)}   /* renglones que en la traducción no oficial quedaron en inglés */
 .txfr{float:right;margin:10px 0 0 12px;padding:2px 10px;border:1px solid var(--marco);border-radius:8px;font:700 16px var(--serif);background:var(--card)}
 .txcara::after{content:"";display:block;clear:both}
 #res img.ms{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .04em;border:0;border-radius:50%;background:none}   /* símbolos de maná: no heredan el estilo de la imagen de la carta */
@@ -661,7 +662,7 @@ es:{
   tradTxt:l=>'En caso de encontrar impresión en '+l+' garantizar traducción sobre diseño',
   tradAyuda:l=>'Activado: si la impresión de tu lista no existe en '+l+', se muestra otra impresión en '+l+' de la misma carta. Desactivado: solo se traduce si existe esa misma impresión; si no, se mantiene tu diseño en inglés.',
   LENGmin:{es:'español',en:'inglés'},
-  verGrande:n=>'Ver en grande: '+n,camara:'Sacar foto',txImpreso:'Texto impreso',txTrad:'Traducción no oficial',txMec:'Mecánicas de esta carta',txMecFuente:'Explicaciones tomadas de cartas oficiales en español.',txRev:'Traducción revisada por la comunidad. Ante una duda de reglas, vale el texto oficial en inglés.',txRevParcial:'Incluye renglones revisados por la comunidad.',txSug:'Sugerir una traducción',txSugNota:'Se abre un reporte en GitHub (requiere una cuenta).',vozMec:'Mecánicas',txNotaTrad:'Traducción no oficial, armada con los textos oficiales en español de otras cartas. Ante una duda de reglas, vale el texto oficial en inglés.',txNotaParcial:'Lo marcado «EN» todavía no tiene traducción.',txSinTrad:'Sin traducción: queda el texto oficial en inglés',txOficial:'Texto oficial (inglés)',txModo:'Versión del texto',escuchar:'Escuchar',detener:'Detener',txCargando:'Cargando el texto de la carta…',txNoDisp:'No se pudo cargar el texto de la carta. Revisa la conexión.',txNotaImp:'Texto tal como se imprimió en esta versión en español; puede no tener las correcciones de reglas posteriores.',txNotaOf:'Texto oficial de reglas, en inglés y actualizado.',txSinEs:'Esta impresión en español no tiene su texto cargado en Scryfall: se muestra el texto oficial en inglés.',txSinTexto:'Esta carta no tiene texto de reglas.',lealtad:'Lealtad',defensa:'Defensa',ambiente:'Texto de ambientación',vozFR:(f,r)=>'Fuerza '+f+', resistencia '+r,vozCoste:'Coste',vozAmb:'Ambientación',camAyuda:'Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.',camTiro:'Sacar la foto',camLuz:'Linterna',cancelar:'Cancelar',camError:'No se pudo abrir la cámara. Usa la cámara del teléfono o adjunta una imagen.',recientesH:'Recientes:',limpiarRec:'Borrar',
+  verGrande:n=>'Ver en grande: '+n,camara:'Sacar foto',txImpreso:'Texto impreso',txTrad:'Traducción no oficial',txMec:'Mecánicas de esta carta',txMecRev:'revisada por la comunidad',txMecFuente:'Explicaciones tomadas de cartas oficiales en español.',txMecFuenteRev:'Las marcadas como revisadas las escribió y revisó la comunidad.',txRev:'Traducción revisada por la comunidad. Ante una duda de reglas, vale el texto oficial en inglés.',txRevParcial:'Incluye renglones revisados por la comunidad.',txSug:'Sugerir una traducción',txSugNota:'Se abre un reporte en GitHub (requiere una cuenta).',vozMec:'Mecánicas',txNotaTrad:'Traducción no oficial, armada con los textos oficiales en español de otras cartas. Ante una duda de reglas, vale el texto oficial en inglés.',txNotaParcial:'Lo marcado «EN» todavía no tiene traducción.',txSinTrad:'Sin traducción: queda el texto oficial en inglés',txOficial:'Texto oficial (inglés)',txModo:'Versión del texto',escuchar:'Escuchar',detener:'Detener',txCargando:'Cargando el texto de la carta…',txNoDisp:'No se pudo cargar el texto de la carta. Revisa la conexión.',txNotaImp:'Texto tal como se imprimió en esta versión en español; puede no tener las correcciones de reglas posteriores.',txNotaOf:'Texto oficial de reglas, en inglés y actualizado.',txSinEs:'Esta impresión en español no tiene su texto cargado en Scryfall: se muestra el texto oficial en inglés.',txSinTexto:'Esta carta no tiene texto de reglas.',lealtad:'Lealtad',defensa:'Defensa',ambiente:'Texto de ambientación',vozFR:(f,r)=>'Fuerza '+f+', resistencia '+r,vozCoste:'Coste',vozAmb:'Ambientación',camAyuda:'Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.',camTiro:'Sacar la foto',camLuz:'Linterna',cancelar:'Cancelar',camError:'No se pudo abrir la cámara. Usa la cámara del teléfono o adjunta una imagen.',recientesH:'Recientes:',limpiarRec:'Borrar',
   sinRed:'No se pudo conectar con Scryfall. Revisa tu conexión; si abriste la página en una vista previa (por ejemplo, dentro de una app), ábrela en el navegador.',
   sinRedMazo:'No se pudo conectar con Scryfall: las cartas que faltan no se pudieron buscar. ',
   acEs:'en inglés:',
@@ -788,7 +789,7 @@ en:{
   tradTxt:l=>'If a printing is found in '+l+', guarantee translation over design',
   tradAyuda:l=>'On: if the printing in your list doesn’t exist in '+l+', another '+l+' printing of the same card is shown. Off: a card is only translated when that same printing exists; otherwise your English design is kept.',
   LENGmin:{es:'Spanish',en:'English'},
-  verGrande:n=>'View larger: '+n,camara:'Take photo',txImpreso:'Printed text',txTrad:'Unofficial translation',txMec:'Mechanics on this card',txMecFuente:'',txRev:'',txRevParcial:'',txSug:'Suggest a translation',txSugNota:'',vozMec:'Mechanics',txNotaTrad:'',txNotaParcial:'',txSinTrad:'Not translated',txOficial:'Official text (English)',txModo:'Text version',escuchar:'Listen',detener:'Stop',txCargando:'Loading the card text…',txNoDisp:'The card text couldn’t be loaded. Check your connection.',txNotaImp:'',txNotaOf:'',txSinEs:'',txSinTexto:'This card has no rules text.',lealtad:'Loyalty',defensa:'Defense',ambiente:'Flavor text',vozFR:(f,r)=>'Power '+f+', toughness '+r,vozCoste:'Cost',vozAmb:'Flavor',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
+  verGrande:n=>'View larger: '+n,camara:'Take photo',txImpreso:'Printed text',txTrad:'Unofficial translation',txMec:'Mechanics on this card',txMecRev:'community reviewed',txMecFuente:'',txMecFuenteRev:'',txRev:'',txRevParcial:'',txSug:'Suggest a translation',txSugNota:'',vozMec:'Mechanics',txNotaTrad:'',txNotaParcial:'',txSinTrad:'Not translated',txOficial:'Official text (English)',txModo:'Text version',escuchar:'Listen',detener:'Stop',txCargando:'Loading the card text…',txNoDisp:'The card text couldn’t be loaded. Check your connection.',txNotaImp:'',txNotaOf:'',txSinEs:'',txSinTexto:'This card has no rules text.',lealtad:'Loyalty',defensa:'Defense',ambiente:'Flavor text',vozFR:(f,r)=>'Power '+f+', toughness '+r,vozCoste:'Cost',vozAmb:'Flavor',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
   sinRed:'Could not connect to Scryfall. Check your connection; if you opened the page in a preview (for example, inside an app), open it in your browser.',
   sinRedMazo:'Could not connect to Scryfall: the missing cards could not be looked up. ',
   acEs:'in English:',
@@ -1166,7 +1167,13 @@ function carasTexto(c,modo,amb){
 }
 // Traducción no oficial de cada cara: renglón por renglón; lo que no se tradujo queda en inglés y marcado «EN».
 // Si los renglones no coinciden con el texto oficial actual (Scryfall lo cambió después de generar el archivo), esa cara queda en inglés.
-// Entrada del archivo: v2 = lista de caras; v3 = {f: caras, m: mecánicas [inglés, nombre, explicación]}
+// Entrada del archivo: v2 = lista de caras; v3 = {f: caras, m: mecánicas [inglés, nombre, explicación, revisada]};
+// v4 = como v3, pero los textos y las mecánicas están una sola vez en J.t y J.mec y la carta los nombra por número.
+function entradaTrad(J,nombre){
+  const T=J&&J.c&&J.c[nombre]; if(!T)return null; if(!(J.v>=4))return T;
+  const t=i=>i==null?null:J.t[i];
+  return {f:T.f.map(([ti,ls])=>[t(ti),ls.map(e=>e==null?[null,null]:Array.isArray(e)?[t(e[0]),e[1]]:[t(e),1])]),m:(T.m||[]).map(i=>J.mec[i]).filter(Boolean)};
+}
 const carasT=T=>!T?null:Array.isArray(T)?T:T.f||null, mecT=T=>T&&!Array.isArray(T)&&T.m||[];
 const hayTrad=T=>{const F=carasT(T); return !!F&&F.some(c=>c[0]||c[1].some(x=>x[0]))};
 function carasTraducidas(c,T){
@@ -1193,7 +1200,7 @@ async function pintarTexto(c,vista,soloEn,id){
   if(!v){$('txcaras').innerHTML='<p class="tag">'+esc(tx('txNoDisp'))+'</p>'; TXEST=null; return}
   const esp=LANG==='es'&&!soloEn,imp=esp&&v.lang==='es'&&tieneImpreso(v);
   // Sin texto impreso en español: se busca la traducción no oficial (por el nombre en inglés de la carta)
-  let T=null; if(esp&&!imp){const J=await cargarTrad(); if(id!==run)return; T=J&&J.c&&J.c[v.name]||null}
+  let T=null; if(esp&&!imp){const J=await cargarTrad(); if(id!==run)return; T=entradaTrad(J,v.name)}
   const tr=hayTrad(T),modo=TXMODO==='oficial'||!(imp||tr)?'oficial':imp?'impreso':'traduccion';
   let amb=null;
   // El texto oficial va con la ambientación de la impresión inglesa (la de la versión en español está en español).
@@ -1211,7 +1218,7 @@ async function pintarTexto(c,vista,soloEn,id){
   // Mecánicas: nombre y explicación oficiales en español de las palabras clave de la carta (salen de otras cartas impresas en español)
   const M=esp&&!imp?mecT(T):[];
   $('txmec').hidden=!M.length;
-  $('txmec').innerHTML=M.length?'<h4>'+esc(tx('txMec'))+'</h4><dl>'+M.map(([k,n,r])=>'<dt>'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+'</p>':'';
+  $('txmec').innerHTML=M.length?'<h4>'+esc(tx('txMec'))+'</h4><dl>'+M.map(([k,n,r,rv])=>'<dt>'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p>':'';
   // Sugerir una traducción: un reporte en GitHub con el texto de la carta y un bloque listo para pegar en traducciones_revisadas.json
   $('txsug').hidden=!(esp&&!imp); if(esp&&!imp)$('txsuga').href=urlSugerencia(v,T);
   TXEST={c,vista,soloEn,F,M,en:modo==='oficial'||LANG!=='es'};

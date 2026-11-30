@@ -83,9 +83,25 @@ def nombres_de(nombre):
 
 
 def con_comodin(t, nombres):
+    """Cambia el nombre de la carta por CARDNAME (solo palabras enteras). Sin expresiones regulares: cada carta tiene
+    un nombre distinto y compilar una expresión por carta era lo que más tiempo llevaba."""
     for n in nombres:
-        if len(n) >= 3:
-            t = re.sub(r"(?<!\w)%s(?!\w)" % re.escape(n), "CARDNAME", t)
+        if len(n) < 3 or n not in t:
+            continue
+        out, i, L = [], 0, len(n)
+        while True:
+            j = t.find(n, i)
+            if j < 0:
+                out.append(t[i:])
+                break
+            antes = t[j - 1] if j else " "
+            despues = t[j + L] if j + L < len(t) else " "
+            if not (antes.isalnum() or antes == "_") and not (despues.isalnum() or despues == "_"):
+                out.append(t[i:j] + "CARDNAME")
+            else:
+                out.append(t[i:j + L])
+            i = j + L
+        t = "".join(out)
     return t
 
 
@@ -329,11 +345,17 @@ class Memoria:
                 self.mec_acc[k][rec] += 1
                 return
 
-    def mecanicas(self, kws, renglones):
-        """Para una carta sin versión en español: [palabra clave en inglés, nombre en español, explicación oficial]."""
+    def mecanicas(self, kws, renglones, revisadas=None):
+        """Para una carta sin versión en español: [palabra clave en inglés, nombre en español, explicación oficial].
+        Las revisadas por la comunidad tienen prioridad y llevan un 1 al final."""
         out = []
         for K in kws:
             k, nombre, rec = K.lower(), None, None
+            if revisadas and k in revisadas:
+                r = revisadas[k]
+                if r.get("nombre") or r.get("explicacion"):
+                    out.append([K, r.get("nombre") or None, r.get("explicacion") or None, 1])
+                    continue
             linea = next((l for l in renglones if l.lower().startswith(k)), None)
             if k in self.mec:
                 ops = [o for o, _ in sorted(self.mec[k].items(), key=lambda kv: (self.fecha.get(("mec", k) + kv[0], ""), kv[1]), reverse=True)]
@@ -439,12 +461,32 @@ def main():
     if not M.est["pares"]:
         sys.exit("No encontré impresiones en español con texto. ¿Es «All Cards»?")
 
-    # Traducciones revisadas a mano: {"Nombre en inglés": {"caras": [{"tipo": "…", "reglas": ["…", …]}]}}. Las claves con «_» son notas.
-    REV = {}
+    # Traducciones revisadas a mano, en tres secciones (las claves con «_» son notas):
+    #   "frases":    {"Doctor's companion": "…"}  -> para todas las cartas que tengan ese renglón ("<1>" = un número o símbolo)
+    #   "mecanicas": {"Doctor's companion": {"nombre": "…", "explicacion": "…"}}  -> explicación de esa palabra clave
+    #   "cartas":    {"Nombre en inglés": {"caras": [{"tipo": "…", "reglas": ["…", …]}]}}  -> una carta entera
+    REV, FR, FRP, MREV = {}, {}, {}, {}
     if os.path.exists(a.revisadas):
         with open(a.revisadas, encoding="utf-8") as f:
-            REV = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+            data = json.load(f)
+        nota = lambda d: {k: v for k, v in (d or {}).items() if not k.startswith("_")}
+        REV = nota(data.get("cartas")) if isinstance(data.get("cartas"), dict) else \
+            {k: v for k, v in nota(data).items() if k not in ("frases", "mecanicas")}   # formato anterior: cartas sueltas
+        for k, v in nota(data.get("frases")).items():
+            k = sin_recordatorio(k).strip()
+            if v and "<1>" in k:
+                FRP[k] = v
+            elif v:
+                FR[k] = v
+        MREV = {k.lower(): v for k, v in nota(data.get("mecanicas")).items() if isinstance(v, dict)}
     rev_ok, rev_mal = [], []
+    fr_usadas, fr_renglones, mrev_usadas = collections.Counter(), 0, collections.Counter()
+
+    def frase_revisada(l):
+        if l in FR:
+            return l
+        p, v = abstraer(l)
+        return p if v and p in FRP else None
 
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
     objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and (any(v[1]) or any(v[2]))}
@@ -455,6 +497,12 @@ def main():
         renglones = [l for cara in porcara for l in cara]
         tr = [M.traducir(l) for l in renglones]
         tt = [M.mejor(M.tipo[t], t) if t in M.tipo else None for t in tipos]
+        for k, l in enumerate(renglones):   # frases revisadas: valen para todas las cartas que las tengan
+            fk = frase_revisada(l)
+            if fk:
+                tr[k] = (FR[fk], 5) if fk in FR else (rellenar(FRP[fk], abstraer(l)[1], {}), 5)
+                fr_usadas[fk] += 1
+                fr_renglones += 1
         if nombre in REV:   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
             caras_rev = REV[nombre].get("caras") or []
             if len(caras_rev) == len(porcara) and all(len(cr.get("reglas") or []) == len(cara) for cr, cara in zip(caras_rev, porcara)):
@@ -474,7 +522,10 @@ def main():
         tipos_total += sum(1 for t in tipos if t)
         tipos_ok += sum(1 for t in tt if t)
         caras_tr = [[tt[i] if i < len(tt) else None, [list(next(it)) for _ in cara]] for i, cara in enumerate(porcara)]
-        mecs = M.mecanicas(kws, renglones)
+        mecs = M.mecanicas(kws, renglones, MREV)
+        for m in mecs:
+            if len(m) > 3:
+                mrev_usadas[m[0].lower()] += 1
         R["mec_cartas"] += bool(mecs)
         if any(t for t, _ in tr) or any(tt) or mecs:   # las cartas sin nada traducido ni explicado no se guardan
             porcarta[nombre] = {"f": caras_tr, **({"m": mecs} if mecs else {})}
@@ -500,7 +551,28 @@ def main():
     for nombre in REV:
         if nombre not in rev_ok and not any(n == nombre for n, _ in rev_mal):
             rev_mal.append((nombre, "no es una carta sin versión en español (o el nombre no coincide con el de Scryfall en inglés)"))
-    memoria = {"v": 3, "fecha": datetime.date.today().isoformat(), "c": porcarta}
+    # v4: los textos y las mecánicas se guardan una sola vez y cada carta los nombra por su número
+    TAB, IDX, MEC, MIDX = [], {}, [], {}
+
+    def ref(t):
+        if t is None:
+            return None
+        if t not in IDX:
+            IDX[t] = len(TAB)
+            TAB.append(t)
+        return IDX[t]
+
+    def mref(m):
+        k = json.dumps(m, ensure_ascii=False)
+        if k not in MIDX:
+            MIDX[k] = len(MEC)
+            MEC.append(m)
+        return MIDX[k]
+    compacto = {}
+    for nombre, e in porcarta.items():
+        caras = [[ref(tipo), [None if not t else ([ref(t), 5] if n == 5 else ref(t)) for t, n in lineas]] for tipo, lineas in e["f"]]
+        compacto[nombre] = {"f": caras, **({"m": [mref(m) for m in e["m"]]} if e.get("m") else {})}
+    memoria = {"v": 4, "fecha": datetime.date.today().isoformat(), "t": TAB, "mec": MEC, "c": compacto}
     with open(a.memoria, "w", encoding="utf-8") as f:
         json.dump(memoria, f, ensure_ascii=False, separators=(",", ":"))
     mb = os.path.getsize(a.memoria) / 1048576
@@ -542,7 +614,15 @@ def main():
     L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
     L.append("")
     L.append("TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)")
-    L.append("  aplicadas: %d%s" % (len(rev_ok), (" — " + ", ".join(rev_ok[:20])) if rev_ok else ""))
+    L.append("  frases revisadas: %d · aplicadas en %d renglones" % (len(FR) + len(FRP), fr_renglones))
+    for k in list(FR) + list(FRP):
+        if not fr_usadas[k]:
+            L.append("  frase sin usar (revisa que coincida con el texto oficial en inglés): %s" % k)
+    L.append("  mecánicas revisadas: %d · usadas en %d cartas" % (len(MREV), sum(mrev_usadas.values())))
+    for k in MREV:
+        if not mrev_usadas[k]:
+            L.append("  mecánica sin usar (revisa el nombre en inglés de la palabra clave): %s" % k)
+    L.append("  cartas revisadas aplicadas: %d%s" % (len(rev_ok), (" — " + ", ".join(rev_ok[:20])) if rev_ok else ""))
     for n, por in rev_mal:
         L.append("  NO aplicada: %s — %s" % (n, por))
     L.append("")
