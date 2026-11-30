@@ -12,9 +12,9 @@ COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos d
   2. misma frase, otros valores:           411  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
-  5. revisada por la comunidad:              3  (0.0 %)
-  quedarían en inglés:                    5378  (58.1 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1143 de 5281 (21.6 %)
+  5. revisada por la comunidad:             48  (0.5 %)
+  quedarían en inglés:                    5333  (57.6 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1148 de 5281 (21.7 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
@@ -23,9 +23,9 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   2. misma frase, otros valores:           488  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
-  5. revisada por la comunidad:              3  (0.0 %)
-  quedarían en inglés:                   10710  (65.8 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1173 de 8714 (13.5 %)
+  5. revisada por la comunidad:             48  (0.3 %)
+  quedarían en inglés:                   10665  (65.5 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1178 de 8714 (13.5 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 618
@@ -35,12 +35,12 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 45
   líneas de tipo traducidas: 6774 de 9949 (68.1 %)
   cartas guardadas para la página (con algo traducido o explicado): 7820
-  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3267
+  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3272
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
-  frases revisadas: 0 · aplicadas en 0 renglones
-  mecánicas revisadas: 0 · usadas en 0 cartas
+  frases revisadas: 3 · aplicadas en 45 renglones
+  mecánicas revisadas: 3 · usadas en 30 cartas
   cartas revisadas aplicadas: 1 — Detective of the Month
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
@@ -50,7 +50,6 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
      14  Cast this spell only during the declare attackers step and only if you've been attacked this step.
      14  Hidden agenda
      13  Draft this card face up.
-     13  Living metal
      12  Phasing
       9  Remove this card from your deck before playing if you're not playing for ante.
       9  At the beginning of your upkeep, you may put a verse counter on this enchantment.
@@ -63,14 +62,12 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       5  This land doesn't untap during your untap step if it has a depletion counter on it.
       5  At the beginning of your upkeep, remove a depletion counter from this land.
       5  When this Aura enters, draw a card at the beginning of the next turn's upkeep.
-      5  Fading 5
       5  Cast this spell only during combat before blockers are declared.
       5  At the beginning of your upkeep, if this land is tapped, put a storage counter on it.
       5  If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.
       4  Time travel.
       4  Enchant enchantment
       4  Reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.
-      4  Fading 3
       4  At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
       4  Partner—Survivors
       4  When CARDNAME enter, choose one or both. Each mode must target a different player.
@@ -83,26 +80,35 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  Flying; banding
       3  While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able.
       3  At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.
-      3  Fading 2
+      3  {X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than four. Activate only during your upkeep.
+      3  An opponent chooses one —
+      3  At the beginning of combat on your turn, flip a coin until you lose a flip.
+      3  You may sacrifice a Mountain rather than pay this spell's mana cost.
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Marker Beetles
-      EN  Creature — Insect
-      ES  Criatura — Insecto
-      EN  When this creature dies, target creature gets +1/+1 until end of turn.
-      ES  Cuando esta criatura muera, la criatura objetivo obtiene +1/+1 hasta el final del turno.
-      EN  {2}, Sacrifice this creature: Draw a card.
-      ES  {2}, sacrificar esta criatura: Roba una carta.
-  ■ Extinguish
+  ■ Cho-Manno's Blessing
+      EN  Enchantment — Aura
+      ES  Encantamiento — Aura
+      EN  Flash
+      ES  Destello.
+      EN  Enchant creature
+      ES  Encantar criatura.
+      EN  As this Aura enters, choose a color.
+      ES  En cuanto esta Aura entre, elige un color.
+      EN  Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura.
+      ES  La criatura encantada tiene la habilidad de protección contra el color elegido. Este efecto no remueve esta Aura.
+  ■ Feral Instinct
       EN  Instant
       ES  Instantáneo
-      EN  Counter target sorcery spell.
-      ES  Contrarresta el hechizo de conjuro objetivo.
-  ■ Melesse Spirit
-      EN  Creature — Angel Spirit
-      ES  Criatura — Espíritu ángel
-      EN  Flying, protection from black
-      ES  Vuela, protección contra negro.
+      EN  Target creature gets +1/+1 until end of turn.
+      ES  La criatura objetivo obtiene +1/+1 hasta el final del turno.
+      EN  Draw a card at the beginning of the next turn's upkeep.
+      ES  Roba una carta al comienzo del mantenimiento del próximo turno.
+  ■ Talas Air Ship
+      EN  Creature — Human Pirate
+      ES  Criatura — Pirata humano
+      EN  Flying
+      ES  Vuela.
   ■ Razorclaw Bear
       EN  Creature — Bear
       ES  Criatura — Oso
@@ -113,25 +119,23 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Conjuro
       EN  Exile two target artifacts.
       ES  Exilia dos artefactos objetivo.
-  ■ Urborg Shambler
-      EN  Creature — Horror
-      ES  Criatura — Horror
-      EN  Other black creatures get -1/-1.
-      ES  Las otras criaturas negras obtienen -1/-1.
+  ■ Armorer Guildmage
+      EN  Creature — Human Wizard
+      ES  Criatura — Hechicero humano
+      EN  {B}, {T}: Target creature gets +1/+0 until end of turn.
+      ES  {B}, {T}: La criatura objetivo obtiene +1/+0 hasta el final del turno.
+      EN  {G}, {T}: Target creature gets +0/+1 until end of turn.
+      ES  {G}, {T}: La criatura objetivo obtiene +0/+1 hasta el final del turno.
   ■ Ravages of War
       EN  Sorcery
       ES  Conjuro
       EN  Destroy all lands.
       ES  Destruye todas las tierras.
-  ■ Viashivan Dragon
-      EN  Creature — Dragon
-      ES  Criatura — Dragón
-      EN  Flying
-      ES  Vuela.
-      EN  {R}: This creature gets +1/+0 until end of turn.
-      ES  {R}: Esta criatura obtiene +1/+0 hasta el final del turno.
-      EN  {G}: This creature gets +0/+1 until end of turn.
-      ES  {G}: Esta criatura obtiene +0/+1 hasta el final del turno.
+  ■ Word of Binding
+      EN  Sorcery
+      ES  Conjuro
+      EN  Tap X target creatures.
+      ES  Gira X criaturas objetivo.
   ■ Spike Colony
       EN  Creature — Spike
       ES  Criatura — Perforador
@@ -139,16 +143,16 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Esta criatura entra con cuatro contadores +1/+1 sobre ella.
       EN  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.
       ES  {2}, remover un contador +1/+1 de esta criatura: Pon un contador +1/+1 sobre la criatura objetivo.
-  ■ Riven Turnbull
-      EN  Legendary Creature — Human Advisor
-      ES  Criatura legendaria — Consejero humano
-      EN  {T}: Add {B}.
-      ES  {T}: Agrega {B}.
-  ■ Transmutation
-      EN  Instant
-      ES  Instantáneo
-      EN  Switch target creature's power and toughness until end of turn.
-      ES  Intercambia la fuerza con la resistencia de la criatura objetivo hasta el final del turno.
+  ■ Alley Grifters
+      EN  Creature — Human Mercenary
+      ES  Criatura — Mercenario humano
+      EN  Whenever this creature becomes blocked, defending player discards a card.
+      ES  Siempre que esta criatura sea bloqueada, el jugador defensor descarta una carta.
+  ■ Zebra Unicorn
+      EN  Creature — Unicorn
+      ES  Criatura — Unicornio
+      EN  Whenever this creature deals damage, you gain that much life.
+      ES  Siempre que esta criatura haga daño, ganas esa cantidad de vidas.
   ■ Yellow Scarves General
       EN  Creature — Human Soldier
       ES  Criatura — Soldado humano
@@ -163,28 +167,26 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Vuela.
       EN  When this creature enters, target creature you control gets +2/+0 until end of turn.
       ES  Cuando esta criatura entre, la criatura objetivo que controlas obtiene +2/+0 hasta el final del turno.
-  ■ Wei Ambush Force
-      EN  Creature — Human Soldier
-      ES  Criatura — Soldado humano
-      EN  Whenever this creature attacks, it gets +2/+0 until end of turn.
-      ES  Siempre que esta criatura ataque, obtiene +2/+0 hasta el final del turno.
-  ■ Wu Scout
-      EN  Creature — Human Soldier Scout
-      ES  Criatura — Soldado explorador humano
-      EN  Horsemanship
-      ES  Caballería.
-      EN  When this creature enters, look at target opponent's hand.
-      ES  Cuando esta criatura entre, mira la mano del oponente objetivo.
+  ■ Direct Hit
+      EN  Sorcery
+      ES  Conjuro
+      EN  CARDNAME deals 5 damage to target creature.
+      ES  CARDNAME hace 5 puntos de daño a la criatura objetivo.
+  ■ Weatherseed Faeries
+      EN  Creature — Faerie
+      ES  Criatura — Hada
+      EN  Flying, protection from red
+      ES  Vuela, protección contra rojo.
   ■ Phyrexian Defiler
       EN  Creature — Phyrexian Carrier
       ES  Criatura — Portador pirexiano
       EN  {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn.
       ES  {T}, sacrificar esta criatura: La criatura objetivo obtiene -3/-3 hasta el final del turno.
-  ■ Righteous Avengers
-      EN  Creature — Human Soldier
-      ES  Criatura — Soldado humano
-      EN  Plainswalk
-      ES  Cruza llanuras.
+  ■ Army of Allah
+      EN  Instant
+      ES  Instantáneo
+      EN  Attacking creatures get +2/+0 until end of turn.
+      ES  Las criaturas atacantes obtienen +2/+0 hasta el final del turno.
   ■ Ghitu Fire
       EN  Sorcery
       ES  Conjuro
@@ -192,17 +194,13 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello si pagas {2} más para lanzarlo.
       EN  CARDNAME deals X damage to any target.
       ES  CARDNAME hace X puntos de daño a cualquier objetivo.
-  ■ Death Bomb
-      EN  Instant
-      ES  Instantáneo
-      EN  As an additional cost to cast this spell, sacrifice a creature.
-      ES  Como coste adicional para lanzar este hechizo, sacrifica una criatura.
-      EN  Destroy target nonblack creature. It can't be regenerated. Its controller loses 2 life.
-      ES  Destruye la criatura objetivo que no sea negra. No puede ser regenerada. Su controlador pierde 2 vidas.
-  ■ Femeref Knight
-      EN  Creature — Human Knight
-      ES  Criatura — Caballero humano
-      EN  Flanking
-      ES  Flanquea.
-      EN  {W}: This creature gains vigilance until end of turn.
-      ES  {W}: Esta criatura gana la habilidad de vigilancia hasta el final del turno.
+  ■ Festival of Trokin
+      EN  Sorcery
+      ES  Conjuro
+      EN  You gain 2 life for each creature you control.
+      ES  Gana 2 vidas por cada criatura que controles.
+  ■ Femeref Healer
+      EN  Creature — Human Cleric
+      ES  Criatura — Clérigo humano
+      EN  {T}: Prevent the next 1 damage that would be dealt to any target this turn.
+      ES  {T}: Prevén el siguiente 1 punto de daño que se le fuera a hacer a cualquier objetivo este turno.
