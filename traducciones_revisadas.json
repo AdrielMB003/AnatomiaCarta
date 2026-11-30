@@ -1,13 +1,27 @@
 {
   "_formato": "Traducciones revisadas a mano; tienen prioridad sobre la traducción automática. Hay tres secciones. «frases»: un renglón en inglés tal como figura en el texto oficial (sin el texto recordatorio entre paréntesis) y su traducción; vale para todas las cartas que lo tengan. Si el renglón lleva un número o un coste que cambia entre cartas, escribe <1> en su lugar en los dos idiomas. «mecanicas»: el nombre en inglés de una palabra clave, con su nombre y su explicación en español; aparece en «Mecánicas de esta carta». «cartas»: una carta entera, con su nombre en inglés tal como figura en Scryfall; copia el bloque del final del reporte «Traducción: …» de GitHub, corrígelo y pégalo aquí. Las claves que empiezan con «_» son notas y no se usan. Después de editar, corre la tarea «Índice semanal» y revisa el informe: avisa si algo no coincidió.",
-  "frases": {
+  "frases": 
+  {
     "_ejemplo_frase": "Living metal",
     "_ejemplo_con_numero": "Fading <1> -> Desvanecimiento <1>."
   },
-  "mecanicas": {
+  "mecanicas": 
+  {
     "_ejemplo": {"nombre": "Nombre en español", "explicacion": "Qué hace, en una o dos oraciones."}
   },
-  "cartas": {
-    "_ejemplo": {"caras": [{"tipo": "Criatura — Detective humano", "reglas": ["Ascender.", "Mientras tengas la bendición de la ciudad, …", "Siempre que robes tu segunda carta cada turno, …"]}]}
+  "cartas": 
+  {
+    "_ejemplo": 
+    {
+      "caras": [{"tipo": "Criatura — Detective humano", "reglas": ["Ascender.", "Mientras tengas la bendición de la ciudad, …", "Siempre que robes tu segunda carta cada turno, …"]}]
+    },
+    "Detective of the Month": "Detective del Mes" {
+      "caras": [
+        {
+          "tipo": "Criatura — Detective humano",
+          "reglas": [
+            "Ascender. (Si controlas diez o más permanentes, obtienes la bendición de la ciudad por el resto de la partida.)",
+            "Mientras tengas la bendición de la ciudad, los Detectives que controlas no pueden ser bloqueados.",
+            "Siempre que robes tu segunda carta cada turno, crea una ficha de criatura Detective blanca y azul 2/2."]}]}
   }
 }
