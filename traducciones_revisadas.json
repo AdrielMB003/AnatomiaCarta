@@ -3,12 +3,18 @@
   "frases": {
     "_ejemplo_frase": "Living metal",
     "_ejemplo_con_numero": "Fading <1> -> Desvanecimiento <1>.",
-    "_ejemplo_con_coste": "More Than Meets the Eye <*> -> Más de lo que uno cree <*>."
+    "_ejemplo_con_coste": "More Than Meets the Eye <*> -> Más de lo que uno cree <*>.",
+    "Living metal": "Metal Viviente",
+    "Fading <1>" : "Desvanecimiento <1>.",
+    "Bolster <1>": "Fortalece <1>",
+    "More Than Meets the Eye <*>" : "Más de lo que uno Cree <*>."
   },
   "mecanicas": {
     "_ejemplo": {
       "nombre": "Nombre en español",
-      "explicacion": "Qué hace, en una o dos oraciones."}
+      "explicacion": "Qué hace, en una o dos oraciones."},
+    "Bolster" : {"nombre": "Fortalece", "explicacion": "Elige la criatura con menor resistencia entre las criaturas que controlas y pon esa cantidad de contadores +1/+1 sobre ella."},
+    "More The Meets the Eye" : {"nombre": "Más de lo que uno Cree", "explicacion": "Puedes lanzar esta carta convertida pagando el coste de \"Más de lo que uno Cree\" en lugar de pagar su coste de maná."}
   },
   "cartas": {
     "_ejemplo": {
