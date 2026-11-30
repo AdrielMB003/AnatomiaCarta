@@ -465,7 +465,7 @@ def main():
     #   "frases":    {"Doctor's companion": "…"}  -> para todas las cartas que tengan ese renglón ("<1>" = un número o símbolo)
     #   "mecanicas": {"Doctor's companion": {"nombre": "…", "explicacion": "…"}}  -> explicación de esa palabra clave
     #   "cartas":    {"Nombre en inglés": {"caras": [{"tipo": "…", "reglas": ["…", …]}]}}  -> una carta entera
-    REV, FR, FRP, MREV = {}, {}, {}, {}
+    REV, FR, FRP, FRC, MREV = {}, {}, {}, {}, {}
     if os.path.exists(a.revisadas):
         with open(a.revisadas, encoding="utf-8") as f:
             data = json.load(f)
@@ -474,7 +474,9 @@ def main():
             {k: v for k, v in nota(data).items() if k not in ("frases", "mecanicas")}   # formato anterior: cartas sueltas
         for k, v in nota(data.get("frases")).items():
             k = sin_recordatorio(k).strip()
-            if v and "<1>" in k:
+            if v and "<*>" in k:   # comodín: cualquier texto (p. ej. un coste de maná de largo variable)
+                FRC[k] = (re.compile("^" + re.escape(k).replace(re.escape("<*>"), "(.+?)") + "$"), v)
+            elif v and "<1>" in k:
                 FRP[k] = v
             elif v:
                 FR[k] = v
@@ -486,7 +488,17 @@ def main():
         if l in FR:
             return l
         p, v = abstraer(l)
-        return p if v and p in FRP else None
+        if v and p in FRP:
+            return p
+        for k, (rx, _) in FRC.items():
+            if rx.match(l):
+                return k
+        return None
+
+    def con_comodines(k, l):
+        rx, es = FRC[k]
+        partes = iter(rx.match(l).groups())
+        return re.sub(re.escape("<*>"), lambda m: next(partes, ""), es)
 
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
     objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and (any(v[1]) or any(v[2]))}
@@ -500,7 +512,7 @@ def main():
         for k, l in enumerate(renglones):   # frases revisadas: valen para todas las cartas que las tengan
             fk = frase_revisada(l)
             if fk:
-                tr[k] = (FR[fk], 5) if fk in FR else (rellenar(FRP[fk], abstraer(l)[1], {}), 5)
+                tr[k] = (FR[fk], 5) if fk in FR else (con_comodines(fk, l), 5) if fk in FRC else (rellenar(FRP[fk], abstraer(l)[1], {}), 5)
                 fr_usadas[fk] += 1
                 fr_renglones += 1
         nn = [None] * len(porcara)   # nombre en español de cada cara (solo si la comunidad lo cargó)
@@ -617,8 +629,8 @@ def main():
     L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
     L.append("")
     L.append("TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)")
-    L.append("  frases revisadas: %d · aplicadas en %d renglones" % (len(FR) + len(FRP), fr_renglones))
-    for k in list(FR) + list(FRP):
+    L.append("  frases revisadas: %d · aplicadas en %d renglones" % (len(FR) + len(FRP) + len(FRC), fr_renglones))
+    for k in list(FR) + list(FRP) + list(FRC):
         if not fr_usadas[k]:
             L.append("  frase sin usar (revisa que coincida con el texto oficial en inglés): %s" % k)
     L.append("  mecánicas revisadas: %d · usadas en %d cartas" % (len(MREV), sum(mrev_usadas.values())))
