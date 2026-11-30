@@ -8,24 +8,24 @@ MEMORIA (aprendida de los textos oficiales en español)
 
 COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
   cartas: 5642 · renglones de reglas: 9261
-  1. frase idéntica oficial:             3363  (36.3 %)
+  1. frase idéntica oficial:             3360  (36.3 %)
   2. misma frase, otros valores:           411  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
-  5. revisada por la comunidad:             48  (0.5 %)
-  quedarían en inglés:                    5333  (57.6 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1148 de 5281 (21.7 %)
+  5. revisada por la comunidad:             61  (0.7 %)
+  quedarían en inglés:                    5323  (57.5 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1152 de 5281 (21.8 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   cartas: 9753 · renglones de reglas: 16279
-  1. frase idéntica oficial:             4900  (30.1 %)
+  1. frase idéntica oficial:             4895  (30.1 %)
   2. misma frase, otros valores:           488  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
-  5. revisada por la comunidad:             48  (0.3 %)
-  quedarían en inglés:                   10665  (65.5 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1178 de 8714 (13.5 %)
+  5. revisada por la comunidad:             63  (0.4 %)
+  quedarían en inglés:                   10655  (65.5 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1184 de 8714 (13.6 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 618
@@ -33,15 +33,15 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   renglones que solo tenían traducción anterior a 2009 (terminología vieja): 298
   renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): 287
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 45
-  líneas de tipo traducidas: 6774 de 9949 (68.1 %)
+  líneas de tipo traducidas: 6776 de 9949 (68.1 %)
   cartas guardadas para la página (con algo traducido o explicado): 7820
   cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3272
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
-  mecánicas revisadas: 3 · usadas en 30 cartas
-  cartas revisadas aplicadas: 1 — Detective of the Month
+  mecánicas revisadas: 4 · usadas en 45 cartas
+  cartas revisadas aplicadas: 7 — Megatron, Tyrant // Megatron, Destructive Force, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Soundwave, Sonic Spy // Soundwave, Superior Captain, Laserbeak, Optimus Prime, Hero // Optimus Prime, Autobot Leader, Detective of the Month, Ravage
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
@@ -86,29 +86,27 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  You may sacrifice a Mountain rather than pay this spell's mana cost.
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Cho-Manno's Blessing
+  ■ Mind Harness
       EN  Enchantment — Aura
       ES  Encantamiento — Aura
-      EN  Flash
-      ES  Destello.
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  As this Aura enters, choose a color.
-      ES  En cuanto esta Aura entre, elige un color.
-      EN  Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura.
-      ES  La criatura encantada tiene la habilidad de protección contra el color elegido. Este efecto no remueve esta Aura.
-  ■ Feral Instinct
-      EN  Instant
-      ES  Instantáneo
-      EN  Target creature gets +1/+1 until end of turn.
-      ES  La criatura objetivo obtiene +1/+1 hasta el final del turno.
-      EN  Draw a card at the beginning of the next turn's upkeep.
-      ES  Roba una carta al comienzo del mantenimiento del próximo turno.
-  ■ Talas Air Ship
-      EN  Creature — Human Pirate
-      ES  Criatura — Pirata humano
-      EN  Flying
-      ES  Vuela.
+      EN  Enchant red or green creature
+      ES  Encantar criatura roja o verde.
+      EN  Cumulative upkeep {1}
+      ES  Mantenimiento acumulativo {1}.
+      EN  You control enchanted creature.
+      ES  Tú controlas la criatura encantada.
+  ■ Zodiac Rooster
+      EN  Creature — Bird
+      ES  Criatura — Ave
+      EN  Plainswalk
+      ES  Cruza llanuras.
+  ■ Auspicious Ancestor
+      EN  Creature — Human Cleric
+      ES  Criatura — Clérigo humano
+      EN  When this creature dies, you gain 3 life.
+      ES  Cuando esta criatura muera, ganas 3 vidas.
+      EN  Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.
+      ES  Siempre que un jugador juegue un hechizo blanco, puedes pagar {1}. Si lo haces, ganas 1 vida.
   ■ Razorclaw Bear
       EN  Creature — Bear
       ES  Criatura — Oso
@@ -119,23 +117,23 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Conjuro
       EN  Exile two target artifacts.
       ES  Exilia dos artefactos objetivo.
-  ■ Armorer Guildmage
-      EN  Creature — Human Wizard
-      ES  Criatura — Hechicero humano
-      EN  {B}, {T}: Target creature gets +1/+0 until end of turn.
-      ES  {B}, {T}: La criatura objetivo obtiene +1/+0 hasta el final del turno.
-      EN  {G}, {T}: Target creature gets +0/+1 until end of turn.
-      ES  {G}, {T}: La criatura objetivo obtiene +0/+1 hasta el final del turno.
+  ■ Lancers en-Kor
+      EN  Creature — Kor Soldier
+      ES  Criatura — Soldado kor
+      EN  Trample
+      ES  Arrolla.
+      EN  {0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+      ES  {0}: El siguiente punto de daño que se le fuera a hacer a esta criatura este turno, en vez de eso, se le hace a la criatura objetivo que controlas.
   ■ Ravages of War
       EN  Sorcery
       ES  Conjuro
       EN  Destroy all lands.
       ES  Destruye todas las tierras.
-  ■ Word of Binding
-      EN  Sorcery
-      ES  Conjuro
-      EN  Tap X target creatures.
-      ES  Gira X criaturas objetivo.
+  ■ Orim, Samite Healer
+      EN  Legendary Creature — Human Cleric
+      ES  Criatura legendaria — Clérigo humano
+      EN  {T}: Prevent the next 3 damage that would be dealt to any target this turn.
+      ES  {T}: Prevén el siguiente 3 punto de daño que se le fuera a hacer a cualquier objetivo este turno.
   ■ Spike Colony
       EN  Creature — Spike
       ES  Criatura — Perforador
@@ -143,16 +141,18 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Esta criatura entra con cuatro contadores +1/+1 sobre ella.
       EN  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.
       ES  {2}, remover un contador +1/+1 de esta criatura: Pon un contador +1/+1 sobre la criatura objetivo.
-  ■ Alley Grifters
-      EN  Creature — Human Mercenary
-      ES  Criatura — Mercenario humano
-      EN  Whenever this creature becomes blocked, defending player discards a card.
-      ES  Siempre que esta criatura sea bloqueada, el jugador defensor descarta una carta.
-  ■ Zebra Unicorn
-      EN  Creature — Unicorn
-      ES  Criatura — Unicornio
-      EN  Whenever this creature deals damage, you gain that much life.
-      ES  Siempre que esta criatura haga daño, ganas esa cantidad de vidas.
+  ■ Moaning Spirit
+      EN  Creature — Spirit
+      ES  Criatura — Espíritu
+      EN  Flying
+      ES  Vuela.
+  ■ Stratadon
+      EN  Artifact Creature — Beast
+      ES  Criatura artefacto — Bestia
+      EN  Domain — This spell costs {1} less to cast for each basic land type among lands you control.
+      ES  Dominio - Te cuesta {1} menos lanzar este hechizo por cada tipo de tierra básica entre las tierras que controlas.
+      EN  Trample
+      ES  Arrolla.
   ■ Yellow Scarves General
       EN  Creature — Human Soldier
       ES  Criatura — Soldado humano
@@ -167,26 +167,28 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Vuela.
       EN  When this creature enters, target creature you control gets +2/+0 until end of turn.
       ES  Cuando esta criatura entre, la criatura objetivo que controlas obtiene +2/+0 hasta el final del turno.
-  ■ Direct Hit
-      EN  Sorcery
-      ES  Conjuro
-      EN  CARDNAME deals 5 damage to target creature.
-      ES  CARDNAME hace 5 puntos de daño a la criatura objetivo.
-  ■ Weatherseed Faeries
-      EN  Creature — Faerie
-      ES  Criatura — Hada
-      EN  Flying, protection from red
-      ES  Vuela, protección contra rojo.
+  ■ Bloated Toad
+      EN  Creature — Frog
+      ES  Criatura — Rana
+      EN  Protection from blue
+      ES  Protección contra azul.
+      EN  Cycling {2}
+      ES  Ciclo {2}.
+  ■ Ceti Eel
+      EN  Creature — Worm
+      ES  Criatura — Gusano
+      EN  When this creature enters, mill two cards, then put a +1/+1 counter on this creature for each artifact and/or creature card in your graveyard.
+      ES  Cuando esta criatura entre, muele dos cartas y luego pon un contador +1/+1 sobre esta criatura por cada carta de artefacto y/o de criatura en tu cementerio.
   ■ Phyrexian Defiler
       EN  Creature — Phyrexian Carrier
       ES  Criatura — Portador pirexiano
       EN  {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn.
       ES  {T}, sacrificar esta criatura: La criatura objetivo obtiene -3/-3 hasta el final del turno.
-  ■ Army of Allah
-      EN  Instant
-      ES  Instantáneo
-      EN  Attacking creatures get +2/+0 until end of turn.
-      ES  Las criaturas atacantes obtienen +2/+0 hasta el final del turno.
+  ■ Yellow Scarves Troops
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
+      EN  This creature can't block.
+      ES  Esta criatura no puede bloquear.
   ■ Ghitu Fire
       EN  Sorcery
       ES  Conjuro
@@ -194,13 +196,15 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello si pagas {2} más para lanzarlo.
       EN  CARDNAME deals X damage to any target.
       ES  CARDNAME hace X puntos de daño a cualquier objetivo.
-  ■ Festival of Trokin
-      EN  Sorcery
-      ES  Conjuro
-      EN  You gain 2 life for each creature you control.
-      ES  Gana 2 vidas por cada criatura que controles.
-  ■ Femeref Healer
-      EN  Creature — Human Cleric
-      ES  Criatura — Clérigo humano
-      EN  {T}: Prevent the next 1 damage that would be dealt to any target this turn.
-      ES  {T}: Prevén el siguiente 1 punto de daño que se le fuera a hacer a cualquier objetivo este turno.
+  ■ Igneous Golem
+      EN  Artifact Creature — Golem
+      ES  Criatura artefacto — Gólem
+      EN  {2}: This creature gains trample until end of turn.
+      ES  {2}: Esta criatura gana la habilidad de arrollar hasta el final del turno.
+  ■ Rune of Protection: Green
+      EN  Enchantment
+      ES  Encantamiento
+      EN  {W}: The next time a green source of your choice would deal damage to you this turn, prevent that damage.
+      ES  {W}: La próxima vez que una fuente verde de tu elección fuera a hacerte daño este turno, prevén ese daño.
+      EN  Cycling {2}
+      ES  Ciclo {2}.
