@@ -1,0 +1,4 @@
+{
+  "_formato": "Traducciones revisadas a mano; tienen prioridad sobre la traducción automática. Cada entrada usa el nombre en inglés de la carta tal como figura en Scryfall y, por cada cara, su línea de tipo y sus renglones de reglas en el mismo orden que el texto oficial. Un renglón vacío (\"\") deja la traducción automática de ese renglón. Para agregar una: copia el bloque del final del reporte «Traducción: …» en GitHub, corrígelo y pégalo dentro de estas llaves, separado de los demás por una coma. Las claves que empiezan con «_» son notas y no se usan.",
+  "_ejemplo": {"caras": [{"tipo": "Criatura — Detective humano", "reglas": ["Ascender.", "Mientras tengas la bendición de la ciudad, …", "Siempre que robes tu segunda carta cada turno, …"]}]}
+}

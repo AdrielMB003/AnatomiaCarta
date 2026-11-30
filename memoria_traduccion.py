@@ -172,6 +172,40 @@ def pulir(en, es, est):
     return es
 
 
+def con_valores(t, ve):
+    """Pone marcadores en el texto en español para los valores del renglón inglés («Fading 3» -> «Desvanecimiento <1>.
+    (… con <1>ʷ contadores …)»; ʷ = el número va en palabra). Devuelve None si algún valor no aparece."""
+    for i, (tipo, v) in enumerate(ve):
+        marca = "<%d>" % (i + 1)
+        num = v if tipo == "n" else (int(v) if str(v).isdigit() else None)
+        if tipo == "t" and v in t and not str(v).isdigit():
+            t = t.replace(v, marca)
+        elif num is not None and re.search(r"(?<![\w<])%d(?![\w>])" % num, t):
+            t = re.sub(r"(?<![\w<])%d(?![\w>])" % num, marca, t)
+        elif num is not None and ES_DE.get(num) and re.search(r"\b%s\b" % ES_DE[num], t, re.I):
+            t = re.sub(r"\b%s\b" % ES_DE[num], marca + "ʷ", t, flags=re.I)
+        else:
+            return None
+    return t
+
+
+def llenar(t, ve):
+    """Inverso de con_valores, con los valores de otra carta."""
+    if t is None:
+        return None
+    def f(m):
+        i = int(m.group(1)) - 1
+        if i >= len(ve):
+            return m.group(0)
+        tipo, v = ve[i]
+        num = v if tipo == "n" else (int(v) if str(v).isdigit() else None)
+        if m.group(2):
+            return ES_DE.get(num, str(num)) if num is not None else str(v)
+        return str(num) if num is not None else str(v)
+    out = re.sub(r"<(\d+)>(ʷ?)", f, t)
+    return None if re.search(r"<\d+>", out) else out
+
+
 def rellenar(plantilla_es, vals, palabra):
     """Pone en la plantilla en español los valores de la carta; los números en palabra salen en español."""
     def f(m):
@@ -197,6 +231,8 @@ class Memoria:
         self.normal = set()                                             # A: oracle_id con alguna impresión de juego normal
         self.oracion = collections.defaultdict(collections.Counter)     # C: oración en inglés -> oración en español
         self.tipo = collections.defaultdict(collections.Counter)        # línea de tipo en inglés -> la impresa en español
+        self.mec = collections.defaultdict(collections.Counter)         # palabra clave -> (renglón inglés, nombre, recordatorio) en español
+        self.mec_acc = collections.defaultdict(collections.Counter)     # acción clave dentro de una oración («Investigate») -> recordatorio
         self.est = collections.Counter()
 
     def agregar(self, c):
@@ -215,7 +251,7 @@ class Memoria:
                 tipos.append(f.get("type_line") or (c.get("type_line") if len(F) == 1 else "") or "")
                 nombres = nombres_de(f.get("name")) + nombres_de(c.get("name"))
                 porcara.append([con_comodin(l, nombres) for l in (sin_recordatorio(x) for x in (f.get("oracle_text") or "").split("\n")) if l])
-            self.oracle_en[oid] = (c.get("name"), porcara, tipos)
+            self.oracle_en[oid] = (c.get("name"), porcara, tipos, list(c.get("keywords") or []))
         if lang != "es":
             return
         if not any(f.get("printed_text") for f in F):
@@ -231,9 +267,9 @@ class Memoria:
                 self.tipo[te][ts] += 1
                 self.fecha[(te, ts)] = max(self.fecha.get((te, ts), ""), fecha)
         for f in F:
-            en = [sin_recordatorio(l) for l in (f.get("oracle_text") or "").split("\n")]
-            es = [sin_recordatorio(l) for l in (f.get("printed_text") or "").split("\n")]
-            en, es = [l for l in en if l], [l for l in es if l]
+            eraw = [l for l in (f.get("oracle_text") or "").split("\n") if sin_recordatorio(l)]
+            sraw = [l for l in (f.get("printed_text") or "").split("\n") if sin_recordatorio(l)]
+            en, es = [sin_recordatorio(l) for l in eraw], [sin_recordatorio(l) for l in sraw]
             if not en:
                 continue
             if len(en) != len(es):
@@ -242,8 +278,9 @@ class Memoria:
             self.est["caras_alineadas"] += 1
             ne = nombres_de(f.get("name")) + nombres_de(c.get("name"))
             ns = nombres_de(f.get("printed_name")) + nombres_de(c.get("printed_name"))
-            for le, ls in zip(en, es):
+            for le, ls, lsr in zip(en, es, sraw):
                 le, ls = con_comodin(le, ne), con_comodin(ls, ns)
+                self.aprender_mecanica(c.get("keywords") or [], le, con_comodin(lsr, ns), fecha)
                 self.est["pares"] += 1
                 self.exacta[le][ls] += 1
                 self.fecha[(le, ls)] = max(self.fecha.get((le, ls), ""), fecha)
@@ -267,6 +304,54 @@ class Memoria:
                         for x, y in zip(a, b):
                             self.clave[x.lower()][y[:1].lower() + y[1:]] += 1
                         self.est["listas_con_punto" if ls.endswith(".") else "listas_sin_punto"] += 1
+
+    def aprender_mecanica(self, kws, le, lsr, fecha):
+        """Del renglón impreso en español con su texto recordatorio, aprende el nombre y la explicación oficial de la mecánica."""
+        recs = re.findall(r"\(([^()]*)\)", lsr)
+        if len(recs) != 1 or not kws:
+            return
+        rec = re.sub(r"\ben juego\b", "en el campo de batalla", sin_reserva(recs[0].strip()))
+        nombre = sin_recordatorio(lsr).rstrip(".").strip()
+        low = le.lower()
+        for K in kws:
+            k = K.lower()
+            if low.startswith(k) and "," not in le and ";" not in le:   # «Ascend», «Ward {2}», «Fading 3»
+                pe, ve = abstraer(le)
+                nt = con_valores(nombre, ve)
+                if nt is None:
+                    return
+                rt = con_valores(rec, ve) if ve else rec
+                clave = (pe, nt, rt)
+                self.mec[k][clave] += 1
+                self.fecha[("mec", k) + clave] = max(self.fecha.get(("mec", k) + clave, ""), fecha)
+                return
+            if re.search(r"\b%s\b" % re.escape(k), low):   # acción dentro de una oración: «{4}, {T}: Investigate.»
+                self.mec_acc[k][rec] += 1
+                return
+
+    def mecanicas(self, kws, renglones):
+        """Para una carta sin versión en español: [palabra clave en inglés, nombre en español, explicación oficial]."""
+        out = []
+        for K in kws:
+            k, nombre, rec = K.lower(), None, None
+            linea = next((l for l in renglones if l.lower().startswith(k)), None)
+            if k in self.mec:
+                ops = [o for o, _ in sorted(self.mec[k].items(), key=lambda kv: (self.fecha.get(("mec", k) + kv[0], ""), kv[1]), reverse=True)]
+                pe, ve = abstraer(linea) if linea else (None, [])
+                igual = [o for o in ops if o[0] == pe]
+                sola = [o for o in ops if o[0].lower().rstrip(".") == k]   # la palabra clave sola, sin números ni colores
+                if igual:
+                    nombre, rec = llenar(igual[0][1], ve), llenar(igual[0][2], ve)
+                elif sola and not ve:
+                    nombre, rec = sola[0][1], sola[0][2]
+            if not nombre and k in self.clave:
+                n = self.mejor(self.clave[k])
+                nombre = n[:1].upper() + n[1:]
+            if not rec and k in self.mec_acc:
+                rec = self.mejor(self.mec_acc[k])
+            if nombre or rec:
+                out.append([K, nombre, rec])
+        return out
 
     def opciones(self, contador, clave=None):
         """Traducciones de una frase, de la preferida a la última.
@@ -339,6 +424,8 @@ def main():
     ap.add_argument("--archivo", help="All Cards ya descargado (.json, .jsonl o .jsonl.gz)")
     ap.add_argument("--informe", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "informe_traduccion.txt"))
     ap.add_argument("--memoria", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traduccion_es.json"))
+    ap.add_argument("--revisadas", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traducciones_revisadas.json"),
+                    help="traducciones revisadas a mano (sugeridas por la comunidad); tienen prioridad")
     a = ap.parse_args()
     ruta, descargado = a.archivo, None
     if not ruta:
@@ -352,22 +439,45 @@ def main():
     if not M.est["pares"]:
         sys.exit("No encontré impresiones en español con texto. ¿Es «All Cards»?")
 
+    # Traducciones revisadas a mano: {"Nombre en inglés": {"caras": [{"tipo": "…", "reglas": ["…", …]}]}}. Las claves con «_» son notas.
+    REV = {}
+    if os.path.exists(a.revisadas):
+        with open(a.revisadas, encoding="utf-8") as f:
+            REV = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    rev_ok, rev_mal = [], []
+
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
     objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and (any(v[1]) or any(v[2]))}
-    porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter()}
+    porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter(), "mec_cartas": 0}
     faltan, ejemplos = collections.Counter(), []
     tipos_ok = tipos_total = 0
-    for oid, (nombre, porcara, tipos) in objetivo.items():
+    for oid, (nombre, porcara, tipos, kws) in objetivo.items():
         renglones = [l for cara in porcara for l in cara]
         tr = [M.traducir(l) for l in renglones]
+        tt = [M.mejor(M.tipo[t], t) if t in M.tipo else None for t in tipos]
+        if nombre in REV:   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
+            caras_rev = REV[nombre].get("caras") or []
+            if len(caras_rev) == len(porcara) and all(len(cr.get("reglas") or []) == len(cara) for cr, cara in zip(caras_rev, porcara)):
+                k = 0
+                for i, (cr, cara) in enumerate(zip(caras_rev, porcara)):
+                    if cr.get("tipo"):
+                        tt[i] = cr["tipo"]
+                    for t in cr.get("reglas") or []:
+                        if t:
+                            tr[k] = (t, 5)
+                        k += 1
+                rev_ok.append(nombre)
+            else:
+                rev_mal.append((nombre, "la cantidad de caras o renglones no coincide con el texto oficial actual (%s)" % " / ".join(str(len(c)) for c in porcara)))
         it = iter(tr)
         # Para la página: por cara, [línea de tipo traducida o null, [[renglón traducido o null, nivel], …]]
-        tt = [M.mejor(M.tipo[t], t) if t in M.tipo else None for t in tipos]
         tipos_total += sum(1 for t in tipos if t)
         tipos_ok += sum(1 for t in tt if t)
         caras_tr = [[tt[i] if i < len(tt) else None, [list(next(it)) for _ in cara]] for i, cara in enumerate(porcara)]
-        if any(t for t, _ in tr) or any(tt):   # las cartas sin nada traducido no se guardan
-            porcarta[nombre] = caras_tr
+        mecs = M.mecanicas(kws, renglones)
+        R["mec_cartas"] += bool(mecs)
+        if any(t for t, _ in tr) or any(tt) or mecs:   # las cartas sin nada traducido ni explicado no se guardan
+            porcarta[nombre] = {"f": caras_tr, **({"m": mecs} if mecs else {})}
         grupos = ["todas"] + (["normales"] if oid in M.normal else [])
         tipo_ok = all(tt[i] for i, t in enumerate(tipos) if t)
         completa = bool(renglones) and all(n for _, n in tr) and tipo_ok
@@ -387,7 +497,10 @@ def main():
     pc = lambda x, t: "%.1f %%" % (100.0 * x / t) if t else "—"
 
     # La página no necesita la memoria entera: solo la traducción ya hecha de cada carta sin versión en español.
-    memoria = {"v": 2, "fecha": datetime.date.today().isoformat(), "c": porcarta}
+    for nombre in REV:
+        if nombre not in rev_ok and not any(n == nombre for n, _ in rev_mal):
+            rev_mal.append((nombre, "no es una carta sin versión en español (o el nombre no coincide con el de Scryfall en inglés)"))
+    memoria = {"v": 3, "fecha": datetime.date.today().isoformat(), "c": porcarta}
     with open(a.memoria, "w", encoding="utf-8") as f:
         json.dump(memoria, f, ensure_ascii=False, separators=(",", ":"))
     mb = os.path.getsize(a.memoria) / 1048576
@@ -405,13 +518,14 @@ def main():
     for g, titulo in (("normales", "CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)"),
                       ("todas", "TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL")):
         X = R[g]
-        total = sum(X[k] for k in (0, 1, 2, 3, 4))
+        total = sum(X[k] for k in (0, 1, 2, 3, 4, 5))
         L.append("COBERTURA · " + titulo)
         L.append("  cartas: %d · renglones de reglas: %d" % (X["cartas"], total))
         L.append("  1. frase idéntica oficial:          %7d  (%s)" % (X[1], pc(X[1], total)))
         L.append("  2. misma frase, otros valores:       %7d  (%s)" % (X[2], pc(X[2], total)))
         L.append("  3. lista de palabras clave:          %7d  (%s)" % (X[3], pc(X[3], total)))
         L.append("  4. oración por oración:              %7d  (%s)" % (X[4], pc(X[4], total)))
+        L.append("  5. revisada por la comunidad:        %7d  (%s)" % (X[5], pc(X[5], total)))
         L.append("  quedarían en inglés:                 %7d  (%s)" % (X[0], pc(X[0], total)))
         con = X["cartas"] - X["sin_reglas"]
         L.append("  cartas con texto de reglas traducidas por completo (reglas y tipo): %d de %d (%s)" % (X["completas"], con, pc(X["completas"], con)))
@@ -423,7 +537,14 @@ def main():
     L.append("  renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): %d" % M.est["pulidas"])
     L.append("  «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): %d" % M.est["en_ingles_descartadas"])
     L.append("  líneas de tipo traducidas: %d de %d (%s)" % (tipos_ok, tipos_total, pc(tipos_ok, tipos_total)))
-    L.append("  cartas guardadas para la página (con algo traducido): %d" % len(porcarta))
+    L.append("  cartas guardadas para la página (con algo traducido o explicado): %d" % len(porcarta))
+    L.append("  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): %d" % R["mec_cartas"])
+    L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
+    L.append("")
+    L.append("TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)")
+    L.append("  aplicadas: %d%s" % (len(rev_ok), (" — " + ", ".join(rev_ok[:20])) if rev_ok else ""))
+    for n, por in rev_mal:
+        L.append("  NO aplicada: %s — %s" % (n, por))
     L.append("")
     L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)")
     for l, n in faltan.most_common(40):
