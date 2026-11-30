@@ -503,6 +503,7 @@ def main():
                 tr[k] = (FR[fk], 5) if fk in FR else (rellenar(FRP[fk], abstraer(l)[1], {}), 5)
                 fr_usadas[fk] += 1
                 fr_renglones += 1
+        nn = [None] * len(porcara)   # nombre en español de cada cara (solo si la comunidad lo cargó)
         if nombre in REV:   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
             caras_rev = REV[nombre].get("caras") or []
             if len(caras_rev) == len(porcara) and all(len(cr.get("reglas") or []) == len(cara) for cr, cara in zip(caras_rev, porcara)):
@@ -510,6 +511,8 @@ def main():
                 for i, (cr, cara) in enumerate(zip(caras_rev, porcara)):
                     if cr.get("tipo"):
                         tt[i] = cr["tipo"]
+                    if cr.get("nombre"):
+                        nn[i] = cr["nombre"]
                     for t in cr.get("reglas") or []:
                         if t:
                             tr[k] = (t, 5)
@@ -521,7 +524,7 @@ def main():
         # Para la página: por cara, [línea de tipo traducida o null, [[renglón traducido o null, nivel], …]]
         tipos_total += sum(1 for t in tipos if t)
         tipos_ok += sum(1 for t in tt if t)
-        caras_tr = [[tt[i] if i < len(tt) else None, [list(next(it)) for _ in cara]] for i, cara in enumerate(porcara)]
+        caras_tr = [[tt[i] if i < len(tt) else None, [list(next(it)) for _ in cara]] + ([nn[i]] if nn[i] else []) for i, cara in enumerate(porcara)]
         mecs = M.mecanicas(kws, renglones, MREV)
         for m in mecs:
             if len(m) > 3:
@@ -570,7 +573,7 @@ def main():
         return MIDX[k]
     compacto = {}
     for nombre, e in porcarta.items():
-        caras = [[ref(tipo), [None if not t else ([ref(t), 5] if n == 5 else ref(t)) for t, n in lineas]] for tipo, lineas in e["f"]]
+        caras = [[ref(cr[0]), [None if not t else ([ref(t), 5] if n == 5 else ref(t)) for t, n in cr[1]]] + ([ref(cr[2])] if len(cr) > 2 else []) for cr in e["f"]]
         compacto[nombre] = {"f": caras, **({"m": [mref(m) for m in e["m"]]} if e.get("m") else {})}
     memoria = {"v": 4, "fecha": datetime.date.today().isoformat(), "t": TAB, "mec": MEC, "c": compacto}
     with open(a.memoria, "w", encoding="utf-8") as f:
