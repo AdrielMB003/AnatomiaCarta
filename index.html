@@ -621,7 +621,7 @@ es:{
   contar:(m,ap)=>m+(m===1?' carta':' cartas')+' en el mazo'+(ap?', '+ap+' aparte':''),
   fotoFormato:'Formato no admitido. Usa PNG, JPG, JPEG o WEBP.',leyendo:'Leyendo el nombre de la carta…',buscandoImp:'Buscando la impresión…',
   leido:(n,p,v)=>'Nombre leído: '+n+' ('+p+' % de coincidencia). '+(v?'Impresión elegida por comparación visual.':'Impresión predeterminada de Scryfall (sin comparación visual).'),leidoNum:(n,p,c)=>'Nombre leído: '+n+' ('+p+' % de coincidencia). Impresión exacta según la línea de colección: '+c+'.',soloNum:c=>'No pude leer el nombre, pero sí la línea de colección ('+c+'). Revisa que sea tu carta.',buscandoNum:'Leyendo el número de colección…',
-  resumenDisEs:(g,n)=>g+(g===1?' diseño en español, ':' diseños en español, ')+n+(n===1?' impresión':' impresiones'),sinEsMenu:'Esta carta no tiene versiones en español: se muestran sus diseños en inglés.',marcaEn:' · en inglés',
+  deEllasEs:e=>e?' · '+e+(e===1?' en español':' en español'):'',bEnElegida:'Elegiste esta impresión en inglés en el menú',esElegidaEn:'Elegiste la impresión en inglés. Para verla en español, elige una opción «ES» del menú.',sinEsMenu:'Esta carta no tiene versiones en español: se muestran sus diseños en inglés.',
   tradTxt:l=>'En caso de encontrar impresión en '+l+' garantizar traducción sobre diseño',
   tradAyuda:l=>'Activado: si la impresión de tu lista no existe en '+l+', se muestra otra impresión en '+l+' de la misma carta. Desactivado: solo se traduce si existe esa misma impresión; si no, se mantiene tu diseño en inglés.',
   LENGmin:{es:'español',en:'inglés'},
@@ -748,7 +748,7 @@ en:{
   contar:(m,ap)=>m+(m===1?' card':' cards')+' in the deck'+(ap?', '+ap+' separate':''),
   fotoFormato:'Unsupported format. Use PNG, JPG, JPEG or WEBP.',leyendo:'Reading the card name…',buscandoImp:'Looking for the printing…',
   leido:(n,p,v)=>'Name read: '+n+' ('+p+' % match). '+(v?'Printing chosen by visual comparison.':'Scryfall default printing (no visual comparison).'),leidoNum:(n,p,c)=>'Name read: '+n+' ('+p+' % match). Exact printing from the collector line: '+c+'.',soloNum:c=>'The name couldn’t be read, but the collector line could ('+c+'). Check that it’s your card.',buscandoNum:'Reading the collector number…',
-  resumenDisEs:(g,n)=>g+(g===1?' design in Spanish, ':' designs in Spanish, ')+n+(n===1?' printing':' printings'),sinEsMenu:'This card has no Spanish versions: its English designs are shown.',marcaEn:' · in English',
+  deEllasEs:e=>e?' · '+e+' in Spanish':'',bEnElegida:'You chose this English printing in the menu',esElegidaEn:'',sinEsMenu:'This card has no Spanish versions: its English designs are shown.',
   tradTxt:l=>'If a printing is found in '+l+', guarantee translation over design',
   tradAyuda:l=>'On: if the printing in your list doesn’t exist in '+l+', another '+l+' printing of the same card is shown. Off: a card is only translated when that same printing exists; otherwise your English design is kept.',
   LENGmin:{es:'Spanish',en:'English'},
@@ -1056,9 +1056,18 @@ async function versionEs(c){
   const L=esListaDe(n); return L?elegirEs(c,L,true):null;
 }
 let actual=null;   // impresión elegida (en inglés) que está en pantalla, para volver a mostrarla al cambiar de idioma
-async function show(c,local,info,id=run,keep=false){
-  actual={c,local}; let vista=c,lnota='';
-  if(LANG==='es'){const v=await versionEs(c); if(id!==run)return; if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo')}
+// soloEn: se eligió en el menú una impresión «EN»: se muestra tal cual, sin pasar a su versión en español.
+async function show(c,local,info,id=run,keep=false,soloEn=false){
+  // Con la página en inglés se muestra siempre la impresión inglesa (la original del mismo set y número).
+  if(LANG!=='es'&&c.lang==='es'){
+    let en=ixFind({set:c.set,num:String(c.collector_number)});
+    if(!en)try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){}
+    if(id!==run)return; if(en&&en.lang!=='es')c=en}
+  actual={c,local,soloEn}; let vista=c,lnota='';
+  if(LANG==='es'){const v=await versionEs(c); if(id!==run)return;   // también deja lista la de español para el menú
+    if(soloEn)lnota=tx('esElegidaEn');
+    else if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo')}
+  actual.vista=vista;
   const d=build(vista); last=d; actual.vistaNombre=nombreVisto(vista); let note;
   if(d.sep){
     note=d.two?tx('dcConfirm'):tx('dcMitades');
@@ -1222,33 +1231,44 @@ async function restoPrints(u){
 }
 const PCACHE=new Map(),llave=c=>fname(c).toLowerCase();
 const withCur=(all,c)=>all.some(p=>p.id===c.id)?all:[...all,c];
-function groupPrints(all){
+/* Menú de diseños. Con la página en español es bilingüe: están las impresiones en español y las inglesas,
+   cada una con su etiqueta («ES · …», «EN · …»), y dentro de cada diseño van primero las de español.
+   Con la página en inglés, solo las inglesas y sin etiqueta. */
+const esEs=p=>p.lang==='es';
+function groupPrints(all,bil){
   const G=new Map();
   for(const p of all.filter(img0)){const k=dsgn(p); if(!G.has(k))G.set(k,[]); G.get(k).push(p)}
+  if(bil)for(const [k,l] of G)G.set(k,[...l.filter(esEs),...l.filter(p=>!esEs(p))]);
   return {G,flat:[...G.values()].flat()};
 }
-const etiquetaImp=(p,marcarEn)=>p.set_name+' ('+p.released_at.slice(0,4)+') #'+p.collector_number+(marcarEn&&p.lang!=='es'?tx('marcaEn'):'');
-function optionsHtml(G,cur,marcarEn){
+// Lista para el menú bilingüe: las inglesas (que fijan el orden de los diseños) y después las de español que falten.
+const listaBil=(base,Les)=>{const ids=new Set(base.map(p=>p.id)); return [...base,...(Les||[]).filter(p=>!ids.has(p.id))]};
+const etiquetaImp=(p,bil)=>(bil?(esEs(p)?'ES':'EN')+' · ':'')+p.set_name+' ('+p.released_at.slice(0,4)+') #'+p.collector_number;
+const cuentaGrupo=(l,bil)=>{if(!bil)return String(l.length); const e=l.filter(esEs).length,n=l.length-e; return [e&&e+' ES',n&&n+' EN'].filter(Boolean).join(' · ')};
+function optionsHtml(G,cur,bil){
   let n=0;
-  return [...G].map(([k,l])=>'<optgroup label="'+esc(k)+' ('+l.length+')">'+l.map(p=>{const i=n++; return '<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(etiquetaImp(p,marcarEn))+'</option>'}).join('')+'</optgroup>').join('');
+  return [...G].map(([k,l])=>'<optgroup label="'+esc(k)+' ('+cuentaGrupo(l,bil)+')">'+l.map(p=>{const i=n++; return '<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(etiquetaImp(p,bil))+'</option>'}).join('')+'</optgroup>').join('');
 }
-const menuHtml=(G,cur,next,total,n,marcarEn)=>optionsHtml(G,cur,marcarEn)+(next?'<option value="mas">'+esc(tx('masDis',n,total))+'</option>':'');
+const menuHtml=(G,cur,next,total,n,bil)=>optionsHtml(G,cur,bil)+(next?'<option value="mas">'+esc(tx('masDis',n,total))+'</option>':'');
 async function fillDesigns(c0,id){
   const box=$('dcard'); box.innerHTML='<p class="tag">'+esc(tx('cargandoDis'))+'</p>';
   try{
     const r=await allPrints(c0); if(id!==run)return;
-    pintarDpr({c:c0,all:r.all,next:r.next,total:r.total},c0.id,id);
+    pintarDpr({c:c0,all:r.all,next:r.next,total:r.total},(actual&&actual.vista||c0).id,id);
   }catch(e){
     if(id!==run)return;
     box.innerHTML='<p class="tag">'+esc(tx('errDis'))+' <button class="alt" id="dretry">'+esc(tx('reintentar'))+'</button></p>';
     $('dretry').onclick=()=>fillDesigns(c0,id);
   }
 }
+const box0=()=>{$('dcard').innerHTML=''};
 function pintarDpr(S,curId,id,aviso){
-  const box=$('dcard'),{G,flat}=groupPrints(withCur(S.all,S.c)); PR=flat; if(!PR.length){box.innerHTML='';return}
+  const bil=LANG==='es',en=S.all.filter(p=>!esEs(p)),base=esEs(S.c)?en:withCur(en,S.c),Les=bil?esListaDe(fname(S.c)):null;
+  const {G,flat}=groupPrints(bil?listaBil(base,Les):base,bil); PR=flat; if(!PR.length){box0();return}
   let cur=PR.findIndex(p=>p.id===curId); if(cur<0)cur=Math.max(0,PR.findIndex(p=>dsgn(p)===dsgn(S.c)));
-  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length)+'</select><p class="tag" id="dnote"></p>';
-  const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+dsgn(p)+' · '+p.set_name+' · '+p.released_at};
+  const box=$('dcard'),nEs=PR.filter(esEs).length;
+  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>';
+  const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+(bil?(esEs(p)?'ES':'EN')+' · ':'')+dsgn(p)+' · '+p.set_name+' · '+p.released_at};
   let shown=curId; note(cur); if(aviso)$('dnote').textContent=aviso;
   $('dpr').onchange=async e=>{
     if(e.target.value==='mas'){
@@ -1256,7 +1276,7 @@ function pintarDpr(S,curId,id,aviso){
       let msg; try{const r=await restoPrints(S.next); if(!r.all.length&&r.next)throw 0; S.all=[...S.all,...r.all]; S.next=r.next}catch(err){msg=tx('errMas')}
       if(id===run)pintarDpr(S,shown,id,msg); return;
     }
-    const i=+e.target.value; shown=PR[i].id; note(i); await show(PR[i],null,'',run,true);
+    const i=+e.target.value; shown=PR[i].id; note(i); await show(PR[i],null,'',run,true,bil&&!esEs(PR[i]));   // elegir una «EN» la deja en inglés
   };
 }
 
@@ -1328,7 +1348,7 @@ function mkTile(e){
   d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><select><option></option></select><button class="alt retry" hidden></button><div class="cap"></div><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
   const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
   d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; t.cap.textContent=e.name+' · '+e.cat;
-  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; if(t.sel.value==='mas'){await masTile(t); return} elegirDelMenu(t,t.flat[+t.sel.value])};
+  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; if(t.sel.value==='mas'){await masTile(t); return} elegirEnMenu(t,t.flat[+t.sel.value])};
   t.rt.onclick=()=>{t.state='idle'; enqueue(t,2)};
   d.addEventListener('pointerenter',()=>{enqueue(t,2); armarMenu(t)}); t.sel.addEventListener('focus',()=>{enqueue(t,2); armarMenu(t)});
   ['pointerdown','keydown'].forEach(ev=>t.sel.addEventListener(ev,()=>armarMenu(t)));
@@ -1348,14 +1368,14 @@ function showPrint(t,c){
   if(LANG==='es'){
     L=esListaDe(fname(c)); const k=nkey(fname(c));
     if(L&&ESPARC.has(k)&&!ESX.has(c.set+'|'+String(c.collector_number).toLowerCase()))asegurarBasica(c).then(()=>{if(t.c===c)showPrint(t,c)});
-    if(L){esq=elegirEs(c,L,TRAD); if(esq)v=esq.c}
+    if(L&&!t.soloEn){esq=elegirEs(c,L,TRAD); if(esq)v=esq.c}
   }
   // Si nada de lo que se ve cambió (misma impresión elegida y mostrada, idioma y lista en español), no se rehace la tarjeta
-  const clave=c.id+'|'+v.id+'|'+LANG+'|'+(esq?esq.tipo:'')+'|'+(L?L.length:-1);
+  const clave=c.id+'|'+v.id+'|'+LANG+'|'+(esq?esq.tipo:'')+'|'+(L?L.length:-1)+'|'+!!t.soloEn;
   if(t.clave===clave)return; t.clave=clave;
   const idi=t.el.querySelector('.idi'); idi.hidden=!L;
   if(L){idi.textContent=v.lang==='es'?'ES':'EN'; idi.classList.toggle('es',v.lang==='es');
-    idi.title=!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4))}
+    idi.title=t.soloEn?tx('bEnElegida'):!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4))}
   t.vista=v; const F=carasImg(v),dos=F.length>1,F2=v.card_faces||[];
   ponerSrc(t.img,(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
   t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
@@ -1370,7 +1390,7 @@ function pintarTrad(){
   const ver=LANG!=='en'; $('trad').hidden=!ver; if(!ver)return;
   const l=tx('LENGmin')[LANG]; $('tradtxt').textContent=tx('tradTxt',l); $('tradayuda').textContent=tx('tradAyuda',l); $('tradchk').checked=TRAD;
 }
-$('tradchk').addEventListener('change',e=>{TRAD=e.target.checked; LS.set('mtg-traduccion',TRAD?'1':'0'); TL.forEach(t=>{if(t.c)showPrint(t,t.c)}); prog()});
+$('tradchk').addEventListener('change',e=>{TRAD=e.target.checked; LS.set('mtg-traduccion',TRAD?'1':'0'); TL.forEach(t=>{t.soloEn=false; if(t.c)showPrint(t,t.c)}); prog()});   // el interruptor vuelve a aplicarse a todas
 // Distancia de una tarjeta a la zona visible (0 = en pantalla); las ocultas por el buscador van al final
 function cercania(t){if(!t.el.offsetParent)return 1e9; const r=t.el.getBoundingClientRect(),h=innerHeight; return r.bottom<0?-r.bottom:r.top>h?r.top-h:0}
 // Tierras básicas: cientos de impresiones. En vez de traerlas todas, se pide la primera página en español
@@ -1439,30 +1459,30 @@ function prog(){
 const resumenMazo=()=>deckMsg.t==='cargando'?tx('cargandoN',deckMsg.n):tx('resumenMazo',deckMsg.n,deckMsg.q,deckMsg.ap.map(([g,k])=>tx('GR')[g]+' '+k),deckMsg.miss);
 // El menú se muestra con una sola opción (la impresión elegida) y se arma completo recién cuando el usuario
 // se acerca o lo abre: con cientos de impresiones por carta, armar todos de entrada es lo más costoso de la página.
-// Qué impresiones ofrece el menú: en español, solo las que existen en español (más el diseño elegido si
-// no existe en español, con el interruptor desactivado); en inglés, o si la carta no tiene versiones en español, todas.
+// Qué impresiones ofrece el menú: en inglés, todas las inglesas; en español, además, las que existen en español.
 function fuenteMenu(t){
   const base=withCur(t.S.all,t.c);
-  if(LANG!=='es')return {L:base,es:false};
-  const Les=esListaDe(fname(t.c));
-  if(!Les||!Les.length)return {L:base,es:false,sinEs:!!Les};   // null: todavía se está buscando · []: no tiene
-  const L=[...Les],v=t.vista||t.c;
-  if(v.lang!=='es'&&!L.some(p=>p.id===v.id))L.push(v);
-  return {L,es:true};
+  if(LANG!=='es')return {L:base,bil:false};
+  const Les=esListaDe(fname(t.c)),v=t.vista||t.c,L=listaBil(base,Les);   // Les: null = todavía se está buscando · [] = no tiene
+  if(!L.some(p=>p.id===v.id))L.push(v);
+  return {L,bil:true,sinEs:!!Les&&!Les.length};
 }
 function pintarTile(t){
-  const S=t.S,f=fuenteMenu(t),g=groupPrints(f.L),vid=(t.vista||t.c).id;
-  t.flat=g.flat; t.G=g.G; t.menuEs=f.es; t.menuListo=false;
+  const S=t.S,f=fuenteMenu(t),g=groupPrints(f.L,f.bil),vid=(t.vista||t.c).id;
+  t.flat=g.flat; t.G=g.G; t.bil=f.bil; t.menuListo=false;
   t.cur=g.flat.findIndex(p=>p.id===vid); if(t.cur<0)t.cur=Math.max(0,g.flat.findIndex(p=>p.id===t.c.id));
-  const p=g.flat[t.cur]; t.sel.innerHTML=p?'<option value="'+t.cur+'" selected>'+esc(dsgn(p))+' — '+esc(etiquetaImp(p,f.es))+'</option>':''; t.sel.disabled=false;
-  t.sel.title=f.es?tx('resumenDisEs',g.G.size,g.flat.length):f.sinEs?tx('sinEsMenu'):tx('resumenDis',g.G.size,g.flat.length,S.next,S.total);
+  const p=g.flat[t.cur]; t.sel.innerHTML=p?'<option value="'+t.cur+'" selected>'+esc(dsgn(p))+' — '+esc(etiquetaImp(p,f.bil))+'</option>':''; t.sel.disabled=false;
+  t.sel.title=f.sinEs?tx('sinEsMenu'):tx('resumenDis',g.G.size,g.flat.length,S.next,S.total)+(f.bil?tx('deEllasEs',g.flat.filter(esEs).length):'');
 }
 function armarMenu(t){
   if(!t.flat||t.menuListo)return; t.menuListo=true;
-  t.sel.innerHTML=menuHtml(t.G,t.cur,t.menuEs?null:t.S.next,t.S.total,t.flat.length,t.menuEs); t.sel.value=String(t.cur);
+  t.sel.innerHTML=menuHtml(t.G,t.cur,t.S.next,t.S.total,t.flat.length,t.bil); t.sel.value=String(t.cur);
 }
 // Elegir en el menú: una impresión en español se muestra a través de su original en inglés (mismo set y número), si existe
-function elegirDelMenu(t,p){
+// Desde el menú: elegir una «EN» con la página en español la deja en inglés, aunque exista en español.
+function elegirEnMenu(t,p){elegirDelMenu(t,p,LANG==='es'&&!esEs(p))}
+function elegirDelMenu(t,p,soloEn=false){
+  t.soloEn=soloEn;
   const en=p.lang==='es'&&t.S?t.S.all.find(x=>mismaImp(x,p)):null;
   showPrint(t,en||p); if(typeof guardarMazoLuego==='function')guardarMazoLuego();
 }
@@ -2265,13 +2285,13 @@ $('estiloap').onclick=()=>{
     if(regla==='setcmd'&&t===cmdT)continue;
     const p=elegirPorEstilo(t,regla,cmd); if(!p){sin++; continue}
     if(p.id===t.c.id)continue;
-    antes.set(t,t.c); elegirDelMenu(t,p);
+    antes.set(t,[t.c,t.soloEn]); elegirDelMenu(t,p);
   }
   DESHACER=antes.size?antes:null; $('estilodes').hidden=!DESHACER;
   estHerr(tx('estiloRes',antes.size,sin,pend)); guardarMazoLuego(); pintarStats();
 };
 $('estilodes').onclick=()=>{
-  if(!DESHACER)return; let n=0; for(const [t,c] of DESHACER)if(t.run===deckRun){showPrint(t,c); n++}
+  if(!DESHACER)return; let n=0; for(const [t,[c,s]] of DESHACER)if(t.run===deckRun){t.soloEn=s; showPrint(t,c); n++}
   DESHACER=null; $('estilodes').hidden=true; estHerr(tx('estiloDes',n)); guardarMazoLuego();
 };
 
@@ -2369,7 +2389,7 @@ function aplicarIdioma(){
   document.querySelectorAll('.idioma .ban').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
   llenarDsg(); pintarIdx();
   // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
-  if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run);
+  if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
   if($('dsg').value)pickDesign();
   pintarTrad(); TL.forEach(retraducirTile); pintarGrupos(); prog(); contar(); pintarRecientes(); pintarEstilos(); pintarMazos(); pintarStats(); pintarTema(); $('dherrest').textContent=''; if(!PDFVIVO)$('pdfest').textContent=''; if(!$('dpdf').hidden)pintarPdf();
   if(LANG==='es'&&TL.length)traducirMazo(); else ESTADOES='';
