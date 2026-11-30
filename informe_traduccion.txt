@@ -6,21 +6,28 @@ MEMORIA (aprendida de los textos oficiales en español)
   frases oficiales distintas: 30579 · plantillas con números o símbolos: 17037 · palabras clave: 210
   archivo para la página (traduccion_es.js, solo las cartas sin versión en español): 0.54 MB sin comprimir
 
-COBERTURA EN CARTAS SIN VERSIÓN EN ESPAÑOL
-  cartas: 8714 · renglones de reglas: 16279
-  1. frase idéntica oficial:           4917  (30.2 %)
-  2. misma frase, otros valores:         492  (3.0 %)
-  3. lista de palabras clave:             69  (0.4 %)
-  quedarían en inglés:                 10801  (66.3 %)
-  cartas traducidas por completo: 1664 de 8714 (19.1 %)
+COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
+  cartas: 5281 · renglones de reglas: 9261
+  1. frase idéntica oficial:             3376  (36.5 %)
+  2. misma frase, otros valores:           414  (4.5 %)
+  3. lista de palabras clave:               14  (0.2 %)
+  4. oración por oración:                   90  (1.0 %)
+  quedarían en inglés:                    5367  (58.0 %)
+  cartas traducidas por completo: 1275 de 5281 (24.1 %)
 
-LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES (cuántas cartas las tienen)
-     28  LET'S PLAY:
+COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
+  cartas: 8714 · renglones de reglas: 16279
+  1. frase idéntica oficial:             4917  (30.2 %)
+  2. misma frase, otros valores:           492  (3.0 %)
+  3. lista de palabras clave:               69  (0.4 %)
+  4. oración por oración:                  107  (0.7 %)
+  quedarían en inglés:                   10694  (65.7 %)
+  cartas traducidas por completo: 1746 de 8714 (20.0 %)
+
+  renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 613
+
+LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
-     27  TO WIN:
-     26  OBJECTIVE:
-     25  GET READY:
-     19  Double team
      16  Assist
      14  Banding
      14  Cast this spell only during the declare attackers step and only if you've been attacked this step.
@@ -28,95 +35,113 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES (cuántas cartas las tienen)
      13  Draft this card face up.
      13  Living metal
      12  Phasing
-     12  Before the game, shuffle at least 6 unique bounty cards into a face-down pile.
-     12  As the starting player's third turn begins, reveal the top bounty card.
-     12  Claim the revealed bounty during your turn and collect your reward!
-     12  As each turn begins, if no bounty is being offered, reveal the next one. If the pile is empty, shuffle all claimed bounties and restock
-     12  If the bounty went unclaimed last turn, increase its reward to the next level.
-     12  Rewards
-     12  1 — Create a Treasure token
-     12  2 — Create two Treasure tokens
-     12  3 — Create two Treasure tokens *or* draw a card
-     12  4 — Create two Treasure tokens *and* draw a card.
-     11  When this creature enters, open an Attraction.
-     11  CARDNAME enters the battlefield tapped.
       9  Remove this card from your deck before playing if you're not playing for ante.
       9  At the beginning of your upkeep, you may put a verse counter on this enchantment.
-      8  Ready to run
       7  Partner—Friends forever
-      7  Specialize {2}
       6  You may choose not to untap this land during your untap step.
       6  Partner—Character select
-      6  At the beginning of your end step, CARDNAME deals 1 damage to each player.
-      6  Hexproof from artifacts and enchantments
-      6  Starting intensity 1
+      6  CARDNAME enters the battlefield tapped.
       5  This land enters tapped with two depletion counters on it.
-      5  {TK}{TK} — 4/1
-      5  Prize — Create two 1/1 red Balloon creature tokens with flying, then sacrifice CARDNAME and open an Attraction.
-      5  Commander enchantment
-      5  When you cast CARDNAME, draw a card.
+      5  At the beginning of the end step, if there are two or more ki counters on this creature, you may flip it.
+      5  This land doesn't untap during your untap step if it has a depletion counter on it.
+      5  At the beginning of your upkeep, remove a depletion counter from this land.
+      5  When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+      5  Fading 5
+      5  Cast this spell only during combat before blockers are declared.
+      5  At the beginning of your upkeep, if this land is tapped, put a storage counter on it.
+      5  If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.
+      4  Time travel.
+      4  Enchant enchantment
+      4  Reveal this card as you draft it and note how many cards you've drafted this draft round, including this card.
+      4  Fading 3
+      4  At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+      4  Partner—Survivors
+      4  When CARDNAME enter, choose one or both. Each mode must target a different player.
+      4  Whenever this creature becomes blocked, you may have it deal damage equal to its power to target creature. If you do, this creature assigns no combat damage this turn.
+      3  First strike; banding
+      3  Sacrifice this Aura: Regenerate enchanted creature.
+      3  {T}: Target land becomes the basic land type of your choice until end of turn.
+      3  {3}, {T}: Search your library for a Mercenary permanent card with mana value 3 or less, put it onto the battlefield, then shuffle.
+      3  Kicker—Sacrifice a land.
+      3  Flying; banding
+      3  While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able.
+      3  At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.
+      3  Fading 2
 
-MUESTRA DE CARTAS TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Amateur Hero
-      EN  When this creature enters, you gain 2 life.
-      ES  Cuando el CARDNAME entre al campo de batalla, ganas 2 vidas.
-  ■ Death Ward
-      EN  Regenerate target creature.
-      ES  Regenera la criatura objetivo.
-  ■ Viashino Grappler
-      EN  {G}: This creature gains trample until end of turn.
-      ES  {G}: El CARDNAME gana la habilidad de arrollar hasta el final del turno.
-  ■ Goblin Berserker
-      EN  First strike, haste
-      ES  Daña primero, prisa.
-  ■ River's Favor
+MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
+  ■ Yavimaya Ancients
+      EN  {G}: This creature gets +1/-2 until end of turn.
+      ES  {G}: Esta criatura obtiene +1/-2 hasta el final del turno.
+  ■ Gumato
+      EN  Vigilance
+      ES  Vigilancia.
+      EN  {T}: Add {G}{G}{G}.
+      ES  {T}: Agrega {G}{G}{G}.
+  ■ Brushwagg
+      EN  Whenever this creature blocks or becomes blocked, it gets -2/+2 until end of turn.
+      ES  Siempre que esta criatura bloquee o sea bloqueada, obtiene -2/+2 hasta el final del turno.
+  ■ Raging Gorilla
+      EN  Whenever this creature blocks or becomes blocked, it gets +2/-2 until end of turn.
+      ES  Siempre que esta criatura bloquee o sea bloqueada, obtiene +2/-2 hasta el final del turno.
+  ■ Albino Troll
+      EN  Echo {1}{G}
+      ES  Eco {1}{G}
+      EN  {1}{G}: Regenerate this creature.
+      ES  {1}{G}: Regenera esta criatura.
+  ■ Cavern Crawler
+      EN  Mountainwalk
+      ES  Cruza montañas.
+      EN  {R}: This creature gets +1/-1 until end of turn.
+      ES  {R}: Esta criatura obtiene +1/-1 hasta el final del turno.
+  ■ Pestilence
+      EN  At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
+      ES  Al comienzo del paso final, si no hay criaturas en el campo de batalla, sacrifica este encantamiento.
+      EN  {B}: This enchantment deals 1 damage to each creature and each player.
+      ES  {B}: Este encantamiento hace 1 punto de daño a cada criatura y a cada jugador.
+  ■ Mental Discipline
+      EN  {1}{U}, Discard a card: Draw a card.
+      ES  {1}{U}, descartar una carta: Roba una carta.
+  ■ Weatherseed Treefolk
+      EN  Trample
+      ES  Arrolla.
+      EN  When this creature dies, return it to its owner's hand.
+      ES  Cuando esta criatura mueran, regrésalas a la mano de su propietario.
+  ■ Black Lotus
+      EN  {T}, Sacrifice this artifact: Add three mana of any one color.
+      ES  {T}, sacrificar este artefacto: Agrega tres manás de un color cualquiera.
+  ■ Quicksilver Wall
+      EN  Defender
+      ES  Defensor.
+      EN  {4}: Return this creature to its owner's hand. Any player may activate this ability.
+      ES  {4}: Regresa esta criatura a la mano de su propietario. Cualquier jugador puede activar esta habilidad.
+  ■ Cave Sense
       EN  Enchant creature
       ES  Encantar criatura.
-      EN  Enchanted creature gets +1/+1.
-      ES  La criatura encantada obtiene +1/+1.
-  ■ Razorclaw Bear
-      EN  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
-      ES  Siempre que el CARDNAME sea bloqueado, obtiene +2/+2 hasta el final del turno.
-  ■ Shield of the Ages
-      EN  {2}: Prevent the next 1 damage that would be dealt to you this turn.
-      ES  {2}: Prevén el siguiente 1 punto de daño que se te fuera a hacer este turno.
-  ■ Armor of Faith
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  Enchanted creature gets +1/+1.
-      ES  La criatura encantada obtiene +1/+1.
-      EN  {W}: Enchanted creature gets +0/+1 until end of turn.
-      ES  {W}: La criatura encantada obtiene +0/+1 hasta el final del turno.
-  ■ Library
-      EN  This land enters tapped.
-      ES  El CARDNAME entra al campo de batalla girado.
-      EN  {T}: Add {U} or {R}.
-      ES  {T}: Agrega {U} o {R}.
-      EN  {4}, {T}: Investigate.
-      ES  {4}, {T}: Investiga.
-  ■ Stonehands
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  Enchanted creature gets +0/+2.
-      ES  La criatura encantada obtiene +0/+2.
-      EN  {R}: Enchanted creature gets +1/+0 until end of turn.
-      ES  {R}: La criatura encantada obtiene +1/+0 hasta el final del turno.
-  ■ Slinking Serpent
-      EN  Forestwalk
-      ES  Cruza bosques.
-  ■ Screeching Drake
-      EN  Flying
-      ES  Vuela.
-      EN  When this creature enters, draw a card, then discard a card.
-      ES  Cuando esta criatura entre, roba una carta y luego descarta una carta.
-  ■ Carrion Ants
-      EN  {1}: This creature gets +1/+1 until end of turn.
-      ES  {1}: La CARDNAME obtiene +1/+1 hasta el final del turno.
-  ■ Mesa Falcon
-      EN  Flying
-      ES  Vuela.
-      EN  {1}{W}: This creature gets +0/+1 until end of turn.
-      ES  {1}{W}: El CARDNAME obtiene +0/+1 hasta el final del turno.
-  ■ Tsunami
-      EN  Destroy all Islands.
-      ES  Destruye todas las islas.
+      EN  Enchanted creature gets +1/+1 and has mountainwalk.
+      ES  La criatura encantada obtiene +1/+1 y tiene la habilidad de cruzar montañas.
+  ■ Sorceress Queen
+      EN  {T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.
+      ES  {T}: La criatura objetivo que no sea esta criatura tiene una fuerza y resistencia base de 0/2 hasta el final del turno.
+  ■ Saprazzan Heir
+      EN  Whenever this creature becomes blocked, you may draw three cards.
+      ES  Siempre que esta criatura sea bloqueada, puedes robar tres cartas.
+  ■ Kismet
+      EN  Artifacts, creatures, and lands your opponents control enter tapped.
+      ES  Los artefactos, criaturas y tierras que controlan tus oponentes entran en juego girados.
+  ■ Dark Maze
+      EN  Defender
+      ES  Defensor.
+      EN  {0}: This creature can attack this turn as though it didn't have defender. Exile it at the beginning of the next end step.
+      ES  {0}: Esta criatura puede atacar este turno como si no tuviera la habilidad de defensor. Exíliala al comienzo del próximo paso final.
+  ■ Pouncing Jaguar
+      EN  Echo {G}
+      ES  Eco {G}.
+  ■ Mountain Bandit
+      EN  Haste
+      ES  Prisa.
+  ■ Vitalizing Wind
+      EN  Creatures you control get +7/+7 until end of turn.
+      ES  Las criaturas que controlas obtienen +7/+7 hasta el final del turno.
+  ■ Unnatural Selection
+      EN  {1}: Choose a creature type other than Wall. Target creature becomes that type until end of turn.
+      ES  {1}: Elige un tipo de criatura que no sea Leyenda o Muro. El tipo de la criatura objetivo es de ese tipo hasta el final del turno.
