@@ -1079,12 +1079,17 @@ const ESN=new (class extends Map{set(k,L){super.set(k,L); if(IMGES.has(k)&&Array
    con la imagen en español: aparece en el menú con su etiqueta «ES», antes de las «EN», como las demás. */
 let IMGESP=null; const IMGES=new Map(),IMGESHECHO=new Map(),IMGALT=new Map();   // IMGALT: imagen en español → la inglesa (respaldo)
 const urlImgOk=u=>typeof u==='string'&&(/^https:\/\/[^\s"'<>]+$/.test(u)||/^[\w\-/]+\.(png|jpe?g|webp)$/i.test(u)&&!/(^|\/)\.\.?\//.test(u));
-const cargarImgEs=()=>IMGESP||(IMGESP=fetch('traducciones_revisadas.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
-  const C=j&&j.cartas&&typeof j.cartas==='object'?j.cartas:{};
-  for(const [n,v] of Object.entries(C)){
+// Se leen de dos archivos con el mismo formato: traducciones_revisadas.json (revisadas a mano) e imagenes_es.json (imágenes
+// cargadas en tanda); el nombre y el tipo en español de cada cara salen de las revisadas si la carta los tiene.
+const leerJson=f=>fetch(f).then(r=>r.ok?r.json():null).catch(()=>null);
+const cargarImgEs=()=>IMGESP||(IMGESP=Promise.all([leerJson('traducciones_revisadas.json'),leerJson('imagenes_es.json')]).then(([a,b])=>{
+  const de=j=>j&&j.cartas&&typeof j.cartas==='object'?j.cartas:{},CA=de(a),CB=de(b);
+  for(const [n,v] of [...Object.entries(CA),...Object.entries(CB)]){
     if(n[0]==='_'||!v||!Array.isArray(v.imagenes))continue;
     const L=v.imagenes.filter(i=>i&&i.edicion&&i.numero!=null&&Array.isArray(i.caras)&&i.caras.some(urlImgOk));
-    if(L.length)IMGES.set(nkey(n.split(' // ')[0]),{L,caras:Array.isArray(v.caras)?v.caras:[]});
+    if(!L.length)continue;
+    const k=nkey(n.split(' // ')[0]),ya=IMGES.get(k),rv=CA[n]&&Array.isArray(CA[n].caras)?CA[n].caras:Array.isArray(v.caras)?v.caras:[];
+    IMGES.set(k,{L:ya?ya.L.concat(L):L,caras:ya&&ya.caras.length?ya.caras:rv});
   }
   for(const k of IMGES.keys())if(ESN.has(k))sumarImgEs(k);
   return IMGES}));

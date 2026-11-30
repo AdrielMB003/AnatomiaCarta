@@ -451,6 +451,8 @@ def main():
     ap.add_argument("--memoria", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traduccion_es.json"))
     ap.add_argument("--revisadas", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traducciones_revisadas.json"),
                     help="traducciones revisadas a mano (sugeridas por la comunidad); tienen prioridad")
+    ap.add_argument("--imagenes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "imagenes_es.json"),
+                    help="imágenes de impresiones en español que Scryfall no tiene (mismo formato «cartas» → «imagenes»)")
     a = ap.parse_args()
     ruta, descargado = a.archivo, None
     if not ruta:
@@ -644,10 +646,17 @@ def main():
     L.append("  cartas revisadas aplicadas: %d%s" % (len(rev_ok), (" — " + ", ".join(rev_ok[:20])) if rev_ok else ""))
     for n, por in rev_mal:
         L.append("  NO aplicada: %s — %s" % (n, por))
-    # Imágenes en español: la página las lee directo de traducciones_revisadas.json; aquí solo se revisa que estén bien escritas
+    # Imágenes en español: la página las lee directo de traducciones_revisadas.json e imagenes_es.json; aquí solo se revisa que estén bien escritas
     img_ok, img_mal = [], []
+    IMGF = {}
+    if os.path.exists(a.imagenes):
+        try:
+            with open(a.imagenes, encoding="utf-8") as f:
+                IMGF = {k: v for k, v in (json.load(f).get("cartas") or {}).items() if not k.startswith("_") and isinstance(v, dict)}
+        except Exception as e:
+            img_mal.append((os.path.basename(a.imagenes), "no se pudo leer: %s" % e))
     url_ok = lambda u: isinstance(u, str) and (re.match(r"^https://[^\s\"'<>]+$", u) or (re.match(r"^[\w\-/]+\.(png|jpe?g|webp)$", u, re.I) and "./" not in u))
-    for nombre, v in REV.items():
+    for nombre, v in list(REV.items()) + list(IMGF.items()):
         for im in (v.get("imagenes") or []) if isinstance(v, dict) else []:
             if not isinstance(im, dict) or not any(u for u in (im.get("caras") or []) if u):
                 continue   # sin dirección todavía (bloque del reporte sin foto): se ignora
