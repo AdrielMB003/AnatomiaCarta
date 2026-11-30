@@ -15,7 +15,7 @@
     {
       "caras": [{"tipo": "Criatura — Detective humano", "reglas": ["Ascender.", "Mientras tengas la bendición de la ciudad, …", "Siempre que robes tu segunda carta cada turno, …"]}]
     },
-    "Detective of the Month": "Detective del Mes" {
+    "Detective of the Month": {
       "caras": [
         {
           "tipo": "Criatura — Detective humano",
