@@ -28,7 +28,8 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Traer la rama de los índices
-        run: git fetch --depth=1 origin indices:refs/remotes/origin/indices || echo "Todavía no hay rama «indices»: se usan los de la historia de main."
+        run: |
+          git fetch --depth=1 origin indices:refs/remotes/origin/indices || echo "Todavía no hay rama «indices»; se usan los de la historia de main."
       - name: Armar la página (main + índices)
         run: python3 armar_pagina.py
       - uses: actions/configure-pages@v5

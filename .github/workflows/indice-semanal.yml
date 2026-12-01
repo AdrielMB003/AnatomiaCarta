@@ -50,16 +50,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan indices-nuevos
-          git rm -rq --cached .
+          # Se arma el commit con un índice de git aparte: main y los archivos de la carpeta no se tocan.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/indices.index"
+          rm -f "$GIT_INDEX_FILE"
           git add -f indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js indice_partes_version.js indice_partes
-          git commit -qm "Índices $(date +%F)"
-          if [ "$(git rev-parse HEAD^{tree})" = "$(git rev-parse -q --verify origin/indices^{tree} || true)" ]; then
+          arbol=$(git write-tree)
+          unset GIT_INDEX_FILE
+          if [ "$arbol" = "$(git rev-parse -q --verify 'origin/indices^{tree}' || true)" ]; then
             echo "Sin cambios en los índices"
           else
-            git push --force origin HEAD:refs/heads/indices
+            commit=$(git commit-tree "$arbol" -m "Índices $(date +%F)")
+            git push --force origin "$commit:refs/heads/indices"
           fi
-          git checkout -qf main
           echo "indices=ok" >> "$GITHUB_OUTPUT"
       # Traducción no oficial al español (cartas sin versión en español): si falla, los índices ya quedaron publicados igual.
       - name: Traducción no oficial (traduccion_es.json e informe)
