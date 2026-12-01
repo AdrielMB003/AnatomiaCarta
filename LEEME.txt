@@ -1,72 +1,87 @@
-PUBLICAR LA PÁGINA (instalable y con el índice al día)
-=====================================================
+ANATOMÍA DE UNA CARTA
+=====================
+Página publicada:  https://adrielmb003.github.io/AnatomiaCarta/
+Repositorio:       https://github.com/AdrielMB003/AnatomiaCarta
 
-Contenido de esta carpeta
-  index.html                  la página (misma que mtg_diseno_con_recomendaciones_1-7.html)
+
+QUÉ HAY EN EL REPOSITORIO
+-------------------------
+La página
+  index.html                  la página entera (diseño, código y textos en un solo archivo)
   manifest.webmanifest        nombre, colores e íconos para instalarla en el celular
-  sw.js                       la deja abrir sin conexión y guarda el índice una vez por versión
-  icono-192.png, icono-512.png, icono-maskable-512.png
+  sw.js                       la deja abrir sin conexión y guarda cada índice una sola vez por versión
+  icono-192.png, icono-512.png, icono-maskable-512.png   íconos de la app instalada
   compartir.png               imagen que muestran WhatsApp y las redes al pegar el enlace
-  generar_indice_disenos.py   genera indice_disenos.js e indice_es.js
-  .github/workflows/indice-semanal.yml   regenera los índices cada lunes (GitHub)
-  _headers, vercel.json, .htaccess, nginx.conf   caché y compresión según el servicio
 
-Falta agregar los índices, que se generan con el script (no van en este paquete):
-  python generar_indice_disenos.py                → indice_disenos.js + indice_version.js
-  python generar_indice_disenos.py --idioma es    → indice_es.js + indice_es_version.js
-  Los índices nuevos guardan también coste de maná e identidad de color,
-  que usa «Estadísticas del mazo». Con un índice anterior, la página avisa.
+Lo que editas a mano
+  traducciones_revisadas.json frases, mecánicas y cartas traducidas a mano; tienen prioridad sobre
+                              la traducción automática (el formato está explicado en «_formato»)
+  imagenes_es.json            imágenes de impresiones en español que Scryfall solo tiene en inglés
+                              (de las galerías de Wizards o fotos de la comunidad), una carta por renglón
 
+Los programas que usa la tarea semanal
+  generar_indice_disenos.py   descarga los datos de Scryfall y arma indice_disenos.js e indice_es.js
+  generar_nombres.py          arma indice_nombres.js (solo los nombres; para leer fotos de cartas)
+  partir_indices.py           parte los dos índices en 256 pedazos cada uno (carpeta indice_partes)
+  memoria_traduccion.py       arma la traducción no oficial (traduccion_es.json) y su informe
+  validar_publicacion.py      revisa todo antes de publicar; si algo está mal, no publica
+  .github/workflows/indice-semanal.yml   la tarea «Índice semanal»
 
-OPCIÓN RECOMENDADA: GITHUB PAGES (gratis, y el índice se regenera solo)
------------------------------------------------------------------------
-1. Crea una cuenta en github.com y un repositorio nuevo (por ejemplo «anatomia-mtg»).
-2. Sube TODO el contenido de esta carpeta, incluida la carpeta oculta .github
-   (con «Add file > Upload files» puedes arrastrar la carpeta entera).
-3. Settings > Actions > General > «Workflow permissions»: elige
-   «Read and write permissions» y guarda.
-4. Pestaña «Actions» > «Índice semanal» > «Run workflow». Puede tardar entre 10 y 30 minutos
-   la primera vez: genera los dos índices y los sube al repositorio.
-5. Settings > Pages > «Build and deployment»: Source «Deploy from a branch»,
-   rama «main», carpeta «/ (root)». En un par de minutos la página queda en
-   https://TU-USUARIO.github.io/anatomia-mtg/
-6. En index.html cambia  content="compartir.png"  por la dirección completa:
-   content="https://TU-USUARIO.github.io/anatomia-mtg/compartir.png"
-   (así WhatsApp y las redes muestran la imagen).
-
-Desde ahí, cada lunes a las 06:17 (hora de Argentina) GitHub vuelve a generar los
-índices y, si cambiaron, los publica. No hay que hacer nada más. Si una semana
-falla (por ejemplo, Scryfall no responde), GitHub te avisa por correo y la página
-sigue usando el índice anterior.
-GitHub Pages no permite configurar la caché, pero no hace falta: la página pide
-el índice con su versión en el nombre y el service worker lo guarda una vez.
+Lo que genera la tarea semanal (no se edita a mano)
+  indice_partes/              los pedazos: la página baja solo los de las cartas del mazo
+  indice_nombres.js           nombres en inglés y en español
+  indice_disenos.js, indice_es.js   los índices enteros; quedan de respaldo por si faltan los pedazos
+  indice_*_version.js         la versión de cada índice (la página los pide para saber si hay uno nuevo)
+  traduccion_es.json          traducción no oficial de las cartas que no tienen versión en español
+  informe_traduccion.txt      qué falta traducir, empezando por las cartas más jugadas
 
 
-OTROS SERVICIOS (Netlify, Cloudflare Pages, Vercel, hosting propio)
--------------------------------------------------------------------
-Sube la carpeta con los índices generados y usa el archivo de tu servicio:
-  _headers      Netlify o Cloudflare Pages
-  vercel.json   Vercel
-  .htaccess     Apache (la mayoría de los hostings compartidos)
-  nginx.conf    nginx (pegar dentro del bloque server { … })
-En estos servicios el índice NO se regenera solo: vuelve a ejecutar el script
-cuando salga una colección nueva y sube los cuatro archivos indice_*.js
-(la página avisa si el índice tiene más de 45 días). Netlify y Cloudflare también
-pueden publicar desde un repositorio de GitHub: así aprovechas la tarea semanal.
+LO QUE PASA SOLO CADA LUNES
+---------------------------
+Cada lunes a las 06:17 (hora de Argentina) GitHub corre «Índice semanal»:
+  1. vuelve a armar los índices con los datos nuevos de Scryfall,
+  2. arma el índice de nombres y los pedazos,
+  3. lo revisa todo y, si está bien, lo publica,
+  4. arma la traducción no oficial con tus traducciones revisadas y la publica.
+La página publicada se actualiza sola un par de minutos después.
+Si un paso falla (por ejemplo, Scryfall no responde o un JSON tiene un error), no se publica
+lo que estaba mal, la página sigue usando lo anterior y GitHub te avisa por correo.
+También se puede correr a mano: pestaña «Actions» > «Índice semanal» > «Run workflow».
+
+
+CORREGIR UNA TRADUCCIÓN O AGREGAR UNA IMAGEN EN ESPAÑOL
+-------------------------------------------------------
+1. Abre traducciones_revisadas.json (o imagenes_es.json) en GitHub y toca el lápiz para editar.
+   En la página, «Sugerir una traducción» (pestaña «Identificador de Carta») arma el bloque
+   listo para pegar.
+2. Guarda con «Commit changes».
+3. Corre «Índice semanal» a mano (o espera al lunes).
+4. Revisa informe_traduccion.txt, sección «TRADUCCIONES REVISADAS POR LA COMUNIDAD»:
+   ahí dice cuántas se usaron y cuál no sirvió y por qué («imagen NO válida», etc.).
+   Más abajo están las 50 cartas más jugadas que todavía no tienen traducción completa.
 
 
 INSTALAR EN EL CELULAR
 ----------------------
-Con la página publicada (https), abrirla en el navegador del celular:
+Abre la página en el navegador del celular:
   Android (Chrome): menú ⋮ > «Instalar aplicación» o «Agregar a la pantalla principal».
   iPhone (Safari):  botón Compartir > «Agregar a inicio».
-Se abre como una app. Sin conexión abre igual y muestra el índice guardado;
+Se abre como una app. Sin conexión abre igual y usa los índices guardados;
 las imágenes de las cartas se siguen pidiendo a Scryfall, así que necesitan internet.
-Al abrir la página como archivo (sin publicarla) todo esto se ignora sin errores.
 
 
 COMPROBAR QUE TODO FUNCIONA
 ---------------------------
-- F12 > Aplicación (Application) > Manifest: sin errores; Service workers: «activated».
-- F12 > Red: indice_disenos.js debe llegar comprimido (Content-Encoding gzip o br).
+- Pestaña «Actions»: la última ejecución de «Índice semanal» con tilde verde.
+- En la página, F12 > Aplicación (Application) > Service workers: «activated».
 - Pega el enlace en WhatsApp: debe aparecer la imagen y el título.
+
+
+ARMARLO DE NUEVO DESDE CERO (otro repositorio o otra cuenta)
+------------------------------------------------------------
+1. Crea un repositorio nuevo en GitHub y sube todo el contenido de esta carpeta,
+   incluida la carpeta oculta .github (no hace falta subir lo que genera la tarea semanal).
+2. Settings > Actions > General > «Workflow permissions»: «Read and write permissions».
+3. Pestaña «Actions» > «Índice semanal» > «Run workflow» (entre 10 y 30 minutos).
+4. Settings > Pages: Source «Deploy from a branch», rama «main», carpeta «/ (root)».
+5. En index.html cambia la dirección de compartir.png (meta og:image) por la del sitio nuevo.

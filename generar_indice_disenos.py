@@ -50,6 +50,8 @@ VERSION = 2
 # v2 (más liviano, ~20 % menos): el identificador de cada impresión va en base64 (22 caracteres en vez de 36),
 # la ilustración se guarda abreviada a 10 caracteres (solo sirve para comparar si dos impresiones comparten arte)
 # y la fecha se guarda una vez por edición ("T.fecha"); en la impresión va 0 si es la de su edición.
+# En el índice de otro idioma, la línea de tipo y el ID Oracle de cada carta quedan vacíos: la página los toma
+# del índice en inglés, que siempre se carga junto con él (ahorra ~0,8 MB).
 ILU = 10
 IDIOMAS = {
     "en": {"masivo": "default_cards", "salida": "indice_disenos.js", "version": "indice_version.js", "var": "MTG_INDEX", "var_version": "MTG_INDEX_VERSION"},
@@ -182,6 +184,8 @@ def construir(tarjetas, idioma=None):
             # [nombre, oracle_id, disposición, tipo, nombres de caras o 0, imágenes por cara (1/0), impresiones, coste de maná, identidad de color]
             cmc = c.get("cmc")
             cmc = int(cmc) if isinstance(cmc, (int, float)) and float(cmc).is_integer() else (cmc if cmc is not None else 0)
+            if idioma:
+                oid, tl = "", ""   # están en el índice en inglés
             e = nombres[k] = [c["name"], oid, c.get("layout", "normal"), tl, nombres_cara, 1 if sep else 0, [], cmc, "".join(c.get("color_identity") or [])]
         elif e[5] != (1 if sep else 0):
             est["conflictos"] += 1
