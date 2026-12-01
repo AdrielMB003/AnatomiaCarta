@@ -31,6 +31,8 @@ Repite el proceso de vez en cuando: las impresiones nuevas no aparecen hasta
 que regeneres el índice (la página lo avisa si el índice es antiguo).
 """
 import argparse
+import base64
+import collections
 import datetime
 import gzip
 import hashlib
@@ -44,7 +46,11 @@ CABECERAS = {
     "User-Agent": "MTGDisenoIndex/1.0",
     "Accept": "application/json;q=0.9,*/*;q=0.8",
 }
-VERSION = 1
+VERSION = 2
+# v2 (más liviano, ~20 % menos): el identificador de cada impresión va en base64 (22 caracteres en vez de 36),
+# la ilustración se guarda abreviada a 10 caracteres (solo sirve para comparar si dos impresiones comparten arte)
+# y la fecha se guarda una vez por edición ("T.fecha"); en la impresión va 0 si es la de su edición.
+ILU = 10
 IDIOMAS = {
     "en": {"masivo": "default_cards", "salida": "indice_disenos.js", "version": "indice_version.js", "var": "MTG_INDEX", "var_version": "MTG_INDEX_VERSION"},
     "es": {"masivo": "all_cards", "salida": "indice_es.js", "version": "indice_es_version.js", "var": "MTG_INDEX_ES", "var_version": "MTG_INDEX_ES_VERSION"},
@@ -136,6 +142,14 @@ def imagenes(c):
     return [], False
 
 
+def id_corto(id_):
+    """UUID de Scryfall -> 22 caracteres en base64 (la página lo vuelve a escribir como UUID)."""
+    try:
+        return base64.urlsafe_b64encode(bytes.fromhex(id_.replace("-", ""))).decode("ascii").rstrip("=")
+    except ValueError:
+        return id_
+
+
 def url_derivada(id_, i):
     return "https://cards.scryfall.io/normal/%s/%s/%s/%s.jpg" % ("back" if i else "front", id_[0], id_[1], id_)
 
@@ -184,9 +198,9 @@ def construir(tarjetas, idioma=None):
         ill = c.get("illustration_id") or (caras[0].get("illustration_id") if caras else "") or ""
         flags = (1 if c.get("full_art") else 0) | (2 if c.get("textless") else 0)
         rec = [
-            c["id"], c["set"], c["collector_number"], c["released_at"], c.get("frame", "2015"),
+            id_corto(c["id"]), c["set"], c["collector_number"], c["released_at"], c.get("frame", "2015"),
             T["border"].id(c.get("border_color", "black")), T["rarity"].id(c.get("rarity", "common")),
-            flags, [T["fx"].id(x) for x in c.get("frame_effects", [])], T["art"].id(art), T["ill"].id(ill),
+            flags, [T["fx"].id(x) for x in c.get("frame_effects", [])], T["art"].id(art), T["ill"].id(ill[:ILU]),
         ]
         if idioma:
             # [..., url exacta o 0, nombre impreso (o lista por cara), tipo impreso]
@@ -199,6 +213,16 @@ def construir(tarjetas, idioma=None):
         est["impresiones"] += 1
     for e in nombres.values():
         e[6].sort(key=lambda p: (p[3], p[1], p[2]), reverse=True)  # de la más nueva a la más antigua
+    # Fecha de cada edición (la más común entre sus impresiones); en la impresión queda 0 si coincide
+    cuenta = collections.defaultdict(collections.Counter)
+    for e in nombres.values():
+        for p in e[6]:
+            cuenta[p[1]][p[3]] += 1
+    fechas = {s: c.most_common(1)[0][0] for s, c in cuenta.items()}
+    for e in nombres.values():
+        for p in e[6]:
+            if p[3] == fechas.get(p[1]):
+                p[3] = 0
     # Las cartas de varias caras se buscan por la cara frontal (así las pide la página).
     for k, e in list(nombres.items()):
         if " // " in e[0]:
@@ -209,7 +233,7 @@ def construir(tarjetas, idioma=None):
                 nombres[frente] = k
                 est["alias"] += 1
     est["nombres"] = sum(1 for v in nombres.values() if not isinstance(v, str))
-    return T, sets, nombres, est, ejemplos
+    return T, sets, nombres, est, ejemplos, fechas
 
 
 def main():
@@ -231,7 +255,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             sys.exit("No pude descargar los datos masivos: %s\nDescarga «%s» desde https://scryfall.com/docs/api/bulk-data y usa --archivo." % (e, "All Cards" if a.idioma == "es" else "Default Cards"))
     print("Procesando %s…" % ruta)
-    T, sets, nombres, est, ejemplos = construir(leer_tarjetas(ruta), a.idioma if a.idioma != "en" else None)
+    T, sets, nombres, est, ejemplos, fechas = construir(leer_tarjetas(ruta), a.idioma if a.idioma != "en" else None)
     if not est["impresiones"]:
         sys.exit("El archivo no contiene cartas con imagen%s. ¿Es «%s»?" % (" en ese idioma" if a.idioma != "en" else "", "All Cards" if a.idioma == "es" else "Default Cards"))
     indice = {
@@ -242,7 +266,7 @@ def main():
         "n": est["impresiones"],
         "nombres": est["nombres"],
         "T": {"border": T["border"].lista, "rarity": T["rarity"].lista, "fx": T["fx"].lista,
-              "art": T["art"].lista, "ill": T["ill"].lista, "set": sets},
+              "art": T["art"].lista, "ill": T["ill"].lista, "set": sets, "fecha": fechas},
         "c": nombres,
     }
     with open(a.salida, "w", encoding="utf-8") as f:

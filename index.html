@@ -915,11 +915,16 @@ function pintarIdx(){
   el.textContent=tx('idxOk',IX.n,IX.nombres,IX.fecha,dias)+(LANG==='es'&&ESLISTO?(IXES?tx('idxEsOk',IXES.n):tx('idxEsSin')):'');
 }
 let ESTADOES='';   // '' | 'pendiente' | 'listo': búsqueda de versiones en español del mazo
-function alCargarIndice(i){IX=i&&i.v===1&&i.c?i:null; IDXEST='listo'; pintarIdx()}
+// Formato del índice: v1, o v2 (más liviano: identificador en base64, ilustración abreviada, fecha por edición)
+const ixOk=i=>i&&(i.v===1||i.v===2)&&i.c?i:null;
+function alCargarIndice(i){IX=ixOk(i); IDXEST='listo'; pintarIdx()}
 const ixImg=(id,i)=>'https://cards.scryfall.io/normal/'+(i?'back':'front')+'/'+id[0]+'/'+id[1]+'/'+id+'.jpg';
 function ixEntry(name,I=IX){let e=I.c[nkey(name)]; if(typeof e==='string')e=I.c[e]; return e||null}
+// v2: el identificador de Scryfall va en base64 (22 caracteres) y se vuelve a escribir como UUID
+const ixUuid=s=>{if(s.length!==22)return s; const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='); let h=''; for(let i=0;i<16;i++)h+=b.charCodeAt(i).toString(16).padStart(2,'0');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
 function ixCard(e,p,I=IX){
-  const T=I.T,[nm,oid,lay,tl,faces,sep]=e,[id,set,cn,rel,fr,b,r,fl,fx,a,il,u,imp,tip]=p;
+  const T=I.T,[nm,oid,lay,tl,faces,sep]=e,[id0,set,cn,rel0,fr,b,r,fl,fx,a,il,u,imp,tip]=p,id=ixUuid(id0),rel=rel0||(T.fecha&&T.fecha[set])||'';
   const urls=u?(Array.isArray(u)?u:[u]):(sep?[ixImg(id,0),ixImg(id,1)]:[ixImg(id,0)]);
   const c={object:'card',id,oracle_id:oid,name:nm,set,set_name:T.set[set]||set.toUpperCase(),collector_number:cn,released_at:rel,frame:fr,border_color:T.border[b],rarity:T.rarity[r],layout:lay,type_line:tl,artist:T.art[a],illustration_id:T.ill[il]||undefined,full_art:!!(fl&1),textless:!!(fl&2),frame_effects:fx.length?fx.map(i=>T.fx[i]):undefined};
   if(faces)c.card_faces=faces.map((n,i)=>({name:n,artist:c.artist,illustration_id:c.illustration_id,image_uris:sep?{normal:urls[i]}:undefined}));
@@ -1066,7 +1071,7 @@ function cargarIndiceEs(){
     await cargarJs('indice_es_version.js?t='+Date.now()); const v=window.MTG_INDEX_ES_VERSION;
     if(!v)return null;   // el índice en español es opcional: sin su archivo de versión no se intenta
     if(!await cargarJs('indice_es.js?v='+encodeURIComponent(v)))return null;
-    const i=window.MTG_INDEX_ES; return i&&i.v===1&&i.c?i:null;
+    return ixOk(window.MTG_INDEX_ES);
   })();
   IDXESP.then(i=>{IXES=i; ESLISTO=true; pintarIdx()}); return IDXESP;
 }
@@ -1101,6 +1106,7 @@ function sumarImgEs(k){
     const nuevas=[];
     for(const [i,im] of R.L.entries()){
       const set=String(im.edicion).toLowerCase(),num=String(im.numero);
+      // esta consulta trae también el texto de la carta, que el Identificador usa enseguida: no es una consulta de más
       let base=ixFind({set,num}); if(!base)try{base=await api('/cards/'+encodeURIComponent(set)+'/'+encodeURIComponent(num))}catch(e){}
       if(base&&base.lang!=='es'&&nkey(fname(base))===k)nuevas.push(imgEsDe(base,im,R,i,L0));
     }
@@ -1138,7 +1144,7 @@ function esListaDe(name){
   if(!IXES)return null;   // todavía no se sabe
   const e=ixEntry(name,IXES),L=e?e[6].map(p=>ixCard(e,p,IXES)):[]; ESN.set(k,L); return L;
 }
-const iluDe=p=>p.illustration_id||(p.card_faces&&p.card_faces[0]&&p.card_faces[0].illustration_id);
+const iluDe=p=>{const x=p.illustration_id||(p.card_faces&&p.card_faces[0]&&p.card_faces[0].illustration_id); return x?String(x).slice(0,10):x};
 // trad=true: traducción sobre diseño (la misma impresión o, si no existe, otra en español). trad=false: solo la misma impresión.
 function elegirEs(c,L,trad){
   if(!L||!L.length)return null;
@@ -1166,11 +1172,11 @@ async function pedirEs(ns){
 async function versionEs(c){
   if(c.lang==='es')return {c,tipo:'exacta'};
   if(IDXESP)await IDXESP;
-  const n=fname(c);
+  const n=fname(c),k=nkey(n),pI=cargarImgEs();   // las imágenes en español de la comunidad se piden en paralelo
   // Una sola consulta (o ninguna, si el mazo ya la hizo): todas sus impresiones en español quedan guardadas para el mazo.
   if(GRANDES(n)&&!IXES)await asegurarBasica(c);
   else if(!esListaDe(n)){try{await pedirEs([n])}catch(e){}}
-  await cargarImgEs(); if(IMGES.has(nkey(n)))await sumarImgEs(nkey(n));   // impresiones en español con imagen de la comunidad
+  await pI; if(IMGES.has(k))await sumarImgEs(k);
   const L=esListaDe(n); return L?elegirEs(c,L,true):null;
 }
 let actual=null;   // impresión elegida (en inglés) que está en pantalla, para volver a mostrarla al cambiar de idioma
@@ -1430,7 +1436,7 @@ async function bestPrint(name,url){
     const r=await allPrints({name});
     const P=r.all.filter(img0); if(P.length<2)return null;
     const G=new Map();
-    for(const c of P){const k=c.illustration_id||(c.card_faces&&c.card_faces[0].illustration_id)||c.id; if(!G.has(k))G.set(k,[]); G.get(k).push(c)}
+    for(const c of P){const k=iluDe(c)||c.id; if(!G.has(k))G.set(k,[]); G.get(k).push(c)}
     const gs=[...G.values()].slice(0,12),gi=await closest(gs.map(l=>l[0]),hArt,ART); if(gi<0)return null;
     const grp=gs[gi].slice(0,10),pi=await closest(grp,hAll,ALL);
     return pi<0?null:grp[pi];
