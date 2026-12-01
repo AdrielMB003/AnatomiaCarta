@@ -44,6 +44,59 @@ TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   cartas revisadas aplicadas: 28 — Alchemax Slayer-Bots, Prowler, Misguided Mentor, Megatron, Tyrant // Megatron, Destructive Force, Galadriel's Dismissal, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Lyla, Holographic Assistant, Amateur Hero, Soundwave, Sonic Spy // Soundwave, Superior Captain, Spider-Man, Peter Parker, MJ, Rising Star, Laserbeak, Venom Blast, Venom, Eddie Brock, Rampaging Classmate, Grendel, Spawn of Knull, Spider-Man, Miles Morales, Future Flight, Symbiote Spawn, The Mary Janes, Optimus Prime, Hero // Optimus Prime, Autobot Leader
   imágenes en español: 555 — Optimus Prime, Hero // Optimus Prime, Autobot Leader (BOT #13), Megatron, Tyrant // Megatron, Destructive Force (BOT #12), Soundwave, Sonic Spy // Soundwave, Superior Captain (BOT #14), Arcee, Sharpshooter // Arcee, Acrobatic Coupe (BOT #7), Ravage (TBOT #2), Laserbeak (TBOT #1), Amateur Hero (SPE #1), Amazing Alliance (SPE #2), MJ, Rising Star (SPE #3), Spider-Man, Peter Parker (SPE #4), Alchemax Slayer-Bots (SPE #5), Future Flight (SPE #6), Lyla, Holographic Assistant (SPE #7), Spider-Man 2099, Miguel O'Hara (SPE #8), Grendel, Spawn of Knull (SPE #9), Lethal Protection (SPE #10), Symbiote Spawn (SPE #11), Venom, Eddie Brock (SPE #12), Double Trouble (SPE #13), Ghost-Spider, Gwen Stacy (SPE #14)
 
+LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para priorizar las traducciones de la comunidad)
+  Para traducir una: búscala en la página, pestaña «Identificador de Carta», y usa «Sugerir una traducción».
+    #249  Mox Diamond — 1 de 2 renglones sin traducir
+    #305  Phyrexian Altar — 1 de 1 renglones sin traducir
+    #460  Red Elemental Blast — 2 de 3 renglones sin traducir
+    #483  Pyroblast — 2 de 3 renglones sin traducir
+    #738  Lion's Eye Diamond — 1 de 1 renglones sin traducir
+    #933  Demonic Consultation — 1 de 1 renglones sin traducir
+   #1036  Necromancy — 1 de 2 renglones sin traducir
+   #1131  City of Traitors — 1 de 2 renglones sin traducir
+   #1381  Carpet of Flowers — 1 de 1 renglones sin traducir
+   #1428  Legolas's Quick Reflexes — 1 de 2 renglones sin traducir
+   #1532  Horizon of Progress — 1 de 3 renglones sin traducir
+   #1533  Tortured Existence — 1 de 1 renglones sin traducir
+   #1629  Galadriel's Dismissal — 1 de 2 renglones sin traducir
+   #1701  Allosaurus Shepherd — 2 de 3 renglones sin traducir
+   #1739  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
+   #1783  Call Forth the Tempest — 1 de 2 renglones sin traducir
+   #1856  Lazotep Quarry — 2 de 3 renglones sin traducir
+   #1915  Eldritch Immunity — 1 de 2 renglones sin traducir
+   #2031  Auton Soldier — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2039  Intuition — 1 de 1 renglones sin traducir
+   #2041  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2086  The Cabbage Merchant — 3 de 3 renglones sin traducir
+   #2101  Horn of Greed — 1 de 1 renglones sin traducir
+   #2102  Everybody Lives! — 1 de 1 renglones sin traducir
+   #2139  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
+   #2143  Food Chain — 1 de 1 renglones sin traducir
+   #2150  Super State — 2 de 3 renglones sin traducir
+   #2186  Bubbling Muck — 1 de 1 renglones sin traducir
+   #2254  Glacial Chasm — 3 de 4 renglones sin traducir
+   #2255  Treasonous Ogre — 1 de 2 renglones sin traducir
+   #2275  Hermit Druid — 1 de 1 renglones sin traducir
+   #2286  Dance of the Dead — 2 de 4 renglones sin traducir
+   #2341  Constant Mists — 1 de 2 renglones sin traducir
+   #2373  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
+   #2376  Darksteel Monolith — 1 de 2 renglones sin traducir
+   #2377  Survival of the Fittest — 1 de 1 renglones sin traducir
+   #2443  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2458  Tinder Wall — 1 de 3 renglones sin traducir
+   #2550  Blood Pet — 1 de 1 renglones sin traducir
+   #2584  The Lord of Pain — 1 de 3 renglones sin traducir
+   #2590  Eldrazi Confluence — 2 de 4 renglones sin traducir
+   #2597  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
+   #2617  Planar Nexus — 1 de 3 renglones sin traducir
+   #2618  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
+   #2621  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2634  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
+   #2681  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
+   #2689  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
+   #2754  Gilded Drake — 1 de 2 renglones sin traducir
+   #2758  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
+
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
      16  Assist
