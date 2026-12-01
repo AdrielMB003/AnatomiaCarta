@@ -691,7 +691,7 @@ es:{
   stBasicas:n=>' (básicas: '+n+')',stNota:'Cuenta las copias del grupo «Mazo».',
   cerrar:'Cerrar',anterior:'‹ Anterior',siguiente:'Siguiente ›',visorInfo:(set,y,n,d)=>set+' ('+y+') · #'+n+' · '+d,
   temaOscuro:'Cambiar a tema oscuro',temaClaro:'Cambiar a tema claro',
-  pie:'Imágenes y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Esta página es contenido de fans no oficial, permitido por la <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Política de contenido de fans</a> de Wizards of the Coast; no está aprobada ni respaldada por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Los PDF son para uso personal: no vendas proxies.',
+  pie:'Imágenes y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Imágenes en español de las cartas que Scryfall solo tiene en inglés: artículos y galerías de cartas de <a href="https://magic.wizards.com/es" rel="noopener">Wizards of the Coast</a>, y fotos de la comunidad. Esta página es contenido de fans no oficial, permitido por la <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Política de contenido de fans</a> de Wizards of the Coast; no está aprobada ni respaldada por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Los PDF son para uso personal: no vendas proxies.',
   pdfBtn:'Descargar PDF para imprimir',pdfH:'Imprimir el mazo',pdfHoja:'Tamaño de hoja',pdfCal:'Calidad de imagen',
   pdfSecPapel:'Papel y tamaño',pdfSecCorte:'Corte',pdfSecCartas:'Cartas',pdfSecImagen:'Imagen',
   pdfTam:'Tamaño de carta',pdfTamMtg:'63 × 88 mm (Magic)',pdfTamPoker:'63,5 × 88,9 mm (2,5 × 3,5 pulg., naipe estándar)',
@@ -924,7 +924,9 @@ function ixEntry(name,I=IX){let e=I.c[nkey(name)]; if(typeof e==='string')e=I.c[
 const ixUuid=s=>{if(s.length!==22)return s; const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='); let h=''; for(let i=0;i<16;i++)h+=b.charCodeAt(i).toString(16).padStart(2,'0');
   return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
 function ixCard(e,p,I=IX){
-  const T=I.T,[nm,oid,lay,tl,faces,sep]=e,[id0,set,cn,rel0,fr,b,r,fl,fx,a,il,u,imp,tip]=p,id=ixUuid(id0),rel=rel0||(T.fecha&&T.fecha[set])||'';
+  const T=I.T,[nm,,lay,,faces,sep]=e,[id0,set,cn,rel0,fr,b,r,fl,fx,a,il,u,imp,tip]=p,id=ixUuid(id0),rel=rel0||(T.fecha&&T.fecha[set])||'';
+  let oid=e[1],tl=e[3];
+  if((!oid||!tl)&&I!==IX&&IX){const en=ixEntry(nm,IX); if(en){oid=oid||en[1]; tl=tl||en[3]}}   // v2 en español: tipo e ID Oracle salen del índice en inglés
   const urls=u?(Array.isArray(u)?u:[u]):(sep?[ixImg(id,0),ixImg(id,1)]:[ixImg(id,0)]);
   const c={object:'card',id,oracle_id:oid,name:nm,set,set_name:T.set[set]||set.toUpperCase(),collector_number:cn,released_at:rel,frame:fr,border_color:T.border[b],rarity:T.rarity[r],layout:lay,type_line:tl,artist:T.art[a],illustration_id:T.ill[il]||undefined,full_art:!!(fl&1),textless:!!(fl&2),frame_effects:fx.length?fx.map(i=>T.fx[i]):undefined};
   if(faces)c.card_faces=faces.map((n,i)=>({name:n,artist:c.artist,illustration_id:c.illustration_id,image_uris:sep?{normal:urls[i]}:undefined}));
@@ -1071,7 +1073,9 @@ function cargarIndiceEs(){
     await cargarJs('indice_es_version.js?t='+Date.now()); const v=window.MTG_INDEX_ES_VERSION;
     if(!v)return null;   // el índice en español es opcional: sin su archivo de versión no se intenta
     if(!await cargarJs('indice_es.js?v='+encodeURIComponent(v)))return null;
-    return ixOk(window.MTG_INDEX_ES);
+    const i=ixOk(window.MTG_INDEX_ES);
+    if(i&&i.v>=2)try{await cargarIndice()}catch(e){}   // v2 toma el tipo y el ID Oracle del índice en inglés: se espera a que esté
+    return i;
   })();
   IDXESP.then(i=>{IXES=i; ESLISTO=true; pintarIdx()}); return IDXESP;
 }

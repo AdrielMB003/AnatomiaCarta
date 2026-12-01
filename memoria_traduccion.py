@@ -245,6 +245,7 @@ class Memoria:
         self.oracle_es = set()                                          # cartas (oracle_id) con texto impreso en español
         self.oracle_en = {}                                             # oracle_id -> (nombre, renglones en inglés)
         self.normal = set()                                             # A: oracle_id con alguna impresión de juego normal
+        self.edhrec = {}                                                # oracle_id -> puesto en el ranking de EDHREC (más bajo = más jugada)
         self.oracion = collections.defaultdict(collections.Counter)     # C: oración en inglés -> oración en español
         self.tipo = collections.defaultdict(collections.Counter)        # línea de tipo en inglés -> la impresa en español
         self.mec = collections.defaultdict(collections.Counter)         # palabra clave -> (renglón inglés, nombre, recordatorio) en español
@@ -260,6 +261,8 @@ class Memoria:
         F = caras(c)
         if lang == "en" and c.get("set") and c.get("collector_number"):
             self.imp_en[c["set"].lower() + "|" + str(c["collector_number"]).lower()] = c.get("name")
+        if oid and isinstance(c.get("edhrec_rank"), int) and c["edhrec_rank"] < self.edhrec.get(oid, 10 ** 9):
+            self.edhrec[oid] = c["edhrec_rank"]
         if lang == "en" and oid and not c.get("digital") and "paper" in (c.get("games") or ["paper"]) \
                 and c.get("set_type") not in NO_NORMAL_SET and c.get("layout") not in NO_NORMAL_LAYOUT \
                 and c.get("border_color") not in ("silver", "gold"):
@@ -508,7 +511,7 @@ def main():
     # Cartas sin ninguna impresión en español con texto: las que necesitarían traducción
     objetivo = {oid: v for oid, v in M.oracle_en.items() if oid not in M.oracle_es and (any(v[1]) or any(v[2]))}
     porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter(), "mec_cartas": 0}
-    faltan, ejemplos = collections.Counter(), []
+    faltan, ejemplos, pendientes = collections.Counter(), [], []
     tipos_ok = tipos_total = 0
     for oid, (nombre, porcara, tipos, kws) in objetivo.items():
         renglones = [l for cara in porcara for l in cara]
@@ -564,6 +567,8 @@ def main():
             for l, (t, n) in zip(renglones, tr):
                 if not n:
                     faltan[l] += 1
+            if renglones and not completa and oid in M.edhrec:   # para priorizar lo que más se juega
+                pendientes.append((M.edhrec[oid], nombre, sum(1 for _, n in tr if not n), len(renglones), tipo_ok))
             if completa:
                 ejemplos.append((nombre, renglones, [t for t, _ in tr], [(t, tt[i]) for i, t in enumerate(tipos) if t]))
     pc = lambda x, t: "%.1f %%" % (100.0 * x / t) if t else "—"
@@ -676,6 +681,13 @@ def main():
     L.append("  imágenes en español: %d%s" % (len(img_ok), (" — " + ", ".join(img_ok[:20])) if img_ok else ""))
     for n, por in img_mal:
         L.append("  imagen NO válida: %s — %s" % (n, por))
+    L.append("")
+    L.append("LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para priorizar las traducciones de la comunidad)")
+    L.append("  Para traducir una: búscala en la página, pestaña «Identificador de Carta», y usa «Sugerir una traducción».")
+    for rk, nombre, sin, total_r, tok in sorted(pendientes)[:50]:
+        L.append("  %6s  %s — %d de %d renglones sin traducir%s" % ("#%d" % rk, nombre, sin, total_r, "" if tok else " · tipo sin traducir"))
+    if not pendientes:
+        L.append("  (ninguna: los datos no traen el ranking de EDHREC o ya están todas traducidas)")
     L.append("")
     L.append("LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)")
     for l, n in faltan.most_common(40):
