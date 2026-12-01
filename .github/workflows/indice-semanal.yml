@@ -26,6 +26,8 @@ jobs:
         run: python generar_indice_disenos.py --idioma es --conservar
       - name: Índice liviano de nombres (sale de los dos índices; para leer fotos sin consultar a Scryfall)
         run: python generar_nombres.py
+      - name: Índice partido en pedazos (la página baja solo los de las cartas que usa)
+        run: python partir_indices.py
       # Antes de publicar: que los índices se puedan leer y que no hayan perdido cartas de golpe (descarga
       # incompleta, cambio de formato de Scryfall…). Si algo falla, no se publica y GitHub avisa por correo.
       - name: Revisar los índices antes de publicar
@@ -34,7 +36,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js
+          git add indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js indice_partes_version.js
+          git add -A indice_partes
           if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Índices actualizados $(date +%F)" && git push; fi
       # Traducción no oficial al español (cartas sin versión en español): si falla, los índices ya quedaron publicados igual.
       - name: Traducción no oficial (traduccion_es.json e informe)
