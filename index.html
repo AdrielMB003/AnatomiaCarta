@@ -107,6 +107,14 @@ main{position:relative}
 #faces{display:grid;gap:12px}#faces figure{margin:0}#faces figcaption{color:var(--mut);font-size:15px;margin-top:4px}
 .note{color:var(--gold);margin:12px 0 0;font-size:15px}
 #dcard{margin-top:14px}#dcard select{width:100%}#dcard label{display:block;margin-bottom:6px}
+#dcmp{margin-top:8px}
+.cmp{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.cmpbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cmpbar h3{margin:0 8px 0 0}.cmpbar select{flex:1 1 260px;min-width:0}
+.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.cmpcol h4{margin:0 0 8px;font-size:15px}.cmpimgs{display:flex;gap:8px}.cmpimgs img{flex:1;min-width:0;width:100%;border-radius:10px;border:1px solid var(--line)}
+.cmptab{grid-column:1/-1;width:100%;border-collapse:collapse}.cmptab th,.cmptab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.cmptab th{width:22%;color:var(--gold);font-weight:600}.cmptab tr.dif td{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:600}
+@media(max-width:560px){.cmptab th{width:30%}.cmptab td,.cmptab th{font-size:14px;padding:5px}}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--marco)}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{width:34%;color:var(--mut);font-weight:500}
@@ -458,6 +466,13 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
     </div>
   </div>
 </section>
+<section id="cmp" class="cmp" hidden aria-labelledby="cmph">
+  <div class="cmpbar"><h3 id="cmph" data-i="cmpH">Comparar diseños</h3>
+    <label class="tag" for="cmpsel" data-i="cmpCon">Comparar con</label><select id="cmpsel"></select>
+    <button class="mini" id="cmpx" data-i="cmpCerrar">Cerrar comparación</button></div>
+  <p class="tag" id="cmpnota"></p>
+  <div class="cmpgrid" id="cmpgrid"></div>
+</section>
 
 <details class="explorar" id="explorar">
   <summary><span class="et" data-i="explorarT">Explorar estilos de carta</span><span data-i="explorarD">Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, se muestran sus versiones con ese estilo.</span></summary>
@@ -706,6 +721,8 @@ es:{
   pdfDobles:'Cartas de dos caras',pdfDoblesLado:'Reverso al lado del frente',pdfDoblesDetras:'Reverso detrás del frente (doble faz)',
   pdfCalN:mb=>'Normal: JPG, unos 270 ppp · unos '+mb+' MB',pdfCalM:mb=>'Máxima: 300 ppp · unos '+mb+' MB, tarda más',
   pdfGris:'Modo borrador: escala de grises para probar el mazo gastando menos tinta de color',
+  cmpBtn:'Comparar con otro diseño',cmpH:'Comparar diseños',cmpCon:'Comparar con',cmpCerrar:'Cerrar comparación',cmpA:'Diseño mostrado',cmpB:'Diseño a comparar',
+  cmpNota:n=>n?(n===1?'Resaltada la única diferencia.':'Resaltadas las '+n+' diferencias.'):'Los dos diseños coinciden en todos estos datos.',cmpIgual:'Elegiste el mismo diseño que se muestra arriba.',
   pdfGo:'Generar PDF',pdfCancelar:'Cancelar',pdfOtra:'Descargar de nuevo',pdfComp:'Compartir',pdfAnt:'Hoja anterior',pdfSig:'Hoja siguiente',
   pdfNota:'Al imprimir elige «Tamaño real» o «100 %». Con «Ajustar a la página» las cartas salen más chicas.',
   HOJAS:{'A4':'A4','A3':'A3','A3+':'A3+ (Super B)','Carta':'Carta','Oficio':'Oficio','Legal':'Legal (oficio de EE. UU.)','Tabloide':'Tabloide (11 × 17 pulg.)'},
@@ -833,6 +850,8 @@ en:{
   pdfDobles:'Double-faced cards',pdfDoblesLado:'Back next to the front',pdfDoblesDetras:'Back behind the front (double-sided)',
   pdfCalN:mb=>'Normal: JPG, about 270 ppi · about '+mb+' MB',pdfCalM:mb=>'Highest: 300 ppi · about '+mb+' MB, takes longer',
   pdfGris:'Draft mode: grayscale, to test the deck using less color ink',
+  cmpBtn:'Compare with another design',cmpH:'Compare designs',cmpCon:'Compare with',cmpCerrar:'Close comparison',cmpA:'Design shown',cmpB:'Design to compare',
+  cmpNota:n=>n?(n===1?'The only difference is highlighted.':n+' differences highlighted.'):'Both designs match in all these details.',cmpIgual:'You picked the same design shown above.',
   pdfGo:'Create PDF',pdfCancelar:'Cancel',pdfOtra:'Download again',pdfComp:'Share',pdfAnt:'Previous sheet',pdfSig:'Next sheet',
   pdfNota:'When printing, choose “Actual size” or “100%”. “Fit to page” makes the cards smaller.',
   HOJAS:{'A4':'A4','A3':'A3','A3+':'A3+ (Super B)','Carta':'Letter','Oficio':'Oficio (Argentina)','Legal':'Legal','Tabloide':'Tabloid (11 × 17 in)'},
@@ -1525,13 +1544,41 @@ async function fillDesigns(c0,id){
     $('dretry').onclick=()=>fillDesigns(c0,id);
   }
 }
-const box0=()=>{$('dcard').innerHTML=''};
+const box0=()=>{$('dcard').innerHTML=''; cerrarCmp()};
+/* ---- Comparar dos diseños lado a lado: el que se muestra y otro del mismo menú, con las diferencias resaltadas ---- */
+const CMP={G:null,bil:false,cur:0,otro:-1,carta:''};
+function abrirCmp(ir=true){
+  if(PR.length<2)return;
+  if(CMP.otro<0||CMP.otro>=PR.length||CMP.otro===CMP.cur){const i=PR.findIndex((p,k)=>k!==CMP.cur&&dsgn(p)!==dsgn(PR[CMP.cur])); CMP.otro=i>=0?i:(CMP.cur+1)%PR.length}
+  $('cmp').hidden=false; if($('dcmp'))$('dcmp').setAttribute('aria-expanded','true'); pintarCmp();
+  if(ir){$('cmp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); $('cmpsel').focus()}
+}
+function cerrarCmp(foco){const c=$('cmp'); if(!c||c.hidden)return; c.hidden=true; if($('dcmp')){$('dcmp').setAttribute('aria-expanded','false'); if(foco)$('dcmp').focus()}}
+function pintarCmp(){
+  const A=PR[CMP.cur],B=PR[CMP.otro]; if(!A||!B){cerrarCmp();return}
+  const sel=$('cmpsel'); sel.innerHTML=menuHtml(CMP.G,CMP.otro,0,0,PR.length,CMP.bil); [...sel.options].forEach(o=>{if(o.value==='mas')o.remove()}); sel.value=String(CMP.otro);
+  const dA=build(A),dB=build(B),lab=p=>(CMP.bil?(esEs(p)?'ES · ':'EN · '):'')+p.set_name+' ('+(p.released_at||'').slice(0,4)+') #'+p.collector_number;
+  const col=(t,p,d)=>'<div class="cmpcol"><h4>'+esc(t)+'<br><span class="tag">'+esc(lab(p))+'</span></h4><div class="cmpimgs">'+d.faces.map(f=>'<img src="'+esc(f.img)+'" alt="'+esc(f.p)+'" loading="lazy">').join('')+'</div></div>';
+  const limpio=v=>String(v==null?'':v).replace(/<[^>]+>/g,'').trim();
+  const filas=[...dA.dis,...dA.ficha.filter(([k])=>[tx('fIdioma'),tx('fFecha'),tx('fSet'),tx('fRareza'),tx('fArtista')].includes(k))];
+  const deB=Object.fromEntries([...dB.dis,...dB.ficha].map(([k,v])=>[k,v]));
+  let n=0;
+  const tr=filas.map(([k,v])=>{const w=deB[k],d=limpio(v)!==limpio(w); n+=d; return '<tr'+(d?' class="dif"':'')+'><th scope="row">'+esc(k)+'</th><td>'+esc(limpio(v))+'</td><td>'+esc(limpio(w))+'</td></tr>'}).join('');
+  $('cmpgrid').innerHTML=col(tx('cmpA'),A,dA)+col(tx('cmpB'),B,dB)+'<table class="cmptab"><tbody>'+tr+'</tbody></table>';
+  $('cmpnota').textContent=CMP.otro===CMP.cur?tx('cmpIgual'):tx('cmpNota',n);
+}
+$('cmpsel').onchange=e=>{CMP.otro=+e.target.value; pintarCmp()};
+$('cmpx').onclick=()=>cerrarCmp(true);
 function pintarDpr(S,curId,id,aviso){
   const bil=LANG==='es',en=S.all.filter(p=>!esEs(p)),base=esEs(S.c)?en:withCur(en,S.c),Les=bil?esListaDe(fname(S.c)):null;
   const {G,flat}=groupPrints(bil?listaBil(base,Les):base,bil); PR=flat; if(!PR.length){box0();return}
   let cur=PR.findIndex(p=>p.id===curId); if(cur<0)cur=Math.max(0,PR.findIndex(p=>dsgn(p)===dsgn(S.c)));
   const box=$('dcard'),nEs=PR.filter(esEs).length;
-  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>';
+  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>'+(PR.length>1?'<button class="mini" id="dcmp" aria-controls="cmp" aria-expanded="false">'+esc(tx('cmpBtn'))+'</button>':'');
+  if(CMP.carta!==fname(S.c)){CMP.carta=fname(S.c); CMP.otro=-1}   // otra carta: se vuelve a elegir con qué comparar
+  CMP.G=G; CMP.bil=bil; CMP.cur=cur;
+  if($('dcmp'))$('dcmp').onclick=()=>abrirCmp();
+  if(!$('cmp').hidden){if(PR.length>1)abrirCmp(false); else cerrarCmp()}
   const note=i=>{const p=PR[i]; $('dnote').textContent=tx('impNote',i+1,PR.length)+' · '+(bil?(esEs(p)?'ES':'EN')+' · ':'')+dsgn(p)+' · '+p.set_name+' · '+p.released_at+(p._img?' · '+tx(p._img==='wizards'?'imgWiz':'imgCom'):'')};
   let shown=curId; note(cur); if(aviso)$('dnote').textContent=aviso;
   $('dpr').onchange=async e=>{
@@ -1540,7 +1587,8 @@ function pintarDpr(S,curId,id,aviso){
       let msg; try{const r=await restoPrints(S.next); if(!r.all.length&&r.next)throw 0; S.all=[...S.all,...r.all]; S.next=r.next}catch(err){msg=tx('errMas')}
       if(id===run)pintarDpr(S,shown,id,msg); return;
     }
-    const i=+e.target.value; shown=PR[i].id; note(i); await show(PR[i],null,'',run,true,bil&&!esEs(PR[i]));   // elegir una «EN» la deja en inglés
+    const i=+e.target.value; shown=PR[i].id; note(i); CMP.cur=i; if(!$('cmp').hidden)pintarCmp();
+    await show(PR[i],null,'',run,true,bil&&!esEs(PR[i]));   // elegir una «EN» la deja en inglés
   };
 }
 
@@ -2051,7 +2099,8 @@ async function leerFoto(f,guia){
   if(!(FOTO.test(f.type)||(!f.type&&/\.(png|jpe?g|webp)$/i.test(f.name||'')))){msg(tx('fotoFormato'));return}
   const id=++run; if(cur)URL.revokeObjectURL(cur); const url=cur=URL.createObjectURL(f); $('thumb').src=url; $('thumb').style.display='block'; $('slot').classList.add('foto'); verRes(false); $('sug').innerHTML=''; msg(tx('leyendo'));
   try{
-    const [im,w]=await Promise.all([load(url),worker()]);
+    // los nombres locales, si llegan a tiempo, ahorran las consultas a Scryfall; si tardan más de 1,5 s, esta foto consulta igual
+    const [im,w]=await Promise.all([load(url),worker(),Promise.race([cargarNombres(),new Promise(r=>setTimeout(r,1500))])]);
     // Primero la carta enderezada (si se encontró); si no, el marco de la guía; por último, la foto entera.
     const dets=FOTODET=detectarCarta(im),pasos=[],W=im.naturalWidth,H=im.naturalHeight;
     // Una imagen con la proporción exacta de una carta (un escaneo o una captura recortada) es, casi seguro, la carta entera.
@@ -2125,7 +2174,8 @@ function camTomar(){
   const fl=$('camflash'); fl.classList.remove('si'); void fl.offsetWidth; fl.classList.add('si');
   cv.toBlob(b=>{camParar(); $('cam').close(); if(b)leerFoto(b,guia)},'image/jpeg',.92);
 }
-$('camlbl').addEventListener('click',e=>{if(camSoportada()){e.preventDefault(); abrirCamara()}});
+$('camlbl').addEventListener('click',e=>{cargarNombres(); if(camSoportada()){e.preventDefault(); abrirCamara()}});
+document.querySelector('label[for="file"]').addEventListener('click',()=>cargarNombres());   // mientras se elige el archivo, se van bajando los nombres
 $('camtiro').onclick=camTomar;
 $('camx').onclick=()=>$('cam').close();
 $('cam').addEventListener('close',camParar);   // también con la tecla Esc o el gesto de volver
@@ -2433,8 +2483,23 @@ $('pdfcomp').onclick=()=>{if(!PDFULT)return; const f=new File([PDFULT.bytes],PDF
    Con el índice local cargado, sugiere entre todos sus nombres (y los nombres impresos en español, si está el índice en español);
    sin índice, pregunta a Scryfall (solo nombres en inglés). */
 let NOMBRES=null,NOMBRESES=false,ACT=0,ACI=-1,ACL=[];
+/* Índice liviano de nombres (indice_nombres.js, ~0,6 MB): permite leer fotos y sugerir nombres sin consultar a Scryfall
+   aunque no se hayan cargado los índices grandes del mazo. Se pide al ir a adjuntar o sacar una foto. */
+let NOMLIVP=null,NOMLIV=null;
+function cargarNombres(){
+  if(IX)return Promise.resolve(null);
+  return NOMLIVP||(NOMLIVP=(async()=>{
+    await cargarJs('indice_nombres_version.js?t='+Date.now()); const v=window.MTG_NOMBRES_VERSION; if(!v)return null;
+    if(!await cargarJs('indice_nombres.js?v='+encodeURIComponent(v)))return null;
+    const n=window.MTG_NOMBRES; NOMLIV=n&&n.v===1&&Array.isArray(n.en)&&Array.isArray(n.es)?n:null; return NOMLIV;
+  })().catch(()=>null));
+}
 function nombresLocales(){
-  if(!IX)return null;
+  if(!IX){
+    if(!NOMLIV)return null;
+    if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); NOMBRESES=true}
+    return NOMBRES;
+  }
   if(!NOMBRES){NOMBRES=[]; for(const v of Object.values(IX.c))if(typeof v!=='string')NOMBRES.push({t:v[0],n:v[0],k:norm(v[0])})}
   if(IXES&&!NOMBRESES){
     NOMBRESES=true; const vistos=new Set();

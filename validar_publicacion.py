@@ -2,7 +2,7 @@
 """Revisa los archivos que genera la tarea semanal antes de publicarlos.
 
 Uso (en la tarea «Índice semanal», desde la carpeta del repositorio):
-    python validar_publicacion.py indices      # indice_disenos.js, indice_es.js y sus archivos de versión
+    python validar_publicacion.py indices      # indice_disenos.js, indice_es.js, indice_nombres.js y sus archivos de versión
     python validar_publicacion.py traduccion   # traduccion_es.json, traducciones_revisadas.json, imagenes_es.json
 
 Si algo está mal, escribe qué y termina con error: la tarea no publica y GitHub avisa por correo
@@ -81,6 +81,35 @@ def revisar_indice(archivo, variable, archivo_version, variable_version):
         errores.append(archivo_version + ": no se generó")
 
 
+def revisar_nombres(archivo="indice_nombres.js"):
+    """Índice liviano de nombres (generar_nombres.py): se lee, y no pierde nombres de golpe."""
+    if not os.path.exists(archivo):
+        errores.append(archivo + ": no se generó")
+        return
+    try:
+        with open(archivo, encoding="utf-8") as f:
+            d = leer_js(f.read(), "MTG_NOMBRES")
+        assert d.get("v") == 1 and isinstance(d.get("en"), list) and isinstance(d.get("es"), list)
+    except Exception as e:
+        errores.append("%s: no se puede leer (%s)" % (archivo, e))
+        return
+    viejo = None
+    tv = publicado(archivo)
+    if tv:
+        try:
+            viejo = len(leer_js(tv, "MTG_NOMBRES")["en"])
+        except Exception:
+            pass
+    comparar(archivo + " (nombres en inglés)", len(d["en"]), viejo, CAIDA_INDICE)
+    print("  %s: %d nombres en español" % (archivo, len(d["es"])))
+    try:
+        with open("indice_nombres_version.js", encoding="utf-8") as f:
+            if "MTG_NOMBRES_VERSION" not in f.read():
+                errores.append("indice_nombres_version.js: no tiene la versión")
+    except OSError:
+        errores.append("indice_nombres_version.js: no se generó")
+
+
 def revisar_json(archivo, obligatorio=True):
     if not os.path.exists(archivo):
         (errores if obligatorio else avisos).append(archivo + ": no existe")
@@ -99,6 +128,7 @@ def main():
         print("Revisando los índices…")
         revisar_indice("indice_disenos.js", "MTG_INDEX", "indice_version.js", "MTG_INDEX_VERSION")
         revisar_indice("indice_es.js", "MTG_INDEX_ES", "indice_es_version.js", "MTG_INDEX_ES_VERSION")
+        revisar_nombres()
     elif que == "traduccion":
         print("Revisando la traducción y las imágenes…")
         t = revisar_json("traduccion_es.json")
