@@ -40,8 +40,9 @@ def ref_indices():
     """Commit o rama de donde sacar los índices publicados (None si no hay)."""
     if tiene(RAMA, TESTIGO):
         return RAMA
-    ultimo = git("rev-list", "-1", "HEAD", "--", TESTIGO, ok=True)   # último commit que lo tocó (puede ser el que lo borró)
-    for c in filter(None, [ultimo, ultimo and ultimo + "^"]):
+    # Se recorre main hacia atrás (solo el primer padre: la historia de main, no la de la rama que borró los índices)
+    # hasta el último commit que todavía los tenía.
+    for c in (git("rev-list", "--first-parent", "-n", "500", "HEAD", ok=True) or "").split():
         if tiene(c, TESTIGO):
             return git("rev-parse", "--short", c)
     return None
