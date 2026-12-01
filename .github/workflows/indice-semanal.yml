@@ -1,5 +1,5 @@
-# Regenera los índices de diseños cada lunes y los publica en el mismo repositorio.
-# Con GitHub Pages activado en este repositorio, la página publicada se actualiza sola.
+# Regenera los índices de diseños cada lunes, los guarda en la rama «indices» (sin historia: un solo commit que se
+# reemplaza cada semana, así main no crece 50 MB por semana) y vuelve a publicar la página con «Publicar la página».
 # También se puede lanzar a mano: pestaña «Actions» > «Índice semanal» > «Run workflow».
 name: Índice semanal
 on:
@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write      # para «Publicar la página», que se llama al final
+  id-token: write
 concurrency:
   group: indice
   cancel-in-progress: false
@@ -15,8 +17,17 @@ jobs:
   indice:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      indices: ${{ steps.guardar.outputs.indices }}
     steps:
+      # Toda la historia: la primera vez (sin rama «indices») los índices anteriores salen del último commit de main que los tenía.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Traer la rama de los índices (para comparar con los publicados)
+        run: |
+          git fetch --depth=1 origin indices:refs/remotes/origin/indices || echo "Todavía no hay rama «indices»."
+          echo "INDICES_PUBLICADOS=$(python armar_pagina.py --ref)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -32,13 +43,24 @@ jobs:
       # incompleta, cambio de formato de Scryfall…). Si algo falla, no se publica y GitHub avisa por correo.
       - name: Revisar los índices antes de publicar
         run: python validar_publicacion.py indices
-      - name: Publicar los índices nuevos
+      # Los índices van a la rama «indices» como un único commit sin historia (se reemplaza con --force): el repositorio
+      # guarda solo la última versión y main no recibe los 50 MB. La página se arma con main + esta rama.
+      - name: Guardar los índices en la rama «indices»
+        id: guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js indice_partes_version.js
-          git add -A indice_partes
-          if git diff --cached --quiet; then echo "Sin cambios"; else git commit -m "Índices actualizados $(date +%F)" && git push; fi
+          git checkout --orphan indices-nuevos
+          git rm -rq --cached .
+          git add -f indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js indice_partes_version.js indice_partes
+          git commit -qm "Índices $(date +%F)"
+          if [ "$(git rev-parse HEAD^{tree})" = "$(git rev-parse -q --verify origin/indices^{tree} || true)" ]; then
+            echo "Sin cambios en los índices"
+          else
+            git push --force origin HEAD:refs/heads/indices
+          fi
+          git checkout -qf main
+          echo "indices=ok" >> "$GITHUB_OUTPUT"
       # Traducción no oficial al español (cartas sin versión en español): si falla, los índices ya quedaron publicados igual.
       - name: Traducción no oficial (traduccion_es.json e informe)
         id: traduccion
@@ -57,3 +79,9 @@ jobs:
         run: |
           echo "La traducción no oficial no se publicó esta semana: revisa el paso «Traducción no oficial» más arriba."
           exit 1
+  # Los cambios que sube esta tarea no disparan «Publicar la página» solos (GitHub no lo hace con su propio token):
+  # se la llama acá, con los índices nuevos y la traducción. Corre aunque la traducción haya fallado.
+  publicar:
+    needs: indice
+    if: ${{ !cancelled() && needs.indice.outputs.indices == 'ok' }}
+    uses: ./.github/workflows/publicar-pagina.yml

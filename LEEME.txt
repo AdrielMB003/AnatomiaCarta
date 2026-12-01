@@ -9,6 +9,8 @@ Contenido de esta carpeta
   compartir.png               imagen que muestran WhatsApp y las redes al pegar el enlace
   generar_indice_disenos.py   genera indice_disenos.js e indice_es.js
   .github/workflows/indice-semanal.yml   regenera los índices cada lunes (GitHub)
+  .github/workflows/publicar-pagina.yml  publica la página en GitHub Pages (main + índices)
+  armar_pagina.py             junta main y los índices en _site/ para publicar
   _headers, vercel.json, .htaccess, nginx.conf   caché y compresión según el servicio
 
 Falta agregar los índices, que se generan con el script (no van en este paquete):
@@ -25,17 +27,19 @@ OPCIÓN RECOMENDADA: GITHUB PAGES (gratis, y el índice se regenera solo)
    (con «Add file > Upload files» puedes arrastrar la carpeta entera).
 3. Settings > Actions > General > «Workflow permissions»: elige
    «Read and write permissions» y guarda.
-4. Pestaña «Actions» > «Índice semanal» > «Run workflow». Puede tardar entre 10 y 30 minutos
-   la primera vez: genera los dos índices y los sube al repositorio.
-5. Settings > Pages > «Build and deployment»: Source «Deploy from a branch»,
-   rama «main», carpeta «/ (root)». En un par de minutos la página queda en
+4. Settings > Pages > «Build and deployment»: Source «GitHub Actions».
+5. Pestaña «Actions» > «Índice semanal» > «Run workflow». Puede tardar entre 10 y 30 minutos
+   la primera vez: genera los índices, los guarda en la rama «indices» y publica la página en
    https://TU-USUARIO.github.io/anatomia-mtg/
+   Los índices (unos 50 MB) NO se guardan en main: la rama «indices» tiene un solo commit que se
+   reemplaza cada semana, así el repositorio no crece. Cada cambio en main vuelve a publicar la
+   página sola (tarea «Publicar la página»), con los índices de esa rama.
 6. En index.html cambia  content="compartir.png"  por la dirección completa:
    content="https://TU-USUARIO.github.io/anatomia-mtg/compartir.png"
    (así WhatsApp y las redes muestran la imagen).
 
 Desde ahí, cada lunes a las 06:17 (hora de Argentina) GitHub vuelve a generar los
-índices y, si cambiaron, los publica. No hay que hacer nada más. Si una semana
+índices y vuelve a publicar la página. No hay que hacer nada más. Si una semana
 falla (por ejemplo, Scryfall no responde), GitHub te avisa por correo y la página
 sigue usando el índice anterior.
 GitHub Pages no permite configurar la caché, pero no hace falta: la página pide
@@ -52,7 +56,8 @@ Sube la carpeta con los índices generados y usa el archivo de tu servicio:
 En estos servicios el índice NO se regenera solo: vuelve a ejecutar el script
 cuando salga una colección nueva y sube los cuatro archivos indice_*.js
 (la página avisa si el índice tiene más de 45 días). Netlify y Cloudflare también
-pueden publicar desde un repositorio de GitHub: así aprovechas la tarea semanal.
+pueden publicar desde un repositorio de GitHub: así aprovechas la tarea semanal
+(comando de compilación «git fetch origin indices && python3 armar_pagina.py», carpeta «_site»).
 
 
 INSTALAR EN EL CELULAR

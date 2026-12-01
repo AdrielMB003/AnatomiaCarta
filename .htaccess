@@ -4,12 +4,18 @@
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/x-javascript application/json
 </IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "^indice_(disenos|es)\.js$">
+  <FilesMatch "^indice_(disenos|es|nombres)\.js$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "^indice(_es)?_version\.js$">
+  <FilesMatch "^indice(_es|_nombres|_partes)?_version\.js$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+</IfModule>
+# Pedazos del índice partido (carpeta indice_partes/): siempre se piden con ?v=<versión>
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#/indice_partes/[a-z]+_(cab|\d+)\.js$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
 </IfModule>
 <IfModule mod_headers.c>
   <FilesMatch "^sw\.js$">

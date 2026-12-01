@@ -6,8 +6,9 @@ Uso (en la tarea «Índice semanal», desde la carpeta del repositorio):
     python validar_publicacion.py traduccion   # traduccion_es.json, traducciones_revisadas.json, imagenes_es.json
 
 Si algo está mal, escribe qué y termina con error: la tarea no publica y GitHub avisa por correo
-que la ejecución falló. Compara cada archivo con la versión ya publicada (la del último commit):
-si la cantidad de cartas cae de golpe, lo toma como una descarga incompleta o un cambio de formato.
+que la ejecución falló. Compara cada archivo con la versión ya publicada: los índices (indice_*) con la rama
+o commit de la variable INDICES_PUBLICADOS (la tarea pone ahí origin/indices) y lo demás con el último commit.
+Si la cantidad de cartas cae de golpe, lo toma como una descarga incompleta o un cambio de formato.
 """
 import json
 import os
@@ -21,9 +22,11 @@ errores, avisos = [], []
 
 
 def publicado(ruta):
-    """Contenido del archivo en el último commit (None si todavía no existía)."""
+    """Contenido del archivo publicado (None si todavía no existía). Los índices ya no están en main, sino en la rama
+    «indices»: para ellos se lee la rama o commit de INDICES_PUBLICADOS (si no está, el último commit)."""
+    ref = (os.environ.get("INDICES_PUBLICADOS") or "HEAD") if ruta.startswith("indice") else "HEAD"
     try:
-        return subprocess.run(["git", "show", "HEAD:" + ruta], capture_output=True, check=True).stdout.decode("utf-8")
+        return subprocess.run(["git", "show", ref + ":" + ruta], capture_output=True, check=True).stdout.decode("utf-8")
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
 

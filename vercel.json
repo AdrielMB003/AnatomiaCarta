@@ -1,24 +1,24 @@
 {
   "headers": [
     {
-      "source": "/indice_disenos.js",
+      "source": "/indice_(disenos|es|nombres).js",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/indice_version.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-    },
-    {
-      "source": "/indice_es.js",
+      "source": "/indice_partes/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/indice_es_version.js",
+      "source": "/indice_(version|es_version|nombres_version|partes_version).js",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {
       "source": "/sw.js",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }]
     }
   ]
 }
