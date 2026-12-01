@@ -110,6 +110,37 @@ def revisar_nombres(archivo="indice_nombres.js"):
         errores.append("indice_nombres_version.js: no se generó")
 
 
+def revisar_partes(carpeta="indice_partes"):
+    """Índices partidos (partir_indices.py): cada pedazo se lee y entre todos suman las impresiones del índice entero."""
+    if not os.path.isdir(carpeta):
+        avisos.append(carpeta + ": no hay índice partido (la página usa el entero)")
+        return
+    try:
+        with open("indice_partes_version.js", encoding="utf-8") as f:
+            if "MTG_PARTES_VERSION" not in f.read():
+                errores.append("indice_partes_version.js: no tiene la versión")
+    except OSError:
+        errores.append("indice_partes_version.js: no se generó")
+    for lg, entero in (("en", "indice_disenos.js"), ("es", "indice_es.js")):
+        def parte(n):
+            with open(os.path.join(carpeta, "%s_%s.js" % (lg, n)), encoding="utf-8") as f:
+                t = f.read().strip()
+            i = t.index(",", t.index(",") + 1)
+            return json.loads(t[i + 1:-2])   # MTG_PARTE("en",17,{…});
+        try:
+            cab = parte("cab")
+            total = 0
+            for n in range(cab["partes"]):
+                total += sum(len(e[6]) for e in parte(n)["c"].values() if isinstance(e, list))
+        except Exception as e:
+            errores.append("%s/%s_*: un pedazo no se puede leer (%s)" % (carpeta, lg, e))
+            continue
+        if total != cab.get("n"):
+            errores.append("%s/%s_*: los pedazos suman %d impresiones y la cabecera dice %s" % (carpeta, lg, total, cab.get("n")))
+        else:
+            print("  %s/%s_*: %d pedazos, %d impresiones" % (carpeta, lg, cab["partes"], total))
+
+
 def revisar_json(archivo, obligatorio=True):
     if not os.path.exists(archivo):
         (errores if obligatorio else avisos).append(archivo + ": no existe")
@@ -129,6 +160,7 @@ def main():
         revisar_indice("indice_disenos.js", "MTG_INDEX", "indice_version.js", "MTG_INDEX_VERSION")
         revisar_indice("indice_es.js", "MTG_INDEX_ES", "indice_es_version.js", "MTG_INDEX_ES_VERSION")
         revisar_nombres()
+        revisar_partes()
     elif que == "traduccion":
         print("Revisando la traducción y las imágenes…")
         t = revisar_json("traduccion_es.json")

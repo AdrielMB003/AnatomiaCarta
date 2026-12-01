@@ -915,6 +915,7 @@ function cargarIndice(){
   if(IDXP)return IDXP;
   IDXEST='cargando'; pintarIdx();
   IDXP=(async()=>{
+    const P=await cabeceraPartes('en'); if(P)return P;   // índice partido: solo la cabecera; las cartas, a medida que se usan
     await cargarJs('indice_version.js?t='+Date.now());
     const v=window.MTG_INDEX_VERSION;
     // Sin archivo de versión no se usa la caché, para no quedarse con un índice viejo.
@@ -925,6 +926,45 @@ function cargarIndice(){
 }
 let IX=null,IXSET=null;
 const nkey=n=>String(n||'').normalize('NFC').toLowerCase();
+/* ---- Índice partido (indice_partes/, generado por partir_indices.py): en vez de bajar el índice entero, cada carta está
+   en el pedazo fnv1a(clave) % partes y se baja solo el de las cartas que se usan. El objeto del índice se va completando:
+   el resto del código lo usa igual que al entero, después de asegurarPartes(). Sin los pedazos, se usa el índice entero. ---- */
+const fnv=s=>{let h=0x811c9dc5; for(const b of new TextEncoder().encode(s)){h^=b; h=Math.imul(h,0x01000193)>>>0} return h};
+const PARTES={},PARTEP=new Map(); let PVERP=null;
+window.MTG_PARTE=(lg,n,d)=>{PARTES[lg+'|'+n]=d};
+function versionPartes(){return PVERP||(PVERP=cargarJs('indice_partes_version.js?t='+Date.now()).then(()=>window.MTG_PARTES_VERSION||null).catch(()=>null))}
+async function cabeceraPartes(lg){
+  const v=await versionPartes(); if(!v)return null;
+  if(!await cargarJs('indice_partes/'+lg+'_cab.js?v='+encodeURIComponent(v)))return null;
+  const cab=PARTES[lg+'|cab']; if(!cab||cab.v!==2||!cab.partes)return null;
+  return {...cab,T:{...cab.T,ill:[]},c:{},parcial:true,lg,ver:v,cargadas:new Set()};
+}
+const parteDe=(I,k)=>fnv(k)%I.partes;
+function cargarParte(I,n){
+  if(I.cargadas.has(n))return Promise.resolve();
+  const key=I.lg+'|'+n; let p=PARTEP.get(key);
+  if(!p){p=(async()=>{
+    if(!await cargarJs('indice_partes/'+I.lg+'_'+n+'.js?v='+encodeURIComponent(I.ver)))throw new Error('parte');
+    const d=PARTES[key]; delete PARTES[key]; if(!d||!d.c)throw new Error('parte');
+    const off=I.T.ill.length; I.T.ill.push(...(d.ill||[]));   // cada pedazo trae su tabla de ilustraciones: se suman a la del índice
+    for(const [k,e] of Object.entries(d.c)){if(Array.isArray(e))for(const q of e[6])if(typeof q[10]==='number')q[10]+=off; I.c[k]=e}
+    I.cargadas.add(n); if(I===IX)IXSET=null;
+  })(); PARTEP.set(key,p); p.catch(()=>PARTEP.delete(key))}
+  return p;
+}
+// Baja (en paralelo) los pedazos de estas cartas; también el de la carta a la que remite un nombre alternativo
+async function asegurarPartes(I,nombres){
+  if(!I||!I.parcial)return;
+  const ks=[...new Set(nombres.filter(Boolean).map(nkey))];
+  await Promise.all([...new Set(ks.map(k=>parteDe(I,k)))].map(n=>cargarParte(I,n).catch(()=>{})));
+  const mas=new Set(); for(const k of ks){const e=I.c[k]; if(typeof e==='string'&&!I.cargadas.has(parteDe(I,e)))mas.add(parteDe(I,e))}
+  await Promise.all([...mas].map(n=>cargarParte(I,n).catch(()=>{})));
+}
+// ¿Ya se sabe si la carta está en el índice? (con el índice entero, siempre)
+function parteLista(I,name){
+  if(!I.parcial)return true; const k=nkey(name); if(!I.cargadas.has(parteDe(I,k)))return false;
+  const e=I.c[k]; return typeof e!=='string'||I.cargadas.has(parteDe(I,e));
+}
 let IDXEST='';
 function pintarIdx(){
   const el=$('idxinfo'); if(!IDXEST)return; el.hidden=false;
@@ -1089,6 +1129,7 @@ function cargarIndiceEs(){
   cargarImgEs();
   if(IDXESP)return IDXESP;
   IDXESP=(async()=>{
+    const P=await cabeceraPartes('es'); if(P){try{await cargarIndice()}catch(e){} return P}
     await cargarJs('indice_es_version.js?t='+Date.now()); const v=window.MTG_INDEX_ES_VERSION;
     if(!v)return null;   // el índice en español es opcional: sin su archivo de versión no se intenta
     if(!await cargarJs('indice_es.js?v='+encodeURIComponent(v)))return null;
@@ -1165,6 +1206,7 @@ const fechaDesc=(a,b)=>(b.released_at||'').localeCompare(a.released_at||'');
 function esListaDe(name){
   const k=nkey(name); if(ESN.has(k))return ESN.get(k);
   if(!IXES)return null;   // todavía no se sabe
+  if(!parteLista(IXES,name))return null;   // índice partido: su pedazo todavía no se bajó
   const e=ixEntry(name,IXES),L=e?e[6].map(p=>ixCard(e,p,IXES)):[]; ESN.set(k,L); return L;
 }
 const iluDe=p=>{const x=p.illustration_id||(p.card_faces&&p.card_faces[0]&&p.card_faces[0].illustration_id); return x?String(x).slice(0,10):x};
@@ -1194,7 +1236,7 @@ async function pedirEs(ns){
 }
 async function versionEs(c){
   if(c.lang==='es')return {c,tipo:'exacta'};
-  if(IDXESP)await IDXESP;
+  if(IDXESP){await IDXESP; if(IXES&&IXES.parcial)await Promise.all([asegurarPartes(IXES,[fname(c)]),asegurarPartes(IX,[fname(c)])])}
   const n=fname(c),k=nkey(n),pI=cargarImgEs();   // las imágenes en español de la comunidad se piden en paralelo
   // Una sola consulta (o ninguna, si el mazo ya la hizo): todas sus impresiones en español quedan guardadas para el mazo.
   if(GRANDES(n)&&!IXES)await asegurarBasica(c);
@@ -1493,7 +1535,7 @@ let PR=[];
 const conReintentos=async(fn,n=3)=>{for(let i=0;;i++){try{return await fn()}catch(e){if(i>=n-1||/^(400|404)$/.test(e.message))throw e; await sleep(Math.min(8000,600*2**i)+Math.random()*400)}}};
 async function allPrints(c,paginas=CFG.paginas){
   const h=PCACHE.get(llave(c)); if(h)return {all:h.all,next:h.next,total:h.total};
-  if(IDXP){await IDXP; const x=idxPrints(c); if(x){PCACHE.set(llave(c),x); return x}}
+  if(IDXP){await IDXP; await asegurarPartes(IX,[fname(c)]); const x=idxPrints(c); if(x){PCACHE.set(llave(c),x); return x}}
   let u=printsUrl(fname(c)),all=[],total=0;
   for(let i=0;u&&i<paginas;i++){
     let r;
@@ -1593,7 +1635,7 @@ function pintarDpr(S,curId,id,aviso){
 }
 
 /* ---- pestañas y carga del mazo ---- */
-function tab(n){callar(); [0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()}}
+function tab(n){callar(); [0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice().then(i=>{if(i&&i.parcial)cargarNombres()}); if(LANG==='es')cargarIndiceEs()}}   // partido: las sugerencias de nombres salen del índice de nombres
 $('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1);
 $('tabs').onkeydown=e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:-1; if(k>=0){tab(k); $('tab'+(k+1)).focus()}};
 function parseDeck(txt){
@@ -1616,7 +1658,8 @@ function parseDeck(txt){
 const dkey=(set,num)=>set+'|'+String(num).toLowerCase();
 async function fetchDeck(E,id,on){
   const hit=(i,c)=>{if(id===deckRun&&!E[i].got){E[i].got=true; on(i,c)}};
-  await cargarIndice(); if(IX)E.forEach((e,i)=>{const c=ixFind(e); if(c)hit(i,c)});
+  await cargarIndice(); await asegurarPartes(IX,E.map(e=>e.name.split(' // ')[0])); if(id!==deckRun)return;
+  if(IX)E.forEach((e,i)=>{const c=ixFind(e); if(c)hit(i,c)});
   const pend=E.map((e,i)=>i).filter(i=>!E[i].got);
   try{
     for(let i=0;i<pend.length;i+=75){
@@ -1728,6 +1771,7 @@ async function traducirMazo(){
   if(LANG!=='es'||!TL.length)return; const run0=deckRun,vivo=()=>run0===deckRun&&LANG==='es';
   ESTADOES='pendiente'; prog();
   await cargarIndiceEs(); if(!vivo())return;
+  if(IXES&&IXES.parcial){const ns=[...new Set(TL.filter(t=>t.c).map(t=>fname(t.c)))]; await Promise.all([asegurarPartes(IXES,ns),asegurarPartes(IX,ns)]); if(!vivo())return}
   if(!IXES){
     const refrescar=ks=>{TL.forEach(t=>{if(t.c&&ks.has(nkey(fname(t.c))))showPrint(t,t.c)}); prog()};
     const intentos=new Map(),fallidas=new Set();
@@ -2487,7 +2531,7 @@ let NOMBRES=null,NOMBRESES=false,ACT=0,ACI=-1,ACL=[];
    aunque no se hayan cargado los índices grandes del mazo. Se pide al ir a adjuntar o sacar una foto. */
 let NOMLIVP=null,NOMLIV=null;
 function cargarNombres(){
-  if(IX)return Promise.resolve(null);
+  if(IX&&!IX.parcial)return Promise.resolve(null);
   return NOMLIVP||(NOMLIVP=(async()=>{
     await cargarJs('indice_nombres_version.js?t='+Date.now()); const v=window.MTG_NOMBRES_VERSION; if(!v)return null;
     if(!await cargarJs('indice_nombres.js?v='+encodeURIComponent(v)))return null;
@@ -2495,7 +2539,7 @@ function cargarNombres(){
   })().catch(()=>null));
 }
 function nombresLocales(){
-  if(!IX){
+  if(!IX||IX.parcial){
     if(!NOMLIV)return null;
     if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); NOMBRESES=true}
     return NOMBRES;
