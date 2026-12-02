@@ -331,6 +331,19 @@
           ]
         }
       ]
+    },
+    "Drought": {
+      "caras": [
+        {
+          "nombre": "Sequía",
+          "tipo": "Encantamiento",
+          "reglas": [
+            "Al comienzo de tu mantenimiento, sacrifica este encantamiento a menos que pagues {W}{W}.",
+            "Los hechizos cuestan un “Sacrifica un Pantano” adicional para lanzarse por cada símbolo de maná negro en sus costes de maná.",
+            "Las habilidades activadas cuestan un “Sacrifica un Pantano” adicional para activarse por cada símbolo de maná negro en sus costes de activación."
+          ]
+        }
+      ]
     }
   }
 }
