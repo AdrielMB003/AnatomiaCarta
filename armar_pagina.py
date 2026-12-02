@@ -62,7 +62,7 @@ def main():
                          "Corre a mano «Índice semanal» (pestaña Actions) para generarlos.")
     shutil.rmtree(a.salida, ignore_errors=True)
     os.makedirs(a.salida)
-    # 1. Lo que está en main (sin los archivos ocultos: .github, .htaccess…, igual que publicaba Pages hasta ahora)
+    # 1. Lo que está en main (sin los archivos ocultos como .github, igual que publicaba Pages hasta ahora)
     for ruta in git("ls-files", "-z").split("\0"):
         if not ruta or any(p.startswith(".") for p in ruta.split("/")) or ruta.split("/")[0] in INDICES:
             continue
