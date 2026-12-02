@@ -1,0 +1,13 @@
+# Índices generados: los publica la tarea «Índice semanal» en la rama «indices», no en main.
+/indice_disenos.js
+/indice_version.js
+/indice_es.js
+/indice_es_version.js
+/indice_nombres.js
+/indice_nombres_version.js
+/indice_partes_version.js
+/indice_partes/
+/indice_partes.nueva/
+# Descargas de Scryfall y carpeta armada para Pages
+*.descarga
+/_site/

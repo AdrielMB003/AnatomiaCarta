@@ -23,6 +23,8 @@ Los programas que usa la tarea semanal
   generar_indice_disenos.py   descarga los datos de Scryfall y arma indice_disenos.js e indice_es.js
   generar_nombres.py          arma indice_nombres.js (solo los nombres; para leer fotos de cartas)
   partir_indices.py           parte los dos índices en 256 pedazos cada uno (carpeta indice_partes)
+  .github/workflows/publicar-pagina.yml  la tarea «Publicar la página» (main + índices a GitHub Pages)
+  armar_pagina.py             junta main y los índices de la rama «indices» en _site/ para publicar
   memoria_traduccion.py       arma la traducción no oficial (traduccion_es.json) y su informe
   validar_publicacion.py      revisa todo antes de publicar; si algo está mal, no publica
   .github/workflows/indice-semanal.yml   la tarea «Índice semanal»
@@ -30,6 +32,8 @@ Los programas que usa la tarea semanal
                               la tarea «Traducción aprobada» (pasa los reportes aprobados a los JSON)
 
 Lo que genera la tarea semanal (no se edita a mano)
+Los índices (unos 50 MB) NO están en main: van a la rama «indices», que tiene un solo commit y se
+reemplaza cada semana, así el repositorio no crece. La traducción y su informe sí quedan en main.
   indice_partes/              los pedazos: la página baja solo los de las cartas del mazo
   indice_nombres.js           nombres en inglés y en español
   indice_disenos.js, indice_es.js   los índices enteros; quedan de respaldo por si faltan los pedazos
@@ -43,9 +47,10 @@ LO QUE PASA SOLO CADA LUNES
 Cada lunes a las 06:17 (hora de Argentina) GitHub corre «Índice semanal»:
   1. vuelve a armar los índices con los datos nuevos de Scryfall,
   2. arma el índice de nombres y los pedazos,
-  3. lo revisa todo y, si está bien, lo publica,
-  4. arma la traducción no oficial con tus traducciones revisadas y la publica.
-La página publicada se actualiza sola un par de minutos después.
+  3. lo revisa todo y, si está bien, guarda los índices en la rama «indices»,
+  4. arma la traducción no oficial con tus traducciones revisadas y la sube a main,
+  5. publica la página («Publicar la página»: main + índices).
+Cada cambio que subas a main también vuelve a publicar la página sola en un par de minutos.
 Si un paso falla (por ejemplo, Scryfall no responde o un JSON tiene un error), no se publica
 lo que estaba mal, la página sigue usando lo anterior y GitHub te avisa por correo.
 También se puede correr a mano: pestaña «Actions» > «Índice semanal» > «Run workflow».
@@ -98,6 +103,7 @@ ARMARLO DE NUEVO DESDE CERO (otro repositorio o otra cuenta)
 1. Crea un repositorio nuevo en GitHub y sube todo el contenido de esta carpeta,
    incluida la carpeta oculta .github (no hace falta subir lo que genera la tarea semanal).
 2. Settings > Actions > General > «Workflow permissions»: «Read and write permissions».
-3. Pestaña «Actions» > «Índice semanal» > «Run workflow» (entre 10 y 30 minutos).
-4. Settings > Pages: Source «Deploy from a branch», rama «main», carpeta «/ (root)».
+3. Settings > Pages > «Build and deployment»: Source «GitHub Actions».
+4. Pestaña «Actions» > «Índice semanal» > «Run workflow» (entre 10 y 30 minutos): genera los
+   índices, los guarda en la rama «indices» y publica la página.
 5. En index.html cambia la dirección de compartir.png (meta og:image) por la del sitio nuevo.
