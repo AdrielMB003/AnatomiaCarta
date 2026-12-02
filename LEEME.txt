@@ -28,6 +28,8 @@ Los programas que usa la tarea semanal
   .github/workflows/indice-semanal.yml   la tarea «Índice semanal»
   .github/workflows/publicar-pagina.yml  la tarea «Publicar la página» (main + índices a GitHub Pages)
   armar_pagina.py             junta main y los índices de la rama «indices» en _site/ para publicar
+  .github/workflows/traduccion-aprobada.yml y .github/scripts/aplicar_traduccion.py
+                              la tarea «Traducción aprobada» (pasa los reportes aprobados a los JSON)
 
 Lo que genera la tarea semanal (no se edita a mano)
 Los índices (unos 50 MB) NO están en main: van a la rama «indices», que tiene un solo commit y se
@@ -56,14 +58,28 @@ También se puede correr a mano: pestaña «Actions» > «Índice semanal» > «
 
 CORREGIR UNA TRADUCCIÓN O AGREGAR UNA IMAGEN EN ESPAÑOL
 -------------------------------------------------------
-1. Abre traducciones_revisadas.json (o imagenes_es.json) en GitHub y toca el lápiz para editar.
-   En la página, «Sugerir una traducción» (pestaña «Identificador de Carta») arma el bloque
-   listo para pegar.
-2. Guarda con «Commit changes».
-3. Corre «Índice semanal» a mano (o espera al lunes).
-4. Revisa informe_traduccion.txt, sección «TRADUCCIONES REVISADAS POR LA COMUNIDAD»:
-   ahí dice cuántas se usaron y cuál no sirvió y por qué («imagen NO válida», etc.).
-   Más abajo están las 50 cartas más jugadas que todavía no tienen traducción completa.
+Desde un reporte (lo más fácil)
+  En la página, «Sugerir una traducción» (pestaña «Identificador de Carta») abre un reporte
+  «Traducción: …» en GitHub, donde la persona escribe la traducción y puede arrastrar fotos.
+  1. Lee el reporte. Si está bien, ponle la etiqueta «aprobada».
+  2. La tarea «Traducción aprobada» pasa el texto a traducciones_revisadas.json y las fotos a
+     imagenes_es.json, lo publica, deja un comentario con lo que agregó y cierra el reporte.
+  3. Si hay que corregir algo antes, deja un comentario con el bloque ```json ya corregido
+     (copia el del final del reporte) y después ponle la etiqueta: se usa tu bloque.
+  Nunca pisa una carta que ya está traducida ni la imagen de la misma impresión, salvo con tu
+  bloque. Si algo no cuadra (un texto suelto fuera de «> Traducción:», falta la foto de una
+  cara…), comenta el motivo y no cambia nada: corrige, quítale la etiqueta y vuelve a ponérsela.
+
+A mano
+  1. Abre traducciones_revisadas.json (o imagenes_es.json) en GitHub y toca el lápiz para editar.
+  2. Guarda con «Commit changes».
+
+En los dos casos
+  La traducción aparece en la página con la próxima «Índice semanal» (los lunes, o córrela a mano);
+  las imágenes, apenas GitHub vuelve a publicar la página.
+  Revisa informe_traduccion.txt, sección «TRADUCCIONES REVISADAS POR LA COMUNIDAD»:
+  ahí dice cuántas se usaron y cuál no sirvió y por qué («imagen NO válida», etc.).
+  Más abajo están las 50 cartas más jugadas que todavía no tienen traducción completa.
 
 
 INSTALAR EN EL CELULAR
