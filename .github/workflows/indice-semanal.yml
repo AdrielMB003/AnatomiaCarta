@@ -71,7 +71,14 @@ jobs:
           python memoria_traduccion.py --archivo all-cards.descarga
           python validar_publicacion.py traduccion
           git add informe_traduccion.txt traduccion_es.json
-          if git diff --cached --quiet; then echo "Informe sin cambios"; else git commit -m "Traducción no oficial $(date +%F)" && git push; fi
+          if git diff --cached --quiet; then echo "Informe sin cambios"; exit 0; fi
+          git commit -m "Traducción no oficial $(date +%F)"
+          for intento in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 10))
+          done
+          echo "No pude publicar la traducción después de 5 intentos"; exit 1
       - name: Borrar la descarga
         if: always()
         run: rm -f all-cards.descarga default-cards.descarga
