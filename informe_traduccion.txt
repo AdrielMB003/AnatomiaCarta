@@ -12,9 +12,9 @@ COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos d
   2. misma frase, otros valores:           411  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
-  5. revisada por la comunidad:             61  (0.7 %)
-  quedarían en inglés:                    5323  (57.5 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1152 de 5281 (21.8 %)
+  5. revisada por la comunidad:             66  (0.7 %)
+  quedarían en inglés:                    5318  (57.4 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1154 de 5281 (21.9 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
@@ -23,9 +23,9 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   2. misma frase, otros valores:           488  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
-  5. revisada por la comunidad:             63  (0.4 %)
-  quedarían en inglés:                   10655  (65.5 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1184 de 8714 (13.6 %)
+  5. revisada por la comunidad:             68  (0.4 %)
+  quedarían en inglés:                   10650  (65.4 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1186 de 8714 (13.6 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 618
@@ -33,15 +33,15 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   renglones que solo tenían traducción anterior a 2009 (terminología vieja): 298
   renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): 287
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 45
-  líneas de tipo traducidas: 6776 de 9949 (68.1 %)
-  cartas guardadas para la página (con algo traducido o explicado): 7820
+  líneas de tipo traducidas: 6777 de 9949 (68.1 %)
+  cartas guardadas para la página (con algo traducido o explicado): 7821
   cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3272
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
   mecánicas revisadas: 4 · usadas en 45 cartas
-  cartas revisadas aplicadas: 28 — Alchemax Slayer-Bots, Prowler, Misguided Mentor, Megatron, Tyrant // Megatron, Destructive Force, Galadriel's Dismissal, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Lyla, Holographic Assistant, Amateur Hero, Soundwave, Sonic Spy // Soundwave, Superior Captain, Spider-Man, Peter Parker, MJ, Rising Star, Laserbeak, Venom Blast, Venom, Eddie Brock, Rampaging Classmate, Grendel, Spawn of Knull, Spider-Man, Miles Morales, Future Flight, Symbiote Spawn, The Mary Janes, Optimus Prime, Hero // Optimus Prime, Autobot Leader
+  cartas revisadas aplicadas: 30 — Captain America, First Avenger, Alchemax Slayer-Bots, Prowler, Misguided Mentor, Megatron, Tyrant // Megatron, Destructive Force, Galadriel's Dismissal, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Lyla, Holographic Assistant, Amateur Hero, Soundwave, Sonic Spy // Soundwave, Superior Captain, Spider-Man, Peter Parker, MJ, Rising Star, Laserbeak, Venom Blast, Venom, Eddie Brock, Rampaging Classmate, Grendel, Spawn of Knull, Spider-Man, Miles Morales, Future Flight, Symbiote Spawn, The Mary Janes
   imágenes en español: 555 — Optimus Prime, Hero // Optimus Prime, Autobot Leader (BOT #13), Megatron, Tyrant // Megatron, Destructive Force (BOT #12), Soundwave, Sonic Spy // Soundwave, Superior Captain (BOT #14), Arcee, Sharpshooter // Arcee, Acrobatic Coupe (BOT #7), Ravage (TBOT #2), Laserbeak (TBOT #1), Amateur Hero (SPE #1), Amazing Alliance (SPE #2), MJ, Rising Star (SPE #3), Spider-Man, Peter Parker (SPE #4), Alchemax Slayer-Bots (SPE #5), Future Flight (SPE #6), Lyla, Holographic Assistant (SPE #7), Spider-Man 2099, Miguel O'Hara (SPE #8), Grendel, Spawn of Knull (SPE #9), Lethal Protection (SPE #10), Symbiote Spawn (SPE #11), Venom, Eddie Brock (SPE #12), Double Trouble (SPE #13), Ghost-Spider, Gwen Stacy (SPE #14)
 
 LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para priorizar las traducciones de la comunidad)
@@ -133,132 +133,122 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  Kicker—Sacrifice a land.
       3  Flying; banding
       3  While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able.
-      3  At the beginning of your upkeep, sacrifice this enchantment unless you pay {W}{W}.
       3  {X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than four. Activate only during your upkeep.
       3  An opponent chooses one —
       3  At the beginning of combat on your turn, flip a coin until you lose a flip.
       3  You may sacrifice a Mountain rather than pay this spell's mana cost.
+      3  Buyback—Sacrifice a land.
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Mind Harness
-      EN  Enchantment — Aura
-      ES  Encantamiento — Aura
-      EN  Enchant red or green creature
-      ES  Encantar criatura roja o verde.
-      EN  Cumulative upkeep {1}
-      ES  Mantenimiento acumulativo {1}.
-      EN  You control enchanted creature.
-      ES  Tú controlas la criatura encantada.
-  ■ Zodiac Rooster
-      EN  Creature — Bird
-      ES  Criatura — Ave
-      EN  Plainswalk
-      ES  Cruza llanuras.
-  ■ Auspicious Ancestor
-      EN  Creature — Human Cleric
-      ES  Criatura — Clérigo humano
-      EN  When this creature dies, you gain 3 life.
-      ES  Cuando esta criatura muera, ganas 3 vidas.
-      EN  Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life.
-      ES  Siempre que un jugador juegue un hechizo blanco, puedes pagar {1}. Si lo haces, ganas 1 vida.
-  ■ Razorclaw Bear
+  ■ Flowstone Thopter
+      EN  Artifact Creature — Thopter
+      ES  Criatura artefacto — Tóptero
+      EN  {1}: This creature gets +1/-1 and gains flying until end of turn.
+      ES  {1}: Esta criatura obtiene +1/-1 y gana la habilidad de volar hasta el final del turno.
+  ■ Elvish Hunter
+      EN  Creature — Elf Archer
+      ES  Criatura — Arquero elfo
+      EN  {1}{G}, {T}: Target creature doesn't untap during its controller's next untap step.
+      ES  {1}{G}, {T}: La criatura objetivo no se endereza durante el próximo paso de enderezar de su controlador.
+  ■ Pale Bears
       EN  Creature — Bear
       ES  Criatura — Oso
-      EN  Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
-      ES  Siempre que esta criatura sea bloqueada, obtiene +2/+2 hasta el final del turno.
-  ■ Dust to Dust
+      EN  Islandwalk
+      ES  Cruza islas.
+  ■ Soul Net
+      EN  Artifact
+      ES  Artefacto
+      EN  Whenever a creature dies, you may pay {1}. If you do, you gain 1 life.
+      ES  Siempre que una criatura vaya a un cementerio desde el juego, puedes pagar {1}. Si lo haces, ganas 1 vida.
+  ■ Bog Rats
+      EN  Creature — Rat
+      ES  Criatura — Rata
+      EN  This creature can't be blocked by Walls.
+      ES  Esta criatura no puede ser bloqueada por Muros.
+  ■ Llanowar Knight
+      EN  Creature — Elf Knight
+      ES  Criatura — Caballero elfo
+      EN  Protection from black
+      ES  Protección contra negro.
+  ■ Giant Crab
+      EN  Creature — Crab
+      ES  Criatura — Cangrejo
+      EN  {U}: This creature gains shroud until end of turn.
+      ES  {U}: Esta criatura gana la habilidad de velo hasta el final del turno.
+  ■ Stone Spirit
+      EN  Creature — Elemental Spirit
+      ES  Criatura — Espíritu elemental
+      EN  This creature can't be blocked by creatures with flying.
+      ES  Esta criatura no puede ser bloqueada por criaturas con la habilidad de volar.
+  ■ Vertigo
+      EN  Instant
+      ES  Instantáneo
+      EN  CARDNAME deals 2 damage to target creature with flying. That creature loses flying until end of turn.
+      ES  CARDNAME hace 2 puntos de daño a la criatura objetivo con la habilidad de volar. Esa criatura pierde la habilidad de volar hasta el final del turno.
+  ■ Devout Monk
+      EN  Creature — Human Monk Cleric
+      ES  Criatura — Clérigo monje humano
+      EN  When this creature enters, you gain 1 life.
+      ES  Cuando esta criatura entre, ganas 1 vida.
+  ■ Death Speakers
+      EN  Creature — Human Cleric
+      ES  Criatura — Clérigo humano
+      EN  Protection from black
+      ES  Protección contra negro.
+  ■ Despoil
       EN  Sorcery
       ES  Conjuro
-      EN  Exile two target artifacts.
-      ES  Exilia dos artefactos objetivo.
-  ■ Lancers en-Kor
-      EN  Creature — Kor Soldier
-      ES  Criatura — Soldado kor
+      EN  Destroy target land. Its controller loses 2 life.
+      ES  Destruye la tierra objetivo. Su controlador pierde 2 vidas.
+  ■ Elven Cache
+      EN  Sorcery
+      ES  Conjuro
+      EN  Return target card from your graveyard to your hand.
+      ES  Regresa la carta objetivo de tu cementerio a tu mano.
+  ■ Benthic Djinn
+      EN  Creature — Djinn
+      ES  Criatura — Djinn
+      EN  Islandwalk
+      ES  Cruza islas.
+      EN  At the beginning of your upkeep, you lose 2 life.
+      ES  Al comienzo de tu mantenimiento, pierdes 2 vidas.
+  ■ Cradle Guard
+      EN  Creature — Treefolk
+      ES  Criatura — Pueblo-arbóreo
       EN  Trample
       ES  Arrolla.
-      EN  {0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
-      ES  {0}: El siguiente punto de daño que se le fuera a hacer a esta criatura este turno, en vez de eso, se le hace a la criatura objetivo que controlas.
-  ■ Ravages of War
-      EN  Sorcery
-      ES  Conjuro
-      EN  Destroy all lands.
-      ES  Destruye todas las tierras.
-  ■ Orim, Samite Healer
-      EN  Legendary Creature — Human Cleric
-      ES  Criatura legendaria — Clérigo humano
-      EN  {T}: Prevent the next 3 damage that would be dealt to any target this turn.
-      ES  {T}: Prevén el siguiente 3 punto de daño que se le fuera a hacer a cualquier objetivo este turno.
-  ■ Spike Colony
-      EN  Creature — Spike
-      ES  Criatura — Perforador
-      EN  This creature enters with four +1/+1 counters on it.
-      ES  Esta criatura entra con cuatro contadores +1/+1 sobre ella.
-      EN  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.
-      ES  {2}, remover un contador +1/+1 de esta criatura: Pon un contador +1/+1 sobre la criatura objetivo.
-  ■ Moaning Spirit
-      EN  Creature — Spirit
-      ES  Criatura — Espíritu
-      EN  Flying
-      ES  Vuela.
-  ■ Stratadon
-      EN  Artifact Creature — Beast
-      ES  Criatura artefacto — Bestia
-      EN  Domain — This spell costs {1} less to cast for each basic land type among lands you control.
-      ES  Dominio - Te cuesta {1} menos lanzar este hechizo por cada tipo de tierra básica entre las tierras que controlas.
-      EN  Trample
-      ES  Arrolla.
-  ■ Yellow Scarves General
+      EN  Echo {1}{G}{G}
+      ES  Eco {1}{G}{G}.
+  ■ Foriysian Brigade
       EN  Creature — Human Soldier
       ES  Criatura — Soldado humano
-      EN  Horsemanship
-      ES  Caballería.
-      EN  This creature can't block.
-      ES  Esta criatura no puede bloquear.
-  ■ Toucan-Puffin
-      EN  Creature — Bird
-      ES  Criatura — Ave
-      EN  Flying
-      ES  Vuela.
-      EN  When this creature enters, target creature you control gets +2/+0 until end of turn.
-      ES  Cuando esta criatura entre, la criatura objetivo que controlas obtiene +2/+0 hasta el final del turno.
-  ■ Bloated Toad
-      EN  Creature — Frog
-      ES  Criatura — Rana
-      EN  Protection from blue
-      ES  Protección contra azul.
-      EN  Cycling {2}
-      ES  Ciclo {2}.
-  ■ Ceti Eel
-      EN  Creature — Worm
-      ES  Criatura — Gusano
-      EN  When this creature enters, mill two cards, then put a +1/+1 counter on this creature for each artifact and/or creature card in your graveyard.
-      ES  Cuando esta criatura entre, muele dos cartas y luego pon un contador +1/+1 sobre esta criatura por cada carta de artefacto y/o de criatura en tu cementerio.
-  ■ Phyrexian Defiler
-      EN  Creature — Phyrexian Carrier
-      ES  Criatura — Portador pirexiano
-      EN  {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn.
-      ES  {T}, sacrificar esta criatura: La criatura objetivo obtiene -3/-3 hasta el final del turno.
-  ■ Yellow Scarves Troops
-      EN  Creature — Human Soldier
-      ES  Criatura — Soldado humano
-      EN  This creature can't block.
-      ES  Esta criatura no puede bloquear.
-  ■ Ghitu Fire
+      EN  This creature can block an additional creature each combat.
+      ES  Esta criatura puede bloquear una criatura adicional cada combate.
+  ■ Soundwave, Sonic Spy // Soundwave, Superior Captain
+      EN  Legendary Artifact Creature — Robot
+      ES  Criatura artefacto legendaria — Robot
+      EN  Legendary Artifact
+      ES  Artefacto legendario
+      EN  More Than Meets the Eye {2}{W}{U}{B}
+      ES  Más de lo que uno cree {2}{W}{U}{B}. (Puedes lanzar esta carta convertida pagando {2}{W}{U}{B}.)
+      EN  Whenever one or more creature tokens you control deal combat damage to a player, exile target instant or sorcery card with mana value equal to the damage dealt from their graveyard. Copy it. You may cast the copy without paying its mana cost. If you do, convert CARDNAME.
+      ES  Siempre que una o más fichas de criatura que controlas hagan daño de combate a un jugador, exilia de su cementerio la carta de instantáneo o de conjuro objetivo con valor de maná igual al daño hecho. Cópiala. Puedes lanzar la copia sin pagar su coste de maná. Si lo haces, convierte a Soundwave.
+      EN  Whenever you cast a spell with an odd mana value, convert CARDNAME. If you do, create Ravage, a legendary 3/3 black Robot artifact creature token with menace and deathtouch.
+      ES  Siempre que lances un hechizo con un valor de maná impar, convierte a Soundwave. Si lo haces, crea a Ravage, una ficha de criatura artefacto legendaria Robot negra 3/3 con las habilidades de amenaza y toque mortal.
+      EN  Whenever you cast a spell with an even mana value, convert CARDNAME. If you do, create Laserbeak, a legendary 2/2 blue Robot artifact creature token with flying and hexproof.
+      ES  Siempre que lances un hechizo con un valor de maná par, convierte a Soundwave. Si lo haces, crea a Laserbeak, una ficha de criatura artefacto legendaria Robot azul 2/2 con las habilidades de volar y antimaleficio.
+  ■ Shattered Crypt
       EN  Sorcery
       ES  Conjuro
-      EN  You may cast this spell as though it had flash if you pay {2} more to cast it.
-      ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello si pagas {2} más para lanzarlo.
-      EN  CARDNAME deals X damage to any target.
-      ES  CARDNAME hace X puntos de daño a cualquier objetivo.
-  ■ Igneous Golem
-      EN  Artifact Creature — Golem
-      ES  Criatura artefacto — Gólem
-      EN  {2}: This creature gains trample until end of turn.
-      ES  {2}: Esta criatura gana la habilidad de arrollar hasta el final del turno.
-  ■ Rune of Protection: Green
-      EN  Enchantment
-      ES  Encantamiento
-      EN  {W}: The next time a green source of your choice would deal damage to you this turn, prevent that damage.
-      ES  {W}: La próxima vez que una fuente verde de tu elección fuera a hacerte daño este turno, prevén ese daño.
-      EN  Cycling {2}
-      ES  Ciclo {2}.
+      EN  Return X target creature cards from your graveyard to your hand. You lose X life.
+      ES  Regresa X cartas objetivo de criatura de tu cementerio a tu mano. Pierdes X vidas.
+  ■ Expendable Troops
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
+      EN  {T}, Sacrifice this creature: It deals 2 damage to target attacking or blocking creature.
+      ES  {T}, sacrificar esta criatura: Esta criatura hace 2 puntos de daño a la criatura objetivo atacante o bloqueadora.
+  ■ Norwood Riders
+      EN  Creature — Elf
+      ES  Criatura — Elfo
+      EN  This creature can't be blocked by more than one creature.
+      ES  Esta criatura no puede ser bloqueada por más de una criatura.
