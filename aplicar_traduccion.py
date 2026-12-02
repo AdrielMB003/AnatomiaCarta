@@ -2,7 +2,7 @@
 
 Lo usa la tarea «Traducción aprobada» (.github/workflows/traduccion-aprobada.yml) cuando alguien con
 permiso le pone la etiqueta «aprobada» a un reporte. También se puede probar a mano:
-    GH_TOKEN=… python .github/scripts/aplicar_traduccion.py --repo AdrielMB003/AnatomiaCarta --reporte 4
+    GH_TOKEN=… python aplicar_traduccion.py --repo AdrielMB003/AnatomiaCarta --reporte 4
 
 De dónde sale la traducción, en este orden:
   1. Si quien revisa (dueño o colaborador del repositorio) dejó un comentario con un bloque ```json, se usa el
@@ -11,12 +11,17 @@ De dónde sale la traducción, en este orden:
      conservan las que tenía).
   2. Si no, se arma con lo que la persona escribió en cada «> Traducción: …» del reporte; un renglón vacío
      queda como venía en el bloque «Para quien revisa» del final.
-  3. Las fotos que la persona arrastró a «Imagen en español» pasan a «imagenes», con la edición y el número
-     de la línea «Edición: … · Número: …». Sin fotos, la carta queda sin «imagenes».
+  3. Las fotos que la persona arrastró a «Imagen en español» van a imagenes_es.json, con la edición y el número
+     de la línea «Edición: … · Número: …»; tiene que haber una por cara (primero el frente).
 
-Escribe el archivo y deja en la carpeta de trabajo (--salida) tres archivos para el paso siguiente:
+El texto va a traducciones_revisadas.json y las fotos a imagenes_es.json (una carta por renglón). Nada pisa lo
+que ya estaba (una carta traducida, o la imagen de la misma impresión) salvo el bloque JSON de quien revisa;
+si el reporte trae el mismo texto que el archivo, solo se agregan las fotos.
+Un texto suelto fuera de las citas «> Traducción:» (un saludo, una nota) no se pega a ninguna traducción: se avisa.
+
+Escribe los archivos y deja en la carpeta de trabajo (--salida) tres archivos para el paso siguiente:
 mensaje_commit.txt, comentario.md y carta.txt. Si algo no cuadra, termina con error y deja el motivo en
-comentario.md, sin tocar traducciones_revisadas.json.
+comentario.md, sin tocar ningún archivo.
 """
 import argparse
 import json
@@ -26,6 +31,7 @@ import subprocess
 import sys
 
 ARCHIVO = "traducciones_revisadas.json"
+IMAGENES = "imagenes_es.json"
 REVISORES = ("OWNER", "MEMBER", "COLLABORATOR")
 RX_BLOQUE = re.compile(r"```json[^\n]*\n(.*?)\n\s*```", re.S)
 RX_IMG = re.compile(r"!\[[^\]]*\]\((https://[^\s)\"'<>]+)\)|<img[^>]*\bsrc=\"(https://[^\s\"'<>]+)\"|"
@@ -64,28 +70,43 @@ def leer_bloque(texto):
     return d
 
 
+def que_renglon(actual):
+    return "del nombre" if actual == "nombre" else "del tipo" if actual == "tipo" else "del renglón %d" % (actual + 1)
+
+
 def campos(seccion):
     """Lo que la persona escribió bajo cada renglón: {"nombre": "…", "tipo": "…", 0: "…", 1: "…"}.
-    Toma todo lo que haya entre un renglón del reporte y el siguiente, sin el «> Traducción:» del principio
-    (por si escribió la traducción en una línea nueva o en varias)."""
-    vals, actual = {}, None
+    Vale lo que está en la cita «> …» debajo de cada renglón, sin el «Traducción:» del principio. Como en GitHub,
+    un renglón sin «>» pegado a la cita (sin renglón vacío en medio) sigue siendo parte de ella: así se ve en el
+    reporte. Un texto suelto, separado de la cita por un renglón vacío (por ejemplo un saludo al final), no se
+    pega a ninguna traducción: se avisa para que quien revisa lo corrija."""
+    vals, actual, en_cita = {}, None, False
     for l in seccion.split("\n"):
         s = l.strip()
         m = re.match(r"^(\d+)\.\s", s)
+        if not s:
+            en_cita = False
+            continue
         if s.startswith("**Nombre:**"):
             actual = "nombre"
         elif s.startswith("**Tipo:**"):
             actual = "tipo"
         elif m:
             actual = int(m.group(1)) - 1
-        elif actual is not None and s:
+        elif actual is None:
+            continue   # lo que va antes del primer renglón: la carta, el enlace a Scryfall y las instrucciones
+        elif s.startswith(">") or en_cita:
+            en_cita = True
             s = re.sub(r"^(>\s*)+", "", s)
             s = re.sub(r"^Traducci[oó]n:\s*", "", s, flags=re.I).strip()
             if s:
                 vals[actual] = (vals.get(actual, "") + " " + s).strip()
             continue
         else:
-            continue
+            raise Problema("Hay un texto suelto después %s, fuera de la cita «> Traducción:»: «%s». "
+                           "Si es parte de la traducción, ponle «> » adelante; si no, bórralo."
+                           % (que_renglon(actual), s[:80] + ("…" if len(s) > 80 else "")))
+        en_cita = False
         vals.setdefault(actual, "")
     return vals
 
@@ -123,6 +144,11 @@ def desde_reporte(cuerpo, nombre, carta):
     im = (carta.get("imagenes") or [{}])[0]
     m = RX_EDICION.search(resto)
     if urls:
+        # La página deja en el bloque un lugar por cada imagen de la carta (dos en las de dos caras, una en las partidas)
+        lugares = len(im.get("caras") or [])
+        if lugares and len(urls) != lugares:
+            raise Problema("Hay %d foto%s y esta carta lleva %d (una por cara, primero el frente)."
+                           % (len(urls), "" if len(urls) == 1 else "s", lugares))
         im = dict(im, caras=urls, fuente=im.get("fuente") or "Comunidad")
         if m:
             im["edicion"], im["numero"] = m.group(1).lower(), m.group(2)
@@ -154,11 +180,42 @@ def revisar(nombre, carta):
         raise Problema("El reporte no trae ninguna traducción ni imagen: no hay nada que agregar.")
 
 
+def igual_al_archivo(carta, guardada):
+    """El reporte no cambia nada de lo que ya está: cada campo que trae es igual al del archivo (o vino vacío)."""
+    a, b = carta.get("caras") or [], guardada.get("caras") or []
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        for k in ("nombre", "tipo"):
+            if x.get(k) and x.get(k) != y.get(k):
+                return False
+        rx, ry = x.get("reglas") or [], y.get("reglas") or []
+        for i, t in enumerate(rx):
+            if t and (i >= len(ry) or t != ry[i]):
+                return False
+    return True
+
+
+def json_imagenes(d):
+    """imagenes_es.json con su forma de siempre: una carta por renglón."""
+    filas = ["{"]
+    for k in d:
+        if k != "cartas":
+            filas.append("  %s: %s," % (json.dumps(k, ensure_ascii=False), json.dumps(d[k], ensure_ascii=False)))
+    filas.append('  "cartas": {')
+    items = list(d.get("cartas", {}).items())
+    for n, (k, v) in enumerate(items):
+        filas.append("    %s: %s%s" % (json.dumps(k, ensure_ascii=False), json.dumps(v, ensure_ascii=False), "," if n < len(items) - 1 else ""))
+    filas += ["  }", "}", ""]
+    return "\n".join(filas)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
     ap.add_argument("--reporte", type=int, default=int(os.environ.get("REPORTE") or 0))
     ap.add_argument("--archivo", default=ARCHIVO)
+    ap.add_argument("--imagenes", default=IMAGENES)
     ap.add_argument("--salida", default=".")
     a = ap.parse_args()
     sal = lambda n: os.path.join(a.salida, n)
@@ -181,36 +238,93 @@ def main():
             raise Problema("El título dice «%s» pero el bloque JSON es de «%s»." % (titulo, nombre))
         revisar(nombre, carta)
 
+        imgs = carta.pop("imagenes", None) or []
+        # Un bloque copiado del reporte trae los lugares de las fotos vacíos: sin ninguna dirección, no hay imagen
+        imgs = [im for im in imgs if isinstance(im, dict) and any(im.get("caras") or [])]
+        for im in imgs:
+            if not all(im.get("caras")):
+                raise Problema("A una imagen le falta la dirección de alguna cara.")
+            if not im.get("edicion") or im.get("numero") in (None, ""):
+                raise Problema("A una imagen le falta «edicion» o «numero».")
+        hay_texto = any(c.get("nombre") or c.get("tipo") or any(c.get("reglas") or []) for c in carta.get("caras") or [])
+
+        # El texto va a traducciones_revisadas.json
         with open(a.archivo, encoding="utf-8") as f:
             datos = json.load(f)
         cartas = datos.setdefault("cartas", {})
         habia = nombre in cartas
-        if habia and not de_revisor:
-            # No se pisa una carta que ya estaba (pudo haberse corregido a mano) sin un bloque JSON explícito
-            raise Problema("«%s» ya está en el archivo. Para reemplazarla, deja un comentario con el bloque ```json "
-                           "completo (puedes partir del que está en el archivo)." % nombre)
-        if habia and "imagenes" not in carta and cartas[nombre].get("imagenes"):   # se conservan las imágenes que tenía
-            carta["imagenes"] = cartas[nombre]["imagenes"]
-        cartas[nombre] = carta   # si ya estaba, se reemplaza en su lugar; si no, va al final
-        with open(a.archivo, "w", encoding="utf-8") as f:
-            f.write(json.dumps(datos, ensure_ascii=False, indent=2) + "\n")
+        texto = None   # "nueva", "reemplazada" o None (sin cambios en el texto)
+        if hay_texto:
+            if habia and not de_revisor:
+                # No se pisa una carta que ya estaba (pudo haberse corregido a mano) sin un bloque JSON explícito.
+                # Si el reporte trae lo mismo que el archivo (por ejemplo, solo agrega una foto), el texto queda como está.
+                if not igual_al_archivo(carta, cartas[nombre]):
+                    raise Problema("«%s» ya está en el archivo con otra traducción. Para reemplazarla, deja un comentario "
+                                   "con el bloque ```json completo (puedes partir del que está en el archivo)." % nombre)
+            else:
+                if habia and cartas[nombre].get("imagenes"):   # imágenes viejas guardadas aquí: se conservan
+                    carta["imagenes"] = cartas[nombre]["imagenes"]
+                cartas[nombre] = carta   # si ya estaba, se reemplaza en su lugar; si no, va al final
+                texto = "reemplazada" if habia else "nueva"
 
+        # Las fotos van a imagenes_es.json (una carta por renglón)
+        fotos = []   # [(impresión, "nueva" o "reemplazada")]
+        if imgs:
+            with open(a.imagenes, encoding="utf-8") as f:
+                dimg = json.load(f)
+            lista = dimg.setdefault("cartas", {}).setdefault(nombre, {}).setdefault("imagenes", [])
+            for im in imgs:
+                clave = (str(im.get("edicion", "")).lower(), str(im.get("numero", "")))
+                et = "%s #%s" % (clave[0].upper(), clave[1])
+                im = dict(im, edicion=clave[0], numero=clave[1])
+                pos = next((i for i, x in enumerate(lista) if (str(x.get("edicion", "")).lower(), str(x.get("numero", ""))) == clave), None)
+                if pos is None:
+                    lista.append(im)
+                    fotos.append((et, "nueva"))
+                elif not de_revisor:
+                    raise Problema("Ya hay una imagen en español de %s. Para reemplazarla, deja un comentario con el "
+                                   "bloque ```json (con «imagenes»)." % et)
+                else:
+                    lista[pos] = im
+                    fotos.append((et, "reemplazada"))
+
+        if not texto and not fotos:
+            raise Problema("«%s» ya está en el archivo con esta misma traducción y el reporte no trae fotos: no hay nada que agregar." % nombre)
+
+        # Se escribe recién cuando todo está bien: si algo falla, ningún archivo queda a medias
+        if texto:
+            with open(a.archivo, "w", encoding="utf-8") as f:
+                f.write(json.dumps(datos, ensure_ascii=False, indent=2) + "\n")
+        if fotos:
+            with open(a.imagenes, "w", encoding="utf-8") as f:
+                f.write(json_imagenes(dimg))
+
+        hecho = []
+        if texto:
+            hecho.append("%s la traducción de **%s** en `%s`" % ("Reemplacé" if texto == "reemplazada" else "Agregué", nombre, a.archivo))
+        for et, como in fotos:
+            hecho.append("%s la imagen en español de %s en `%s`" % ("Reemplacé" if como == "reemplazada" else "Agregué", et, a.imagenes))
+        mostrar = {nombre: dict(carta)} if texto else {}
+        if mostrar:
+            mostrar[nombre].pop("imagenes", None)
+        if imgs:
+            mostrar.setdefault(nombre, {})["imagenes"] = imgs
         with open(sal("carta.txt"), "w", encoding="utf-8") as f:
             f.write(nombre)
         with open(sal("mensaje_commit.txt"), "w", encoding="utf-8") as f:
             f.write("Traducción revisada: %s (#%d)\n\nAprobada en el reporte #%d; sale de %s.\n" % (nombre, a.reporte, a.reporte, origen))
         with open(sal("comentario.md"), "w", encoding="utf-8") as f:
-            f.write("%s **%s** en `%s`, con %s:\n\n```json\n%s\n```\n\n"
-                    "La página la muestra después de la próxima ejecución de «Índice semanal» (los lunes), "
-                    "o antes si se lanza a mano desde la pestaña Actions."
-                    % ("Reemplacé" if habia else "Agregué", nombre, a.archivo, origen,
-                       json.dumps({nombre: carta}, ensure_ascii=False, indent=2)))
-        print("Listo: %s (%s)" % (nombre, "reemplazada" if habia else "nueva"))
+            f.write("%s\n\nSale de %s:\n\n```json\n%s\n```\n\n%s"
+                    % ("\n".join("- " + h for h in hecho), origen, json.dumps(mostrar, ensure_ascii=False, indent=2),
+                       ("La página muestra la traducción después de la próxima ejecución de «Índice semanal» (los lunes), "
+                        "o antes si se lanza a mano desde la pestaña Actions. " if texto else "") +
+                       ("Las imágenes se ven en la página en un par de minutos, cuando GitHub la vuelve a publicar." if fotos else "")))
+        print("Listo: %s (texto: %s; fotos: %s)" % (nombre, texto or "sin cambios", ", ".join("%s %s" % f for f in fotos) or "ninguna"))
     except Problema as e:
         with open(sal("comentario.md"), "w", encoding="utf-8") as f:
-            f.write("No pude pasar este reporte a `%s`: %s\n\n"
+            f.write("No pude aplicar este reporte (no cambié ningún archivo): %s\n\n"
                     "Corrige el reporte, o deja un comentario con el bloque ```json ya corregido, "
-                    "y vuelve a poner la etiqueta «aprobada»." % (a.archivo, e))
+                    "y vuelve a ponerle la etiqueta «aprobada» (quítala y ponla de nuevo)." % e)
         print("Problema:", e, file=sys.stderr)
         sys.exit(1)
 
