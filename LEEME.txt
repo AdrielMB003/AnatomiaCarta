@@ -23,11 +23,11 @@ Los programas que usa la tarea semanal
   generar_indice_disenos.py   descarga los datos de Scryfall y arma indice_disenos.js e indice_es.js
   generar_nombres.py          arma indice_nombres.js (solo los nombres; para leer fotos de cartas)
   partir_indices.py           parte los dos índices en 256 pedazos cada uno (carpeta indice_partes)
+  .github/workflows/publicar-pagina.yml  la tarea «Publicar la página» (main + índices a GitHub Pages)
+  armar_pagina.py             junta main y los índices de la rama «indices» en _site/ para publicar
   memoria_traduccion.py       arma la traducción no oficial (traduccion_es.json) y su informe
   validar_publicacion.py      revisa todo antes de publicar; si algo está mal, no publica
   .github/workflows/indice-semanal.yml   la tarea «Índice semanal»
-  .github/workflows/publicar-pagina.yml  la tarea «Publicar la página» (main + índices a GitHub Pages)
-  armar_pagina.py             junta main y los índices de la rama «indices» en _site/ para publicar
   .github/workflows/traduccion-aprobada.yml y .github/scripts/aplicar_traduccion.py
                               la tarea «Traducción aprobada» (pasa los reportes aprobados a los JSON)
 
