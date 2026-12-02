@@ -10,6 +10,8 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write      # para «Publicar la página», que se llama al final
+  id-token: write
 jobs:
   aplicar:
     if: github.event.label.name == 'aprobada' && startsWith(github.event.issue.title, 'Traducción:')
@@ -46,3 +48,8 @@ jobs:
           [ -s "$RUNNER_TEMP/comentario.md" ] || echo "No pude pasar este reporte a traducciones_revisadas.json." > "$RUNNER_TEMP/comentario.md"
           printf '\n\nDetalle: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/comentario.md"
           gh api "repos/$GITHUB_REPOSITORY/issues/$REPORTE/comments" -F body=@"$RUNNER_TEMP/comentario.md"
+  # Lo que sube esta tarea no dispara «Publicar la página» solo (GitHub no lo hace con su propio token):
+  # se la llama acá para que las fotos aprobadas aparezcan en la página en un par de minutos.
+  publicar:
+    needs: aplicar
+    uses: ./.github/workflows/publicar-pagina.yml

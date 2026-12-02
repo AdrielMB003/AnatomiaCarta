@@ -24,10 +24,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # Corre antes de instalar Python: por eso «python3», que siempre está en los equipos de GitHub.
       - name: Traer la rama de los índices (para comparar con los publicados)
         run: |
           git fetch --depth=1 origin indices:refs/remotes/origin/indices || echo "Todavía no hay rama «indices»."
-          echo "INDICES_PUBLICADOS=$(python armar_pagina.py --ref)" >> "$GITHUB_ENV"
+          echo "INDICES_PUBLICADOS=$(python3 armar_pagina.py --ref)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
