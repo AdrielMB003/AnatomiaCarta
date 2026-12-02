@@ -319,6 +319,18 @@
           "nombre": "Rechazo de Galadriel"
         }
       ]
+    },
+    "Captain America, First Avenger": {
+      "caras": [
+        {
+          "nombre": "Capitán América, El Primer Vengador",
+          "tipo": "Criatura Legendaria — Humano Soldado Héroe",
+          "reglas": [
+            "Lanzar ... {3}, Desanexa un Equipo del Capitán América: él hace una cantidad de daño igual al valor de maná de ese Equipo, repartido como elijas entre uno, dos o tres objetivos.",
+            "... Atrapar — Al comienzo del combate en tu turno, anexa hasta un Equipo objetivo que controlas al Capitán América."
+          ]
+        }
+      ]
     }
   }
 }
