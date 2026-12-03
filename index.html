@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fuentes sin bloquear el primer dibujo: se ve la letra de respaldo y cambia al llegar la descarga -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap"></noscript>
 <style>
 :root{
   --idw:300px;--cw:233px;   /* Identificador: 300 px de ancho. Mazo: punto medio del intervalo [200×279 ; 266×371] px = 233×325 */
@@ -195,7 +195,6 @@ label.btn.camara{display:none}
 .txmec h4{margin:0 0 6px;font:600 16px/1.3 var(--serif)}
 .txmec dl{margin:0}.txmec dt{font-weight:700;margin-top:6px}.txmec dt span{font-weight:400;color:var(--mut)}.txmec dd{margin:2px 0 0}
 .txmec p{margin:8px 0 0}
-#txsug a{color:var(--link);font-weight:700}
 .txnomen{display:block;font:400 13px/1.3 var(--sans);color:var(--mut)}
 .txmec .txrev{font:500 12px var(--sans);color:var(--mut)}   /* renglones que en la traducción no oficial quedaron en inglés */
 .txfr{float:right;margin:10px 0 0 12px;padding:2px 10px;border:1px solid var(--marco);border-radius:8px;font:700 16px var(--serif);background:var(--card)}
@@ -409,7 +408,7 @@ label.btn.camara{display:none}
 #dcard{display:flex;flex-direction:column;gap:6px}#dcard .tag{margin:0}#dcmp{margin-top:4px;align-self:flex-start}
 /* Pestañas de detalle: de carpeta, unidas a su panel (no son botones de acción) */
 .ptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.ptabs button{flex:none;min-height:52px;padding:0 22px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--mut);font:500 20px var(--serif);filter:none}
+.ptabs button{flex:none;min-height:52px;padding:0 22px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--mut);font:600 20px var(--serif);filter:none}
 .ptabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--bronce);margin-bottom:-1px;border:1px solid var(--line);border-bottom-color:var(--card)}
 .ptabs .corto{display:none}
 @media(max-width:600px){.ptabs button{padding:0 9px;font-size:17px}.ptabs .largo{display:none}.ptabs .corto{display:inline}}
@@ -755,7 +754,7 @@ es:{
   guia2:'<strong>Por foto:</strong> la página lee el nombre y compara la imagen con todas las impresiones para encontrar la tuya.',
   guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
-  compH:'Composición del diseño',descargas:'Descargas',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
+  compH:'Composición del diseño',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
   lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
   prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
   galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
@@ -772,10 +771,10 @@ es:{
   idxOk:(n,c,f,d)=>'Índice local de diseños: '+n.toLocaleString('es')+' impresiones de '+c.toLocaleString('es')+' cartas, generado el '+f+'. Los diseños se cargan sin consultar a Scryfall.'+(d>45?' Tiene '+d+' días: puede faltar lo más reciente; vuelve a ejecutar generar_indice_disenos.py.':''),
   pausa:n=>'Scryfall pidió esperar. Reanudo en '+n+' s; lo ya cargado se conserva.',
   RAR:{common:'Común',uncommon:'Poco común',rare:'Rara',mythic:'Mítica',special:'Especial',bonus:'Bonus'},
-  LAY:{transform:'Transformable',modal_dfc:'Modal (se juega por cualquier lado)',reversible_card:'Reversible',double_faced_token:'Ficha de doble cara',art_series:'Serie de arte',split:'Dividida (una sola cara)',flip:'Giratoria (una sola cara)',adventure:'Aventura (una sola cara)',aftermath:'Secuela (una sola cara)',normal:'Normal'},
+  
   LENG:{en:'Inglés',es:'Español'},
-  fNombre:'Nombre',fNombreEn:'Nombre en inglés',fImpreso:'Nombre impreso',fIdioma:'Idioma de la carta',fFecha:'Fecha de lanzamiento',fSet:'Set y número',fRareza:'Rareza',fTipo:'Tipo',fArtista:'Artista',fDoble:'Doble cara',
-  dcSi:'Sí: el tipo contiene “ // ”',dcNo:'No: el tipo no contiene “ // ”',
+  fNombre:'Nombre',fNombreEn:'Nombre en inglés',fImpreso:'Nombre impreso',fIdioma:'Idioma de la carta',fFecha:'Fecha de lanzamiento',fSet:'Set y número',fRareza:'Rareza',fTipo:'Tipo',fArtista:'Artista',
+  
   dDis:'Diseño (variantes)',dMarco:'Marco',dBorde:'Borde',dEfectos:'Efectos de marco',dTipNom:'Tipografía del nombre',dTipTipo:'Tipografía del tipo',dTipTxt:'Tipografía del texto',dRasgos:'Rasgos de diseño',
   sinVerif:'(sin verificar)',arteCompleto:'arte completo',sinTexto:'sin texto',ninguno:'ninguno',
   dcConfirm:'Doble cara confirmada por el tipo (“ // ”): se muestran ambos lados.',
@@ -820,7 +819,7 @@ es:{
   acEs:'en inglés:',
   formatosH:'Formatos',FMT:{commander:'Commander',standard:'Estándar',pioneer:'Pioneer',modern:'Modern',legacy:'Legacy',vintage:'Vintage',pauper:'Pauper'},
   LEG:{legal:'Legal',not_legal:'No legal',banned:'Prohibida',restricted:'Restringida'},
-  precio:p=>'Precio de referencia de esta impresión en Scryfall: '+p+'. Sirve para comparar; varía según la tienda.',
+  
   enlace:'Copiar enlace a esta carta',enlaceCopiado:'Enlace copiado.',enlaceNo:'No se pudo copiar el enlace. Cópialo de la barra de direcciones.',
   misMazos:'Mis mazos',abrir:'Abrir',quitar:'Quitar',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' carta':' cartas')+' · '+f,
   vistasAria:'Vista del mazo',vGaleria:'Galería',vLista:'Lista',
@@ -893,7 +892,7 @@ en:{
   guia2:'<strong>By photo:</strong> the page reads the name and compares the image with every printing to find yours.',
   guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
-  compH:'Design breakdown',descargas:'Downloads',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
+  compH:'Design breakdown',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
   lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
   prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
   galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
@@ -910,10 +909,10 @@ en:{
   idxOk:(n,c,f,d)=>'Local design index: '+n.toLocaleString('en')+' printings of '+c.toLocaleString('en')+' cards, generated on '+f+'. Designs load without querying Scryfall.'+(d>45?' It is '+d+' days old and may miss the latest cards; run generar_indice_disenos.py again.':''),
   pausa:n=>'Scryfall asked us to wait. Resuming in '+n+' s; everything loaded so far is kept.',
   RAR:{common:'Common',uncommon:'Uncommon',rare:'Rare',mythic:'Mythic',special:'Special',bonus:'Bonus'},
-  LAY:{transform:'Transform',modal_dfc:'Modal (playable from either face)',reversible_card:'Reversible',double_faced_token:'Double-faced token',art_series:'Art series',split:'Split (single face)',flip:'Flip (single face)',adventure:'Adventure (single face)',aftermath:'Aftermath (single face)',normal:'Normal'},
+  
   LENG:{en:'English',es:'Spanish'},
-  fNombre:'Name',fNombreEn:'English name',fImpreso:'Printed name',fIdioma:'Card language',fFecha:'Release date',fSet:'Set and number',fRareza:'Rarity',fTipo:'Type',fArtista:'Artist',fDoble:'Double-faced',
-  dcSi:'Yes: the type line contains “ // ”',dcNo:'No: the type line doesn’t contain “ // ”',
+  fNombre:'Name',fNombreEn:'English name',fImpreso:'Printed name',fIdioma:'Card language',fFecha:'Release date',fSet:'Set and number',fRareza:'Rarity',fTipo:'Type',fArtista:'Artist',
+  
   dDis:'Design (variants)',dMarco:'Frame',dBorde:'Border',dEfectos:'Frame effects',dTipNom:'Name typeface',dTipTipo:'Type line typeface',dTipTxt:'Rules text typeface',dRasgos:'Design traits',
   sinVerif:'(unverified)',arteCompleto:'full art',sinTexto:'textless',ninguno:'none',
   dcConfirm:'Double-faced, confirmed by the type line (“ // ”): both faces are shown.',
@@ -953,7 +952,7 @@ en:{
   acEs:'in English:',
   formatosH:'Formats',FMT:{commander:'Commander',standard:'Standard',pioneer:'Pioneer',modern:'Modern',legacy:'Legacy',vintage:'Vintage',pauper:'Pauper'},
   LEG:{legal:'Legal',not_legal:'Not legal',banned:'Banned',restricted:'Restricted'},
-  precio:p=>'Reference price for this printing on Scryfall: '+p+'. Use it to compare; it varies by store.',
+  
   enlace:'Copy link to this card',enlaceCopiado:'Link copied.',enlaceNo:'The link could not be copied. Copy it from the address bar.',
   misMazos:'My decks',abrir:'Open',quitar:'Remove',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' card':' cards')+' · '+f,
   vistasAria:'Deck view',vGaleria:'Gallery',vLista:'List',
@@ -1233,7 +1232,6 @@ function build(c){
   // Nombre impreso (p. ej. en español), si es distinto del nombre en inglés
   let imp=c.printed_name||(c.card_faces&&c.card_faces.length&&c.card_faces.every(f=>f.printed_name)?c.card_faces.map(f=>f.printed_name).join(' // '):'');
   if(imp===c.name)imp='';
-  const LY=tx('LAY');
   return {
     nombre:imp?imp+' ('+c.name+')':c.name,faces,sep,two,img:faces[0].img,
     ficha:[...(imp?[[tx('fImpreso'),imp],[tx('fNombreEn'),c.name]]:[[tx('fNombre'),c.name]]),[tx('fTipo'),c.printed_type_line||c.type_line],[tx('fSet'),c.set_name+' ('+c.set.toUpperCase()+') #'+c.collector_number],[tx('fRareza'),tx('RAR')[c.rarity]||c.rarity],[tx('fFecha'),fechaLarga(c.released_at)],[tx('fIdioma'),tx('LENG')[c.lang||'en']||c.lang],[tx('fArtista'),c.artist||face.artist]],
@@ -1404,8 +1402,8 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
   if(d.sep){
     note=d.two?tx('dcConfirm'):tx('dcMitades');
   }else{
-    const s=await symbol(local||(vista._base?img0(vista._base):d.img));   // la imagen en español puede no permitir leer sus píxeles: el diseño es el mismo
-    note=s===true?tx('simbSi'):s===false?tx('simbNo'):tx('simbErr');
+    // Solo con una foto propia: así no se descarga la imagen inglesa de las cartas con imagen en español de Wizards
+    if(local){const s=await symbol(local); note=s===true?tx('simbSi'):s===false?tx('simbNo'):tx('simbErr')} else note='';
   }
   if(id!==run)return;
   $('nm').textContent=d.nombre; $('lnote').textContent=lnota; $('note').textContent=(d.sep||note===tx('simbSi'))?note:'';
