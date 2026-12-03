@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anatomía de una Carta</title>
 <meta name="description" content="Identifica una carta de Magic: The Gathering, conoce su diseño y todas sus impresiones, carga tu mazo, elige el diseño de cada carta e imprímelo en PDF.">
-<meta name="theme-color" content="#6a4429" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#120c08" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect x="9" y="3" width="36" height="50" rx="5" fill="#1f2b5e" stroke="#3b2516" stroke-width="1.5"/%3E%3Crect x="13.5" y="7.5" width="27" height="41" rx="2.5" fill="none" stroke="#c0843b" stroke-width="2"/%3E%3Cline x1="50" y1="50" x2="59" y2="59" stroke="#5b3a22" stroke-width="6" stroke-linecap="round"/%3E%3Ccircle cx="40" cy="40" r="13" fill="#fbf7ee" stroke="#c0843b" stroke-width="3.5"/%3E%3Ccircle cx="31.8" cy="40" r="1.9" fill="#efe3b8" stroke="#9c8a55" stroke-width=".8"/%3E%3Ccircle cx="35.9" cy="40" r="1.9" fill="#2f6fb2"/%3E%3Ccircle cx="40" cy="40" r="1.9" fill="#3a2e2a"/%3E%3Ccircle cx="44.1" cy="40" r="1.9" fill="#c4442e"/%3E%3Ccircle cx="48.2" cy="40" r="1.9" fill="#2f7d4a"/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eef3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12302a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect x="9" y="3" width="36" height="50" rx="5" fill="#12302a" stroke="#081a16" stroke-width="1.5"/%3E%3Crect x="13.5" y="7.5" width="27" height="41" rx="2.5" fill="none" stroke="#d4a64a" stroke-width="2"/%3E%3Cline x1="50" y1="50" x2="59" y2="59" stroke="#2c5249" stroke-width="6" stroke-linecap="round"/%3E%3Ccircle cx="40" cy="40" r="13" fill="#ffffff" stroke="#d4a64a" stroke-width="3.5"/%3E%3Ccircle cx="31.8" cy="40" r="1.9" fill="#efe3b8" stroke="#9c8a55" stroke-width=".8"/%3E%3Ccircle cx="35.9" cy="40" r="1.9" fill="#2f6fb2"/%3E%3Ccircle cx="40" cy="40" r="1.9" fill="#3a2e2a"/%3E%3Ccircle cx="44.1" cy="40" r="1.9" fill="#c4442e"/%3E%3Ccircle cx="48.2" cy="40" r="1.9" fill="#2f7d4a"/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Dirección completa de la imagen para compartir: así la muestran WhatsApp y las redes. Si cambia el sitio, actualízala -->
@@ -22,12 +22,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fuentes sin bloquear el primer dibujo: se ve la letra de respaldo y cambia al llegar la descarga -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap"></noscript>
 <style>
 :root{
   --idw:300px;--cw:233px;   /* Identificador: 300 px de ancho. Mazo: punto medio del intervalo [200×279 ; 266×371] px = 233×325 */
-  --sans:'Alegreya Sans',system-ui,sans-serif}   /* colores y --serif: ver «Identidad Cuero y bronce» al final */
+  --sans:'Barlow',system-ui,sans-serif}   /* colores y --serif: ver «Identidad Paño y bronce» al final */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--cuero);padding:26px 18px 30px;min-height:100vh}
@@ -37,19 +37,19 @@ h1{font:700 clamp(32px,5.4vw,52px)/1.05 var(--serif);margin:0 0 10px;display:fle
 h2{font:600 30px/1.15 var(--serif);margin:0 0 12px}
 h3{font:600 23px/1.2 var(--serif);margin:28px 0 8px}
 p.sub{color:var(--mut);margin:0 0 28px;max-width:62ch}
-a{color:var(--acc)}
+a{color:var(--link)}
 code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
-:focus-visible{outline:3px solid var(--bronce);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Controles */
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input[type=text],input[type=search]{flex:1 1 260px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+input[type=text],input[type=search]{flex:1 1 260px;min-width:0;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
-button,label.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:500 16px var(--sans);cursor:pointer;text-decoration:none}
-button.alt,label.btn{background:transparent;color:var(--acc)}
+button,label.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:600 16px var(--sans);cursor:pointer;text-decoration:none}
+button.alt,label.btn{background:transparent;color:var(--ink);border-color:var(--bronce)}
 button.mini{padding:5px 12px;font-size:15px;border-color:var(--line);color:var(--ink);background:var(--card)}
 button:disabled{opacity:.55;cursor:default}
-select{padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
+select{padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
 .tag{color:var(--gold);font-size:14px}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:no-preference){button,label.btn{transition:background-color .15s,color .15s}button:not(:disabled):hover,label.btn:hover{filter:brightness(1.08)}}
@@ -115,7 +115,7 @@ main{position:relative}
 .cmptab{grid-column:1/-1;width:100%;border-collapse:collapse}.cmptab th,.cmptab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 .cmptab th{width:22%;color:var(--gold);font-weight:600}.cmptab tr.dif td{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:600}
 @media(max-width:560px){.cmptab th{width:30%}.cmptab td,.cmptab th{font-size:14px;padding:5px}}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--marco)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{width:34%;color:var(--mut);font-weight:500}
 .descargas{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
@@ -134,7 +134,7 @@ th{width:34%;color:var(--mut);font-weight:500}
 @media(max-width:1000px){.dentrada{grid-template-columns:minmax(0,1fr)}}
 .dentrada>*{min-width:0}   /* sin esto, el cuadro de 756 px ensancha la columna y el celular achica toda la página */
 .dentrada label.lbl{display:block;font:600 23px var(--serif);margin-bottom:8px}
-#deck{display:block;width:756px;max-width:100%;height:189px;resize:none;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+#deck{display:block;width:756px;max-width:100%;height:189px;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
 .dacciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 #dcuenta{color:var(--mut);font-size:15px}
 .ayuda{font-size:15px;color:var(--mut);padding-top:36px}
@@ -153,7 +153,7 @@ th{width:34%;color:var(--mut);font-weight:500}
 @media(prefers-reduced-motion:no-preference){.interruptor .pista::after{transition:transform .15s}}
 #tradayuda{margin:6px 0 0 56px;color:var(--mut);font-size:15px}
 .tile .idi{position:absolute;top:6px;left:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:700;padding:0 7px;border-radius:10px}
-.tile .idi.es{background:var(--bronce);color:#1b130b;border-color:var(--bronce)}
+.tile .idi.es{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 #dbar{container-type:inline-size;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:0 0 18px}   /* se llena con los cinco colores */
 #dbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--m-w) 0 20%,var(--m-u) 0 40%,var(--m-b) 0 60%,var(--m-r) 0 80%,var(--m-g) 0) 0 0/100cqw 100% no-repeat}
 @media(prefers-reduced-motion:no-preference){#dbar span{transition:width .3s}}
@@ -164,7 +164,7 @@ th{width:34%;color:var(--mut);font-weight:500}
 /* Autocompletado del nombre */
 .ac{position:relative;flex:1 1 260px;min-width:0;display:flex}
 .ac input{flex:1;min-width:0}
-#qlista{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:5;list-style:none;margin:0;padding:4px;background:var(--card);border:1px solid var(--marco);border-radius:8px;box-shadow:0 8px 24px rgba(20,25,45,.16);max-height:320px;overflow:auto}
+#qlista{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:5;list-style:none;margin:0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(8,26,22,.2);max-height:320px;overflow:auto}
 #qlista li{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #qlista li small{color:var(--mut);font-size:13px}
 #qlista li[aria-selected=true],#qlista li:hover{background:var(--soft)}
@@ -173,11 +173,11 @@ label.btn.camara{display:none}
 /* Texto de la carta: un cuadro de texto como el de la carta impresa */
 .textocarta{margin:4px 0 18px}
 .txbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
-.segm{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.segm button{padding:5px 11px;font-size:14px;border:0;border-radius:0;background:var(--card);color:var(--mut)}
+.segm{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.segm button{padding:5px 11px;font-size:14px;font-weight:500;border:0;border-radius:0;background:var(--card);color:var(--mut)}
 .segm button+button{border-left:1px solid var(--line)}
-.segm button[aria-pressed=true]{background:var(--bronce);color:#fff8ec}
-#txvoz[aria-pressed=true]{background:var(--bronce);color:#fff8ec;border-color:var(--bronce)}
+.segm button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);font-weight:600}
+#txvoz[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .txcara{position:relative;background:var(--card);border:1px solid color-mix(in srgb,var(--marco) 55%,var(--line));border-radius:10px;padding:12px 16px 14px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--card) 70%,transparent)}
 .txcara+.txcara{margin-top:10px}
 .txcab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 19px/1.25 var(--serif);margin:0}
@@ -193,7 +193,7 @@ label.btn.camara{display:none}
 .txmec h4{margin:0 0 6px;font:600 16px/1.3 var(--serif)}
 .txmec dl{margin:0}.txmec dt{font-weight:700;margin-top:6px}.txmec dt span{font-weight:400;color:var(--mut)}.txmec dd{margin:2px 0 0}
 .txmec p{margin:8px 0 0}
-#txsug a{color:var(--bronce);font-weight:700}
+#txsug a{color:var(--link);font-weight:700}
 .txnomen{display:block;font:400 13px/1.3 var(--sans);color:var(--mut)}
 .txmec .txrev{font:500 12px var(--sans);color:var(--mut)}   /* renglones que en la traducción no oficial quedaron en inglés */
 .txfr{float:right;margin:10px 0 0 12px;padding:2px 10px;border:1px solid var(--marco);border-radius:8px;font:700 16px var(--serif);background:var(--card)}
@@ -201,36 +201,36 @@ label.btn.camara{display:none}
 #res img.ms{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin:0 .04em;border:0;border-radius:50%;background:none}   /* símbolos de maná: no heredan el estilo de la imagen de la carta */
 #res .txcab img.ms{width:.95em;height:.95em}
 /* Cámara con guía: el marco tiene la proporción de una carta (63×88 mm) y la franja de arriba marca dónde va el nombre */
-.cam{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0805;color:#f1e5cf}
+.cam{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b1f1b;color:#efe9da}
 .cam[open]{display:flex;flex-direction:column}
-.cam::backdrop{background:#0d0805}
+.cam::backdrop{background:#0b1f1b}
 .camvista{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
 .camvista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.cammarco{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:63/88;height:min(80cqh,calc(84cqw * 88 / 63));border-radius:4.5%/3.3%;box-shadow:0 0 0 200vmax rgba(13,8,5,.68);outline:1px solid rgba(201,145,80,.55)}
-.cammarco i{position:absolute;width:15%;aspect-ratio:1;border:3px solid #c99150}
+.cammarco{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:63/88;height:min(80cqh,calc(84cqw * 88 / 63));border-radius:4.5%/3.3%;box-shadow:0 0 0 200vmax rgba(11,31,27,.7);outline:1px solid rgba(212,166,74,.55)}
+.cammarco i{position:absolute;width:15%;aspect-ratio:1;border:3px solid #d4a64a}
 .cammarco i:nth-child(1){left:-3px;top:-3px;border-width:3px 0 0 3px;border-top-left-radius:14px}
 .cammarco i:nth-child(2){right:-3px;top:-3px;border-width:3px 3px 0 0;border-top-right-radius:14px}
 .cammarco i:nth-child(3){left:-3px;bottom:-3px;border-width:0 0 3px 3px;border-bottom-left-radius:14px}
 .cammarco i:nth-child(4){right:-3px;bottom:-3px;border-width:0 3px 3px 0;border-bottom-right-radius:14px}
-.cammarco b{position:absolute;left:6%;right:6%;top:3.6%;height:6.4%;border:1px dashed rgba(227,184,107,.8);border-radius:6px}
+.cammarco b{position:absolute;left:6%;right:6%;top:3.6%;height:6.4%;border:1px dashed rgba(212,166,74,.85);border-radius:6px}
 .cammarco.lista{outline-color:#7cc495}.cammarco.lista i{border-color:#7cc495}
 .camflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.camflash.si{animation:camflash .25s ease-out}}
 @keyframes camflash{from{opacity:.75}to{opacity:0}}
-.camayuda{margin:0;padding:12px 20px 4px;text-align:center;font-size:15px;line-height:1.4;color:#e3d3b5}
+.camayuda{margin:0;padding:12px 20px 4px;text-align:center;font-size:15px;line-height:1.4;color:#d9e2dc}
 .cambotones{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px max(18px,env(safe-area-inset-bottom))}
-.cambotones .camsec{justify-self:start;background:transparent;border-color:rgba(201,145,80,.6);color:#f1e5cf;padding:9px 14px;font-size:15px}
+.cambotones .camsec{justify-self:start;background:transparent;border-color:rgba(212,166,74,.6);color:#efe9da;padding:9px 14px;font-size:15px}
 .cambotones #camluz{justify-self:end}
-.cambotones #camluz[aria-pressed=true]{background:#c99150;color:#1b130b}
-.camdisparo{width:70px;height:70px;padding:0;border-radius:50%;background:#f1e5cf;border:4px solid #0d0805;box-shadow:0 0 0 3px #c99150;justify-content:center}
+.cambotones #camluz[aria-pressed=true]{background:#d4a64a;color:#1a1406}
+.camdisparo{width:70px;height:70px;padding:0;border-radius:50%;background:#efe9da;border:4px solid #0b1f1b;box-shadow:0 0 0 3px #d4a64a;justify-content:center}
 .camdisparo:disabled{opacity:.4}
 /* Búsquedas recientes */
 .recientes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;color:var(--mut);font-size:15px}
-.recientes .limpiar{border:0;background:none;color:var(--acc);padding:4px 6px;font-size:14px;text-decoration:underline}
+.recientes .limpiar{border:0;background:none;color:var(--link);padding:4px 6px;font-size:14px;text-decoration:underline}
 /* Formatos y precio */
 .legal h3{margin:18px 0 8px}
 .legal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.legal li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--card)}
+.legal li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--card)}
 .legal li b{font-weight:600}
 .legal .lg-legal b{color:var(--ok)}.legal .lg-banned b{color:var(--bad)}.legal .lg-restricted b{color:var(--gold)}.legal .lg-not_legal b{color:var(--mut);font-weight:500}
 #precio{margin:10px 0 0}#precio:empty{display:none}
@@ -240,8 +240,8 @@ label.btn.camara{display:none}
 .mismazos button{padding:8px 12px;font-size:15px}
 /* Herramientas del mazo */
 .vistas{display:flex}
-.vistas button{padding:8px 12px;font-size:15px;border-radius:0}
-.vistas button:first-child{border-radius:8px 0 0 8px}.vistas button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.vistas button{padding:8px 12px;font-size:15px;font-weight:500;border-radius:0}
+.vistas button:first-child{border-radius:6px 0 0 6px}.vistas button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 .vistas button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .dherr2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:-10px 0 22px}
 .destilo,.dexport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--mut)}
@@ -279,8 +279,8 @@ label.btn.camara{display:none}
 @keyframes brillo{from{background-position:100% 0}to{background-position:-150% 0}}
 .tile .caras{cursor:zoom-in}
 /* Visor de carta grande */
-.visor{border:1px solid var(--marco);border-radius:14px;padding:16px 18px 18px;background:var(--card);color:var(--ink);max-width:min(860px,94vw);width:auto;max-height:94vh;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--bronce) 70%,transparent),0 24px 60px rgba(0,0,0,.45)}
-.visor::backdrop{background:rgba(10,12,22,.72)}
+.visor{border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;background:var(--card);color:var(--ink);max-width:min(860px,94vw);width:auto;max-height:94vh;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.visor::backdrop{background:rgba(8,26,22,.75)}
 .visorcab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .visorcab h2{margin:0;font-size:26px}
 .visorcab button{padding:4px 12px;font-size:18px}
@@ -292,7 +292,7 @@ label.btn.camara{display:none}
 .visornav button{padding:8px 14px}
 /* Pie de página */
 .pie{margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.55;max-width:820px}
-.pie a{color:var(--acc)}
+.pie a{color:var(--link)}
 /* Celular: dos columnas de cartas */
 @media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}#dgrid .tile select{font-size:13px;padding:7px 6px}.dherr2{margin-top:-4px}.vistas{order:2}}
 /* Panel de impresión */
@@ -343,7 +343,7 @@ label.btn.camara{display:none}
 .tile .caras{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .tile.doble{grid-column:span 2}.tile.doble .caras{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile .lado{position:absolute;left:6px;bottom:6px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px}
-.tile .cw{position:relative;aspect-ratio:488/680;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tile .cw{position:relative;aspect-ratio:488/680;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tile .cw img{width:100%;height:100%;object-fit:cover;display:block}
 /* Imágenes horizontales (planos, fenómenos, batallas…): mismo marco vertical que las demás cartas,
    girando la imagen para que se vea entera en vez de recortarla */
@@ -353,25 +353,21 @@ label.btn.camara{display:none}
 .tile .qty{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px}
 .tile select{width:100%;margin-top:6px;padding:8px 10px;font-size:14px}.tile .cap{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.35}.tile .retry{width:100%;margin-top:6px;padding:6px 10px;font-size:14px;justify-content:center}
 
-/* ===== Identidad «Cuero y bronce» =====
-   Colores tomados del dorso de las cartas (marco marrón, azul profundo, bronce) y los cinco colores de Magic como firma.
-   La página es una «carta»: una hoja de pergamino con marco, sobre fondo de cuero. Títulos en EB Garamond. */
-:root{--bg:#efe6d4;--card:#fbf7ee;--ink:#2b1c12;--mut:#6b5442;--line:#d8c7a8;--soft:#e7dac2;--acc:#1f2b5e;--acc-ink:#f6eedd;--gold:#94641f;--ok:#2e6b3f;--bad:#a3301e;
-  --marco:#5b3a22;--bronce:#c0843b;--cuero:#6a4429;--cuero-osc:#3b2516;--logo-borde:#3b2516;--logo-mango:#5b3a22;
+/* ===== Identidad «Paño y bronce» =====
+   El paño verde de una mesa de juego, con dorado de bronce. Títulos en Barlow Condensed, texto en Barlow.
+   Criterio de controles: los óvalos son acciones; las pestañas van subrayadas o unidas a su panel;
+   lo que se elige o alterna (filtros, vistas) usa esquinas casi rectas. */
+:root{--bg:#eef3ef;--card:#ffffff;--ink:#12302a;--mut:#4f6a60;--line:#cfdcd5;--soft:#e2ebe5;--acc:#d4a64a;--acc-ink:#1a1406;--link:#7a5710;--gold:#7a5710;--ok:#1f6b3a;--bad:#a3301e;
+  --marco:#b9cbc2;--bronce:#d4a64a;--cuero:#eef3ef;--cuero-osc:#cfdcd5;--logo-borde:#081a16;--logo-mango:#2c5249;--logo-carta:#12302a;
   --m-w:#efe3b8;--m-w-borde:#9c8a55;--m-u:#2f6fb2;--m-b:#3a2e2a;--m-r:#c4442e;--m-g:#2f7d4a;
-  --serif:'EB Garamond',Garamond,'Crimson Text',Georgia,serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b140e;--card:#241a12;--ink:#f1e5cf;--mut:#b9a385;--line:#3d2e20;--soft:#2e2218;--acc:#d9a05a;--acc-ink:#1b130b;--gold:#e3b86b;--ok:#7cc495;--bad:#f0a092;--marco:#8a5d36;--bronce:#c99150;--cuero:#120c08;--cuero-osc:#060403;--logo-borde:#8a5d36;--logo-mango:#8a5d36;--m-b:#5b4a40;--m-w-borde:#c9b98a}}
-:root[data-theme=dark]{--bg:#1b140e;--card:#241a12;--ink:#f1e5cf;--mut:#b9a385;--line:#3d2e20;--soft:#2e2218;--acc:#d9a05a;--acc-ink:#1b130b;--gold:#e3b86b;--ok:#7cc495;--bad:#f0a092;--marco:#8a5d36;--bronce:#c99150;--cuero:#120c08;--cuero-osc:#060403;--logo-borde:#8a5d36;--logo-mango:#8a5d36;--m-b:#5b4a40;--m-w-borde:#c9b98a}
-html{background:var(--cuero);scrollbar-color:var(--marco) var(--cuero)}
-/* Cuero: grano fino (ruido SVG en mosaico chico) + manchas suaves con degradados (sin costuras).
-   Va en una capa fija propia: con background-attachment:fixed el navegador redibujaba toda la pantalla en cada desplazamiento */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 55% 40% at 18% 12%,rgba(255,214,160,.07),transparent 70%),radial-gradient(ellipse 50% 45% at 85% 30%,rgba(0,0,0,.2),transparent 70%),radial-gradient(ellipse 60% 40% at 30% 78%,rgba(0,0,0,.16),transparent 70%),radial-gradient(ellipse 45% 35% at 78% 92%,rgba(255,214,160,.06),transparent 70%),var(--cuero)}
-main{border-radius:22px;border:1px solid var(--cuero-osc);
-  background:radial-gradient(ellipse 75% 360px at 50% 0,color-mix(in srgb,var(--m-u) 8%,transparent),transparent 72%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg);
-  box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 8px color-mix(in srgb,var(--bronce) 75%,transparent),0 20px 50px rgba(0,0,0,.35)}
-@media(max-width:600px){body{padding:8px}main{border-radius:16px;padding:58px 15px 36px;box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px color-mix(in srgb,var(--bronce) 75%,transparent),0 8px 24px rgba(0,0,0,.3)}.arriba{top:14px;right:14px}}
+  --serif:'Barlow Condensed','Arial Narrow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12302a;--card:#173a33;--ink:#efe9da;--mut:#a9bdb2;--line:#2c5249;--soft:#1d443c;--link:#d4a64a;--gold:#d4a64a;--ok:#7cc495;--bad:#f0a092;--marco:#2c5249;--cuero:#12302a;--cuero-osc:#081a16;--logo-borde:#d4a64a;--logo-mango:#d4a64a;--logo-carta:#1d443c;--m-b:#5b4a40;--m-w-borde:#c9b98a}}
+:root[data-theme=dark]{--bg:#12302a;--card:#173a33;--ink:#efe9da;--mut:#a9bdb2;--line:#2c5249;--soft:#1d443c;--link:#d4a64a;--gold:#d4a64a;--ok:#7cc495;--bad:#f0a092;--marco:#2c5249;--cuero:#12302a;--cuero-osc:#081a16;--logo-borde:#d4a64a;--logo-mango:#d4a64a;--logo-carta:#1d443c;--m-b:#5b4a40;--m-w-borde:#c9b98a}
+html{background:var(--bg);scrollbar-color:var(--marco) var(--bg)}
+body{background:var(--bg)}
+h1,h2,h3,.tabs .tn{letter-spacing:.2px}
+@media(max-width:600px){body{padding:8px}main{padding:58px 15px 36px}.arriba{top:14px;right:14px}}
 ::selection{background:color-mix(in srgb,var(--bronce) 38%,transparent)}
-/* Títulos en EB Garamond (tiene ojo chico: se usa un poco más grande que la anterior) */
 h1 .logo{width:clamp(44px,6.4vw,62px);height:auto;flex:none}
 /* Adorno con los cinco colores (debajo de la presentación y en el pie) */
 .orn{display:flex;align-items:center;gap:7px;margin:-12px 0 22px}
@@ -380,7 +376,7 @@ h1 .logo{width:clamp(44px,6.4vw,62px);height:auto;flex:none}
 .orn i:nth-child(2){background:var(--m-u);box-shadow:none}.orn i:nth-child(3){background:var(--m-b);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}.orn i:nth-child(4){background:var(--m-r);box-shadow:none}.orn i:nth-child(5){background:var(--m-g);box-shadow:none}
 .pie::before{content:"";display:block;width:58px;height:10px;margin:0 0 12px;background:radial-gradient(circle closest-side,var(--m-w) 66%,var(--m-w-borde) 70% 86%,transparent 90%) 0 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-u) 66%,transparent 74%) 25% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-b) 66%,transparent 74%) 50% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-r) 66%,transparent 74%) 75% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-g) 66%,transparent 74%) 100% 50%/20% 100% no-repeat}
 /* Marco: borde marrón con filete de bronce, como el marco del dorso */
-.dpdf,.dstats{border:1px solid var(--marco);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px color-mix(in srgb,var(--bronce) 55%,transparent)}
+.dpdf,.dstats{border:1px solid var(--line);border-radius:16px}
 /* Detalles chicos (los demás están en sus reglas: foco, pestaña activa, insignia ES, avisos) */
 input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum input:focus{border-color:var(--bronce);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--bronce) 25%,transparent)}
 .tile .caras:hover .cw{box-shadow:0 0 0 2px color-mix(in srgb,var(--bronce) 70%,transparent)}
@@ -395,7 +391,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <button type="button" class="ban" data-lang="en" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="bUk1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="bUk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#bUk1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#bUk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
 </div>
 </div>
-<h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="3" width="36" height="50" rx="5" fill="#1f2b5e" stroke="var(--logo-borde)" stroke-width="1.5"/><rect x="13.5" y="7.5" width="27" height="41" rx="2.5" fill="none" stroke="#c0843b" stroke-width="2"/><line x1="50" y1="50" x2="59" y2="59" stroke="var(--logo-mango)" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="40" r="13" fill="#fbf7ee" stroke="#c0843b" stroke-width="3.5"/><circle cx="31.8" cy="40" r="1.9" fill="#efe3b8" stroke="#9c8a55" stroke-width=".8"/><circle cx="35.9" cy="40" r="1.9" fill="#2f6fb2"/><circle cx="40" cy="40" r="1.9" fill="#3a2e2a"/><circle cx="44.1" cy="40" r="1.9" fill="#c4442e"/><circle cx="48.2" cy="40" r="1.9" fill="#2f7d4a"/></svg><span data-i="titulo">Anatomía de una Carta</span></h1>
+<h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="3" width="36" height="50" rx="5" fill="var(--logo-carta)" stroke="var(--logo-borde)" stroke-width="1.5"/><rect x="13.5" y="7.5" width="27" height="41" rx="2.5" fill="none" stroke="#d4a64a" stroke-width="2"/><line x1="50" y1="50" x2="59" y2="59" stroke="var(--logo-mango)" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="40" r="13" fill="#fbf7ee" stroke="#c0843b" stroke-width="3.5"/><circle cx="31.8" cy="40" r="1.9" fill="#efe3b8" stroke="#9c8a55" stroke-width=".8"/><circle cx="35.9" cy="40" r="1.9" fill="#2f6fb2"/><circle cx="40" cy="40" r="1.9" fill="#3a2e2a"/><circle cx="44.1" cy="40" r="1.9" fill="#c4442e"/><circle cx="48.2" cy="40" r="1.9" fill="#2f7d4a"/></svg><span data-i="titulo">Anatomía de una Carta</span></h1>
 <p class="sub" data-i="sub">Identifica una carta de Magic: The Gathering y conoce su diseño: marco, borde, tipografías, set y todas sus impresiones. También puedes cargar tu mazo y elegir el diseño de cada carta.</p>
 <div class="orn" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Herramientas" data-ia="herramientas">
