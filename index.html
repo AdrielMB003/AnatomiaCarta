@@ -1200,7 +1200,10 @@ function imgEsDe(base,im,R,i,L0){
 function refrescarImgEs(k){
   if(LANG!=='es')return;
   if(actual&&nkey(fname(actual.c))===k&&$('res').style.display==='grid'&&!(actual.vista&&actual.vista._img))show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
-  if(typeof TL!=='undefined')for(const t of TL)if(t.c&&nkey(fname(t.c))===k){t.clave=null; showPrint(t,t.c); if(t.S)pintarTile(t)}
+  if(typeof TL==='undefined')return;
+  let hubo=false;
+  for(const t of TL)if(t.c&&nkey(fname(t.c))===k){t.clave=null; showPrint(t,t.c); if(t.S)pintarTile(t); hubo=true}
+  if(hubo)prog();   // el resumen («En español: n de t») y el del PDF cuentan la imagen recién llegada
 }
 const fechaDesc=(a,b)=>(b.released_at||'').localeCompare(a.released_at||'');
 function esListaDe(name){
