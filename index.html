@@ -440,6 +440,23 @@ label.btn.camara{display:none}
 .galtop li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:14px}
 .galtop li b{font:700 20px var(--serif);color:var(--gold);white-space:nowrap}.galtop li small{display:block;color:var(--mut);font-size:13px}
 .galnota{margin:12px 0 0;font-size:13px;color:var(--mut)}
+/* ===== Cámara en el celular (etapa 3): botón grande arriba y botón flotante al bajar ===== */
+.escanear,.camflot{display:none}
+@media(hover:none) and (pointer:coarse){
+  .escanear{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}
+  label.btn.camara{display:none}
+  .camflot:not([hidden]){display:flex}
+}
+.escbtn{min-height:72px;padding:0 22px 0 12px;gap:14px;justify-content:flex-start;text-align:left;box-shadow:0 10px 24px rgba(8,26,22,.28)}
+.escico{width:48px;height:48px;border-radius:50%;background:var(--acc-ink);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.escico svg,.camflot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.esctx{display:flex;flex-direction:column;line-height:1.2}.esctx b{font:700 24px var(--serif)}.esctx span{font-weight:500;font-size:14px}
+.escsep{display:flex;align-items:center;gap:12px;margin:0;font-size:14px;color:var(--mut)}
+.escsep::before,.escsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.camflot{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));z-index:20;width:64px;height:64px;padding:0;border-radius:50%;justify-content:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 0 4px var(--bg)}
+@media(prefers-reduced-motion:no-preference){.camflot:not([hidden]){animation:flotar .18s ease-out}}
+@keyframes flotar{from{transform:scale(.6);opacity:0}}
 /* ===== Identidad «Paño y bronce» =====
    El paño verde de una mesa de juego, con dorado de bronce. Títulos en Barlow Condensed, texto en Barlow.
    Criterio de controles: los óvalos son acciones; las pestañas van subrayadas o unidas a su panel;
@@ -489,6 +506,10 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 <p class="tag" id="idxinfo" role="status" hidden></p>
 
 <div id="p1" role="tabpanel" aria-labelledby="tab1">
+<div class="escanear" id="escaneo">
+  <button class="escbtn" id="escanear"><span class="escico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></span><span class="esctx"><b data-i="escT">Escanear una carta</b><span data-i="escD">Con la cámara de tu celular</span></span></button>
+  <p class="escsep" aria-hidden="true"><span data-i="escSep">o escribe su nombre</span></p>
+</div>
 <div class="bar">
   <div class="ac"><input id="q" type="text" placeholder="Ingrese nombre de carta" aria-label="Ingrese nombre de carta" data-ip="qph" data-ia="qph" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlista"><ul id="qlista" role="listbox" hidden></ul></div>
   <button id="go" data-i="buscar">Buscar</button>
@@ -688,6 +709,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <p id="dvacio" hidden data-i="dvacio">Ninguna carta del mazo coincide con esa búsqueda.</p>
   <div id="dgrid"></div>
 </div>
+<button class="camflot" id="camflot" data-ia="escT" aria-label="Escanear una carta" hidden><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></button>
 <dialog id="cam" class="cam" aria-labelledby="camayuda">
   <div class="camvista"><video id="camvideo" playsinline muted autoplay></video><div class="cammarco" id="cammarco"><i></i><i></i><i></i><i></i><b></b></div><div class="camflash" id="camflash"></div></div>
   <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
@@ -729,7 +751,7 @@ es:{
   guia2:'<strong>Por foto:</strong> la página lee el nombre y compara la imagen con todas las impresiones para encontrar la tuya.',
   guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
-  compH:'Composición del diseño',descargas:'Descargas',compartir:'Compartir y exportar',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
+  compH:'Composición del diseño',descargas:'Descargas',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
   lamNombre:'Nombre',lamTipo:'Línea de tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamTexto:'Caja de texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
   prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
   galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
@@ -867,7 +889,7 @@ en:{
   guia2:'<strong>By photo:</strong> the page reads the name and compares the image with every printing to find yours.',
   guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
-  compH:'Design breakdown',descargas:'Downloads',compartir:'Share and export',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
+  compH:'Design breakdown',descargas:'Downloads',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
   lamNombre:'Name',lamTipo:'Type line',lamMarco:'Frame',lamSimb:'Set symbol',lamTexto:'Text box',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
   prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
   galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
@@ -2334,6 +2356,13 @@ function camTomar(){
   cv.toBlob(b=>{camParar(); $('cam').close(); if(b)leerFoto(b,guia)},'image/jpeg',.92);
 }
 $('camlbl').addEventListener('click',e=>{cargarNombres(); if(camSoportada()){e.preventDefault(); abrirCamara()}});
+// Botón grande y botón flotante: la cámara guiada si se puede; si no, la cámara del sistema (el mismo campo que «Sacar foto»)
+const escanear=()=>{cargarNombres(); if(camSoportada())abrirCamara(); else $('filecam').click()};
+$('escanear').onclick=escanear; $('camflot').onclick=escanear;
+// El flotante aparece solo cuando el botón grande quedó fuera de la pantalla, en el Identificador
+{let fuera=false; const ver=()=>{$('camflot').hidden=!(fuera&&!$('p1').hidden&&getComputedStyle($('escaneo')).display!=='none')};
+ try{new IntersectionObserver(E=>{fuera=!E[0].isIntersecting&&E[0].boundingClientRect.top<0; ver()}).observe($('escanear'))}catch(e){}
+ new MutationObserver(ver).observe($('p1'),{attributes:true,attributeFilter:['hidden']})}
 document.querySelector('label[for="file"]').addEventListener('click',()=>cargarNombres());   // mientras se elige el archivo, se van bajando los nombres
 $('camtiro').onclick=camTomar;
 $('camx').onclick=()=>$('cam').close();
