@@ -31,7 +31,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--cuero);padding:26px 18px 30px;min-height:100vh}
-main{max-width:1010px;margin:0 auto;padding:50px 36px 56px}
+main{max-width:1200px;margin:0 auto;padding:50px 36px 56px}
 main:has(#p2:not([hidden])){max-width:calc(4*var(--cw) + 3*16px + 72px)}   /* la pestaña del mazo se ensancha para las 4 columnas */
 h1{font:700 clamp(32px,5.4vw,52px)/1.05 var(--serif);margin:0 0 10px;display:flex;align-items:center;gap:14px}
 h2{font:600 30px/1.15 var(--serif);margin:0 0 12px}
@@ -86,10 +86,10 @@ main{position:relative}
 .ejemplos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--mut);font-size:15px}
 
 /* Identificador: el hueco con forma de carta es el elemento central */
-.ident,#res{grid-template-columns:minmax(0,var(--idw)) 1fr;gap:36px;align-items:start}
+.ident{grid-template-columns:minmax(0,var(--idw)) 1fr;gap:36px;align-items:start}
 .ident{display:grid;margin-top:22px}
 #res{display:none;margin-top:8px}
-@media(max-width:720px){.ident,#res{grid-template-columns:1fr}.ident .slot{max-width:240px}}
+@media(max-width:720px){.ident{grid-template-columns:1fr}.ident .slot{max-width:240px}}
 .tactil{display:none}
 @media(hover:none) and (pointer:coarse){.tactil{display:inline}.raton{display:none}}
 .slot{position:relative;aspect-ratio:488/680;border:2px dashed color-mix(in srgb,var(--marco) 70%,transparent);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;overflow:hidden}
@@ -104,9 +104,9 @@ main{position:relative}
 .guia ul{margin:0 0 18px;padding-left:20px;max-width:56ch}.guia li{margin:0 0 8px}
 .guia .consejo{border-left:3px solid var(--bronce);padding:2px 0 2px 14px;color:var(--mut);font-size:15px;max-width:56ch}
 #res img{width:100%;border-radius:12px;border:1px solid color-mix(in srgb,var(--marco) 45%,transparent);background:var(--card)}
-#faces{display:grid;gap:12px}#faces figure{margin:0}#faces figcaption{color:var(--mut);font-size:15px;margin-top:4px}
+#faces{display:grid;gap:12px}#faces figure{margin:0}#faces figcaption{color:var(--mut);font-size:14px;margin-top:4px;text-align:center}
 .note{color:var(--gold);margin:12px 0 0;font-size:15px}
-#dcard{margin-top:14px}#dcard select{width:100%}#dcard label{display:block;margin-bottom:6px}
+#dcard select{width:100%}#dcard label{display:block;margin-bottom:6px}
 #dcmp{margin-top:8px}
 .cmp{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .cmpbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.cmpbar h3{margin:0 8px 0 0}.cmpbar select{flex:1 1 260px;min-width:0}
@@ -118,8 +118,6 @@ main{position:relative}
 table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{width:34%;color:var(--mut);font-weight:500}
-.descargas{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.descargas p{margin:0;color:var(--mut);font-size:15px}
 .explorar{margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
 .explorar summary{cursor:pointer;font:600 23px var(--serif);list-style:none;padding-left:22px;position:relative}
 .explorar summary::-webkit-details-marker{display:none}
@@ -233,7 +231,7 @@ label.btn.camara{display:none}
 .legal li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--card)}
 .legal li b{font-weight:600}
 .legal .lg-legal b{color:var(--ok)}.legal .lg-banned b{color:var(--bad)}.legal .lg-restricted b{color:var(--gold)}.legal .lg-not_legal b{color:var(--mut);font-weight:500}
-#precio{margin:10px 0 0}#precio:empty{display:none}
+
 /* Mis mazos */
 .mismazos{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font-size:15px;color:var(--mut)}
 .mismazos select{flex:1 1 220px;min-width:0;padding:8px 10px}
@@ -353,6 +351,95 @@ label.btn.camara{display:none}
 .tile .qty{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px}
 .tile select{width:100%;margin-top:6px;padding:8px 10px;font-size:14px}.tile .cap{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.35}.tile .retry{width:100%;margin-top:6px;padding:6px 10px;font-size:14px;justify-content:center}
 
+/* ===== Identificador (etapa 2): lámina de composición, precio, pestañas de detalle y galería de impresiones ===== */
+#res{grid-template-columns:minmax(0,1fr) minmax(290px,360px);grid-template-areas:"lam cab" "lam info" "det det";grid-template-rows:auto 1fr auto;gap:18px 28px;align-items:start}
+.rescab{grid-area:cab}.lamina{grid-area:lam}.resinfo{grid-area:info;display:flex;flex-direction:column;gap:16px}.pdet{grid-area:det;margin-top:10px}
+@media(max-width:1060px){#res{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "lam" "info" "det";grid-template-rows:none}}
+#nm{font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 6px}
+.rescab .tag{margin:0}
+.lamina{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px 14px;container-type:inline-size;min-width:0}
+.lamcab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.lamt{font:600 21px/1.2 var(--serif)}.lamres{color:var(--mut);font-size:14px}
+.lamcuerpo{position:relative;margin:10px auto 4px}
+.lamcarta{position:relative}
+.lamcarta #faces img{display:block;width:100%;height:auto;aspect-ratio:488/680;object-fit:cover}
+.lammarcas{position:absolute;inset:0;pointer-events:none}
+.lammarcas i{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 13px/24px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--card)}
+.lametq b{position:absolute;display:block;width:166px;font-weight:600;font-size:15px;line-height:1.25}
+.lametq b span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.lametq b.izq{text-align:right}
+.lametq hr{position:absolute;height:0;margin:0;border:0;border-top:1px solid var(--bronce);transform-origin:0 0}
+.lamlista{list-style:none;margin:12px 0 0;padding:0}
+.lamlista li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.lamlista li b{color:var(--gold);min-width:1.2em}.lamlista li span{flex:1 1 auto}.lamlista li em{font-style:normal;color:var(--mut);text-align:right}
+.lampie{margin:6px 0 0;color:var(--mut);font-size:14px}
+/* Con lugar: notas a los costados con su línea. Sin lugar (o sin posiciones para ese marco): números sobre la carta y lista debajo */
+.lamina.lineas .lamcuerpo{width:680px;max-width:100%}
+.lamina.lineas .lamcarta{position:absolute;left:210px;top:30px;width:260px}
+.lamina.lineas .lamlista{display:none}
+.lamina:not(.lineas) .lametq{display:none}
+.lamina:not(.lineas) .lamcarta{width:min(260px,100%);margin:0 auto}
+.lamina.dos:not(.lineas) .lamcarta{width:min(440px,100%)}.lamina.dos #faces{grid-template-columns:1fr 1fr}
+.lamina:not(.dos) #faces figcaption{display:none}
+@container (max-width:679px){.lamina.lineas .lamcuerpo{width:auto;height:auto!important}.lamina.lineas .lamcarta{position:relative;left:auto;top:auto;width:min(240px,100%);margin:0 auto}.lamina.lineas .lametq{display:none}.lamina.lineas .lamlista{display:block}}
+.precio{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.precio:empty{display:none}
+.prlbl{font-size:14px;color:var(--mut)}
+.prmain{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.prmain b{font:700 44px/1 var(--serif);color:var(--gold)}.prmain span{color:var(--mut);font-size:15px}
+.prrango{position:relative;height:8px;border-radius:4px;background:var(--soft);margin-top:4px}
+.prrango i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--acc)}
+.prextremos{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}
+.prcomprar{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btnenl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--bronce);color:var(--ink);font-weight:600;text-decoration:none}
+.btnenl.lleno{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.prnota{font-size:13px;color:var(--mut);margin:0}
+.compartir{position:relative}
+.compartir summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;list-style:none}
+.compartir summary::-webkit-details-marker{display:none}
+.compartir summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 4px}
+.compartir[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.compartirmenu{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.compartirmenu button{justify-content:center}
+#dcard{display:flex;flex-direction:column;gap:6px}#dcard .tag{margin:0}#dcmp{margin-top:4px;align-self:flex-start}
+/* Pestañas de detalle: de carpeta, unidas a su panel (no son botones de acción) */
+.ptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ptabs button{flex:none;min-height:52px;padding:0 22px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--mut);font:500 20px var(--serif);filter:none}
+.ptabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--bronce);margin-bottom:-1px;border:1px solid var(--line);border-bottom-color:var(--card)}
+.ptabs .corto{display:none}
+@media(max-width:600px){.ptabs button{padding:0 9px;font-size:17px}.ptabs .largo{display:none}.ptabs .corto{display:inline}}
+.ppanel{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:20px 22px 22px}
+@media(max-width:600px){.ppanel{padding:16px 14px}}
+.ppanel table{background:var(--bg)}
+.ppanel h3:first-child{margin-top:0}
+.textocarta{margin:0}
+.txsug{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.txsug[hidden]{display:none}
+.txsugico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);flex:none}
+.txsugico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.txsugtx{flex:1 1 260px;display:flex;flex-direction:column;line-height:1.35}.txsugtx span{font-size:14px;color:var(--mut)}
+/* Galería de impresiones con precio */
+.galbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.galbar .gallbl{font-size:14px;color:var(--mut);margin-right:4px}
+.galbar .galcuenta{margin-left:auto;font-size:14px;color:var(--mut)}
+.fchip{padding:0 12px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:500;font-size:14px}
+.fchip[aria-pressed=true]{border-color:var(--bronce);background:color-mix(in srgb,var(--bronce) 16%,transparent);font-weight:600}
+.fchip[aria-pressed=true]::before{content:"✓"}
+.galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gimp{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;font-weight:400;filter:none}
+.gimp[aria-current=true]{border:2px solid var(--bronce);padding:8px}
+.gimp .gimg{display:block;aspect-ratio:488/680;border-radius:7px;background:var(--soft);overflow:hidden}
+.gimp .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.gimp .gpr{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.gimp .gpr b{font:700 21px/1.1 var(--serif);color:var(--gold)}.gimp .gpr small{font-size:12px;font-weight:700;color:var(--mut)}.gimp .gpr small.es{color:var(--gold)}
+.gimp .gset{font-size:14px;line-height:1.25}.gimp .gmeta{font-size:12.5px;color:var(--mut)}
+.galmas{margin:14px auto 0;display:flex}
+.galtop{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.galtop h4{margin:0 0 10px;font-size:16px}
+.galtop ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.galtop li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:14px}
+.galtop li b{font:700 20px var(--serif);color:var(--gold);white-space:nowrap}.galtop li small{display:block;color:var(--mut);font-size:13px}
+.galnota{margin:12px 0 0;font-size:13px;color:var(--mut)}
 /* ===== Identidad «Paño y bronce» =====
    El paño verde de una mesa de juego, con dorado de bronce. Títulos en Barlow Condensed, texto en Barlow.
    Criterio de controles: los óvalos son acciones; las pestañas van subrayadas o unidas a su panel;
@@ -433,32 +520,52 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 </section>
 
 <section id="res" aria-live="polite">
-  <div><div id="faces"></div><div id="dcard"></div></div>
-  <div>
-    <h2 id="nm"></h2>
-    <p class="tag" id="lnote"></p>
+  <div class="rescab"><h2 id="nm"></h2><p class="tag" id="lnote"></p></div>
+  <figure class="lamina" id="lamina">
+    <figcaption class="lamcab"><span class="lamt" data-i="compH">Composición del diseño</span><span class="lamres" id="lamres"></span></figcaption>
+    <div class="lamcuerpo" id="lamcuerpo"><div class="lamcarta" id="lamcarta"><div id="faces"></div><div class="lammarcas" id="lammarcas" aria-hidden="true"></div></div><div class="lametq" id="lametq" aria-hidden="true"></div><ol class="lamlista" id="lamlista"></ol></div>
+    <p class="lampie" id="lampie"></p>
+  </figure>
+  <div class="resinfo">
+    <div class="precio" id="precio"></div>
+    <div id="dcard"></div>
+    <details class="compartir" id="compartir">
+      <summary data-i="compartir">Compartir y exportar</summary>
+      <div class="compartirmenu">
+        <button class="alt" id="enlace" data-i="enlace">Copiar enlace a esta carta</button>
+        <button class="alt" id="csv" data-i="csv">Exportar carta (CSV)</button>
+        <button class="alt" id="dfc" data-i="dfc">Descargar lista de cartas de doble cara (CSV)</button>
+        <button class="alt" id="dbj" data-i="dbj">Descargar base de diseño (JSON)</button>
+      </div>
+    </details>
+  </div>
+  <div class="pdet">
+    <div class="ptabs" role="tablist" id="ptabs" data-ia="detAria" aria-label="Detalles de la carta">
+      <button role="tab" id="pt-imp" data-p="imp" aria-controls="pp-imp" aria-selected="true"><span class="largo" data-i="ptImp">Impresiones y precios</span><span class="corto" data-i="ptImpC">Impresiones</span></button>
+      <button role="tab" id="pt-texto" data-p="texto" aria-controls="pp-texto" aria-selected="false" tabindex="-1" data-i="ptTexto">Texto</button>
+      <button role="tab" id="pt-ficha" data-p="ficha" aria-controls="pp-ficha" aria-selected="false" tabindex="-1" data-i="ptFicha">Ficha</button>
+      <button role="tab" id="pt-formatos" data-p="formatos" aria-controls="pp-formatos" aria-selected="false" tabindex="-1" data-i="ptFormatos">Formatos</button>
+    </div>
+    <div class="ppanel">
+      <div role="tabpanel" id="pp-imp" aria-labelledby="pt-imp"><div id="galeria" class="galeria"></div></div>
+      <div role="tabpanel" id="pp-texto" aria-labelledby="pt-texto" hidden>
     <div id="texto" class="textocarta" hidden>
       <div class="txbar"><div class="segm" id="txmodo" role="group" data-ia="txModo" aria-label="Versión del texto"><button data-m="impreso" aria-pressed="true" data-i="txImpreso">Texto impreso</button><button data-m="traduccion" aria-pressed="false" data-i="txTrad" hidden>Traducción no oficial</button><button data-m="oficial" aria-pressed="false" data-i="txOficial">Texto oficial (inglés)</button></div>
         <button class="mini" id="txvoz" aria-pressed="false" data-i="escuchar" hidden>Escuchar</button></div>
       <div id="txcaras" aria-live="off"></div>
       <p class="tag" id="txnota"></p>
       <section id="txmec" class="txmec" hidden></section>
-      <p class="tag" id="txsug" hidden><a id="txsuga" target="_blank" rel="noopener" data-i="txSug">Sugerir una traducción</a> <span data-i="txSugNota">Se abre un reporte en GitHub (requiere una cuenta).</span></p>
+      <div class="txsug" id="txsug" hidden><span class="txsugico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="txsugtx"><strong data-i="txSugH">¿Ves un error en la traducción?</strong><span data-i="txSugNota">Se abre un reporte en GitHub (requiere una cuenta).</span></span><a id="txsuga" class="btnenl" target="_blank" rel="noopener" data-i="txSug">Sugerir una traducción</a></div>
     </div>
-    <table id="t1"></table>
-    <div id="legal" class="legal"></div>
-    <p class="tag" id="precio"></p>
-    <h3 data-i="compH">Composición del diseño</h3>
-    <table id="t2"></table>
-    <p class="note" id="note"></p>
-    <div class="descargas">
-      <p data-i="descargas">Descargas</p>
-      <div class="row" style="margin-top:8px">
-        <button class="alt" id="enlace" data-i="enlace">Copiar enlace a esta carta</button>
-        <button class="alt" id="csv" data-i="csv">Exportar carta (CSV)</button>
-        <button class="alt" id="dfc" data-i="dfc">Descargar lista de cartas de doble cara (CSV)</button>
-        <button class="alt" id="dbj" data-i="dbj">Descargar base de diseño (JSON)</button>
+        <p class="tag" id="sintexto" hidden></p>
       </div>
+      <div role="tabpanel" id="pp-ficha" aria-labelledby="pt-ficha" hidden>
+        <table id="t1"></table>
+        <h3 data-i="compH">Composición del diseño</h3>
+        <table id="t2"></table>
+        <p class="note" id="note"></p>
+      </div>
+      <div role="tabpanel" id="pp-formatos" aria-labelledby="pt-formatos" hidden><div id="legal" class="legal"></div></div>
     </div>
   </div>
 </section>
@@ -622,7 +729,11 @@ es:{
   guia2:'<strong>Por foto:</strong> la página lee el nombre y compara la imagen con todas las impresiones para encontrar la tuya.',
   guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
-  compH:'Composición del diseño',descargas:'Descargas',csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
+  compH:'Composición del diseño',descargas:'Descargas',compartir:'Compartir y exportar',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
+  lamNombre:'Nombre',lamTipo:'Línea de tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamTexto:'Caja de texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
+  prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
+  galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
+  csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
   explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, se muestran sus versiones con ese estilo.',
   dsgAria:'Estilo de carta',dsg0:'Elige un estilo de carta',
   deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'Formato',
@@ -756,7 +867,11 @@ en:{
   guia2:'<strong>By photo:</strong> the page reads the name and compares the image with every printing to find yours.',
   guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
-  compH:'Design breakdown',descargas:'Downloads',csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
+  compH:'Design breakdown',descargas:'Downloads',compartir:'Share and export',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
+  lamNombre:'Name',lamTipo:'Type line',lamMarco:'Frame',lamSimb:'Set symbol',lamTexto:'Text box',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
+  prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
+  galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
+  csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
   explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown.',
   dsgAria:'Card style',dsg0:'Choose a card style',
   deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'Format',
@@ -1048,7 +1163,7 @@ const slimC=c=>{
 // no en las listas de impresiones: así el caché no crece con texto que el mazo no usa. _tx marca que el texto está.
 const TXK=['mana_cost','type_line','printed_type_line','oracle_text','printed_text','flavor_text','power','toughness','loyalty','defense'];
 const conTexto=(o,c)=>{for(const k of TXK)if(c[k]!==undefined)o[k]=c[k]; return o};
-const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; conTexto(o,j); o._tx=1;
+const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; if(j.purchase_uris)o.purchase_uris={tcgplayer:j.purchase_uris.tcgplayer,cardmarket:j.purchase_uris.cardmarket}; conTexto(o,j); o._tx=1;
   if(j.card_faces&&o.card_faces)o.card_faces=o.card_faces.map((f,i)=>conTexto(f,j.card_faces[i])); return o})(slimC(j)):slimC(j);
 const IDB={db:null,
   open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
@@ -1267,10 +1382,10 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
   if(id!==run)return;
   $('nm').textContent=d.nombre; $('lnote').textContent=lnota; $('note').textContent=note;
   $('faces').innerHTML=d.faces.map(f=>'<figure><img src="'+esc(f.img)+'" alt="'+esc(f.p)+'"><figcaption>'+esc(f.p)+'</figcaption></figure>').join('');
-  $('t1').innerHTML=rows(d.ficha); $('t2').innerHTML=rows(d.dis); pintarLegal(c);
+  $('t1').innerHTML=rows(d.ficha); $('t2').innerHTML=rows(d.dis); pintarLegal(c); pintarLamina(vista,d); pintarPrecio(c,vista,id);
   verRes(true); msg(info||'');
   pintarTexto(c,vista,soloEn,id);
-  if(!keep)fillDesigns(c,id);
+  if(!keep){$('galeria').innerHTML=''; fillDesigns(c,id)} else pintarGaleria();
 }
 /* ---- Texto de la carta: habilidades, ambientación y fuerza/resistencia ----
    Sale de Scryfall (no de la foto). En español se muestra por defecto el texto impreso de la versión en español,
@@ -1617,6 +1732,7 @@ function pintarDpr(S,curId,id,aviso){
   const box=$('dcard'),nEs=PR.filter(esEs).length;
   box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label><select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>'+(PR.length>1?'<button class="mini" id="dcmp" aria-controls="cmp" aria-expanded="false">'+esc(tx('cmpBtn'))+'</button>':'');
   if(CMP.carta!==fname(S.c)){CMP.carta=fname(S.c); CMP.otro=-1}   // otra carta: se vuelve a elegir con qué comparar
+  GAL.n=GAL.paso; pintarGaleria(); if(ptab()==='imp')precios(S.c);
   CMP.G=G; CMP.bil=bil; CMP.cur=cur;
   if($('dcmp'))$('dcmp').onclick=()=>abrirCmp();
   if(!$('cmp').hidden){if(PR.length>1)abrirCmp(false); else cerrarCmp()}
@@ -1628,7 +1744,7 @@ function pintarDpr(S,curId,id,aviso){
       let msg; try{const r=await restoPrints(S.next); if(!r.all.length&&r.next)throw 0; S.all=[...S.all,...r.all]; S.next=r.next}catch(err){msg=tx('errMas')}
       if(id===run)pintarDpr(S,shown,id,msg); return;
     }
-    const i=+e.target.value; shown=PR[i].id; note(i); CMP.cur=i; if(!$('cmp').hidden)pintarCmp();
+    const i=+e.target.value; shown=PR[i].id; note(i); CMP.cur=i; if(!$('cmp').hidden)pintarCmp(); pintarGaleria();
     await show(PR[i],null,'',run,true,bil&&!esEs(PR[i]));   // elegir una «EN» la deja en inglés
   };
 }
@@ -2611,7 +2727,110 @@ function pintarLegal(c){
   $('legal').innerHTML=lg?'<h3>'+esc(tx('formatosH'))+'</h3><ul>'+FORMATOS.map(f=>{const v=lg[f]||'not_legal'; return '<li class="lg-'+esc(v)+'"><span>'+esc(F[f])+'</span><b>'+esc(E[v]||v)+'</b></li>'}).join('')+'</ul>':'';
   const p=c.prices||{},num=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2}),P=[];
   if(p.usd)P.push('USD '+num(p.usd)); if(p.usd_foil)P.push('USD foil '+num(p.usd_foil)); if(p.eur)P.push('EUR '+num(p.eur)); if(p.eur_foil)P.push('EUR foil '+num(p.eur_foil));
-  $('precio').textContent=P.length?tx('precio',P.join(' · ')):'';
+}
+
+/* ---- Identificador: lámina de composición, precio de referencia, pestañas de detalle y galería de impresiones ---- */
+// Dónde está cada parte en la carta, en % del ancho y del alto, para los marcos comunes. Los demás (futurista, sin borde,
+// showcase, arte extendido, cartas apaisadas o de dos caras) no llevan números: solo la lista.
+const LAMPOS={'1993':[[14,7],[3.5,38],[14,57.8],[88,57.8],[40,77],[97,96.5]],'1997':[[14,7],[3.5,38],[14,57.5],[88,57.5],[40,76],[97,96.5]],
+  '2003':[[14,6.5],[3.5,38],[14,57.3],[88,57.3],[40,76],[97,96.5]],'2015':[[14,6.3],[3.5,38],[14,57],[88.5,57],[40,76],[97,96]]};
+function lamPos(c,d){
+  if(d.two||d.sep)return null; const fx=c.frame_effects||[];
+  if(c.border_color==='borderless'||c.full_art||fx.some(f=>['showcase','extendedart','etched','fullart'].includes(f))||/planar|scheme|battle|token|emblem|art_series/.test(c.layout||''))return null;
+  return LAMPOS[c.frame]||null;
+}
+function pintarLamina(c,d){
+  const m=marco(c.frame),sv=m.verificado?'':' ('+tx('sinVerif').replace(/[()]/g,'')+')',B=tx('BORDE');
+  const fx=(c.frame_effects||[]).join(', ');
+  const it=[[tx('lamNombre'),m.titulo+sv],[tx('lamMarco'),m.nombre+' · '+m.periodo],[tx('lamTipo'),m.linea_tipo+sv],
+    [tx('lamSimb'),c.set.toUpperCase()+' · '+(tx('RAR')[c.rarity]||c.rarity)],[tx('lamTexto'),m.texto_reglas+sv],[tx('lamBorde'),(B[c.border_color]||c.border_color)+(fx?' · '+fx:'')]].map(([k,v])=>[k,String(v).replace(/<[^>]+>/g,'').trim()]);
+  const pos=lamPos(c,d),L=$('lamina'); L.classList.toggle('lineas',!!pos); L.classList.toggle('dos',!!d.two);
+  $('lamres').textContent=dsgn(c);
+  $('lamlista').innerHTML=it.map(([k,v],i)=>'<li>'+(pos?'<b>'+(i+1)+'</b>':'')+'<span>'+esc(k)+'</span><em>'+esc(v)+'</em></li>').join('');
+  $('lampie').textContent=pos?m.diseno:tx('lamSinPos')+' '+m.diseno;
+  if(!pos){$('lammarcas').innerHTML=''; $('lametq').innerHTML=''; $('lamcuerpo').style.height=''; return}
+  $('lammarcas').innerHTML=pos.map(([x,y],i)=>'<i style="left:'+x+'%;top:'+y+'%">'+(i+1)+'</i>').join('');
+  // Notas a los costados: carta de 260×362 desde x=210, y=30; columna izquierda hasta x=170, derecha desde x=510
+  // Cada lado se ordena de arriba abajo; si dos notas chocan, la de abajo baja y su línea va en diagonal hasta la parte
+  const W=260,H=362,X=210,Y=30; let h='';
+  for(const lado of ['izq','der']){let prev=-99;
+    pos.map(([x,y],i)=>({i,px:X+x*W/100,py:Y+y*H/100,lado:x<50?'izq':'der'})).filter(o=>o.lado===lado).sort((a,b)=>a.py-b.py).forEach(o=>{
+      const top=Math.max(o.py-10,prev+50); prev=top; const ax=lado==='izq'?172:508,ay=top+10,dx=o.px-ax,dy=o.py-ay,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+      h+='<b class="'+lado+'" style="left:'+(lado==='izq'?0:514)+'px;top:'+top+'px">'+(o.i+1)+' · '+esc(it[o.i][0])+'<span>'+esc(it[o.i][1])+'</span></b>';
+      h+='<hr style="left:'+ax+'px;top:'+ay+'px;width:'+len.toFixed(1)+'px;transform:rotate('+ang.toFixed(2)+'deg)">';
+    })}
+  $('lametq').innerHTML=h; $('lamcuerpo').style.height=(Y+H+30)+'px';
+}
+// Precios: los trae Scryfall (el índice local no los tiene). Una consulta por carta, guardada un día como el resto.
+const PRE=new Map();
+function precios(c){
+  const k=llave(c); if(PRE.has(k))return PRE.get(k);
+  const p=(async()=>{const M=new Map(); let u=printsUrl(fname(c));
+    for(let i=0;u&&i<3;i++){const r=await conReintentos(()=>api(u)); for(const x of r.data)if(x.prices)M.set(x.id,x.prices); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null}
+    return M})();
+  const otra=()=>{if(actual&&llave(actual.c)===k){pintarGaleria(); pintarPrecio(actual.c,actual.vista)}};
+  p.then(M=>{p.ok=M; otra()},()=>{p.ok=null; otra()});
+  PRE.set(k,p); return p;
+}
+const precioDe=(M,p)=>{const b=p._base||p; return (M&&M.get(b.id))||b.prices||null};
+const numP=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2});
+async function pintarPrecio(c,vista,id=run){
+  const box=$('precio'); if(!box.innerHTML)box.innerHTML='<span class="prlbl">'+esc(tx('prBuscando'))+'</span>';
+  let full=null; try{full=await conTextoDe(c)}catch(e){}
+  if(id!==run||!actual||actual.c!==c)return;
+  const P=PRE.get(llave(c)),M=P&&P.ok||null;
+  const pr=(full&&full.prices)||c.prices||precioDe(M,c)||{},v=vista||c,esV=v.lang==='es';
+  const lbl=tx('prEsta',esV?'ES':'EN',v.set_name+' ('+(v.released_at||'').slice(0,4)+') #'+v.collector_number);
+  const prin=pr.usd?'USD '+numP(pr.usd):pr.eur?'EUR '+numP(pr.eur):'';
+  const otros=[pr.usd&&pr.eur?'EUR '+numP(pr.eur):'',pr.usd_foil?'USD '+numP(pr.usd_foil)+' '+tx('prFoil'):pr.eur_foil?'EUR '+numP(pr.eur_foil)+' '+tx('prFoil'):''].filter(Boolean);
+  let h='<span class="prlbl">'+esc(lbl)+'</span>';
+  if(prin)h+='<div class="prmain"><b>'+esc(prin)+'</b>'+(otros.length?'<span>'+esc(otros.join(' · '))+'</span>':'')+'</div>'+(esV?'<p class="prnota">'+esc(tx('prEn'))+'</p>':'');
+  else h+='<p class="prnota">'+esc(tx('prSin'))+'</p>';
+  const us=M?[...M.values()].map(x=>+x.usd).filter(x=>x>0):[];
+  if(us.length>1&&pr.usd){const mn=Math.min(...us),mx=Math.max(...us),f=mx>mn?Math.log(+pr.usd/mn)/Math.log(mx/mn):0;
+    h+='<div class="prrango" aria-hidden="true"><i style="left:'+Math.max(0,Math.min(100,f*100)).toFixed(1)+'%"></i></div><div class="prextremos"><span>'+esc(tx('prBarata','USD '+numP(mn)))+'</span><span>'+esc(tx('prCara','USD '+numP(mx)))+'</span></div>'}
+  const pu=(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
+  const tcg=pu.tcgplayer||'https://www.tcgplayer.com/search/magic/product?q='+nom,cm=pu.cardmarket||'https://www.cardmarket.com/'+(LANG==='es'?'es':'en')+'/Magic/Products/Search?searchString='+nom;
+  h+='<div class="prcomprar"><a class="btnenl lleno" target="_blank" rel="noopener" href="'+esc(tcg)+'">TCGplayer</a><a class="btnenl" target="_blank" rel="noopener" href="'+esc(cm)+'">Cardmarket</a></div><p class="prnota">'+esc(tx('prNota'))+'</p>';
+  box.innerHTML=h;
+}
+// Pestañas de detalle (la elegida se recuerda)
+const ptab=()=>{const b=document.querySelector('#ptabs [aria-selected=true]'); return b?b.dataset.p:'imp'};
+function elegirPtab(n,foco){
+  document.querySelectorAll('#ptabs [role=tab]').forEach(b=>{const s=b.dataset.p===n; b.setAttribute('aria-selected',s); b.tabIndex=s?0:-1; $('pp-'+b.dataset.p).hidden=!s; if(s&&foco)b.focus()});
+  LS.set('mtg-ptab',n); if(n==='imp'&&actual)precios(actual.c);
+}
+document.querySelectorAll('#ptabs [role=tab]').forEach(b=>b.onclick=()=>elegirPtab(b.dataset.p));
+$('ptabs').onkeydown=e=>{const B=[...document.querySelectorAll('#ptabs [role=tab]')],i=B.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(k){e.preventDefault(); elegirPtab(B[(i+k+B.length)%B.length].dataset.p,true)}};
+{const g=LS.get('mtg-ptab'); if(['imp','texto','ficha','formatos'].includes(g))elegirPtab(g)}
+// Galería: miniaturas chicas que se bajan recién al acercarse (loading=lazy) y de a 10
+const GAL={f:'baratas',paso:10,n:10};
+function pintarGaleria(){
+  const box=$('galeria'); if(!PR.length||!actual){box.innerHTML=''; return}
+  const P=PRE.get(llave(actual.c)),M=P&&P.ok||null,falla=!!P&&P.ok===null;
+  const pr=p=>precioDe(M,p)||{},usd=p=>+pr(p).usd||0,foil=p=>+(pr(p).usd_foil||0),cur=CMP.cur;
+  let L=PR.map((p,i)=>({p,i}));
+  if(GAL.f==='es')L=L.filter(x=>esEs(x.p));
+  if(GAL.f==='foil')L=L.filter(x=>foil(x.p)>0);
+  const fecha=x=>x.p.released_at||'';
+  if(GAL.f==='baratas'&&M)L.sort((a,b)=>(usd(a.p)||1e9)-(usd(b.p)||1e9)||fecha(b).localeCompare(fecha(a)));
+  else if(GAL.f==='foil')L.sort((a,b)=>foil(a.p)-foil(b.p));
+  else L.sort((a,b)=>fecha(b).localeCompare(fecha(a)));
+  const conP=M?PR.filter(p=>usd(p)>0).length:0;
+  const F=[['baratas','galBaratas'],['nuevas','galNuevas'],['es','galEs'],['foil','galFoil']].filter(([f])=>f!=='es'||LANG==='es');
+  let h='<div class="galbar"><span class="gallbl">'+esc(tx('galLbl'))+'</span>'+F.map(([f,t])=>'<button class="fchip" data-f="'+f+'" aria-pressed="'+(GAL.f===f)+'">'+esc(tx(t))+'</button>').join('')+'<span class="galcuenta">'+esc(tx('galCuenta',PR.length,conP))+'</span></div>';
+  const vis=L.slice(0,GAL.n),bil=LANG==='es';
+  h+=vis.length?'<div class="galgrid">'+vis.map(({p,i})=>{const u=img0(p)||'',sm=u.replace('/normal/','/small/'),q=pr(p),v=q.usd?'USD '+numP(q.usd):q.eur?'EUR '+numP(q.eur):'—';
+    return '<button class="gimp" data-k="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="gimg">'+(u?'<img src="'+esc(sm)+'" alt="" loading="lazy" decoding="async">':'')+'</span><span class="gpr"><b>'+esc(v)+'</b>'+(bil?'<small class="'+(esEs(p)?'es':'')+'">'+(esEs(p)?'ES':'EN')+'</small>':'')+'</span><span class="gset">'+esc(p.set_name)+'</span><span class="gmeta">'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number+(i===cur?' · '+tx('galLaQueVes'):''))+'</span></button>'}).join('')+'</div>':'<p class="galnota">'+esc(tx('galVacio'))+'</p>';
+  if(L.length>GAL.n)h+='<button class="alt galmas" id="galmas">'+esc(tx('galMas',Math.min(GAL.paso,L.length-GAL.n)))+'</button>';
+  if(M){const T=PR.map((p,i)=>({p,i})).filter(x=>usd(x.p)>0).sort((a,b)=>usd(b.p)-usd(a.p)).slice(0,3);
+    if(T.length)h+='<div class="galtop"><h4>'+esc(tx('galTop'))+'</h4><ol>'+T.map(({p})=>'<li><span>'+esc(p.set_name)+'<small>'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number)+'</small></span><b>USD '+esc(numP(usd(p)))+'</b></li>').join('')+'</ol></div>'}
+  if(falla)h+='<p class="galnota">'+esc(tx('galSinPrecios'))+'</p>';
+  box.innerHTML=h;
+  box.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{GAL.f=b.dataset.f; GAL.n=GAL.paso; pintarGaleria(); const x=box.querySelector('.fchip[data-f="'+GAL.f+'"]'); if(x)x.focus()});
+  box.querySelectorAll('.gimp').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s)return; s.value=b.dataset.k; s.dispatchEvent(new Event('change')); $('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+  if($('galmas'))$('galmas').onclick=()=>{GAL.n+=GAL.paso; pintarGaleria()};
 }
 
 /* ---- Carga Tu Mazo: exportar la lista con los diseños elegidos ---- */
