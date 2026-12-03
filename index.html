@@ -2732,8 +2732,9 @@ function pintarLegal(c){
 /* ---- Identificador: lámina de composición, precio de referencia, pestañas de detalle y galería de impresiones ---- */
 // Dónde está cada parte en la carta, en % del ancho y del alto, para los marcos comunes. Los demás (futurista, sin borde,
 // showcase, arte extendido, cartas apaisadas o de dos caras) no llevan números: solo la lista.
-const LAMPOS={'1993':[[14,7],[3.5,38],[14,57.8],[88,57.8],[40,77],[97,96.5]],'1997':[[14,7],[3.5,38],[14,57.5],[88,57.5],[40,76],[97,96.5]],
-  '2003':[[14,6.5],[3.5,38],[14,57.3],[88,57.3],[40,76],[97,96.5]],'2015':[[14,6.3],[3.5,38],[14,57],[88.5,57],[40,76],[97,96]]};
+// Los números van sobre el borde negro, a la altura de cada parte: así no tapan el nombre, el tipo ni las habilidades.
+const LAMPOS={'1993':[[0,7],[0,38],[0,57.8],[100,57.8],[0,74],[97,96.5]],'1997':[[0,7],[0,38],[0,57.5],[100,57.5],[0,73.5],[97,96.5]],
+  '2003':[[0,6.5],[0,38],[0,57.3],[100,57.3],[0,73],[97,96.5]],'2015':[[0,6.3],[0,38],[0,57],[100,57],[0,73],[97,96]]};
 function lamPos(c,d){
   if(d.two||d.sep)return null; const fx=c.frame_effects||[];
   if(c.border_color==='borderless'||c.full_art||fx.some(f=>['showcase','extendedart','etched','fullart'].includes(f))||/planar|scheme|battle|token|emblem|art_series/.test(c.layout||''))return null;
