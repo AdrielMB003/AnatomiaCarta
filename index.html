@@ -636,7 +636,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 .dentrada+.dpanel{margin-top:22px}
 .dpanel>*{margin-left:0;margin-right:0}
 .dcab{margin:0;padding:18px 22px;gap:12px 18px;border-bottom:1px solid var(--line);align-items:center}
-.dcab .tit{flex:1 1 320px}
+.dcab .tit{flex:1 1 230px}
 .dcab h2{font:700 26px/1.1 var(--serif)}
 .dres{margin:3px 0 0;color:var(--mut);font-size:14.5px;line-height:1.45}
 .dres b{color:var(--ink);font-weight:600}.dres .mal{color:var(--bad)}
@@ -711,6 +711,17 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 .daparte nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
 .daparte a{color:var(--ink);font-weight:600;text-decoration:none}.daparte a:hover{text-decoration:underline}
 .daparte a::before{content:"▸ ";color:var(--gold)}
+/* compartir el mazo */
+.solocel{display:none}
+.compdlg{width:min(620px,94vw)}
+.compayuda{margin:6px 0 12px;color:var(--mut);font-size:15px}
+.enlace{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.enlace input{flex:1;min-width:0;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mut);font:13px ui-monospace,Menlo,Consolas,monospace;text-overflow:ellipsis}
+.enlace button{min-height:40px;padding:0 16px;font-size:14.5px;white-space:nowrap;justify-content:center}
+#dacc .dmenu{display:flex}#dacc .dmenu>summary{flex:1}
+#compsis{min-height:38px;padding:0 16px;font-size:14.5px}
+#compest{margin:8px 0 0;min-height:1.4em;font-size:15px}
+.compdlg .minota{margin:6px 0 0}
 /* menú de diseños */
 .dpop{position:absolute;z-index:60;display:flex;flex-direction:column;max-height:min(420px,70vh);border:1px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.4);font-size:13.5px;overflow:hidden}
 .dpop[hidden]{display:none}
@@ -739,7 +750,11 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   .dpanel .dpdf{margin:14px}
   /* celular, como la vista previa: solo «Editar lista» (abre también «Mis mazos»); precio en una línea;
      las estadísticas y la revisión, en un desplegable bajo el resumen */
-  #dmazosbtn{display:none}
+  #dmazosbtn,#dcompartir{display:none}
+  .dacc .solocel{display:inline-flex}
+  .dacc{gap:6px;padding-left:10px;padding-right:10px}
+  .dacc>button,#dacc .dmenu>summary{padding:0 8px;font-size:14px;justify-content:center}
+  .enlace{flex-wrap:wrap}.enlace input,.enlace button{flex:1 1 100%}
   .dcab .dprecio{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
   .dcab .dprecio small{margin:0}
   .dpanel:has(#dfranja:not([hidden])) .dfranjabtn{display:inline-flex}
@@ -904,6 +919,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
     <div class="tit"><h2 id="dnombre"></h2><p id="dresumen" class="dres"></p><p id="dmsg" class="sr" role="status"></p></div>
     <div class="dprecio" id="dprecio" hidden><b id="dprecioT"></b><small id="dprecioS"></small></div>
     <div class="dcabacc">
+    <button class="alt" id="dcompartir" aria-haspopup="dialog" data-i="compartir">Compartir</button>
     <button class="alt" id="deditar" aria-expanded="false" aria-controls="dentrada" data-i="editarLista">Editar lista</button>
     <button class="alt" id="dmazosbtn" aria-expanded="false" aria-controls="dentrada" data-i="misMazosBtn">Mis mazos</button>
     </div>
@@ -926,6 +942,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
         <button id="estiloap" data-i="aplicar">Aplicar</button>
       </div>
     </details>
+    <button class="alt solocel" id="dcompartir2" aria-haspopup="dialog" data-i="compartir">Compartir</button>
     <span class="dsep"></span>
     <details class="dmenu" id="dexpmenu"><summary data-i="exportMenu">Exportar</summary>
       <div class="dexport">
@@ -1004,6 +1021,14 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <div class="camvista"><video id="camvideo" playsinline muted autoplay></video><div class="cammarco" id="cammarco"><i></i><i></i><i></i><i></i><b></b></div><div class="camflash" id="camflash"></div></div>
   <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
   <div class="cambotones"><button class="camsec" id="camx" data-i="cancelar">Cancelar</button><button class="camdisparo" id="camtiro" data-ia="camTiro" aria-label="Sacar la foto" disabled></button><button class="camsec" id="camluz" aria-pressed="false" data-i="camLuz" hidden>Linterna</button></div>
+</dialog>
+<dialog id="compdlg" class="visor compdlg" aria-labelledby="comph">
+  <div class="visorcab"><h2 id="comph" data-i="compTitulo">Compartir el mazo</h2><button class="alt" id="compx" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
+  <p class="compayuda" data-i="compAyuda">El enlace lleva la lista con tus diseños: quien lo abre ve el mismo mazo.</p>
+  <div class="enlace"><input id="compurl" readonly data-ia="compEnlaceA" aria-label="Enlace del mazo"><button id="compcopiar" data-i="compCopiar">Copiar enlace</button></div>
+  <button class="alt" id="compsis" data-i="compSistema" hidden>Compartir en otra app…</button>
+  <p id="compest" role="status" aria-live="polite"></p>
+  <p class="minota" id="compnota"></p>
 </dialog>
 <dialog id="midlg" class="visor midlg" aria-labelledby="mih" aria-describedby="mip">
   <div class="visorcab"><h2 id="mih"></h2><button class="alt" id="mix" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
@@ -1150,6 +1175,10 @@ es:{
   miUsar:'Usar esta imagen',miCancelar:'Cancelar',miQuitar:'Quitar mi versión',miFrente:'Frente',miDorso:'Dorso',miMia:'Mía',miMiaT:'Tu imagen («Mi versión»)',
   miCaja:'Recuadro de recorte: arrástralo o muévelo con las flechas; con Mayúsculas y las flechas cambia de tamaño.',miErrFormato:'No se pudo abrir esa imagen. Prueba con un JPG, PNG o WEBP.',
   miErrGuardar:'No se pudo guardar en este navegador (puede ser el modo privado o falta de espacio).',miFalta:'Falta la imagen del frente.',miOrigen:{foto:'foto',archivo:'imagen'},miCaraLista:'lista',
+  compartir:'Compartir',compTitulo:'Compartir el mazo',compAyuda:'El enlace lleva la lista con tus diseños: quien lo abre ve el mismo mazo.',compEnlaceA:'Enlace del mazo',
+  compCopiar:'Copiar enlace',compCopiado:'Enlace copiado.',compNoCopia:'No se pudo copiar: selecciona el enlace y cópialo a mano.',compSistema:'Compartir en otra app…',compArmando:'Armando el enlace…',
+  compLargo:(c,n)=>'Enlace de '+c.toLocaleString('es')+' caracteres con '+n+(n===1?' carta.':' cartas.'),compMias:'Las imágenes propias («Mía») no viajan en el enlace: quien lo abra verá en su lugar el diseño original de esa carta.',
+  compAbierto:'Abriste un mazo compartido: quedó guardado en «Mis mazos».',compRoto:'El enlace del mazo está incompleto o dañado y no se pudo abrir.',compSinComp:'Este navegador no puede leer enlaces de mazos comprimidos. Prueba con otro navegador actualizado.',
   franjaBtn:'Estadísticas y revisión',aparteNo:'No cuentan en el mazo',dfiltroCorto:'Buscar en el mazo',rCartas:q=>q+(q===1?' carta':' cartas'),rDistintas:n=>n+(n===1?' distinta':' distintas'),rAparte:s=>'aparte: '+s,rEs:(n,p)=>n+' en español'+(p?' (buscando…)':''),rDis:(d,t)=>'diseños cargados '+d+' de '+t,rErr:n=>n+' con error',rMiss:n=>n+' sin encontrar',
   statsT:'Estadísticas del mazo',stTipos:'Por tipo',stColores:'Identidad de color',stCurva:'Curva de maná (sin tierras)',
   TIPOSN:{Commander:'Comandante',Commander2:'Comandantes',Creature:'Criaturas',Planeswalker:'Planeswalkers',Battle:'Batallas',Instant:'Instantáneos',Sorcery:'Conjuros',Artifact:'Artefactos',Enchantment:'Encantamientos',Land:'Tierras',otros:'Otras'},
@@ -1300,6 +1329,10 @@ en:{
   miUsar:'Use this image',miCancelar:'Cancel',miQuitar:'Remove my version',miFrente:'Front',miDorso:'Back',miMia:'Mine',miMiaT:'Your image (“My version”)',
   miCaja:'Crop box: drag it or move it with the arrow keys; Shift and the arrow keys change its size.',miErrFormato:'That image could not be opened. Try a JPG, PNG or WEBP.',
   miErrGuardar:'Could not save in this browser (private mode or not enough space).',miFalta:'The front image is missing.',miOrigen:{foto:'photo',archivo:'image'},miCaraLista:'ready',
+  compartir:'Share',compTitulo:'Share the deck',compAyuda:'The link carries the list with your designs: whoever opens it sees the same deck.',compEnlaceA:'Deck link',
+  compCopiar:'Copy link',compCopiado:'Link copied.',compNoCopia:'Could not copy: select the link and copy it by hand.',compSistema:'Share in another app…',compArmando:'Building the link…',
+  compLargo:(c,n)=>c.toLocaleString('en')+'-character link with '+n+(n===1?' card.':' cards.'),compMias:'Your own images (“Mine”) do not travel in the link: whoever opens it will see the original design of that card instead.',
+  compAbierto:'You opened a shared deck: it was saved in “My decks”.',compRoto:'The deck link is incomplete or damaged and could not be opened.',compSinComp:'This browser cannot read compressed deck links. Try another up-to-date browser.',
   franjaBtn:'Statistics and check',aparteNo:'Not counted in the deck',dfiltroCorto:'Search the deck',rCartas:q=>q+(q===1?' card':' cards'),rDistintas:n=>n+' unique',rAparte:s=>'separate: '+s,rEs:(n,p)=>n+' in Spanish'+(p?' (looking…)':''),rDis:(d,t)=>'designs loaded '+d+' of '+t,rErr:n=>n+' failed',rMiss:n=>n+' not found',
   statsT:'Deck statistics',stTipos:'By type',stColores:'Color identity',stCurva:'Mana curve (no lands)',
   TIPOSN:{Commander:'Commander',Commander2:'Commanders',Creature:'Creatures',Planeswalker:'Planeswalkers',Battle:'Battles',Instant:'Instants',Sorcery:'Sorceries',Artifact:'Artifacts',Enchantment:'Enchantments',Land:'Lands',otros:'Other'},
@@ -3801,6 +3834,45 @@ function aplicarIdioma(){
 document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b||b.dataset.lang===LANG)return; LANG=b.dataset.lang; LS.set('mtg-idioma',LANG); aplicarIdioma()};
 aplicarIdioma();
 ponerVista(LS.get('mtg-vista')==='lista'?'lista':'galeria');
+/* ---- Compartir el mazo por enlace: la lista (con los diseños elegidos) viaja comprimida en el propio enlace ----
+   «#mazo=1z…»: versión 1, «z» = deflate (CompressionStream) o «t» = texto sin comprimir, en base64 apto para direcciones.
+   Va después del «#», así no llega a ningún servidor. Las imágenes propias («Mía») no viajan. */
+const b64u=u8=>{let s=''; for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const deB64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const flujo=(u8,f)=>new Response(new Blob([u8]).stream().pipeThrough(f)).arrayBuffer().then(b=>new Uint8Array(b));
+async function enlaceMazo(txt){
+  const d=new TextEncoder().encode(txt),base=location.href.split(/[?#]/)[0]+'#mazo=1';
+  if(typeof CompressionStream!=='function')return base+'t'+b64u(d);
+  return base+'z'+b64u(await flujo(d,new CompressionStream('deflate-raw')));
+}
+async function leerEnlaceMazo(h){
+  const m=h.match(/^#mazo=1([zt])([A-Za-z0-9_-]+)$/); if(!m)throw new Error('roto');
+  const d=deB64u(m[2]); if(m[1]==='t')return new TextDecoder().decode(d);
+  if(typeof DecompressionStream!=='function')throw new Error('sincomp');
+  return new TextDecoder().decode(await flujo(d,new DecompressionStream('deflate-raw')));
+}
+async function abrirCompartido(){
+  if(!/^#mazo=/.test(location.hash))return; const h=location.hash;
+  try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
+  tab(1); let txt;
+  try{txt=await leerEnlaceMazo(h)}catch(e){plegarLista(false); $('dcuenta').textContent=tx(e.message==='sincomp'?'compSinComp':'compRoto'); return}
+  $('deck').value=txt; contar(); const p=loadDeck(); estHerr(tx('compAbierto')); await p;
+}
+addEventListener('hashchange',abrirCompartido);
+async function abrirCompartir(){
+  if(!TL.length)return; const n=TL.filter(t=>t.c).length,mias=TL.some(t=>miaDe(t));
+  $('compurl').value=''; $('compest').textContent=tx('compArmando'); $('compnota').textContent=''; $('compsis').hidden=typeof navigator.share!=='function'; $('compdlg').showModal();
+  const u=await enlaceMazo(listaExportada()); $('compurl').value=u; $('compest').textContent='';
+  $('compnota').textContent=tx('compLargo',u.length,TL.reduce((a,t)=>a+t.e.q,0))+(mias?' '+tx('compMias'):'');
+  $('compcopiar').focus();
+}
+$('dcompartir').onclick=$('dcompartir2').onclick=abrirCompartir;
+$('compx').onclick=()=>$('compdlg').close();
+$('compurl').addEventListener('focus',e=>e.target.select());
+$('compcopiar').onclick=async()=>{const u=$('compurl').value; if(!u)return; $('compest').textContent=tx(await copiarTexto(u)?'compCopiado':'compNoCopia')};
+$('compsis').onclick=async()=>{const u=$('compurl').value; if(!u)return; try{await navigator.share({title:$('dnombre').textContent,url:u})}catch(e){}};
+$('compdlg').addEventListener('click',e=>{if(e.target===$('compdlg'))$('compdlg').close()});
+abrirCompartido();
 {const n=new URLSearchParams(location.search).get('carta'); if(n){tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre
 </script>
 </body>
