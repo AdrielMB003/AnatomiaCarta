@@ -1385,16 +1385,17 @@ async function versionEs(c){
   const L=esListaDe(n); return L?elegirEs(c,L,true):null;
 }
 let actual=null;   // impresión elegida (en inglés) que está en pantalla, para volver a mostrarla al cambiar de idioma
-// soloEn: se eligió en el menú una impresión «EN»: se muestra tal cual, sin pasar a su versión en español.
+// soloEn: se eligió en el menú una impresión «EN»: la imagen se muestra tal cual, sin pasar a su versión en español.
+// El texto no cambia de idioma por eso: sigue en español (texto impreso o traducción) salvo que se elija «Texto oficial (inglés)».
 async function show(c,local,info,id=run,keep=false,soloEn=false){
   // Con la página en inglés se muestra siempre la impresión inglesa (la original del mismo set y número).
   if(LANG!=='es'&&c.lang==='es'){
     let en=ixFind({set:c.set,num:String(c.collector_number)});
     if(!en)try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){}
     if(id!==run)return; if(en&&en.lang!=='es')c=en}
-  actual={c,local,soloEn}; let vista=c,lnota='';
+  actual={c,local,soloEn}; let vista=c,lnota='',vtx=null;
   if(LANG==='es'){const v=await versionEs(c); if(id!==run)return;   // también deja lista la de español para el menú
-    if(soloEn)lnota=tx('esElegidaEn');
+    if(soloEn){lnota=PR.some(esEs)?tx('esElegidaEn'):v?'':tx('esNo'); vtx=v?v.c:null}   // el aviso de elegir «ES» solo si el menú tiene alguna
     else if(v){vista=v.c; lnota=v.tipo==='exacta'?(c.lang==='es'?'':tx('esExacta')):tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4))}else lnota=tx('esNo');
     if(!soloEn&&vista._img)lnota=(lnota+tx(vista._img==='wizards'?'esImgWiz':'esImgCom')).trim()}
   actual.vista=vista;
@@ -1410,7 +1411,7 @@ async function show(c,local,info,id=run,keep=false,soloEn=false){
   $('faces').innerHTML=d.faces.map(f=>'<figure><img src="'+esc(f.img)+'" alt="'+esc(f.p)+'"><figcaption>'+esc(f.p)+'</figcaption></figure>').join('');
   $('t1').innerHTML=rows(d.ficha); $('t2').innerHTML=rows(d.dis); pintarLegal(c); pintarLamina(vista,d); pintarPrecio(c,vista,id);
   verRes(true); msg(info||'');
-  pintarTexto(c,vista,soloEn,id);
+  pintarTexto(c,vtx||vista,false,id);
   if(!keep){$('galeria').innerHTML=''; fillDesigns(c,id)} else pintarGaleria();
 }
 /* ---- Texto de la carta: habilidades, ambientación y fuerza/resistencia ----
