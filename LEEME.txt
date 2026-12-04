@@ -25,7 +25,8 @@ Los programas que usa la tarea semanal
   partir_indices.py           parte los dos índices en 256 pedazos cada uno (carpeta indice_partes)
   .github/workflows/publicar-pagina.yml  la tarea «Publicar la página» (main + índices a GitHub Pages)
   armar_pagina.py             junta main y los índices de la rama «indices» en _site/ para publicar
-  memoria_traduccion.py       arma la traducción no oficial (traduccion_es.json) y su informe
+  memoria_traduccion.py       arma la traducción no oficial (traduccion_es.json), las mecánicas en inglés
+                              (mecanicas_en.json) y su informe
   validar_publicacion.py      revisa todo antes de publicar; si algo está mal, no publica
   .github/workflows/indice-semanal.yml   la tarea «Índice semanal»
   .github/workflows/traduccion-aprobada.yml y .github/scripts/aplicar_traduccion.py
@@ -39,6 +40,8 @@ reemplaza cada semana, así el repositorio no crece. La traducción y su informe
   indice_disenos.js, indice_es.js   los índices enteros; quedan de respaldo por si faltan los pedazos
   indice_*_version.js         la versión de cada índice (la página los pide para saber si hay uno nuevo)
   traduccion_es.json          traducción no oficial de las cartas que no tienen versión en español
+  mecanicas_en.json           explicación en inglés de cada palabra clave (sale del texto recordatorio oficial);
+                              la usa la página en inglés en «Mechanics on this card»
   informe_traduccion.txt      qué falta traducir, empezando por las cartas más jugadas
 
 

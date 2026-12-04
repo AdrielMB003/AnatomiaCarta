@@ -63,6 +63,83 @@ LISTA_EN = re.compile(r"^%s(?:, %s)*$" % (_K % 2, _K % 2))
 LISTA_ES = re.compile(r"^%s(?:, %s)*\.?$" % (_K % 3, _K % 3))
 
 
+# Mecánicas en inglés (para la página en inglés): la explicación sale del texto recordatorio del texto oficial en inglés.
+# El tramo de la palabra clave va desde ella hasta el primer «(», «;», «, » o «. » («Ward {2}», «Ward—Pay 3 life», «scry 2»).
+# La página (index.html, mecEn) usa las mismas reglas para encontrar el tramo en la carta que muestra.
+EN_DE = {v: k for k, v in NUM_EN.items()}
+EN_DE[1] = "one"
+CORTE_MEC = re.compile(r"\s*(?:\(|;|, |\. |$)")
+
+
+def tramo_mec(linea, i):
+    t = linea[i:]
+    m = CORTE_MEC.search(t)
+    return t[:m.start()].rstrip(". ").strip()
+
+
+def pos_clave(linea, k):
+    """Posiciones de la palabra clave en el renglón (sin distinguir mayúsculas, palabra entera)."""
+    return [m.start() for m in re.finditer(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(k), linea, re.I)]
+
+
+def con_valores_en(t, ve):
+    """Como con_valores, para el recordatorio en inglés: «Fading 3 (… with three fade counters …)» -> «… with <1>ʷ fade counters …».
+    Devuelve None si algún valor no aparece (p. ej. «Afterlife 1 (… create a 1/1 …)»: esa forma se guarda tal cual)."""
+    for i, (tipo, v) in enumerate(ve):
+        marca = "<%d>" % (i + 1)
+        num = v if tipo == "n" else (int(v) if str(v).isdigit() else None)
+        if num is None:
+            if v not in t:
+                return None
+            t = t.replace(v, marca)
+            continue
+        suelto = r"(?<![\w<+\-−/])%d(?![\w>/])" % num
+        pt = r"([+\-−])%d/([+\-−])%d(?![\w])" % (num, num)
+        hecho = False
+        if re.search(pt, t):
+            t, hecho = re.sub(pt, lambda m: "%s%s/%s%s" % (m.group(1), marca, m.group(2), marca), t), True
+        if re.search(suelto, t):
+            t, hecho = re.sub(suelto, marca, t), True
+        if not hecho and EN_DE.get(num) and re.search(r"\b%s\b" % EN_DE[num], t, re.I):
+            t, hecho = re.sub(r"\b%s\b" % EN_DE[num], marca + "ʷ", t, flags=re.I), True
+        if not hecho:
+            return None
+    return t
+
+
+def llenar_en(t, ve):
+    """Inverso de con_valores_en (la página hace lo mismo en llenarV)."""
+    def f(m):
+        i = int(m.group(1)) - 1
+        if i >= len(ve):
+            return m.group(0)
+        tipo, v = ve[i]
+        num = v if tipo == "n" else (int(v) if str(v).isdigit() else None)
+        if m.group(2):
+            return EN_DE.get(num, str(num)) if num is not None else str(v)
+        return str(num) if num is not None else str(v)
+    out = re.sub(r"<(\d+)>(ʷ?)", f, t)
+    return None if re.search(r"<\d+>", out) else out
+
+
+def recordatorio_en(raw, kws):
+    """Renglón del texto oficial con un único texto recordatorio: (palabra clave, tramo, recordatorio) o None.
+    El recordatorio es de la última palabra clave de la carta que aparece antes del paréntesis."""
+    recs = re.findall(r"\(([^()]*)\)", raw)
+    if len(recs) != 1:
+        return None
+    antes = raw[:raw.index("(")]
+    mejor = None
+    for K in kws:
+        for p in pos_clave(antes, K):
+            if mejor is None or p > mejor[0]:
+                mejor = (p, K)
+    if not mejor:
+        return None
+    tramo = tramo_mec(antes, mejor[0])
+    return (mejor[1], tramo, recs[0].strip()) if tramo else None
+
+
 def caras(c):
     F = c.get("card_faces")
     if F and any("oracle_text" in f for f in F):
@@ -252,6 +329,10 @@ class Memoria:
         self.mec_acc = collections.defaultdict(collections.Counter)     # acción clave dentro de una oración («Investigate») -> recordatorio
         self.est = collections.Counter()
         self.imp_en = {}                                                # «edición|número» de cada impresión en inglés -> nombre (para las imágenes)
+        self.mec_en = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))   # palabra clave -> forma -> recordatorio con marcadores
+        self.mec_en_x = collections.defaultdict(collections.Counter)    # tramo exacto («afterlife 1») -> recordatorio (cuando no sirve como plantilla)
+        self.kw_en = collections.Counter()                              # palabra clave -> cartas en inglés que la tienen
+        self.tramo_en = collections.defaultdict(collections.Counter)    # tramo tal cual («Fading 1») -> recordatorio (para revisar las plantillas)
 
     def agregar(self, c):
         if c.get("layout") in ("art_series",):
@@ -274,6 +355,7 @@ class Memoria:
                 nombres = nombres_de(f.get("name")) + nombres_de(c.get("name"))
                 porcara.append([con_comodin(l, nombres) for l in (sin_recordatorio(x) for x in (f.get("oracle_text") or "").split("\n")) if l])
             self.oracle_en[oid] = (c.get("name"), porcara, tipos, list(c.get("keywords") or []))
+            self.aprender_en(F, list(c.get("keywords") or []))
         if lang != "es":
             return
         if not any(f.get("printed_text") for f in F):
@@ -326,6 +408,44 @@ class Memoria:
                         for x, y in zip(a, b):
                             self.clave[x.lower()][y[:1].lower() + y[1:]] += 1
                         self.est["listas_con_punto" if ls.endswith(".") else "listas_sin_punto"] += 1
+
+    def aprender_en(self, F, kws):
+        """Del texto oficial en inglés (una vez por carta), la explicación de cada palabra clave que trae su recordatorio."""
+        for K in kws:
+            self.kw_en[K.lower()] += 1
+        if not kws:
+            return
+        for f in F:
+            for raw in (f.get("oracle_text") or "").split("\n"):
+                r = recordatorio_en(raw, kws)
+                if not r:
+                    continue
+                K, tramo, rec = r
+                pe, ve = abstraer(tramo)
+                self.tramo_en[(K.lower(), tramo)][rec] += 1
+                plantilla = con_valores_en(rec, ve) if ve else rec
+                if plantilla is not None and llenar_en(plantilla, ve) == rec:
+                    self.mec_en[K.lower()][pe.lower()][plantilla] += 1
+                else:
+                    self.mec_en_x[tramo.lower()][rec] += 1
+
+    def mecanicas_en(self):
+        """Para mecanicas_en.json: por palabra clave, sus formas («ward <1>», «ward—pay <1> life») con el recordatorio
+        más repetido, de la más común a la menos; y los tramos que no sirven como plantilla, tal cual."""
+        K = {}
+        for k, formas in self.mec_en.items():
+            L = sorted(formas.items(), key=lambda kv: (-sum(kv[1].values()), kv[0]))
+            K[k] = [[p, c.most_common(1)[0][0]] for p, c in L]
+        X = {t: c.most_common(1)[0][0] for t, c in sorted(self.mec_en_x.items())}
+        # Si la forma más común no da el texto de un tramo concreto («Fading 1»: «one fade counter», no «one fade counters»),
+        # ese tramo se guarda tal cual.
+        for (k, tramo), c in self.tramo_en.items():
+            rec, pe, ve = c.most_common(1)[0][0], *abstraer(tramo)
+            f = next((t for p, t in K.get(k, []) if p == pe.lower()), None)
+            if tramo.lower() not in X and (f is None or llenar_en(f, ve) != rec):
+                X[tramo.lower()] = rec
+        X = dict(sorted(X.items()))
+        return {"v": 1, "fecha": datetime.date.today().isoformat(), "k": dict(sorted(K.items())), "x": X}
 
     def aprender_mecanica(self, kws, le, lsr, fecha):
         """Del renglón impreso en español con su texto recordatorio, aprende el nombre y la explicación oficial de la mecánica."""
@@ -454,6 +574,8 @@ def main():
     ap.add_argument("--memoria", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traduccion_es.json"))
     ap.add_argument("--revisadas", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "traducciones_revisadas.json"),
                     help="traducciones revisadas a mano (sugeridas por la comunidad); tienen prioridad")
+    ap.add_argument("--mecanicas-en", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "mecanicas_en.json"),
+                    help="explicación en inglés de las palabras clave, para la página en inglés")
     ap.add_argument("--imagenes", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "imagenes_es.json"),
                     help="imágenes de impresiones en español que Scryfall no tiene (mismo formato «cartas» → «imagenes»)")
     a = ap.parse_args()
@@ -602,6 +724,13 @@ def main():
     with open(a.memoria, "w", encoding="utf-8") as f:
         json.dump(memoria, f, ensure_ascii=False, separators=(",", ":"))
     mb = os.path.getsize(a.memoria) / 1048576
+    MEN = M.mecanicas_en()
+    with open(a.mecanicas_en, "w", encoding="utf-8") as f:
+        json.dump(MEN, f, ensure_ascii=False, separators=(",", ":"))
+    kb_en = os.path.getsize(a.mecanicas_en) / 1024
+    con_en = set(MEN["k"])
+    for t in MEN["x"]:
+        con_en.update(k for k in M.kw_en if t == k or t.startswith(k + " ") or t.startswith(k + "—"))
 
     random.seed(7)
     L = []
@@ -638,6 +767,15 @@ def main():
     L.append("  cartas guardadas para la página (con algo traducido o explicado): %d" % len(porcarta))
     L.append("  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): %d" % R["mec_cartas"])
     L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
+    L.append("")
+    tot_kw = sum(M.kw_en.values())
+    L.append("MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del texto recordatorio oficial)")
+    L.append("  palabras clave en las cartas: %d · con explicación: %d (%s)" % (len(M.kw_en), len(con_en & set(M.kw_en)), pc(len(con_en & set(M.kw_en)), len(M.kw_en))))
+    L.append("  usos en cartas cubiertos: %d de %d (%s) · formas: %d · tramos guardados tal cual: %d · %.0f KB" % (
+        sum(M.kw_en[k] for k in con_en), tot_kw, pc(sum(M.kw_en[k] for k in con_en), tot_kw), sum(len(v) for v in MEN["k"].values()), len(MEN["x"]), kb_en))
+    sin = [k for k, _ in M.kw_en.most_common() if k not in con_en][:15]
+    if sin:
+        L.append("  las más usadas sin explicación (palabras de habilidad como «Landfall» no tienen recordatorio): " + ", ".join(sin))
     L.append("")
     L.append("TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)")
     L.append("  frases revisadas: %d · aplicadas en %d renglones" % (len(FR) + len(FRP) + len(FRC), fr_renglones))

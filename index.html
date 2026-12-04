@@ -946,7 +946,7 @@ en:{
   tradTxt:l=>'If a printing is found in '+l+', guarantee translation over design',
   tradAyuda:l=>'On: if the printing in your list doesn’t exist in '+l+', another '+l+' printing of the same card is shown. Off: a card is only translated when that same printing exists; otherwise your English design is kept.',
   LENGmin:{es:'Spanish',en:'English'},
-  verGrande:n=>'View larger: '+n,camara:'Take photo',txImpreso:'Printed text',txTrad:'Unofficial translation',txMec:'Mechanics on this card',txMecRev:'community reviewed',txMecFuente:'',txMecFuenteRev:'',txRev:'',txRevParcial:'',txSug:'Suggest a translation',txSugNota:'',vozMec:'Mechanics',txNotaTrad:'',txNotaParcial:'',txSinTrad:'Not translated',txOficial:'Official text (English)',txModo:'Text version',escuchar:'Listen',detener:'Stop',txCargando:'Loading the card text…',txNoDisp:'The card text couldn’t be loaded. Check your connection.',txNotaImp:'',txNotaOf:'',txSinEs:'',txSinTexto:'This card has no rules text.',lealtad:'Loyalty',defensa:'Defense',ambiente:'Flavor text',vozFR:(f,r)=>'Power '+f+', toughness '+r,vozCoste:'Cost',vozAmb:'Flavor',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
+  verGrande:n=>'View larger: '+n,camara:'Take photo',txImpreso:'Printed text',txTrad:'Unofficial translation',txMec:'Mechanics on this card',txMecRev:'community reviewed',txMecFuente:'Explanations taken from the reminder text of official cards.',txMecFuenteRev:'',txRev:'',txRevParcial:'',txSug:'Suggest a translation',txSugNota:'',vozMec:'Mechanics',txNotaTrad:'',txNotaParcial:'',txSinTrad:'Not translated',txOficial:'Official text (English)',txModo:'Text version',escuchar:'Listen',detener:'Stop',txCargando:'Loading the card text…',txNoDisp:'The card text couldn’t be loaded. Check your connection.',txNotaImp:'',txNotaOf:'',txSinEs:'',txSinTexto:'This card has no rules text.',lealtad:'Loyalty',defensa:'Defense',ambiente:'Flavor text',vozFR:(f,r)=>'Power '+f+', toughness '+r,vozCoste:'Cost',vozAmb:'Flavor',camAyuda:'Fit the card inside the frame, with the name in the top band. Avoid glare.',camTiro:'Take the photo',camLuz:'Flashlight',cancelar:'Cancel',camError:'The camera couldn’t be opened. Use your phone’s camera or attach an image.',recientesH:'Recent:',limpiarRec:'Clear',
   sinRed:'Could not connect to Scryfall. Check your connection; if you opened the page in a preview (for example, inside an app), open it in your browser.',
   sinRedMazo:'Could not connect to Scryfall: the missing cards could not be looked up. ',
   acEs:'in English:',
@@ -1186,7 +1186,7 @@ const slimC=c=>{
 };
 // La legalidad y el texto (habilidades, ambientación, fuerza/resistencia) se guardan solo en la carta pedida sola,
 // no en las listas de impresiones: así el caché no crece con texto que el mazo no usa. _tx marca que el texto está.
-const TXK=['mana_cost','type_line','printed_type_line','oracle_text','printed_text','flavor_text','power','toughness','loyalty','defense'];
+const TXK=['mana_cost','type_line','printed_type_line','oracle_text','printed_text','flavor_text','power','toughness','loyalty','defense','keywords'];
 const conTexto=(o,c)=>{for(const k of TXK)if(c[k]!==undefined)o[k]=c[k]; return o};
 const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; if(j.purchase_uris)o.purchase_uris={tcgplayer:j.purchase_uris.tcgplayer,cardmarket:j.purchase_uris.cardmarket}; conTexto(o,j); o._tx=1;
   if(j.card_faces&&o.card_faces)o.card_faces=o.card_faces.map((f,i)=>conTexto(f,j.card_faces[i])); return o})(slimC(j)):slimC(j);
@@ -1458,6 +1458,40 @@ function entradaTrad(J,nombre){
   const t=i=>i==null?null:J.t[i];
   return {f:T.f.map(([ti,ls,ni])=>[t(ti),ls.map(e=>e==null?[null,null]:Array.isArray(e)?[t(e[0]),e[1]]:[t(e),1]),t(ni)]),m:(T.m||[]).map(i=>J.mec[i]).filter(Boolean)};
 }
+/* Mecánicas en inglés (página en inglés): mecanicas_en.json lo arma cada semana la tarea de GitHub con el texto recordatorio
+   oficial de las cartas. Por palabra clave trae sus formas («ward <1>», «ward—pay <1> life») con la explicación; y en «x», tramos
+   exactos que no sirven de plantilla («afterlife 1»). Las reglas para encontrar el tramo son las de memoria_traduccion.py. */
+let MECENP=null;
+const cargarMecEn=()=>MECENP||(MECENP=fetch('mecanicas_en.json').then(r=>r.ok?r.json():null).catch(()=>{MECENP=null; return null}));
+const NUMV={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fifteen:15,twenty:20,
+  dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,quince:15,veinte:20};
+const ENV={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve',13:'thirteen',15:'fifteen',20:'twenty'};
+const VALORV=new RegExp('\\{[^}]+\\}|[+\\-−]?\\d+/[+\\-−]?\\d+|(?<![\\w{])\\d+(?![\\w}])|\\b(?:'+Object.keys(NUMV).join('|')+')\\b','gi');
+function abstraerV(t){const vals=[],out=[]; let pos=0;
+  for(const m of t.matchAll(VALORV)){const k=m[0].toLowerCase(),v=k in NUMV?['n',NUMV[k]]:['t',m[0]]; let i=vals.findIndex(x=>x[0]===v[0]&&x[1]===v[1]);
+    if(i<0){vals.push(v); i=vals.length-1} out.push(t.slice(pos,m.index)+'<'+(i+1)+'>'); pos=m.index+m[0].length}
+  out.push(t.slice(pos)); return [out.join(''),vals]}
+function llenarV(t,ve){const o=t.replace(/<(\d+)>(ʷ?)/g,(m,i,w)=>{const x=ve[i-1]; if(!x)return m; const n=x[0]==='n'?x[1]:/^\d+$/.test(x[1])?+x[1]:null;
+  return w?(n!=null?ENV[n]||String(n):x[1]):(n!=null?String(n):x[1])}); return /<\d+>/.test(o)?null:o}
+const tramoV=(l,i)=>{const t=l.slice(i),m=t.search(/\s*(?:\(|;|, |\. )/); return (m>=0?t.slice(0,m):t).replace(/[. ]+$/,'').trim()};
+const rxClave=K=>new RegExp('(?<![A-Za-z])'+K.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi');
+// Palabra clave que este renglón ya explica (la última de la carta antes del único paréntesis), como en memoria_traduccion.py
+function yaExplica(l,kws){const r=l.match(/\(([^()]*)\)/g); if(!r||r.length!==1)return null; const antes=l.slice(0,l.indexOf('('));
+  let mejor=null; for(const K of kws)for(const m of antes.matchAll(rxClave(K)))if(!mejor||m.index>mejor[0])mejor=[m.index,K]; return mejor&&mejor[1].toLowerCase()}
+// Las mecánicas de la carta que su texto no explica: [palabra clave, null, explicación]
+async function mecEn(v){
+  let kws=v&&v.keywords; if(!kws&&v&&v.id)try{kws=(await api('/cards/'+v.id,false)).keywords}catch(e){}   // guardada en el caché antes de traer las palabras clave
+  kws=kws||[]; if(!kws.length)return []; const J=await cargarMecEn(); if(!J||!J.k)return [];
+  const L=facesDe(v).flatMap(f=>(f.oracle_text||'').split('\n')),hechas=new Set(L.map(l=>yaExplica(l,kws)).filter(Boolean)),out=[];
+  for(const K of kws){const k=K.toLowerCase(); if(hechas.has(k))continue;
+    // el tramo: donde la palabra clave abre el renglón o sigue a «; » o «, » (habilidad); si no, la primera vez que aparece
+    let tr=null,otro=null; for(const l of L)for(const m of l.matchAll(rxClave(K))){const t=tramoV(l,m.index); if(!t)continue; if(!m.index||/[;,] $/.test(l.slice(0,m.index))){tr=tr||t}else otro=otro||t}
+    tr=tr||otro; if(!tr)continue;
+    let x=(J.x||{})[tr.toLowerCase()]||null;
+    if(!x){const [pe,ve]=abstraerV(tr),f=(J.k[k]||[]).find(([p])=>p===pe.toLowerCase()); if(f)x=llenarV(f[1],ve)}
+    if(x)out.push([K,null,x])}
+  return out;
+}
 const carasT=T=>!T?null:Array.isArray(T)?T:T.f||null, mecT=T=>T&&!Array.isArray(T)&&T.m||[];
 const hayTrad=T=>{const F=carasT(T); return !!F&&F.some(c=>c[0]||c[1].some(x=>x[0]))};
 function carasTraducidas(c,T){
@@ -1502,7 +1536,8 @@ async function pintarTexto(c,vista,soloEn,id){
   $('txnota').textContent=!esp?'':modo==='impreso'?tx('txNotaImp'):modo==='traduccion'?(todoRev?tx('txRev'):tx('txNotaTrad')+(rev?' '+tx('txRevParcial'):'')+(parcial?' '+tx('txNotaParcial'):'')):
     imp||tr?tx('txNotaOf'):v.lang==='es'?tx('txSinEs'):'';
   // Mecánicas: nombre y explicación oficiales en español de las palabras clave de la carta (salen de otras cartas impresas en español)
-  const M=esp&&!imp?mecT(T):[];
+  let M=esp&&!imp?mecT(T):[];
+  if(LANG!=='es'){M=await mecEn(v); if(id!==run)return}   // en inglés: las explicaciones oficiales de mecanicas_en.json
   $('txmec').hidden=!M.length;
   $('txmec').innerHTML=M.length?'<h4>'+esc(tx('txMec'))+'</h4><dl>'+M.map(([k,n,r,rv])=>'<dt>'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p>':'';
   // Sugerir una traducción: un reporte en GitHub con el texto de la carta y un bloque listo para pegar en traducciones_revisadas.json
@@ -1543,7 +1578,7 @@ function textoVoz(F,en){const L=en?'en':'es',sv=(t,e)=>simbVoz(t,e),P=(t,l=L)=>[
 const vozDe=lg=>{const vs=speechSynthesis.getVoices(); return vs.find(v=>v.lang.toLowerCase().startsWith(lg+'-ar'))||vs.find(v=>v.lang.toLowerCase().startsWith(lg))};
 $('txvoz').onclick=()=>{
   const b=$('txvoz'); if(b.getAttribute('aria-pressed')==='true'){callar();return}
-  if(!TXEST)return; const partes=textoVoz(TXEST.F,TXEST.en).concat((TXEST.M||[]).map(([k,n,r])=>[tx('vozMec')+': '+(n||k)+(r?'. '+simbVoz(r,false):''),'es'])); if(!partes.length)return;
+  if(!TXEST)return; const partes=textoVoz(TXEST.F,TXEST.en).concat((TXEST.M||[]).map(([k,n,r])=>[tx('vozMec')+': '+(n||k)+(r?'. '+simbVoz(r,LANG!=='es'):''),LANG==='es'?'es':'en'])); if(!partes.length)return;
   speechSynthesis.cancel(); b.setAttribute('aria-pressed','true'); b.textContent=tx('detener');
   partes.forEach(([t,lg],i)=>{const u=new SpeechSynthesisUtterance(t),voz=vozDe(lg); u.lang=lg==='en'?'en-US':'es-AR'; if(voz)u.voice=voz; u.rate=.95;   // por partes: algunos navegadores cortan las lecturas largas
     if(i===partes.length-1){u.onend=u.onerror=()=>callar()} speechSynthesis.speak(u)});

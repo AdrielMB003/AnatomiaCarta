@@ -3,7 +3,7 @@
 
 Uso (en la tarea «Índice semanal», desde la carpeta del repositorio):
     python validar_publicacion.py indices      # indice_disenos.js, indice_es.js, indice_nombres.js y sus archivos de versión
-    python validar_publicacion.py traduccion   # traduccion_es.json, traducciones_revisadas.json, imagenes_es.json
+    python validar_publicacion.py traduccion   # traduccion_es.json, mecanicas_en.json, traducciones_revisadas.json, imagenes_es.json
 
 Si algo está mal, escribe qué y termina con error: la tarea no publica y GitHub avisa por correo
 que la ejecución falló. Compara cada archivo con la versión ya publicada: los índices (indice_*) con la rama
@@ -179,6 +179,20 @@ def main():
                     except Exception:
                         pass
                 comparar("traduccion_es.json (cartas)", len(t["c"]), viejo, CAIDA_TRADUCCION)
+        # explicaciones en inglés de las palabras clave (página en inglés); la primera vez todavía no hay versión publicada
+        m = revisar_json("mecanicas_en.json")
+        if m is not None:
+            if m.get("v") != 1 or not isinstance(m.get("k"), dict) or not isinstance(m.get("x", {}), dict) or not m["k"]:
+                errores.append("mecanicas_en.json: formato desconocido o vacío (v=%r)" % m.get("v"))
+            else:
+                viejo = None
+                mv = publicado("mecanicas_en.json")
+                if mv:
+                    try:
+                        viejo = len(json.loads(mv).get("k") or {})
+                    except Exception:
+                        pass
+                comparar("mecanicas_en.json (palabras clave)", len(m["k"]), viejo, CAIDA_TRADUCCION)
         # los dos archivos que se editan a mano: si uno quedó mal escrito, la página no lo puede leer
         for a in ("traducciones_revisadas.json", "imagenes_es.json"):
             d = revisar_json(a, obligatorio=False)
