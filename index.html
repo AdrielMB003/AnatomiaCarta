@@ -387,6 +387,26 @@ label.btn.camara{display:none}
 /* Visor de carta grande */
 .visor{border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;background:var(--card);color:var(--ink);max-width:min(860px,94vw);width:auto;max-height:94vh;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .visor::backdrop{background:rgba(8,26,22,.75)}
+/* Mi versión: diálogo para subir y recortar la imagen propia de una carta */
+.midlg{width:min(720px,94vw)}
+.midlg #mip{margin:6px 0 12px;color:var(--mut);font-size:15px;max-width:62ch}
+.micaras{display:flex;gap:8px;margin:0 0 12px}
+.micaras button[aria-pressed="true"]{background:var(--soft);border-color:var(--bronce)}
+.micaras small{color:var(--mut);font-weight:500}
+.mirec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.milienzo{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;border-radius:10px;background:var(--soft);overflow:hidden;touch-action:none}
+.milienzo canvas{display:block;max-width:100%}
+.mivacio{margin:0;padding:20px;text-align:center;color:var(--mut);font-size:14.5px}
+.micaja{position:absolute;border:2px solid var(--acc);border-radius:4.5%/3.2%;box-shadow:0 0 0 999px rgba(0,0,0,.5);cursor:move;touch-action:none}
+.micaja:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mitir{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--acc);border:2px solid var(--card);cursor:nwse-resize}
+.miopc{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mifila{display:flex;flex-wrap:wrap;gap:8px}
+#miest{margin:0;font-size:15px;color:var(--ink);min-height:1.4em}
+.minota{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+@media(max-width:600px){.mirec{grid-template-columns:minmax(0,1fr)}.milienzo{min-height:200px}}
+@media(pointer:coarse){.mitir{width:28px;height:28px;right:-14px;bottom:-14px}}
+.tile .idi.mia{background:var(--card);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .visorcab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .visorcab h2{margin:0;font-size:26px}
 .visorcab button{padding:4px 12px;font-size:18px}
@@ -843,6 +863,23 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
   <div class="cambotones"><button class="camsec" id="camx" data-i="cancelar">Cancelar</button><button class="camdisparo" id="camtiro" data-ia="camTiro" aria-label="Sacar la foto" disabled></button><button class="camsec" id="camluz" aria-pressed="false" data-i="camLuz" hidden>Linterna</button></div>
 </dialog>
+<dialog id="midlg" class="visor midlg" aria-labelledby="mih" aria-describedby="mip">
+  <div class="visorcab"><h2 id="mih"></h2><button class="alt" id="mix" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
+  <p id="mip"></p>
+  <div class="micaras" id="micaras" role="group" hidden><button class="alt mini" data-cara="0" aria-pressed="true"><span data-i="miFrente">Frente</span><small></small></button><button class="alt mini" data-cara="1" aria-pressed="false"><span data-i="miDorso">Dorso</span><small></small></button></div>
+  <div class="mirec">
+    <div class="milienzo" id="milienzo"><canvas id="micanvas" width="10" height="10" hidden></canvas><div class="micaja" id="micaja" tabindex="0" hidden data-ia="miCaja" aria-label=""><span class="mitir" aria-hidden="true"></span></div><p class="mivacio" id="mivacio" data-i="miVacio">Elige un archivo o saca una foto.</p></div>
+    <div class="miopc">
+      <div class="mifila"><button class="alt" id="miarchb" data-i="miArchivo">Elegir archivo</button><button class="alt" id="mifotob" data-i="miFoto">Sacar foto</button></div>
+      <input type="file" id="miarch" accept="image/*" hidden><input type="file" id="mifoto" accept="image/*" capture="environment" hidden>
+      <p id="miest" role="status" aria-live="polite"></p>
+      <button class="alt mini" id="mimodo" hidden></button>
+      <p class="minota" data-i="miNota"></p>
+      <div class="mifila"><button id="miusar" data-i="miUsar" disabled>Usar esta imagen</button><button class="alt" id="micancelar" data-i="miCancelar">Cancelar</button></div>
+      <button class="alt mini" id="miquitar" data-i="miQuitar" hidden>Quitar mi versión</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="visor" class="visor" aria-labelledby="visornm">
   <div class="visorcab"><h2 id="visornm"></h2><button class="alt" id="visorx" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
   <div id="visorimg" class="visorimg"></div>
@@ -963,6 +1000,14 @@ es:{
   revAyuda:'Commander: 100 cartas contando al comandante, una copia de cada carta salvo las tierras básicas, y todas dentro de los colores del comandante.',
   precioS:(b,sin)=>'con tus diseños · USD '+b+' con los más baratos'+(sin?' · '+sin+(sin===1?' carta sin precio':' cartas sin precio'):''),
   precioCalc:'Calculando el precio…',precioAyuda:'Precio de referencia en dólares de TCGplayer (vía Scryfall). Cuenta solo el mazo, sin Maybeboard ni fichas.',
+  miOpcion:'Mi versión (tu imagen)',miNueva:'＋ Usar mi imagen… (archivo o foto)',miCambiar:'Cambiar mi imagen…',miTitulo:n=>'Mi versión de «'+n+'»',
+  miAyuda:'Sube una imagen o una foto de tu carta. En una foto, la carta se encuentra y se endereza sola; ajusta el recuadro si hace falta.',miAyudaDoble:' Es de doble cara: puedes subir el frente y el dorso.',
+  miArchivo:'Elegir archivo',miFoto:'Sacar foto',miVacio:'Elige un archivo o saca una foto.',miBuscando:'Buscando la carta en la foto…',miEnderezada:'Encontré la carta y la enderecé.',
+  miSinCarta:'No encontré los bordes de la carta: ajusta el recuadro.',miEscaneo:'La imagen ya tiene la forma de una carta.',miSinEnderezar:'Usar la foto sin enderezar',miEnderezar:'Enderezar la carta',
+  miNota:'Se recorta a 63 × 88 mm y se guarda solo en este navegador. Aparece en todos tus mazos que tengan esta carta, en la galería y en el PDF para imprimir.',
+  miUsar:'Usar esta imagen',miCancelar:'Cancelar',miQuitar:'Quitar mi versión',miFrente:'Frente',miDorso:'Dorso',miMia:'Mía',miMiaT:'Tu imagen («Mi versión»)',
+  miCaja:'Recuadro de recorte: arrástralo o muévelo con las flechas; con Mayúsculas y las flechas cambia de tamaño.',miErrFormato:'No se pudo abrir esa imagen. Prueba con un JPG, PNG o WEBP.',
+  miErrGuardar:'No se pudo guardar en este navegador (puede ser el modo privado o falta de espacio).',miFalta:'Falta la imagen del frente.',miOrigen:{foto:'foto',archivo:'imagen'},miCaraLista:'lista',
   statsT:'Estadísticas del mazo',stTipos:'Por tipo',stColores:'Identidad de color',stCurva:'Curva de maná (sin tierras)',
   TIPOSN:{Commander:'Comandante',Commander2:'Comandantes',Creature:'Criaturas',Planeswalker:'Planeswalkers',Battle:'Batallas',Instant:'Instantáneos',Sorcery:'Conjuros',Artifact:'Artefactos',Enchantment:'Encantamientos',Land:'Tierras',otros:'Otras'},
   COLN:{W:'Blanco',U:'Azul',B:'Negro',R:'Rojo',G:'Verde',C:'Incoloras'},
@@ -1104,6 +1149,14 @@ en:{
   revAyuda:'Commander: 100 cards including the commander, one copy of each card except basic lands, all within the commander\'s colors.',
   precioS:(b,sin)=>'with your designs · USD '+b+' with the cheapest'+(sin?' · '+sin+(sin===1?' card without a price':' cards without a price'):''),
   precioCalc:'Working out the price…',precioAyuda:'Reference price in US dollars from TCGplayer (via Scryfall). Counts the deck only, without Maybeboard or tokens.',
+  miOpcion:'My version (your image)',miNueva:'＋ Use my image… (file or photo)',miCambiar:'Change my image…',miTitulo:n=>'My version of “'+n+'”',
+  miAyuda:'Upload an image or a photo of your card. In a photo, the card is found and straightened automatically; adjust the box if needed.',miAyudaDoble:' It is double-faced: you can upload the front and the back.',
+  miArchivo:'Choose file',miFoto:'Take photo',miVacio:'Choose a file or take a photo.',miBuscando:'Looking for the card in the photo…',miEnderezada:'Found the card and straightened it.',
+  miSinCarta:'Could not find the card edges: adjust the box.',miEscaneo:'The image already has the shape of a card.',miSinEnderezar:'Use the photo without straightening',miEnderezar:'Straighten the card',
+  miNota:'Cropped to 63 × 88 mm and saved only in this browser. It shows in every deck of yours with this card, in the gallery and in the print PDF.',
+  miUsar:'Use this image',miCancelar:'Cancel',miQuitar:'Remove my version',miFrente:'Front',miDorso:'Back',miMia:'Mine',miMiaT:'Your image (“My version”)',
+  miCaja:'Crop box: drag it or move it with the arrow keys; Shift and the arrow keys change its size.',miErrFormato:'That image could not be opened. Try a JPG, PNG or WEBP.',
+  miErrGuardar:'Could not save in this browser (private mode or not enough space).',miFalta:'The front image is missing.',miOrigen:{foto:'photo',archivo:'image'},miCaraLista:'ready',
   statsT:'Deck statistics',stTipos:'By type',stColores:'Color identity',stCurva:'Mana curve (no lands)',
   TIPOSN:{Commander:'Commander',Commander2:'Commanders',Creature:'Creatures',Planeswalker:'Planeswalkers',Battle:'Battles',Instant:'Instants',Sorcery:'Sorceries',Artifact:'Artifacts',Enchantment:'Enchantments',Land:'Lands',otros:'Other'},
   COLN:{W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'},
@@ -2040,7 +2093,7 @@ function mkTile(e){
   d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><div class="selw"><span class="selc" aria-hidden="true"><b></b><span></span></span><select><option></option></select></div><button class="alt retry" hidden></button><div class="cap"></div><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
   const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),selc:d.querySelector('.selc'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
   d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; t.cap.textContent=e.name+' · '+e.cat;
-  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; if(t.sel.value==='mas'){await masTile(t); return} elegirEnMenu(t,t.flat[+t.sel.value])};
+  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; const v=t.sel.value; if(v==='mas'){await masTile(t); return} if(v==='mia'){usarMia(t,true); return} if(v==='miaedit'){t.sel.value=miaDe(t)?'mia':String(t.cur); abrirMia(t); return} if(MIAS.has(claveMia(t)))usarMia(t,false,true); elegirEnMenu(t,t.flat[+v])};
   t.rt.onclick=()=>{t.state='idle'; enqueue(t,2)};
   d.addEventListener('pointerenter',()=>{enqueue(t,2); armarMenu(t)}); t.sel.addEventListener('focus',()=>{enqueue(t,2); armarMenu(t)});
   ['pointerdown','keydown'].forEach(ev=>t.sel.addEventListener(ev,()=>armarMenu(t)));
@@ -2063,16 +2116,17 @@ function showPrint(t,c){
     if(L&&!t.soloEn){esq=elegirEs(c,L,TRAD); if(esq)v=esq.c}
   }
   // Si nada de lo que se ve cambió (misma impresión elegida y mostrada, idioma y lista en español), no se rehace la tarjeta
-  const clave=c.id+'|'+v.id+'|'+LANG+'|'+(esq?esq.tipo:'')+'|'+(L?L.length:-1)+'|'+!!t.soloEn;
+  const m=miaDe(t),clave=c.id+'|'+v.id+'|'+LANG+'|'+(esq?esq.tipo:'')+'|'+(L?L.length:-1)+'|'+!!t.soloEn+'|'+(m?m.ver:0);
   if(t.clave===clave)return; t.clave=clave;
-  const idi=t.el.querySelector('.idi'); idi.hidden=!L;
+  const idi=t.el.querySelector('.idi'); idi.hidden=!L&&!m; idi.classList.remove('mia');
   if(L){idi.textContent=v.lang==='es'?'ES':'EN'; idi.classList.toggle('es',v.lang==='es');
     idi.title=t.soloEn?tx('bEnElegida'):!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):(esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4)))+(v._img?' · '+tx(v._img==='wizards'?'imgWiz':'imgCom'):'')}
   t.vista=v; const F=carasImg(v),dos=F.length>1,F2=v.card_faces||[];
-  ponerSrc(t.img,(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
+  ponerSrc(t.img,(m&&m.urls[0])||(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
   t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
-  const im2=t.dorso.querySelector('img'); if(dos){ponerSrc(im2,F[1].img); im2.alt=tx('altReverso',F2[1].printed_name||F[1].n); orientar(im2)}else im2.removeAttribute('src');
+  const im2=t.dorso.querySelector('img'); if(dos){ponerSrc(im2,(m&&m.urls[1])||F[1].img); im2.alt=tx('altReverso',F2[1].printed_name||F[1].n); orientar(im2)}else im2.removeAttribute('src');
   orientar(t.img);
+  if(m){idi.textContent=tx('miMia'); idi.classList.remove('es'); idi.classList.add('mia'); idi.title=tx('miMiaT')}
   t.cap.textContent=(v.lang==='es'||dos?nombreVisto(v):fname(v))+' · '+t.e.cat; pintarSelc(t);
   if(t.S&&t.state==='done')pintarTile(t);   // el menú sigue al idioma y a lo que se muestra
 }
@@ -2164,12 +2218,12 @@ function pintarTile(t){
   const S=t.S,f=fuenteMenu(t),g=groupPrints(f.L,f.bil),vid=(t.vista||t.c).id;
   t.flat=g.flat; t.G=g.G; t.bil=f.bil; t.menuListo=false;
   t.cur=g.flat.findIndex(p=>p.id===vid); if(t.cur<0)t.cur=Math.max(0,g.flat.findIndex(p=>p.id===t.c.id));
-  const p=g.flat[t.cur],comun=menuInfo(g.G).comun; t.sel.innerHTML=p?'<option value="'+t.cur+'" selected>'+esc(partesDis(p).join(' · '))+' — '+esc(etiquetaImp(p,f.bil))+'</option>':''; t.sel.disabled=false;
+  const p=g.flat[t.cur],comun=menuInfo(g.G).comun; t.sel.innerHTML=miaDe(t)?'<option value="mia" selected>'+esc(tx('miOpcion'))+'</option>':p?'<option value="'+t.cur+'" selected>'+esc(partesDis(p).join(' · '))+' — '+esc(etiquetaImp(p,f.bil))+'</option>':''; t.sel.disabled=false;
   t.sel.title=(f.sinEs?tx('sinEsMenu'):tx('resumenDis',g.G.size,g.flat.length,S.next,S.total)+(f.bil?tx('deEllasEs',g.flat.filter(esEs).length):''))+(comun?'\n'+tx('disComun',comun):'');
 }
 function armarMenu(t){
   if(!t.flat||t.menuListo)return; t.menuListo=true;
-  t.sel.innerHTML=menuHtml(t.G,t.cur,t.S.next,t.S.total,t.flat.length,t.bil); t.sel.value=String(t.cur);
+  t.sel.innerHTML=menuHtml(t.G,t.cur,t.S.next,t.S.total,t.flat.length,t.bil)+opcionesMia(t); t.sel.value=miaDe(t)?'mia':String(t.cur);
 }
 // Elegir en el menú: una impresión en español se muestra a través de su original en inglés (mismo set y número), si existe
 // Desde el menú: elegir una «EN» con la página en español la deja en inglés, aunque exista en español.
@@ -2661,18 +2715,20 @@ function maqueta(o,hoja=o.hoja){
 
 /* Qué cartas y en qué orden */
 const caraUrls=v=>{const F=carasImg(v); return F.length>1?F.map(f=>({u:f.img,n:f.n})):[{u:img0(v),n:nombreVisto(v)}]};
+// Caras de una tarjeta del mazo, con la imagen propia («Mi versión») en lugar de la impresión cuando la hay
+const carasDe=t=>{const C=caraUrls(t.vista),m=miaDe(t); return m?C.map((c,i)=>m.urls[i]?{u:m.urls[i],n:c.n}:c):C};
 const esBasica=t=>{const tl=(t.c&&t.c.type_line)||''; return GRANDES(t.c?fname(t.c):t.e.name)||/\bBasic\b/.test(tl)&&/\bLand\b/.test(tl)};
 const TIPOS=['Creature','Planeswalker','Battle','Instant','Sorcery','Artifact','Enchantment','Land'];
 function rangoTipo(t){if(esBasica(t))return 99; const tl=((t.c&&t.c.type_line)||'').split(' // ')[0],i=TIPOS.findIndex(x=>new RegExp('\\b'+x+'\\b').test(tl)); return i<0?TIPOS.length:i}
 function listaPdf(o){
   const sel=new Set([...document.querySelectorAll('#pdfgrupos input:checked')].map(i=>i.value));
   let T=TL.filter(t=>o.modo==='elegidas'?t.imp:sel.has(t.e.grupo)&&!(o.basicas&&esBasica(t)));
-  const ok=t=>t.vista&&caraUrls(t.vista)[0].u,fuera=T.filter(t=>!ok(t)).length; T=T.filter(ok);
+  const ok=t=>t.vista&&carasDe(t)[0].u,fuera=T.filter(t=>!ok(t)).length; T=T.filter(ok);
   if(o.orden==='nombre'){const col=new Intl.Collator(LANG,{sensitivity:'base'}); T=[...T].sort((a,b)=>col.compare(nombreVisto(a.vista),nombreVisto(b.vista)))}
   else if(o.orden==='tipo')T=T.map((t,i)=>[t,i]).sort((a,b)=>rangoTipo(a[0])-rangoTipo(b[0])||a[1]-b[1]).map(x=>x[0]);
   const simples=[],pares=[]; let cartas=0;
   for(const t of T){
-    const F=caraUrls(t.vista),q=o.cant?t.e.q:1; cartas+=q;
+    const F=carasDe(t),q=o.cant?t.e.q:1; cartas+=q;
     for(let k=0;k<q;k++){if(F.length>1&&o.dobles==='detras'){pares.push(F.slice(0,2)); simples.push(...F.slice(2))} else simples.push(...F)}
   }
   return {simples,pares,cartas,fuera,caras:simples.length+pares.length*2};
@@ -3198,7 +3254,7 @@ let VISOR=null;
 const grande=u=>u.replace('/normal/','/large/');
 function visibles(){return TL.filter(t=>t.vista&&!t.el.hidden&&!t.el.closest('.dgrupo').hidden)}
 function abrirVisor(t){
-  VISOR=t; const v=t.vista,F=carasImg(v),caras=F.length>1?F.map(f=>({u:f.img,n:f.n})):[{u:img0(v),n:nombreVisto(v)}];
+  VISOR=t; const v=t.vista,caras=carasDe(t);
   $('visornm').textContent=nombreVisto(v);
   $('visorimg').className='visorimg'+(caras.length>1?' dos':'');
   $('visorimg').innerHTML=caras.map(c=>'<img alt="'+esc(c.n)+'" src="'+esc(grande(c.u))+'" data-chica="'+esc(c.u)+'">').join('');
@@ -3303,6 +3359,7 @@ let subsT=0; const subsPronto=()=>{if(!subsT)subsT=setTimeout(()=>{subsT=0; pint
 function pintarSelc(t){
   const b=t.selc.firstChild,r=t.selc.lastChild,v=t.vista||t.c;
   if(!v){b.textContent=t.perdida?tx('noEncontrada'):tx('tileCargando'); r.textContent=''; return}
+  const m=miaDe(t); if(m){b.textContent=tx('miOpcion').split(' (')[0]; r.textContent='· '+tx('miOrigen')[m.origen==='foto'?'foto':'archivo']; return}
   b.textContent=String(v.set||'').toUpperCase()+' #'+v.collector_number; r.textContent=LANG==='es'?'· '+String(v.lang||'en').toUpperCase():'';
 }
 
@@ -3383,6 +3440,117 @@ function pintarPrecioMazo(){
   const d=$('dprecio'); d.hidden=false; d.classList.remove('calc'); d.title=tx('precioAyuda');
   $('dprecioT').textContent='USD '+numP(tot); $('dprecioS').textContent=tx('precioS',numP(bar),sin);
 }
+
+/* ---- Mi versión: la imagen propia de una carta (un archivo o una foto), guardada en este navegador ---- */
+// Una por nombre de carta y por cara: se ve en todos los mazos que tengan esa carta. Va en su propia base de datos,
+// así la limpieza diaria del caché de Scryfall no la borra.
+const MIAS=new Map(); let MIAVER=0;
+const MDB={db:null,
+  open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-mias',1); r.onupgradeneeded=()=>r.result.createObjectStore('img'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
+  async todo(){const d=await this.open(); if(!d)return []; return new Promise(ok=>{try{const out=[],c=d.transaction('img').objectStore('img').openCursor(); c.onsuccess=()=>{const x=c.result; if(!x)return ok(out); out.push([x.key,x.value]); x.continue()}; c.onerror=()=>ok(out)}catch(e){ok([])}})},
+  async cambiar(f){const d=await this.open(); if(!d)throw new Error('db'); return new Promise((ok,ko)=>{try{const tr=d.transaction('img','readwrite'); f(tr.objectStore('img')); tr.oncomplete=()=>ok(); tr.onerror=tr.onabort=()=>ko(tr.error||new Error('db'))}catch(e){ko(e)}})},
+  poner(k,v){return this.cambiar(o=>o.put(v,k))},
+  quitar(k){return this.cambiar(o=>o.delete(k))}
+};
+const claveMia=t=>nkey(t.c?fname(t.c):t.e.name.split(' // ')[0]);
+const miaDe=t=>{if(!MIAS.size||!t)return null; const m=MIAS.get(claveMia(t)); return m&&m.usar&&m.urls[0]?m:null};
+function altaMia(k,v){const viejo=MIAS.get(k); if(viejo)viejo.urls.forEach(u=>u&&URL.revokeObjectURL(u)); MIAS.set(k,{...v,urls:v.caras.map(b=>b?URL.createObjectURL(b):null),ver:++MIAVER})}
+function refrescarMia(k){TL.forEach(t=>{if(t.c&&claveMia(t)===k)showPrint(t,t.c)})}
+function usarMia(t,si){
+  const k=claveMia(t),m=MIAS.get(k); if(!m||m.usar===si)return; m.usar=si; m.ver=++MIAVER;
+  MDB.poner(k,{caras:m.caras,usar:si,origen:m.origen,fecha:m.fecha}).catch(()=>{}); refrescarMia(k);
+}
+const opcionesMia=t=>{const m=MIAS.get(claveMia(t)); return (m?'<option value="mia">'+esc(tx('miOpcion'))+'</option>':'')+'<option value="miaedit">'+esc(m?tx('miCambiar'):tx('miNueva'))+'</option>'};
+(async()=>{const L=await MDB.todo(); L.forEach(([k,v])=>{if(v&&Array.isArray(v.caras))altaMia(k,v)}); if(L.length)TL.forEach(t=>{if(t.c&&MIAS.has(claveMia(t)))showPrint(t,t.c)})})();
+
+// El diálogo: elegir la imagen, encontrar y enderezar la carta si es una foto, y ajustar el recuadro (proporción 63:88)
+const RCARTA=63/88,MIV={t:null,cara:0,caras:[null,null],dobles:false,k:1};
+function abrirMia(t){
+  if(!t||!t.c)return; const m=MIAS.get(claveMia(t));
+  Object.assign(MIV,{t,cara:0,caras:[null,null],dobles:caraUrls(t.vista||t.c).length>1});
+  if(m)m.caras.forEach((b,i)=>{if(b)MIV.caras[i]={url:m.urls[i],origen:m.origen,modo:'libre',guardada:true}});
+  $('mih').textContent=tx('miTitulo',nomCorto(t)); $('mip').textContent=tx('miAyuda')+(MIV.dobles?tx('miAyudaDoble'):'');
+  $('micaras').hidden=!MIV.dobles; $('miquitar').hidden=!m; $('miest').textContent='';
+  $('midlg').showModal(); pintarMiCara();
+}
+const fuenteMi=e=>e.modo==='enderezada'&&e.recta?e.recta:e.im;
+const dimsMi=e=>{const f=fuenteMi(e); return [f.naturalWidth||f.width,f.naturalHeight||f.height]};
+function cajaInicial(e,llena){
+  const [W,H]=dimsMi(e),f=llena?1:.86; let w=Math.min(W,H*RCARTA)*f; e.caja={x:(W-w)/2,y:(H-w/RCARTA)/2,w};
+}
+async function pintarMiCara(){
+  const i=MIV.cara,e=MIV.caras[i];
+  document.querySelectorAll('#micaras button').forEach(b=>{const k=+b.dataset.cara; b.setAttribute('aria-pressed',String(k===i)); b.querySelector('small').textContent=MIV.caras[k]?' · '+tx('miCaraLista'):''});
+  $('miusar').disabled=!MIV.caras[0]||!MIV.caras.some(x=>x&&x.cambiada);
+  if(e&&!e.im){try{e.im=await load(e.url)}catch(err){MIV.caras[i]=null; return pintarMiCara()} cajaInicial(e,true); if(MIV.caras[i]!==e)return}
+  $('mivacio').hidden=!!e; $('micanvas').hidden=!e; $('micaja').hidden=!e;
+  $('mimodo').hidden=!(e&&e.recta); if(e&&e.recta)$('mimodo').textContent=tx(e.modo==='enderezada'?'miSinEnderezar':'miEnderezar');
+  if(e)dibujarMi();
+}
+function dibujarMi(){
+  const e=MIV.caras[MIV.cara]; if(!e||!e.im)return;
+  const cv=$('micanvas'),L=$('milienzo'),f=fuenteMi(e),[W,H]=dimsMi(e),maxW=Math.max(160,L.clientWidth),maxH=innerWidth<=600?innerHeight*.4:Math.min(440,innerHeight*.55),k=Math.min(maxW/W,maxH/H),dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*k*dpr); cv.height=Math.round(H*k*dpr); cv.style.width=Math.round(W*k)+'px'; cv.style.height=Math.round(H*k)+'px';
+  const g=cv.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(f,0,0,cv.width,cv.height); MIV.k=k; pintarCaja();
+}
+function pintarCaja(){
+  const e=MIV.caras[MIV.cara],c=e.caja,cv=$('micanvas'),b=$('micaja'),k=MIV.k;
+  Object.assign(b.style,{left:(cv.offsetLeft+c.x*k)+'px',top:(cv.offsetTop+c.y*k)+'px',width:(c.w*k)+'px',height:(c.w/RCARTA*k)+'px'});
+}
+function moverCaja(dx,dy,dw){
+  const e=MIV.caras[MIV.cara],[W,H]=dimsMi(e),c=e.caja,min=Math.min(W,H*RCARTA)*.15;
+  c.w=Math.max(min,Math.min(c.w+dw,W-c.x,(H-c.y)*RCARTA));
+  c.x=Math.max(0,Math.min(W-c.w,c.x+dx)); c.y=Math.max(0,Math.min(H-c.w/RCARTA,c.y+dy)); e.cambiada=true; pintarCaja(); $('miusar').disabled=!MIV.caras[0];
+}
+async function cargarMiArchivo(f,origen){
+  if(!f)return; const i=MIV.cara,url=URL.createObjectURL(f); $('miest').textContent=tx('miBuscando');
+  let im; try{im=await load(url)}catch(err){URL.revokeObjectURL(url); $('miest').textContent=tx('miErrFormato'); return}
+  const W=im.naturalWidth,H=im.naturalHeight,e={im,url,origen,cambiada:true,nueva:true}; let nota;
+  // deja pintar el aviso antes de buscar la carta
+  await new Promise(r=>setTimeout(r,30));
+  if(Math.abs(Math.log(H/W/(1/RCARTA)))<.03){e.modo='libre'; nota=tx('miEscaneo')}
+  else{let d=null; try{d=detectarCarta(im)[0]}catch(err){} e.recta=d?vistaDe(im,d)():null; e.modo=e.recta?'enderezada':'libre'; nota=tx(e.recta?'miEnderezada':'miSinCarta')}
+  const viejo=MIV.caras[i]; if(viejo&&viejo.nueva)URL.revokeObjectURL(viejo.url);
+  MIV.caras[i]=e; cajaInicial(e,e.modo==='enderezada'||nota===tx('miEscaneo')); $('miest').textContent=nota; pintarMiCara();
+}
+function recortarMi(e){
+  // 63 × 88 mm a 300 ppp
+  const c=e.caja,cv=document.createElement('canvas'); cv.width=744; cv.height=1039;
+  const g=cv.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(fuenteMi(e),c.x,c.y,c.w,c.w/RCARTA,0,0,cv.width,cv.height);
+  return new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
+}
+async function guardarMia(){
+  const t=MIV.t,k=claveMia(t),prev=MIAS.get(k),caras=[0,1].map(i=>prev&&prev.caras[i]||null);
+  for(let i=0;i<2;i++){const e=MIV.caras[i]; if(e&&e.cambiada&&e.im)caras[i]=await recortarMi(e)}
+  if(!caras[0]){$('miest').textContent=tx('miFalta'); return}
+  const nueva=MIV.caras.find(e=>e&&e.nueva),v={caras:MIV.dobles?caras:[caras[0]],usar:true,origen:nueva?nueva.origen:prev?prev.origen:'archivo',fecha:Date.now()};
+  try{await MDB.poner(k,v)}catch(err){$('miest').textContent=tx('miErrGuardar'); return}
+  altaMia(k,v); refrescarMia(k); $('midlg').close();
+}
+async function quitarMia(){
+  const k=claveMia(MIV.t),m=MIAS.get(k); try{await MDB.quitar(k)}catch(err){$('miest').textContent=tx('miErrGuardar'); return}
+  if(m)m.urls.forEach(u=>u&&URL.revokeObjectURL(u)); MIAS.delete(k); refrescarMia(k); $('midlg').close();
+}
+$('miarchb').onclick=()=>$('miarch').click(); $('mifotob').onclick=()=>$('mifoto').click();
+$('miarch').onchange=e=>{cargarMiArchivo(e.target.files[0],'archivo'); e.target.value=''};
+$('mifoto').onchange=e=>{cargarMiArchivo(e.target.files[0],'foto'); e.target.value=''};
+$('micaras').onclick=e=>{const b=e.target.closest('button[data-cara]'); if(b){MIV.cara=+b.dataset.cara; $('miest').textContent=''; pintarMiCara()}};
+$('mimodo').onclick=()=>{const e=MIV.caras[MIV.cara]; if(!e||!e.recta)return; e.modo=e.modo==='enderezada'?'libre':'enderezada'; cajaInicial(e,e.modo==='enderezada'); e.cambiada=true; pintarMiCara()};
+$('miusar').onclick=guardarMia; $('miquitar').onclick=quitarMia;
+$('mix').onclick=$('micancelar').onclick=()=>$('midlg').close();
+$('midlg').addEventListener('close',()=>{MIV.caras.forEach(e=>{if(e&&e.nueva)URL.revokeObjectURL(e.url)}); const t=MIV.t; MIV.t=null; MIV.caras=[null,null]; if(t&&t.el.isConnected)t.sel.focus({preventScroll:true})});
+addEventListener('resize',()=>{if($('midlg').open)dibujarMi()});
+// Recuadro: se arrastra (o se agranda desde la esquina) con el mouse o el dedo, y con el teclado
+$('micaja').addEventListener('pointerdown',ev=>{
+  const e=MIV.caras[MIV.cara]; if(!e)return; ev.preventDefault(); const b=$('micaja'),tir=ev.target.classList.contains('mitir'),x0=ev.clientX,y0=ev.clientY,c0={...e.caja}; b.setPointerCapture(ev.pointerId);
+  const mv=m=>{const dx=(m.clientX-x0)/MIV.k,dy=(m.clientY-y0)/MIV.k; e.caja={...c0}; if(tir)moverCaja(0,0,Math.max(dx,dy*RCARTA)); else moverCaja(dx,dy,0)};
+  const fin=()=>{b.removeEventListener('pointermove',mv); b.removeEventListener('pointerup',fin); b.removeEventListener('pointercancel',fin)};
+  b.addEventListener('pointermove',mv); b.addEventListener('pointerup',fin); b.addEventListener('pointercancel',fin);
+});
+$('micaja').addEventListener('keydown',ev=>{
+  const e=MIV.caras[MIV.cara],d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key]; if(!e||!d)return; ev.preventDefault();
+  const [W]=dimsMi(e),p=W*.02; if(ev.shiftKey)moverCaja(0,0,(d[0]||-d[1])*p); else moverCaja(d[0]*p,d[1]*p,0);
+});
 
 /* ---- Carga Tu Mazo: galería o lista ---- */
 function ponerVista(v){
