@@ -84,13 +84,13 @@ def pos_clave(linea, k):
 
 def con_valores_en(t, ve):
     """Como con_valores, para el recordatorio en inglés: «Fading 3 (… with three fade counters …)» -> «… with <1>ʷ fade counters …».
-    Devuelve None si algún valor no aparece (p. ej. «Afterlife 1 (… create a 1/1 …)»: esa forma se guarda tal cual)."""
+    Un valor que no aparece queda sin marcador: «Flashback {2}{G} (… for its flashback cost …)» no lo nombra y vale para todos.
+    Entre las plantillas de una forma se prefiere la que lleva todos sus marcadores (así «Afterlife 1 … a 1/1 token» no le
+    gana a «Afterlife 2 … <1>ʷ 1/1 tokens»), y el tramo que no sale bien de ella se guarda tal cual."""
     for i, (tipo, v) in enumerate(ve):
         marca = "<%d>" % (i + 1)
         num = v if tipo == "n" else (int(v) if str(v).isdigit() else None)
         if num is None:
-            if v not in t:
-                return None
             t = t.replace(v, marca)
             continue
         suelto = r"(?<![\w<+\-−/])%d(?![\w>/])" % num
@@ -102,8 +102,6 @@ def con_valores_en(t, ve):
             t, hecho = re.sub(suelto, marca, t), True
         if not hecho and EN_DE.get(num) and re.search(r"\b%s\b" % EN_DE[num], t, re.I):
             t, hecho = re.sub(r"\b%s\b" % EN_DE[num], marca + "ʷ", t, flags=re.I), True
-        if not hecho:
-            return None
     return t
 
 
@@ -124,20 +122,28 @@ def llenar_en(t, ve):
 
 def recordatorio_en(raw, kws):
     """Renglón del texto oficial con un único texto recordatorio: (palabra clave, tramo, recordatorio) o None.
-    El recordatorio es de la última palabra clave de la carta que aparece antes del paréntesis."""
+    El recordatorio es de la última palabra clave de la carta antes del paréntesis, y se acepta solo si es de ella:
+    o la nombra («(To venture into the dungeon, …)», «(Any creatures with banding …)»), o la palabra clave abre el
+    renglón o sigue a «; »/«, », termina justo antes del paréntesis y no hay otras palabras clave antes (en
+    «First strike, forestwalk, vigilance (…)» el recordatorio es de las tres; en «… with flying. (He loses …)», de otra cosa).
+    La página (yaExplica) usa la misma regla."""
     recs = re.findall(r"\(([^()]*)\)", raw)
     if len(recs) != 1:
         return None
     antes = raw[:raw.index("(")]
-    mejor = None
-    for K in kws:
-        for p in pos_clave(antes, K):
-            if mejor is None or p > mejor[0]:
-                mejor = (p, K)
-    if not mejor:
+    occ = [(p, K) for K in kws for p in pos_clave(antes, K)]
+    if not occ:
         return None
-    tramo = tramo_mec(antes, mejor[0])
-    return (mejor[1], tramo, recs[0].strip()) if tramo else None
+    p, K = max(occ, key=lambda x: x[0])
+    tramo = tramo_mec(antes, p)
+    if not tramo:
+        return None
+    rec = recs[0].strip()
+    menciona = bool(pos_clave(rec, K))
+    otras = {k.lower() for _, k in occ} - {K.lower()}
+    inicio = p == 0 or re.search(r"[;,] $", antes[:p]) is not None
+    al_final = antes.rstrip(". ").lower().endswith(tramo.lower())
+    return (K, tramo, rec) if menciona or (inicio and al_final and not otras) else None
 
 
 def caras(c):
@@ -422,7 +428,7 @@ class Memoria:
                     continue
                 K, tramo, rec = r
                 pe, ve = abstraer(tramo)
-                self.tramo_en[(K.lower(), tramo)][rec] += 1
+                self.tramo_en[(K.lower(), tramo.lower())][(tramo, rec)] += 1
                 plantilla = con_valores_en(rec, ve) if ve else rec
                 if plantilla is not None and llenar_en(plantilla, ve) == rec:
                     self.mec_en[K.lower()][pe.lower()][plantilla] += 1
@@ -435,15 +441,19 @@ class Memoria:
         K = {}
         for k, formas in self.mec_en.items():
             L = sorted(formas.items(), key=lambda kv: (-sum(kv[1].values()), kv[0]))
-            K[k] = [[p, c.most_common(1)[0][0]] for p, c in L]
+            def elegida(p, c):   # la que lleva todos los marcadores de la forma; después, la más repetida
+                n = len(set(re.findall(r"<(\d+)>", p)))
+                return max(c.items(), key=lambda kv: (all("<%d>" % i in kv[0] for i in range(1, n + 1)), kv[1]))[0]
+            K[k] = [[p, elegida(p, c)] for p, c in L]
         X = {t: c.most_common(1)[0][0] for t, c in sorted(self.mec_en_x.items())}
         # Si la forma más común no da el texto de un tramo concreto («Fading 1»: «one fade counter», no «one fade counters»),
         # ese tramo se guarda tal cual.
-        for (k, tramo), c in self.tramo_en.items():
-            rec, pe, ve = c.most_common(1)[0][0], *abstraer(tramo)
+        for (k, tl), c in self.tramo_en.items():
+            (tramo, rec), _ = c.most_common(1)[0]
+            pe, ve = abstraer(tramo)
             f = next((t for p, t in K.get(k, []) if p == pe.lower()), None)
-            if tramo.lower() not in X and (f is None or llenar_en(f, ve) != rec):
-                X[tramo.lower()] = rec
+            if tl not in X and (f is None or llenar_en(f, ve) != rec):
+                X[tl] = rec
         X = dict(sorted(X.items()))
         return {"v": 1, "fecha": datetime.date.today().isoformat(), "k": dict(sorted(K.items())), "x": X}
 

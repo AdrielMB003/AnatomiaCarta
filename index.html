@@ -1475,9 +1475,15 @@ function llenarV(t,ve){const o=t.replace(/<(\d+)>(ʷ?)/g,(m,i,w)=>{const x=ve[i-
   return w?(n!=null?ENV[n]||String(n):x[1]):(n!=null?String(n):x[1])}); return /<\d+>/.test(o)?null:o}
 const tramoV=(l,i)=>{const t=l.slice(i),m=t.search(/\s*(?:\(|;|, |\. )/); return (m>=0?t.slice(0,m):t).replace(/[. ]+$/,'').trim()};
 const rxClave=K=>new RegExp('(?<![A-Za-z])'+K.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi');
-// Palabra clave que este renglón ya explica (la última de la carta antes del único paréntesis), como en memoria_traduccion.py
-function yaExplica(l,kws){const r=l.match(/\(([^()]*)\)/g); if(!r||r.length!==1)return null; const antes=l.slice(0,l.indexOf('('));
-  let mejor=null; for(const K of kws)for(const m of antes.matchAll(rxClave(K)))if(!mejor||m.index>mejor[0])mejor=[m.index,K]; return mejor&&mejor[1].toLowerCase()}
+// Palabra clave que este renglón ya explica, con la misma regla que recordatorio_en en memoria_traduccion.py: la última de la
+// carta antes del único paréntesis, si el recordatorio la nombra, o si abre el renglón (o sigue a «; »/«, »), termina justo
+// antes del paréntesis y no hay otras palabras clave antes («First strike, forestwalk, vigilance (…)» no cuenta).
+function yaExplica(l,kws){const r=l.match(/\(([^()]*)\)/g); if(!r||r.length!==1)return null; const antes=l.slice(0,l.indexOf('(')),rec=r[0].slice(1,-1);
+  const occ=[]; for(const K of kws)for(const m of antes.matchAll(rxClave(K)))occ.push([m.index,K]); if(!occ.length)return null;
+  const [p,K]=occ.reduce((a,b)=>b[0]>a[0]?b:a),tr=tramoV(antes,p); if(!tr)return null;
+  const menciona=rxClave(K).test(rec),otras=occ.some(([,k])=>k.toLowerCase()!==K.toLowerCase());
+  const inicio=!p||/[;,] $/.test(antes.slice(0,p)),alFinal=antes.replace(/[. ]+$/,'').toLowerCase().endsWith(tr.toLowerCase());
+  return menciona||(inicio&&alFinal&&!otras)?K.toLowerCase():null}
 // Las mecánicas de la carta que su texto no explica: [palabra clave, null, explicación]
 async function mecEn(v){
   let kws=v&&v.keywords; if(!kws&&v&&v.id)try{kws=(await api('/cards/'+v.id,false)).keywords}catch(e){}   // guardada en el caché antes de traer las palabras clave
@@ -1489,6 +1495,8 @@ async function mecEn(v){
     tr=tr||otro; if(!tr)continue;
     let x=(J.x||{})[tr.toLowerCase()]||null;
     if(!x){const [pe,ve]=abstraerV(tr),f=(J.k[k]||[]).find(([p])=>p===pe.toLowerCase()); if(f)x=llenarV(f[1],ve)}
+    // otra forma de coste («Flashback {1}{R}{R}»): sirve la explicación que no depende del coste, si todas las formas dicen lo mismo
+    if(!x){const sin=(J.k[k]||[]).filter(([,t])=>!/<\d+>/.test(t)); if(sin.length&&sin.length===(J.k[k]||[]).length&&sin.every(([,t])=>t===sin[0][1]))x=sin[0][1]}
     if(x)out.push([K,null,x])}
   return out;
 }
