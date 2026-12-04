@@ -757,7 +757,7 @@ es:{
   guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
   compH:'Composición del diseño',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
-  lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
+  lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamColeccion:'Línea de colección',RARCOL:{common:'negro',uncommon:'plateado',rare:'dorado',mythic:'naranja rojizo',special:'púrpura',bonus:'púrpura'},lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
   prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prGrab:'foil grabado',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
   galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
@@ -895,7 +895,7 @@ en:{
   guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
   compH:'Design breakdown',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
-  lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
+  lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamColeccion:'Collector line',RARCOL:{common:'black',uncommon:'silver',rare:'gold',mythic:'red-orange',special:'purple',bonus:'purple'},lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
   prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prGrab:'etched foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
   galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
@@ -2857,17 +2857,20 @@ function pintarLegal(c){
 // showcase, arte extendido, cartas apaisadas o de dos caras) no llevan números: solo la lista.
 // Los números van sobre el borde negro, a la altura de cada parte: así no tapan el nombre, el tipo ni las habilidades.
 const LAMPOS={'1993':[[0,7],[0,38],[0,57.8],[100,57.8],[0,74],[97,96.5]],'1997':[[0,7],[0,38],[0,57.5],[100,57.5],[0,73.5],[97,96.5]],
-  '2003':[[0,6.5],[0,38],[0,57.3],[100,57.3],[0,73],[97,96.5]],'2015':[[0,6.3],[0,38],[0,57],[100,57],[0,73],[97,96]]};
+  '2003':[[0,6.5],[0,38],[0,57.3],[100,57.3],[0,73],[97,96.5]],'2015':[[0,6.3],[0,38],[0,57],[100,57],[0,73],[97,96],[0,95.5]]};   // el 7 (línea de colección, abajo a la izquierda) existe desde el marco 2015
 function lamPos(c,d){
   if(d.two||d.sep)return null; const fx=c.frame_effects||[];
   if(c.border_color==='borderless'||c.full_art||fx.some(f=>['showcase','extendedart','etched','fullart'].includes(f))||/planar|scheme|battle|token|emblem|art_series/.test(c.layout||''))return null;
   return LAMPOS[c.frame]||null;
 }
+// Código de idioma impreso en la línea de colección (el español es «SP»)
+const IDIOMA_IMP={en:'EN',es:'SP',fr:'FR',de:'DE',it:'IT',pt:'PT',ja:'JP',ru:'RU',ko:'KO',zhs:'CS',zht:'CT'};
 function pintarLamina(c,d){
   const m=marco(c.frame),sv=m.verificado?'':' ('+tx('sinVerif').replace(/[()]/g,'')+')',B=tx('BORDE');
   const fx=[...(c.frame_effects||[]).map(e=>DBD.has('fx:'+e)?disL(DBD.get('fx:'+e)).nombre:e),c.full_art?tx('arteCompleto'):'',c.textless?tx('sinTexto'):''].filter(Boolean).join(', ');
   const it=[[tx('lamNombre'),m.titulo+sv],[tx('lamMarco'),m.nombre+' · '+m.periodo],[tx('lamTipo'),m.linea_tipo+sv],
-    [tx('lamSimb'),c.set.toUpperCase()+' · '+(tx('RAR')[c.rarity]||c.rarity)],[tx('lamTexto'),m.texto_reglas+sv],[tx('lamBorde'),(B[c.border_color]||c.border_color)+(fx?' · '+fx:'')]].map(([k,v])=>[k,String(v).replace(/<[^>]+>/g,'').trim()]);
+    [tx('lamSimb'),(tx('RAR')[c.rarity]||c.rarity)+(tx('RARCOL')[c.rarity]?' ('+tx('RARCOL')[c.rarity]+')':'')],[tx('lamTexto'),m.texto_reglas+sv],[tx('lamBorde'),(B[c.border_color]||c.border_color)+(fx?' · '+fx:'')]].map(([k,v])=>[k,String(v).replace(/<[^>]+>/g,'').trim()]);
+  if(c.frame==='2015')it.push([tx('lamColeccion'),[({common:'C',uncommon:'U',rare:'R',mythic:'M',special:'S',bonus:'B'})[c.rarity],c.collector_number,c.set.toUpperCase(),IDIOMA_IMP[c.lang]||String(c.lang||'').toUpperCase()].filter(Boolean).join(' · ')]);
   const pos=lamPos(c,d),L=$('lamina'); L.classList.toggle('lineas',!!pos); L.classList.toggle('dos',!!d.two);
   $('lamres').textContent=dsgn(c);
   $('lamlista').innerHTML=it.map(([k,v],i)=>'<li>'+(pos?'<b>'+(i+1)+'</b>':'')+'<span>'+esc(k)+'</span><em>'+esc(v)+'</em></li>').join('');
