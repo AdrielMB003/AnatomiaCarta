@@ -1177,11 +1177,11 @@ async function pedir(u,init){
     return r.json();
   }
 }
-const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity'];
+const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity','flavor_name'];
 const slimC=c=>{
   if(!c||c.object!=='card')return c; const o={object:'card'}; for(const k of KEYS)if(c[k]!==undefined)o[k]=c[k];
   if(c.image_uris)o.image_uris={normal:c.image_uris.normal};
-  if(c.card_faces)o.card_faces=c.card_faces.map(f=>({name:f.name,printed_name:f.printed_name,oracle_id:f.oracle_id,artist:f.artist,illustration_id:f.illustration_id,image_uris:f.image_uris&&{normal:f.image_uris.normal}}));
+  if(c.card_faces)o.card_faces=c.card_faces.map(f=>({name:f.name,printed_name:f.printed_name,flavor_name:f.flavor_name,oracle_id:f.oracle_id,artist:f.artist,illustration_id:f.illustration_id,image_uris:f.image_uris&&{normal:f.image_uris.normal}}));
   return o;
 };
 // La legalidad y el texto (habilidades, ambientación, fuerza/resistencia) se guardan solo en la carta pedida sola,
@@ -2203,19 +2203,27 @@ const IDI={CN:'en',EM:'en',EH:'en',FN:'en',EW:'en','5P':'es',EN:'en',SP:'es',ES:
 function leerLinea(t){
   const T=' '+t.toUpperCase().replace(/[\r\n|]+/g,' ')+' ';
   // set e idioma: «LTR • EN», «HOB*SP», «TMT ★ EN» (el separador suele leerse como cualquier signo o letra)
-  const a=T.match(/[^A-Z0-9]([A-Z0-9]{2,5}) ?[^ ]{0,2} ?(EN|EM|EH|FN|EW|CN|SP|5P|ES|FR|DE|IT|PT|JP|JA|RU|KO|CS|CT)[^A-Z]/);
+  const A=[...T.matchAll(/(?<=[^A-Z0-9])([A-Z0-9]{2,5}) ?([^ ]{0,2}) ?(EN|EM|EH|FN|EW|CN|SP|5P|ES|FR|DE|IT|PT|JP|JA|RU|KO|CS|CT)(?=[^A-Z])/g)].filter(m=>!/^\d+$/.test(m[1]));
+  const pa=m=>(m[1].length>=3?2:0)+(m[2]?1:0); let a=null; for(const m of A)if(!a||pa(m)>=pa(a))a=m; if(a)a=[a[0],a[1],a[3]];
   const set=a&&!/^\d+$/.test(a[1])?a[1]:null,lang=a?IDI[a[2]]||'en':null;
   // número: «262/274», «R 0428», «T 0009» (ficha), o un grupo suelto de 3 o 4 cifras
   const dig=x=>x.replace(/[OQD]/g,'0').replace(/[IL]/g,'1');
   let n=T.match(/[^0-9](\d{1,4}) ?\/ ?\d{2,4}[^0-9]/),tk=false;
-  if(n)n=n[1]; else{const m=T.match(/[^A-Z0-9]([CURMLSTPB]) ?([0-9OQDIL]{3,4})[^A-Z0-9]/); if(m&&/\d/.test(m[2])){n=dig(m[2]); tk=m[1]==='T'} else{const g=T.match(/[^0-9](\d{3,4})[^0-9]/); if(g)n=g[1]}}
+  if(n)n=n[1]; else{const m=T.match(/[^A-Z0-9]([A-Z]) ?([0-9OQDIL]{4})[^A-Z0-9]/)||T.match(/[^A-Z0-9]([CURMLSTPBH]) ?([0-9OQDIL]{3})[^A-Z0-9]/); if(m&&/\d/.test(m[2])){n=dig(m[2]); tk=m[1]==='T'||m[1]==='H'} else{const g=T.match(/[^0-9](\d{3,4})[^0-9]/); if(g)n=g[1]}}
   if(!n||!/^\d+$/.test(n))return null;
   return {set:set&&(tk?'T':'')+set,num:String(+n),lang};
 }
-async function porNumero(e){
-  const set=e.set.toLowerCase(),u='/cards/'+encodeURIComponent(set)+'/'+encodeURIComponent(e.num);
+const CONF={O:'C0',C:'O',0:'O',S:'5',5:'S',I:'1L',1:'IL',L:'1I',B:'8',8:'B',G:'C6',D:'0O'};
+function variantes(s){const v=[s]; for(let i=0;i<s.length;i++)for(const r of CONF[s[i]]||'')v.push(s.slice(0,i)+r+s.slice(i+1)); return v.slice(0,6)}
+async function porNumero1(set,e){
+  const u='/cards/'+encodeURIComponent(set.toLowerCase())+'/'+encodeURIComponent(e.num);
   if(e.lang&&e.lang!=='en')try{return await api(u+'/'+e.lang)}catch(err){}
   try{return await api(u)}catch(err){return null}
+}
+async function porNumero(e){
+  const tk=/^T/.test(e.set)&&e.set.length>3?'T':'',base=e.set.slice(tk.length);
+  for(const v of variantes(base)){const c=await porNumero1(tk+v,e); if(c)return c}
+  return null;
 }
 // Con el nombre ya leído alcanza con el número: entre sus impresiones se busca la de ese número
 // (y, si hay varias, la de set más parecido a lo leído). Sin nombre, hace falta el set completo.
@@ -2232,14 +2240,17 @@ async function impresionPorLinea(e,nombre){
 }
 // La franja de abajo de la carta se endereza aparte, desde el 78 % hasta bastante más allá del borde detectado,
 // porque a veces el borde de abajo que se detectó es el del cuadro de texto y no el de la carta.
+let SOLA=null,SETL=null;
+function setDeLinea(t){const T=' '+t.toUpperCase().replace(/[\r\n|]+/g,' ')+' ',m=[...T.matchAll(/(?<=[^A-Z0-9])([A-Z][A-Z0-9]{2,4}) ?([^ A-Z0-9]{1,2}) ?(EN|SP|ES|FR|DE|IT|PT|JP|JA|RU|KO)(?=[^A-Z])/g)]; return m.length?m[m.length-1][1]:null}
 async function leerColeccion(foto,carta,w,id,nombre){
   const B=carta&&carta.q&&enderezar(foto,carta.q,[-.04,.78,.62,1.22],2); if(!B)return null;   // al doble: la letra es muy chica
   try{
     await w.setParameters({tessedit_pageseg_mode:'6'});   // dos renglones
     for(const y of [.915,.945,.885,.975,1.005,1.035,1.065,1.095]){
       if(id!==run)return null;
-      const e=leerLinea((await w.recognize(strip(B,0,(y-.78)/.44,1,.08/.44,1))).data.text); if(!e)continue;
+      const tl=(await w.recognize(strip(B,0,(y-.78)/.44,1,.08/.44,1))).data.text,sl=setDeLinea(tl);  if(sl&&!SETL)SETL=sl; const e=leerLinea(tl); if(!e)continue;
       const c=await impresionPorLinea(e,nombre); if(c)return c;
+      if(nombre&&!SOLA&&e.set&&e.set.length>=3){SOLA=await porNumero(e)}
     }
   }catch(err){}
   finally{await w.setParameters({tessedit_pageseg_mode:'7'}).catch(()=>{})}
@@ -2249,9 +2260,10 @@ const yRango=(a,b,p)=>{const r=[]; for(let y=a;y<=b+1e-9;y+=p)r.push(+y.toFixed(
 const PLAN_FOTO=[{x:.05,w:.80,h:.05,ys:yRango(.02,.29,.015)},{x:.03,w:.90,h:.06,ys:yRango(.02,.29,.02)}];
 const PLAN_CARTA=[{x:.05,w:.78,h:.07,ys:yRango(0,.08,.01)},{x:.03,w:.90,h:.08,ys:yRango(0,.08,.016)}];
 const mejorDe=S=>Math.max(0,...[...S.values()].map(o=>o.s));
+let TXT=[];
 async function leerNombre(pasos,w,id){
   const S=new Map(),vistos=new Set(),TODA={x:0,y:0,w:1,h:1};
-  let im=null; const sumar=async t=>{for(const [n,sc] of await names(t)){const o=S.get(n)||{s:0,k:0}; if(sc>o.s){o.s=sc; o.im=im} o.k++; S.set(n,o)}};
+  let im=null; TXT=[]; const sumar=async(t,cf)=>{TXT.push(t); for(const [n,sc] of await names(t)){const o=S.get(n)||{s:0,k:0}; if(sc>o.s){o.s=sc; o.im=im; o.c=cf} o.k++; S.set(n,o)}};
   for(const [fuente,r0,plan] of pasos){
     im=typeof fuente==='function'?fuente():fuente; const r=r0||TODA;   // las cartas enderezadas se calculan solo si hace falta
     for(const p of plan){
@@ -2261,23 +2273,35 @@ async function leerNombre(pasos,w,id){
         const x0=Math.max(0,r.x+r.w*p.x),y0=Math.max(0,r.y+r.h*y),x1=Math.min(1,r.x+r.w*(p.x+p.w)),y1=Math.min(1,r.y+r.h*(y+p.h)); if(x1-x0<.05||y1-y0<.005)continue;
         const d=(await w.recognize(strip(im,x0,y0,x1-x0,y1-y0,1))).data;
         const t=limpiar(d.text),k=nk(t); if(letras(t)<3||vistos.has(k))continue; vistos.add(k);
-        if((d.confidence||0)>=60){await sumar(t); if(mejorDe(S)>=.9)return orden(S)}   // lectura bastante segura: se consulta en el momento
+        if((d.confidence||0)>=60){await sumar(t,d.confidence); if(mejorDe(S)>=.9)return orden(S)}   // lectura bastante segura: se consulta en el momento
         else L.push({t,c:d.confidence||0});
       }
       L.sort((a,b)=>b.c-a.c);
-      for(const {t} of L.slice(0,4)){if(id!==run)return null; await sumar(t); if(mejorDe(S)>=.9)return orden(S)}
+      for(const {t,c} of L.slice(0,4)){if(id!==run)return null; await sumar(t,c); if(mejorDe(S)>=.9)return orden(S)}
       if(mejorDe(S)>=.8)return orden(S);
     }
     if(mejorDe(S)>=.72)return orden(S);   // una orientación o recorte ya dio un nombre: no hace falta seguir
   }
   return orden(S);
 }
-const orden=S=>{const R=[...S].map(([n,o])=>[n,Math.min(1,o.s+.02*(o.k-1))]).sort((a,b)=>b[1]-a[1]); R.im=R.length?S.get(R[0][0]).im:null; return R};   // R.im: de dónde salió el nombre
+const orden=S=>{const R=[...S].map(([n,o])=>[n,Math.min(1,o.s+.02*(o.k-1))]).sort((a,b)=>b[1]-a[1]); R.im=R.length?S.get(R[0][0]).im:null; R.c=R.length?S.get(R[0][0]).c||0:0; return R};   // R.im: de dónde salió el nombre
 const letras=t=>t.replace(/[^\p{L}]/gu,'').length;
 const limpiar=t=>t.replace(/[^\p{L}\s,'’-]/gu,' ').replace(/\s+/g,' ').trim();
 const FOTO=/^image\/(png|jpe?g|webp)$/;   // formatos aceptados: PNG, JPG, JPEG y WEBP
 let curC=null;
 async function urlDe(cv){const b=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9)); if(!b)return cur; if(curC)URL.revokeObjectURL(curC); return curC=URL.createObjectURL(b)}
+async function barrido(cv,w,id){
+  await w.setParameters({tessedit_pageseg_mode:'11'});
+  try{const d=(await w.recognize(strip(cv,0,0,1,1,0))).data; if(id!==run)return null;
+    const L=(d.lines&&d.lines.length?d.lines.map(l=>[l.text,l.confidence]):d.text.split('\n').map(t=>[t,d.confidence])).map(([t,c])=>[limpiar(t),c]).filter(([t,c])=>letras(t)>=5&&c>=55);
+    const L2=L.filter(([t])=>!/wizards|coast|viacom|illus/i.test(t)); let mejor=null;
+    if(SETL){let N=[]; for(const v of variantes(SETL)){try{N=(await api('/cards/search?unique=cards&include_extras=true&q='+encodeURIComponent('e:'+v.toLowerCase()))).data.map(fname)}catch(e){} if(N.length)break}
+      for(const [t] of L2)for(const n of N){const sc=Math.max(simV(t,n),...(n.includes(' // ')?n.split(' // ').map(f=>simV(t,f)):[])); if(sc>=.8&&(!mejor||sc>mejor[1]))mejor=[n,sc]}
+      if(mejor)return mejor}
+    for(const [t] of L2){for(const [n,sc] of await names(t))if(sc>=.9&&(!mejor||sc>mejor[1]))mejor=[n,sc]}
+    return mejor;
+  }catch(e){return null}finally{await w.setParameters({tessedit_pageseg_mode:'7'}).catch(()=>{})}
+}
 async function leerFoto(f,guia){
   if(!f)return; tab(0);
   // Algunos sistemas no informan el tipo de un .webp: en ese caso se mira la extensión.
@@ -2295,17 +2319,23 @@ async function leerFoto(f,guia){
     for(const d of dets.slice(1))pasos.push([vistaDe(im,d),null,PLAN_CARTA]);
     if(dets[0])pasos.push([vistaDe(im,dets[0],true),null,PLAN_CARTA]);
     pasos.push([im,null,PLAN_FOTO]);
-    const R=await leerNombre(pasos,w,id); if(!R)return;
+    const R=await leerNombre(pasos,w,id); if(!R)return; if(R.length&&R[0][1]<.8&&R.c<40)R[0][1]=Math.min(R[0][1],.7);
     if(id!==run)return;
     // La línea de colección se lee en la carta enderezada de donde salió el nombre (o en la primera candidata).
-    const carta=R.im&&R.im!==im?R.im:dets[0]?vistaDe(im,dets[0])():null; FOTODET={dets,usada:carta&&carta.q};
+    const carta=R.length&&R[0][1]>=.72&&R.im&&R.im!==im?R.im:dets[0]?vistaDe(im,dets[0])():R.im&&R.im!==im?R.im:null; FOTODET={dets,usada:carta&&carta.q};
     if(!(R.length&&R[0][1]>=.72)&&carta){
-      msg(tx('buscandoNum')); const c=await leerColeccion(im,carta,w,id,null); if(id!==run)return;
+      SOLA=null; SETL=null; msg(tx('buscandoNum')); const c=await leerColeccion(im,carta,w,id,null); if(id!==run)return;
       if(c){const u=await urlDe(carta); $('q').value=fname(c); await show(c,u,tx('soloNum',c.set.toUpperCase()+' '+c.collector_number),id); return}
     }
     if(R.length&&R[0][1]>=.72){
       const c0=await find(R[0][0]); msg(tx('buscandoNum'));
       const cn=carta?await leerColeccion(im,carta,w,id,fname(c0)):null; if(id!==run)return;
+      const L=SOLA; SOLA=null;
+      if(!(cn&&fname(cn)===fname(c0))&&L&&fname(L)!==fname(c0)){
+        const nl=[L.name,L.flavor_name,L.printed_name,...(L.card_faces||[]).flatMap(f=>[f.name,f.flavor_name,f.printed_name])].filter(Boolean);
+        const sL=Math.max(0,...TXT.flatMap(t=>nl.map(n=>simV(t,n))));
+        if(R[0][1]<.9||R.c<60||sL>=R[0][1]-1e-6){const u=await urlDe(carta); $('q').value=fname(L); await show(L,u,tx('soloNum',L.set.toUpperCase()+' '+L.collector_number),id); return}
+      }
       if(cn&&fname(cn)===fname(c0)){const u=await urlDe(carta); $('q').value=R[0][0]; await show(cn,u,tx('leidoNum',R[0][0],Math.round(R[0][1]*100),cn.set.toUpperCase()+' '+cn.collector_number),id); return}
       msg(tx('buscandoImp'));
       // Para comparar el arte y para el símbolo de doble cara sirve más la carta enderezada que la foto entera.
@@ -2313,6 +2343,8 @@ async function leerFoto(f,guia){
       const v=await bestPrint(fname(c0),ver); if(id!==run)return; $('q').value=R[0][0];
       await show(v||c0,ver,tx('leido',R[0][0],Math.round(R[0][1]*100),!!v),id);
     }else{
+      if(dets[0]){msg(tx('buscandoNum')); let cv=vistaDe(im,dets[0])(),b=await barrido(cv,w,id); if(!b&&id===run){cv=vistaDe(im,dets[0],true)(); b=await barrido(cv,w,id)} if(id!==run)return;
+        if(b){const ver=await urlDe(cv); const v=await bestPrint(b[0],ver); if(id!==run)return; $('q').value=b[0]; await show(v||await find(b[0]),ver,tx('leido',b[0],Math.round(b[1]*100),!!v),id); return}}
       const sg=R.filter(r=>r[1]>=.45).slice(0,3); if(!sg.length)throw 0;
       msg(tx('dudaNombre'));
       $('sug').innerHTML=sg.map(([n])=>'<button class="alt" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('');
@@ -2686,10 +2718,11 @@ function cargarNombres(){
     const n=window.MTG_NOMBRES; NOMLIV=n&&n.v===1&&Array.isArray(n.en)&&Array.isArray(n.es)?n:null; return NOMLIV;
   })().catch(()=>null));
 }
+function caras(L){const n=L.length; for(let i=0;i<n;i++){const x=L[i]; if(x.t.includes(' // '))for(const f of x.t.split(' // '))L.push({t:f,n:x.n,k:norm(f),es:x.es})}}
 function nombresLocales(){
   if(!IX||IX.parcial){
     if(!NOMLIV)return null;
-    if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); NOMBRESES=true}
+    if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); caras(NOMBRES); NOMBRESES=true}
     return NOMBRES;
   }
   if(!NOMBRES){NOMBRES=[]; for(const v of Object.values(IX.c))if(typeof v!=='string')NOMBRES.push({t:v[0],n:v[0],k:norm(v[0])})}
