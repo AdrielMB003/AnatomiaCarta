@@ -7,7 +7,8 @@ Sale de los dos índices que ya genera la tarea semanal, así que no descarga na
 Con este archivo, el Identificador puede leer el nombre de una foto sin preguntarle a Scryfall,
 aunque nunca se haya abierto «Carga tu mazo» (que es la que carga los índices grandes).
 
-Formato: window.MTG_NOMBRES={"v":1,"fecha":…,"en":[nombre en inglés, …],"es":[[nombre impreso en español, posición en «en»], …]};
+Formato: window.MTG_NOMBRES={"v":1,"fecha":…,"en":[nombre en inglés, …],"es":[[nombre impreso en español, posición en «en»], …],
+          "fl":[[nombre alternativo impreso («Volcano of Roku's Island»), posición en «en»], …]};
 """
 import argparse
 import hashlib
@@ -42,7 +43,9 @@ def main():
                     vistos.add(imp)
                     es.append([imp, pos[e[0]]])
     es.sort(key=lambda x: x[0].lower())
-    datos = {"v": 1, "fecha": en_ix.get("fecha", ""), "en": en, "es": es}
+    # nombres alternativos impresos (Universes Beyond, Secret Lair…): los guarda generar_indice_disenos.py en «alt»
+    fl = [[a, pos[n]] for a, n in en_ix.get("alt", []) if n in pos and a not in pos]
+    datos = {"v": 1, "fecha": en_ix.get("fecha", ""), "en": en, "es": es, "fl": fl}
     texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     with open(a.salida, "w", encoding="utf-8") as f:
         f.write("window.MTG_NOMBRES=" + texto + ";\n")
@@ -50,7 +53,7 @@ def main():
     ruta_v = os.path.join(os.path.dirname(os.path.abspath(a.salida)), "indice_nombres_version.js")
     with open(ruta_v, "w", encoding="utf-8") as f:
         f.write('window.MTG_NOMBRES_VERSION="%s-%s";\n' % (datos["fecha"], huella))
-    print("Nombres: %d en inglés, %d en español · %s (%.0f KB)" % (len(en), len(es), a.salida, len(texto.encode("utf-8")) / 1024))
+    print("Nombres: %d en inglés, %d en español, %d alternativos · %s (%.0f KB)" % (len(en), len(es), len(fl), a.salida, len(texto.encode("utf-8")) / 1024))
 
 
 if __name__ == "__main__":

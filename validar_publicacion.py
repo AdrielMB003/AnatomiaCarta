@@ -104,7 +104,7 @@ def revisar_nombres(archivo="indice_nombres.js"):
         except Exception:
             pass
     comparar(archivo + " (nombres en inglés)", len(d["en"]), viejo, CAIDA_INDICE)
-    print("  %s: %d nombres en español" % (archivo, len(d["es"])))
+    print("  %s: %d nombres en español, %d nombres alternativos (Universes Beyond, Secret Lair…)" % (archivo, len(d["es"]), len(d.get("fl") or [])))
     try:
         with open("indice_nombres_version.js", encoding="utf-8") as f:
             if "MTG_NOMBRES_VERSION" not in f.read():

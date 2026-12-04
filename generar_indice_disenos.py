@@ -162,6 +162,7 @@ def construir(tarjetas, idioma=None):
     sets, nombres = {}, {}
     est = {"leidas": 0, "otro_idioma": 0, "impresiones": 0, "art_series": 0, "sin_imagen": 0, "url_distinta": 0, "conflictos": 0, "alias": 0, "alias_omitidos": 0}
     ejemplos = []
+    alt = {}   # nombre alternativo impreso (flavor_name: «Volcano of Roku's Island») -> nombre de la carta en Scryfall
     for c in tarjetas:
         est["leidas"] += 1
         if idioma and c.get("lang") != idioma:
@@ -175,6 +176,10 @@ def construir(tarjetas, idioma=None):
             est["sin_imagen"] += 1
             continue
         caras = c.get("card_faces") or []
+        if not idioma:
+            for fl in [c.get("flavor_name")] + [f.get("flavor_name") for f in caras]:
+                if fl and fl != c["name"]:
+                    alt.setdefault(fl, c["name"])
         k = norm(c["name"])
         e = nombres.get(k)
         if e is None:
@@ -237,6 +242,7 @@ def construir(tarjetas, idioma=None):
                 nombres[frente] = k
                 est["alias"] += 1
     est["nombres"] = sum(1 for v in nombres.values() if not isinstance(v, str))
+    est["alt"] = alt
     return T, sets, nombres, est, ejemplos, fechas
 
 
@@ -273,6 +279,9 @@ def main():
               "art": T["art"].lista, "ill": T["ill"].lista, "set": sets, "fecha": fechas},
         "c": nombres,
     }
+    alt = est.pop("alt", {})
+    if alt:   # para el índice de nombres (generar_nombres.py): la lectura de fotos reconoce también el nombre alternativo
+        indice["alt"] = sorted(([k, v] for k, v in alt.items()), key=lambda x: x[0].lower())
     with open(a.salida, "w", encoding="utf-8") as f:
         f.write("window.%s=" % cfg["var"])
         json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))
@@ -288,7 +297,7 @@ def main():
     mb = os.path.getsize(a.salida) / 1048576
     print("\nListo: %s (%.1f MB), versión %s" % (a.salida, mb, version))
     print("  y %s" % ruta_version)
-    print("  impresiones: %d | cartas distintas: %d | alias de cara frontal: %d" % (est["impresiones"], est["nombres"], est["alias"]))
+    print("  impresiones: %d | cartas distintas: %d | alias de cara frontal: %d | nombres alternativos: %d" % (est["impresiones"], est["nombres"], est["alias"], len(indice.get("alt", []))))
     print("  omitidas: %d de arte (art_series), %d sin imagen%s" % (est["art_series"], est["sin_imagen"], ", %d en otros idiomas" % est["otro_idioma"] if a.idioma != "en" else ""))
     if est["url_distinta"]:
         print("  %d impresiones tienen una imagen distinta a la ruta habitual (se guardó su URL exacta), p. ej.: %s" % (est["url_distinta"], ejemplos))

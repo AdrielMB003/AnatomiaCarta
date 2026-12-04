@@ -1179,7 +1179,7 @@ async function pedir(u,init){
     return r.json();
   }
 }
-const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity','flavor_name'];
+const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity','flavor_name','tcgplayer_id','cardmarket_id'];
 const slimC=c=>{
   if(!c||c.object!=='card')return c; const o={object:'card'}; for(const k of KEYS)if(c[k]!==undefined)o[k]=c[k];
   if(c.image_uris)o.image_uris={normal:c.image_uris.normal};
@@ -1766,11 +1766,11 @@ function menuInfo(G){
   const P=[...G.values()].map(l=>partesDis(l[0])),comun=P.length>1?P[0].filter(x=>P.every(p=>p.includes(x))):[];
   return {comun:comun.join(' · '),rot:new Map([...G.keys()].map((k,i)=>[k,P[i].filter(x=>!comun.includes(x)).join(' · ')||tx('disEstandar')]))};
 }
-function optionsHtml(G,cur,bil){
-  let n=0; const R=menuInfo(G).rot;
+function optionsHtml(G,cur,bil,MI){
+  let n=0; const R=(MI||menuInfo(G)).rot;
   return [...G].map(([k,l])=>'<optgroup label="◆ '+esc(R.get(k))+' ('+cuentaGrupo(l,bil)+')">'+l.map(p=>{const i=n++; return '<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(etiquetaImp(p,bil))+'</option>'}).join('')+'</optgroup>').join('');
 }
-const menuHtml=(G,cur,next,total,n,bil)=>optionsHtml(G,cur,bil)+(next?'<option value="mas">'+esc(tx('masDis',n,total))+'</option>':'');
+const menuHtml=(G,cur,next,total,n,bil,MI)=>optionsHtml(G,cur,bil,MI)+(next?'<option value="mas">'+esc(tx('masDis',n,total))+'</option>':'');
 async function fillDesigns(c0,id){
   const box=$('dcard'); box.innerHTML='<p class="tag">'+esc(tx('cargandoDis'))+'</p>';
   try{
@@ -1812,8 +1812,8 @@ function pintarDpr(S,curId,id,aviso){
   const {G,flat}=groupPrints(bil?listaBil(base,Les):base,bil); PR=flat; if(!PR.length){box0();return}
   let cur=PR.findIndex(p=>p.id===curId); if(cur<0)cur=Math.max(0,PR.findIndex(p=>dsgn(p)===dsgn(S.c)));
   const box=$('dcard'),nEs=PR.filter(esEs).length;
-  const comun=menuInfo(G).comun;
-  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label>'+(comun?'<p class="tag dcomun">'+esc(tx('disComun',comun))+'</p>':'')+'<select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil)+'</select><p class="tag" id="dnote"></p>'+(PR.length>1?'<button class="mini" id="dcmp" aria-controls="cmp" aria-expanded="false">'+esc(tx('cmpBtn'))+'</button>':'');
+  const MI=menuInfo(G),comun=MI.comun;
+  box.innerHTML='<label class="tag" for="dpr">'+esc(tx('disLabel',tx('resumenDis',G.size,PR.length,S.next,S.total)+(bil?tx('deEllasEs',nEs):'')))+'</label>'+(comun?'<p class="tag dcomun">'+esc(tx('disComun',comun))+'</p>':'')+'<select id="dpr">'+menuHtml(G,cur,S.next,S.total,PR.length,bil,MI)+'</select><p class="tag" id="dnote"></p>'+(PR.length>1?'<button class="mini" id="dcmp" aria-controls="cmp" aria-expanded="false">'+esc(tx('cmpBtn'))+'</button>':'');
   if(CMP.carta!==fname(S.c)){CMP.carta=fname(S.c); CMP.otro=-1}   // otra carta: se vuelve a elegir con qué comparar
   GAL.n=GAL.paso; pintarGaleria(); if(ptab()==='imp')precios(S.c);
   CMP.G=G; CMP.bil=bil; CMP.cur=cur;
@@ -2779,7 +2779,8 @@ function caras(L){const n=L.length; for(let i=0;i<n;i++){const x=L[i]; if(x.t.in
 function nombresLocales(){
   if(!IX||IX.parcial){
     if(!NOMLIV)return null;
-    if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); caras(NOMBRES); NOMBRESES=true}
+    // NOMLIV.fl: nombres alternativos impresos («Volcano of Roku's Island» → Valakut, the Molten Pinnacle)
+    if(!NOMBRES){NOMBRES=NOMLIV.en.map(n=>({t:n,n,k:norm(n)})); for(const [t,i] of NOMLIV.es)if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t),es:true}); for(const [t,i] of NOMLIV.fl||[])if(NOMLIV.en[i])NOMBRES.push({t,n:NOMLIV.en[i],k:norm(t)}); caras(NOMBRES); NOMBRESES=true}
     return NOMBRES;
   }
   if(!NOMBRES){NOMBRES=[]; for(const v of Object.values(IX.c))if(typeof v!=='string')NOMBRES.push({t:v[0],n:v[0],k:norm(v[0])})}
@@ -2888,17 +2889,28 @@ function pintarLamina(c,d){
     })}
   $('lametq').innerHTML=h; $('lamcuerpo').style.height=(Y+H+30)+'px';
 }
-// Precios: los trae Scryfall (el índice local no los tiene). Una consulta por carta, guardada un día como el resto.
-const PRE=new Map();
+// Precios: los trae Scryfall (el índice local no los tiene), guardados un día como el resto. En dos tiempos: la primera
+// página (175 impresiones) enseguida; si hay más (tierras básicas, Sol Ring…), las otras dos recién cuando se mira la galería.
+// p.ok: id → precios; p.lista: las impresiones inglesas traídas (con set, número e ids de compra); p.sig: la página que falta.
+const PRE=new Map(),sigP=r=>r.has_more?r.next_page.replace('https://api.scryfall.com',''):null;
+const sumarP=(p,M,r)=>{for(const x of r.data){if(x.prices)M.set(x.id,x.prices); p.lista.push(x)}};
+const otraP=k=>{if(actual&&llave(actual.c)===k){pintarGaleria(); pintarPrecio(actual.c,actual.vista)}};
 function precios(c){
   const k=llave(c); if(PRE.has(k))return PRE.get(k);
-  const p=(async()=>{const M=new Map(); let u=printsUrl(fname(c));
-    for(let i=0;u&&i<3;i++){const r=await conReintentos(()=>api(u)); for(const x of r.data)if(x.prices)M.set(x.id,x.prices); u=r.has_more?r.next_page.replace('https://api.scryfall.com',''):null}
-    return M})();
-  const otra=()=>{if(actual&&llave(actual.c)===k){pintarGaleria(); pintarPrecio(actual.c,actual.vista)}};
-  p.then(M=>{p.ok=M; otra()},()=>{p.ok=null; otra()});
+  const p=(async()=>{const M=new Map(),r=await conReintentos(()=>api(printsUrl(fname(c)))); sumarP(p,M,r); p.sig=sigP(r); return M})();
+  p.lista=[]; p.pags=1;
+  p.then(M=>{p.ok=M; otraP(k); if(galVis)preciosResto(c)},()=>{p.ok=null; otraP(k)});
   PRE.set(k,p); return p;
 }
+async function preciosResto(c){
+  const k=llave(c),p=PRE.get(k); if(!p||!p.ok||!p.sig||p.cargando)return; p.cargando=true;
+  while(p.sig&&p.pags<3){try{const r=await conReintentos(()=>api(p.sig)); sumarP(p,p.ok,r); p.sig=sigP(r); p.pags++}catch(e){break}}
+  p.sig=null; p.cargando=false; otraP(k);   // con el tope de 3 páginas (525 impresiones) se da por completa, como antes
+}
+// La galería pide el resto de los precios cuando está en pantalla (y, si ya lo está, apenas llega la primera página)
+let galVis=false;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{galVis=es[es.length-1].isIntersecting; if(galVis&&actual)preciosResto(actual.c)},{rootMargin:'200px'}).observe($('galeria'));
+else galVis=true;
 const precioDe=(M,p)=>{const b=p._base||p; return (M&&M.get(b.id))||b.prices||null};
 // Precio de referencia en dólares: el normal; si la impresión solo existe en foil (o foil grabado), ese.
 const refUsd=q=>q?+q.usd||+q.usd_foil||+q.usd_etched||0:0;
@@ -2913,9 +2925,15 @@ async function pintarPrecio(c,vista,id=run){
   const box=$('precio'); if(!box.innerHTML)box.innerHTML='<span class="prlbl">'+esc(tx('prBuscando'))+'</span>';
   let full=null; try{full=await conTextoDe(c)}catch(e){}
   // Scryfall pone precio y enlace directo de compra solo en la impresión en inglés: para otro idioma se usa la inglesa del mismo set y número
-  let en=null; if(c.lang&&c.lang!=='en'){try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){} if(en&&en.lang!=='en')en=null}
+  // primero entre las impresiones que ya trajo el precio (sin otra consulta); si todavía no llegaron, se repinta al llegar
+  let P=PRE.get(llave(c)),en=null;
+  // si la pestaña de impresiones está abierta, los precios se van a pedir igual: se piden ya y se usa su lista
+  if(c.lang&&c.lang!=='en'){if(!P&&ptab()==='imp')P=precios(c);
+    const mismo=x=>x.set===c.set&&String(x.collector_number)===String(c.collector_number)&&x.lang!=='es';
+    en=P&&P.lista.find(mismo)||null;
+    if(!en&&!(P&&P.ok===undefined)){try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){} if(en&&en.lang!=='en')en=null}}
   if(id!==run||!actual||actual.c!==c)return;
-  const P=PRE.get(llave(c)),M=P&&P.ok||null;
+  P=PRE.get(llave(c)); const M=P&&P.ok||null;
   const pr=[full&&full.prices,c.prices,precioDe(M,c),en&&en.prices].find(tienePr)||{};
   // La etiqueta habla de la impresión del precio: la versión en español solo si es la misma impresión
   const v=vista||c,mismo=v.set===c.set&&String(v.collector_number)===String(c.collector_number),e=mismo?v:c,id2=(e.lang||'en').toUpperCase();
@@ -2925,10 +2943,11 @@ async function pintarPrecio(c,vista,id=run){
   let h='<span class="prlbl">'+esc(lbl)+'</span>';
   if(prin)h+='<div class="prmain"><b>'+esc(prin)+'</b>'+(otros.length?'<span>'+esc(otros.join(' · '))+'</span>':'')+'</div>'+(deIngles?'<p class="prnota">'+esc(tx('prEn'))+'</p>':'');
   else h+='<p class="prnota">'+esc(tx('prSin'))+'</p>';
-  const us=M?[...M.values()].map(refUsd).filter(x=>x>0):[],ru=refUsd(pr);
+  const us=M&&!P.sig?[...M.values()].map(refUsd).filter(x=>x>0):[],ru=refUsd(pr);   // el rango, con todas las páginas
   if(us.length>1&&ru){const mn=Math.min(...us),mx=Math.max(...us),f=mx>mn?Math.log(ru/mn)/Math.log(mx/mn):0;
     h+='<div class="prrango" aria-hidden="true"><i style="left:'+Math.max(0,Math.min(100,f*100)).toFixed(1)+'%"></i></div><div class="prextremos"><span>'+esc(tx('prBarata','USD '+numP(mn)))+'</span><span>'+esc(tx('prCara','USD '+numP(mx)))+'</span></div>'}
-  const pu=(en&&en.purchase_uris)||(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
+  // enlaces exactos: los de la carta inglesa entera o, si vino de la lista de precios, sus ids de compra
+  const pu=(en&&en.purchase_uris)||(en&&{tcgplayer:en.tcgplayer_id&&'https://www.tcgplayer.com/product/'+en.tcgplayer_id,cardmarket:en.cardmarket_id&&'?idProduct='+en.cardmarket_id})||(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
   const tcg=pu.tcgplayer||'https://www.tcgplayer.com/search/magic/product?q='+nom,cm=enlaceCm(pu.cardmarket,c.name);
   h+='<div class="prcomprar"><a class="btnenl lleno" target="_blank" rel="noopener" href="'+esc(tcg)+'">TCGplayer</a><a class="btnenl" target="_blank" rel="noopener" href="'+esc(cm)+'">Cardmarket</a></div><p class="prnota">'+esc(tx('prNota'))+'</p>';
   box.innerHTML=h;

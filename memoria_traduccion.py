@@ -505,11 +505,24 @@ class Memoria:
             if not nombre and k in self.clave:
                 n = self.mejor(self.clave[k])
                 nombre = n[:1].upper() + n[1:]
+            if not nombre and k in self.mec:
+                nombre = self.nombre_base(k)
             if not rec and k in self.mec_acc:
                 rec = self.mejor(self.mec_acc[k])
             if nombre or rec:
                 out.append([K, nombre, rec])
         return out
+
+    def nombre_base(self, k):
+        """Nombre en español de la palabra clave sin su coste o variante, sacado de sus formas aprendidas:
+        «Rebatir {2}», «Rebatir—Pagar 3 vidas» y «Rebatir-Descartar una carta» dan «Rebatir». Sirve cuando la carta
+        la nombra dentro de una oración («… tiene rebatir {2}») y no hay una forma igual."""
+        c = collections.Counter()
+        for (_, nt, _), n in self.mec[k].items():
+            b = re.split(r"\s*[—–]\s*|-(?=[A-ZÁÉÍÓÚ])|\s+(?=[{<\d]|X\b)", nt)[0].strip(" .")
+            if b and not re.search(r"[{<\d]", b):
+                c[b] += n
+        return c.most_common(1)[0][0] if c else None
 
     def opciones(self, contador, clave=None):
         """Traducciones de una frase, de la preferida a la última.
@@ -683,6 +696,7 @@ def main():
             if len(m) > 3:
                 mrev_usadas[m[0].lower()] += 1
         R["mec_cartas"] += bool(mecs)
+        R["mec_sin_nombre"] = R.get("mec_sin_nombre", 0) + sum(1 for m in mecs if not m[1])
         if any(t for t, _ in tr) or any(tt) or mecs:   # las cartas sin nada traducido ni explicado no se guardan
             porcarta[nombre] = {"f": caras_tr, **({"m": mecs} if mecs else {})}
         grupos = ["todas"] + (["normales"] if oid in M.normal else [])
@@ -775,7 +789,7 @@ def main():
     L.append("  «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): %d" % M.est["en_ingles_descartadas"])
     L.append("  líneas de tipo traducidas: %d de %d (%s)" % (tipos_ok, tipos_total, pc(tipos_ok, tipos_total)))
     L.append("  cartas guardadas para la página (con algo traducido o explicado): %d" % len(porcarta))
-    L.append("  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): %d" % R["mec_cartas"])
+    L.append("  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): %d · mecánicas mostradas sin nombre en español: %d" % (R["mec_cartas"], R.get("mec_sin_nombre", 0)))
     L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
     L.append("")
     tot_kw = sum(M.kw_en.values())

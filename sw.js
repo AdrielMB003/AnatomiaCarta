@@ -2,7 +2,8 @@
    - La página: primero la red (así se ven los cambios al publicar) y, sin conexión, la última guardada.
    - indice_disenos.js / indice_es.js / indice_nombres.js y los pedazos de indice_partes/ ?v=…: se guardan una vez
      por versión (cambian de nombre al regenerarlos) y se borra la versión anterior de cada archivo.
-   - indice_*_version.js: primero la red; sin conexión, la última guardada (una sola copia por archivo).
+   - indice_*_version.js y los .json (traducción, mecánicas, imágenes en español): primero la red; sin conexión, la última
+     guardada (una sola copia por archivo).
    - Scryfall y otros sitios no pasan por aquí. */
 const CACHE='mtg-v3';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
 const BASE=['./','index.html','manifest.webmanifest','icono-192.png','icono-512.png','compartir.png'];
@@ -25,5 +26,7 @@ self.addEventListener('fetch',e=>{
   if(req.mode==='navigate'){e.respondWith(redPrimero(req,'index.html')); return}
   if(/\/(indice_(disenos|es|nombres)\.js|indice_partes\/[a-z]+_(cab|\d+)\.js)$/.test(url.pathname)&&url.searchParams.has('v')){e.respondWith(unaVezPorVersion(req,url)); return}
   if(/\/indice(_es|_nombres|_partes)?_version\.js$/.test(url.pathname)){e.respondWith(redPrimero(req,url.pathname)); return}
+  // traducción, mecánicas e imágenes en español (los cambia la tarea semanal o la comunidad): primero la red; sin conexión, la guardada
+  if(/\.json$/.test(url.pathname)){e.respondWith(redPrimero(req,url.pathname)); return}
   e.respondWith(caches.match(req).then(g=>{const r=fetch(req).then(x=>{if(x.ok)caches.open(CACHE).then(c=>c.put(req,x.clone())); return x}).catch(()=>g); return g||r}));
 });
