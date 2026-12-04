@@ -483,15 +483,17 @@ class Memoria:
 
     def mecanicas(self, kws, renglones, revisadas=None):
         """Para una carta sin versión en español: [palabra clave en inglés, nombre en español, explicación oficial].
-        Las revisadas por la comunidad tienen prioridad y llevan un 1 al final."""
+        Las revisadas por la comunidad tienen prioridad y llevan un 1 al final. Se puede cargar solo una de las dos partes:
+        con solo «nombre» se conserva la explicación aprendida (y si el nombre aprendido ya lo incluye con su coste,
+        como «Rebatir {2}», queda ese); con solo «explicacion» se conserva el nombre aprendido."""
         out = []
         for K in kws:
             k, nombre, rec = K.lower(), None, None
-            if revisadas and k in revisadas:
-                r = revisadas[k]
-                if r.get("nombre") or r.get("explicacion"):
-                    out.append([K, r.get("nombre") or None, r.get("explicacion") or None, 1])
-                    continue
+            r = (revisadas or {}).get(k) or {}
+            rn, rx = (r.get("nombre") or "").strip(), (r.get("explicacion") or "").strip()
+            if rn and rx:
+                out.append([K, rn, rx, 1])
+                continue
             linea = next((l for l in renglones if l.lower().startswith(k)), None)
             if k in self.mec:
                 ops = [o for o, _ in sorted(self.mec[k].items(), key=lambda kv: (self.fecha.get(("mec", k) + kv[0], ""), kv[1]), reverse=True)]
@@ -509,7 +511,11 @@ class Memoria:
                 nombre = self.nombre_base(k)
             if not rec and k in self.mec_acc:
                 rec = self.mejor(self.mec_acc[k])
-            if nombre or rec:
+            if rn or rx:   # revisada en parte: lo cargado a mano tiene prioridad y lo demás queda como se aprendió
+                if rn and not (nombre and nombre.lower().startswith(rn.lower())):
+                    nombre = rn
+                out.append([K, nombre, rx or rec, 1])
+            elif nombre or rec:
                 out.append([K, nombre, rec])
         return out
 
