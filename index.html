@@ -183,7 +183,73 @@ th{width:34%;color:var(--mut);font-weight:500}
 .dherr .dmenu>summary{gap:6px}
 @media(max-width:600px){.dherr{position:static}.dherr input{max-width:none}}   /* en el celular la barra no queda fija (ocuparía media pantalla) */
 .dherr .dsep{flex:1}
-.dherr>button{padding:9px 16px}
+.dherr>button,.dacc>button{padding:9px 16px}
+.dacc{display:contents}
+.dcabacc{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:flex-end}
+.dcabacc .trad{margin-right:auto}
+.dacc .corto{display:none}
+/* precio total en la cabecera */
+.dprecio{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-right:4px}
+.dprecio b{font:700 26px/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.dprecio small{color:var(--mut);font-size:13px;margin-top:4px;max-width:380px}
+.dprecio.calc b{opacity:.45}
+/* franja de estadísticas: siempre a la vista */
+.dfranja{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:start;gap:12px 34px;margin:0 0 22px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.dfranja .fb>small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:6px}
+.fbtipos{max-width:380px;font-size:14.5px;line-height:1.5}
+#ftipos span{white-space:nowrap}#ftipos i{font-style:normal;color:var(--mut)}
+#fcurva{display:flex;align-items:flex-end;gap:4px}
+#fcurva div{display:flex;flex-direction:column;align-items:center;gap:3px;width:17px;font:500 11px var(--sans);color:var(--mut)}
+#fcurva i{display:block;width:13px;min-height:2px;background:var(--acc);border-radius:2px 2px 0 0}
+#fcurva .h{height:46px;display:flex;align-items:flex-end}
+#fcolores{display:grid;grid-template-columns:repeat(3,auto);gap:6px 12px;font-size:14px;font-variant-numeric:tabular-nums}
+#fcolores span{display:inline-flex;align-items:center;gap:4px}
+#fcolores i{width:15px;height:15px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.frev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.frev li{display:flex;gap:7px;align-items:flex-start}
+.frev li::before{flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 11px var(--sans)}
+.frev .ok::before{content:"✓";background:color-mix(in srgb,var(--m-g) 30%,transparent);color:var(--ink)}
+.frev .mal::before{content:"!";background:var(--gold);color:var(--acc-ink)}
+.frev .esp::before{content:"…";background:var(--soft);color:var(--mut)}
+.frev .mal{font-weight:600}
+.dfranja .dstats{grid-column:1/-1;justify-self:end;margin:-6px 0 0;padding:0;border:0;background:none;border-radius:0}
+.dfranja .dstats>summary{padding:4px 0;font:600 14.5px var(--sans);color:var(--gold);list-style:none;text-align:right}
+.dfranja .dstats>summary::-webkit-details-marker{display:none}
+.dfranja .dstats>summary:hover{text-decoration:underline}
+.dfranja .dstats[open]{justify-self:stretch;margin:0;padding:0}
+.dfranja .dstats[open]>summary{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+/* el mazo, por tipo de carta */
+.dsub+.dsub,.dsub+.dpend:not(:empty){margin-top:26px}
+.dsub h4{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;font:600 19px var(--serif);color:var(--ink)}
+.dsub h4 span{font:500 14px var(--sans);color:var(--mut)}
+/* selector de diseño: etiqueta corta («TRC #499 · ES»); el menú completo se abre igual */
+.tile .selw{position:relative;margin-top:6px}
+.tile .selw select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tile .selc{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden}
+.tile .selc b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tile .selc::after{content:"";flex:none;margin-left:auto;border:5px solid transparent;border-top-color:currentColor;border-bottom:0}
+.tile .selw:hover .selc{border-color:var(--bronce)}
+.tile .selw:focus-within .selc{outline:2px solid var(--acc);outline-offset:2px}
+.tile .selw:has(select:disabled) .selc{opacity:.6}
+#dgrid.lista .tile .selw select{position:static;opacity:1;height:auto}
+#dgrid.lista .tile .selc{display:none}
+@media(max-width:600px){
+  .dprecio{align-items:flex-start;text-align:left;flex:1 1 100%;margin:0}
+  .dcabacc .trad{flex:1 1 100%}.dcabacc>button{flex:1 1 0;justify-content:center}
+  .dprecio b{font-size:23px}
+  .dfranja{grid-template-columns:auto minmax(0,1fr);gap:14px 22px;padding:12px 14px}
+  .dfranja .fbtipos,#frevb{grid-column:1/-1}
+  .dfranja .dstats{justify-self:start;margin:0}
+  /* acciones del mazo: barra fija abajo */
+  .dacc{display:flex;position:fixed;z-index:8;left:0;right:0;bottom:0;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bronce);box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+  .dacc>*{flex:1 1 0;min-width:0}
+  .dacc .dsep{display:none}
+  .dacc .largo{display:none}.dacc .corto{display:inline}
+  .dacc .dmenu>summary{width:100%;justify-content:center;padding:0 10px}
+  .dacc>button{padding:9px 10px;justify-content:center;text-align:center}
+  #dacc .dmenu>:not(summary){position:fixed;top:auto;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));min-width:0;max-width:none}
+  main:has(#dherr:not([hidden])):has(#p2:not([hidden])){padding-bottom:96px}
+}
 .dmenu{position:relative}
 .dmenu>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--bronce);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
 .dmenu>summary::-webkit-details-marker{display:none}
@@ -196,7 +262,7 @@ th{width:34%;color:var(--mut);font-weight:500}
 .dinfo>summary{min-height:28px;width:28px;padding:0;justify-content:center;border-color:var(--line);font-size:14px}
 .dinfo>summary::after{display:none}
 .dinfo>p{width:min(340px,80vw);left:auto;right:0}
-.dcab .trad{margin-right:6px}
+.dcab .trad{margin-right:auto}
 .dherrinfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 16px;min-height:0}
 .dherrinfo #dherrest{margin:0;color:var(--mut);font-size:15px}
 .dherrinfo:not(:has(#dherrest:not(:empty))):not(:has(#dsaltos:not(:empty))){display:none}
@@ -676,19 +742,23 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
   <!-- Con el mazo cargado, la lista se pliega en esta cabecera -->
   <div class="dcab" id="dcab" hidden>
     <div class="tit"><h2 id="dnombre"></h2><p id="dmsg" role="status"></p></div>
+    <div class="dprecio" id="dprecio" hidden><b id="dprecioT"></b><small id="dprecioS"></small></div>
+    <div class="dcabacc">
     <div class="trad" id="trad" hidden>
       <label class="interruptor"><input type="checkbox" id="tradchk" role="switch" checked><span class="pista" aria-hidden="true"></span><span id="tradtxt"></span></label>
       <details class="dmenu dinfo"><summary aria-label="Qué hace" data-ia="tradInfo">?</summary><p id="tradayuda"></p></details>
     </div>
     <button class="alt" id="deditar" aria-expanded="false" aria-controls="dentrada" data-i="editarLista">Editar lista</button>
     <button class="alt" id="dmazosbtn" aria-expanded="false" aria-controls="dentrada" data-i="misMazosBtn">Mis mazos</button>
+    </div>
   </div>
   <div id="dbar" hidden><span></span></div>
   <!-- Barra de herramientas: una sola, fija arriba al bajar -->
   <div class="dherr" id="dherr" hidden>
     <input id="dfiltro" type="search" placeholder="Buscar una carta en el mazo" aria-label="Buscar una carta en el mazo" data-ip="dfiltro" data-ia="dfiltro">
     <div class="vistas" role="group" aria-label="Vista del mazo" data-ia="vistasAria"><button class="alt" data-vista="galeria" aria-pressed="true" data-i="vGaleria">Galería</button><button class="alt" data-vista="lista" aria-pressed="false" data-i="vLista">Lista</button></div>
-    <details class="dmenu" id="destilomenu"><summary data-i="estiloLbl">Cambiar diseños</summary>
+    <div class="dacc" id="dacc">
+    <details class="dmenu" id="destilomenu"><summary><span class="largo" data-i="estiloLbl">Cambiar diseños</span><span class="corto" data-i="estiloCorto">Diseño</span></summary>
       <div class="destilo">
         <label for="estilosel" data-i="estiloElige">Diseño para todo el mazo</label>
         <select id="estilosel"></select>
@@ -702,14 +772,21 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
         <button class="alt" id="dexptxt" data-i="exportTxt">Descargar lista (.txt)</button>
       </div>
     </details>
-    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf" data-i="pdfBtn">PDF para imprimir</button>
+    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf"><span class="largo" data-i="pdfBtn">PDF para imprimir</span><span class="corto" data-i="pdfCorto">PDF</span></button>
+    </div>
   </div>
   <div class="dherrinfo" id="dherrinfo" hidden>
     <nav id="dsaltos" aria-label="Ir a una sección" data-ia="dsaltosAria"></nav>
     <p id="dherrest" role="status" aria-live="polite"></p>
     <button class="alt mini" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
   </div>
-  <details class="dstats" id="dstats" hidden><summary data-i="statsT">Estadísticas del mazo</summary><div id="dstatsc"></div></details>
+  <div class="dfranja" id="dfranja" hidden>
+    <div class="fb fbcurva"><small data-i="fCurva">Curva de maná</small><div id="fcurva"></div></div>
+    <div class="fb"><small data-i="fColores">Colores</small><div id="fcolores"></div></div>
+    <div class="fb fbtipos"><small data-i="fTipos">Tipos</small><div id="ftipos"></div></div>
+    <div class="fb" id="frevb" hidden><small data-i="fRev">Revisión de Commander</small><ul class="frev" id="frev"></ul></div>
+    <details class="dstats" id="dstats"><summary data-i="statsVer">Ver estadísticas completas</summary><div id="dstatsc"></div></details>
+  </div>
   <section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
     <h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3>
     <div class="pdfcuerpo">
@@ -878,8 +955,16 @@ es:{
   exportBtn:'Copiar lista con mis diseños',exportTxt:'Descargar lista (.txt)',
   exportOk:n=>'Lista copiada: '+n+(n===1?' carta lleva':' cartas llevan')+' el set y número del diseño elegido. Pégala en Moxfield, Archidekt o aquí mismo.',
   exportErr:'No se pudo copiar: se descargó como archivo .txt.',exportArch:n=>'Lista descargada: '+n+(n===1?' carta lleva':' cartas llevan')+' el set y número del diseño elegido.',
+  estiloCorto:'Diseño',pdfCorto:'PDF',fCurva:'Curva de maná',fColores:'Colores',fTipos:'Tipos',fRev:'Revisión de Commander',statsVer:'Ver estadísticas completas',
+  TIPOSC:{Commander:['comandante','comandantes'],Creature:['criatura','criaturas'],Planeswalker:['planeswalker','planeswalkers'],Battle:['batalla','batallas'],Artifact:['artefacto','artefactos'],Enchantment:['encantamiento','encantamientos'],Instant:['instantáneo','instantáneos'],Sorcery:['conjuro','conjuros'],Land:['tierra','tierras'],otros:['otra','otras']},
+  fCurvaT:(p,n)=>'Coste promedio '+p+' en '+n+(n===1?' carta sin contar tierras':' cartas sin contar tierras'),fColorT:(c,n)=>c+': '+n+(n===1?' carta':' cartas'),fCargando:'Cargando…',
+  revCartas:n=>n===100?'100 cartas':n+' de 100 cartas',revSinRep:'Sin copias repetidas',revRep:L=>'Repetidas: '+L,
+  revIdOk:'Todo dentro de la identidad de color',revIdMal:L=>'Fuera de la identidad de color: '+L,revIdEsp:'Revisando la identidad de color…',
+  revAyuda:'Commander: 100 cartas contando al comandante, una copia de cada carta salvo las tierras básicas, y todas dentro de los colores del comandante.',
+  precioS:(b,sin)=>'con tus diseños · USD '+b+' con los más baratos'+(sin?' · '+sin+(sin===1?' carta sin precio':' cartas sin precio'):''),
+  precioCalc:'Calculando el precio…',precioAyuda:'Precio de referencia en dólares de TCGplayer (vía Scryfall). Cuenta solo el mazo, sin Maybeboard ni fichas.',
   statsT:'Estadísticas del mazo',stTipos:'Por tipo',stColores:'Identidad de color',stCurva:'Curva de maná (sin tierras)',
-  TIPOSN:{Creature:'Criaturas',Planeswalker:'Planeswalkers',Battle:'Batallas',Instant:'Instantáneos',Sorcery:'Conjuros',Artifact:'Artefactos',Enchantment:'Encantamientos',Land:'Tierras',otros:'Otras'},
+  TIPOSN:{Commander:'Comandante',Commander2:'Comandantes',Creature:'Criaturas',Planeswalker:'Planeswalkers',Battle:'Batallas',Instant:'Instantáneos',Sorcery:'Conjuros',Artifact:'Artefactos',Enchantment:'Encantamientos',Land:'Tierras',otros:'Otras'},
   COLN:{W:'Blanco',U:'Azul',B:'Negro',R:'Rojo',G:'Verde',C:'Incoloras'},
   stProm:(x,n)=>'Coste promedio: '+x+' (de '+n+(n===1?' carta sin contar tierras)':' cartas sin contar tierras)'),
   stSinDatos:n=>n+(n===1?' carta no tiene datos de coste o color: ':' cartas no tienen datos de coste o color: ')+'vuelve a generar el índice para incluirlos.',
@@ -1011,8 +1096,16 @@ en:{
   exportBtn:'Copy list with my designs',exportTxt:'Download list (.txt)',
   exportOk:n=>'List copied: '+n+(n===1?' card has':' cards have')+' the set and number of the chosen design. Paste it into Moxfield, Archidekt or here.',
   exportErr:'Could not copy: it was downloaded as a .txt file instead.',exportArch:n=>'List downloaded: '+n+(n===1?' card has':' cards have')+' the set and number of the chosen design.',
+  estiloCorto:'Design',pdfCorto:'PDF',fCurva:'Mana curve',fColores:'Colors',fTipos:'Types',fRev:'Commander check',statsVer:'See full statistics',
+  TIPOSC:{Commander:['commander','commanders'],Creature:['creature','creatures'],Planeswalker:['planeswalker','planeswalkers'],Battle:['battle','battles'],Artifact:['artifact','artifacts'],Enchantment:['enchantment','enchantments'],Instant:['instant','instants'],Sorcery:['sorcery','sorceries'],Land:['land','lands'],otros:['other','other']},
+  fCurvaT:(p,n)=>'Average mana value '+p+' across '+n+(n===1?' nonland card':' nonland cards'),fColorT:(c,n)=>c+': '+n+(n===1?' card':' cards'),fCargando:'Loading…',
+  revCartas:n=>n===100?'100 cards':n+' of 100 cards',revSinRep:'No duplicate copies',revRep:L=>'Duplicates: '+L,
+  revIdOk:'Everything within the color identity',revIdMal:L=>'Outside the color identity: '+L,revIdEsp:'Checking the color identity…',
+  revAyuda:'Commander: 100 cards including the commander, one copy of each card except basic lands, all within the commander\'s colors.',
+  precioS:(b,sin)=>'with your designs · USD '+b+' with the cheapest'+(sin?' · '+sin+(sin===1?' card without a price':' cards without a price'):''),
+  precioCalc:'Working out the price…',precioAyuda:'Reference price in US dollars from TCGplayer (via Scryfall). Counts the deck only, without Maybeboard or tokens.',
   statsT:'Deck statistics',stTipos:'By type',stColores:'Color identity',stCurva:'Mana curve (no lands)',
-  TIPOSN:{Creature:'Creatures',Planeswalker:'Planeswalkers',Battle:'Battles',Instant:'Instants',Sorcery:'Sorceries',Artifact:'Artifacts',Enchantment:'Enchantments',Land:'Lands',otros:'Other'},
+  TIPOSN:{Commander:'Commander',Commander2:'Commanders',Creature:'Creatures',Planeswalker:'Planeswalkers',Battle:'Battles',Instant:'Instants',Sorcery:'Sorceries',Artifact:'Artifacts',Enchantment:'Enchantments',Land:'Lands',otros:'Other'},
   COLN:{W:'White',U:'Blue',B:'Black',R:'Red',G:'Green',C:'Colorless'},
   stProm:(x,n)=>'Average mana value: '+x+' (across '+n+(n===1?' nonland card)':' nonland cards)'),
   stSinDatos:n=>n+(n===1?' card has no mana value or color data: ':' cards have no mana value or color data: ')+'regenerate the index to include it.',
@@ -1944,8 +2037,8 @@ function pump(){
 const io=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target); enqueue(en.target._t,1)}}),{rootMargin:'400px'}):{observe:el=>enqueue(el._t,1),unobserve(){}};
 function mkTile(e){
   const d=document.createElement('div'); d.className='tile';
-  d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><select><option></option></select><button class="alt retry" hidden></button><div class="cap"></div><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
-  const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
+  d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><div class="selw"><span class="selc" aria-hidden="true"><b></b><span></span></span><select><option></option></select></div><button class="alt retry" hidden></button><div class="cap"></div><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
+  const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),selc:d.querySelector('.selc'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
   d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; t.cap.textContent=e.name+' · '+e.cat;
   retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; if(t.sel.value==='mas'){await masTile(t); return} elegirEnMenu(t,t.flat[+t.sel.value])};
   t.rt.onclick=()=>{t.state='idle'; enqueue(t,2)};
@@ -1963,7 +2056,7 @@ const ponerSrc=(img,u)=>{if(img.getAttribute('src')!==u){const tl=img.closest('.
 function orientar(img){const f=()=>img.classList.toggle('apaisada',img.naturalWidth>img.naturalHeight); if(img.complete&&img.naturalWidth)f(); else img.onload=f}
 function showPrint(t,c){
   if(LANG!=='es'&&c.lang==='es'&&t.S){const en=t.S.all.find(x=>mismaImp(x,c)); if(en)c=en}
-  t.c=c; let v=c,esq=null,L=null;
+  if(t.c&&t.c.id!==c.id)precioPronto(); t.c=c; let v=c,esq=null,L=null;
   if(LANG==='es'){
     L=esListaDe(fname(c)); const k=nkey(fname(c));
     if(L&&ESPARC.has(k)&&!ESX.has(c.set+'|'+String(c.collector_number).toLowerCase()))asegurarBasica(c).then(()=>{if(t.c===c)showPrint(t,c)});
@@ -1980,7 +2073,7 @@ function showPrint(t,c){
   t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
   const im2=t.dorso.querySelector('img'); if(dos){ponerSrc(im2,F[1].img); im2.alt=tx('altReverso',F2[1].printed_name||F[1].n); orientar(im2)}else im2.removeAttribute('src');
   orientar(t.img);
-  t.cap.textContent=(v.lang==='es'||dos?nombreVisto(v):fname(v))+' · '+t.e.cat;
+  t.cap.textContent=(v.lang==='es'||dos?nombreVisto(v):fname(v))+' · '+t.e.cat; pintarSelc(t);
   if(t.S&&t.state==='done')pintarTile(t);   // el menú sigue al idioma y a lo que se muestra
 }
 /* Interruptor: verdadero (por defecto) = traducción sobre diseño; falso = diseño sobre traducción */
@@ -2039,7 +2132,7 @@ async function traducirMazo(){
 function retraducirTile(t){
   t.rt.textContent=tx('reintentarDis'); t.sel.setAttribute('aria-label',tx('disenoDe',t.e.name)); t.el.querySelector('.caras').setAttribute('aria-label',tx('verGrande',t.e.name));
   const L=t.el.querySelectorAll('.lado'); L[0].textContent=tx('frente'); L[1].textContent=tx('reverso');
-  if(!t.c){if(t.perdida)t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); else t.sel.innerHTML='<option>'+esc(tx('tileCargando'))+'</option>'; return}
+  if(!t.c){if(t.perdida)t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); else t.sel.innerHTML='<option>'+esc(tx('tileCargando'))+'</option>'; pintarSelc(t); return}
   showPrint(t,t.c);
   if(!t.flat)setOpt(t,t.state==='failed'?tx('errOpt'):tx('cargandoOpt'));
 }
@@ -2143,7 +2236,7 @@ async function loadDeck(){
   DECKTXT=$('deck').value; DESHACER=null; $('estilodes').hidden=true; $('dherrest').textContent='';
   const E=parseDeck(DECKTXT).map((e,i)=>[e,i]).sort((a,b)=>GR.indexOf(a[0].grupo)-GR.indexOf(b[0].grupo)||a[1]-b[1]).map(x=>x[0]);   // primero el mazo
   const id=++deckRun,g=$('dgrid'); g.innerHTML=''; PDFJOB++; $('pdfest').textContent=''; $('pdfdespues').hidden=true; PDFULT=null; VPAG=0; TL.length=0; HI.length=0; LO.length=0; deckMsg=''; delete $('dmsg').dataset.k;
-  $('dherr').hidden=true; $('dherrinfo').hidden=true; $('dstats').hidden=true; $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
+  $('dherr').hidden=true; $('dherrinfo').hidden=true; $('dfranja').hidden=true; $('dprecio').hidden=true; PRECIORUN++; PRECIO=null; clearTimeout(precioT); $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
   $('dcab').hidden=false; $('dnombre').textContent=E.length?nombreDeMazo(E):''; $('dnombre').hidden=!E.length;
   if(!E.length){$('dmsg').textContent=tx('noCartasMazo'); $('dmsg').dataset.k='noCartasMazo'; plegarLista(false); return}
   plegarLista(true);
@@ -2151,17 +2244,17 @@ async function loadDeck(){
   const cuenta=gr=>{const l=E.filter(e=>e.grupo===gr); return {n:l.length,q:l.reduce((a,e)=>a+e.q,0)}};
   const cajas=new Map(GR.filter(gr=>cuenta(gr).n).map(gr=>{
     const c=cuenta(gr),sec=document.createElement('section'); sec.className='dgrupo'; sec.dataset.grupo=gr; sec.dataset.n=c.n; sec.dataset.q=c.q;
-    sec.id='grupo-'+GR.indexOf(gr); sec.innerHTML='<h3></h3><div class="dg4"></div>';
+    sec.id='grupo-'+GR.indexOf(gr); sec.innerHTML='<h3></h3>'+(gr==='Mazo'?'<div class="dsubs"></div><div class="dg4 dpend"></div>':'<div class="dg4"></div>');
     g.appendChild(sec); return [gr,sec.querySelector('.dg4')]}));
   pintarGrupos();
-  E.forEach(e=>{const t=mkTile(e); TL.push(t); cajas.get(e.grupo).appendChild(t.el)});
+  E.forEach((e,i)=>{const t=mkTile(e); t.ord=i; TL.push(t); cajas.get(e.grupo).appendChild(t.el); ubicar(t)});
   if(!$('dpdf').hidden)pintarPdf();
-  $('dherr').hidden=false; $('dherrinfo').hidden=false; $('dstats').hidden=false; guardarMazo(DECKTXT,E);
-  await fetchDeck(E,id,(i,c)=>fillTile(TL[i],c));
+  $('dherr').hidden=false; $('dherrinfo').hidden=false; $('dfranja').hidden=false; pintarFranja(); guardarMazo(DECKTXT,E);
+  await fetchDeck(E,id,(i,c)=>{fillTile(TL[i],c); ubicar(TL[i]); franjaPronto()});
   if(id!==deckRun)return;
-  const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); t.sel.disabled=true});
+  const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); t.sel.disabled=true; pintarSelc(t); ubicar(t)});
   const M=cuenta('Mazo');
-  deckMsg={t:'listo',n:M.n,q:M.q,ap:GR.slice(1).filter(gr=>cuenta(gr).n).map(gr=>[gr,cuenta(gr).n]),miss:miss.length}; ESTADOES=''; prog(); pintarStats();
+  deckMsg={t:'listo',n:M.n,q:M.q,ap:GR.slice(1).filter(gr=>cuenta(gr).n).map(gr=>[gr,cuenta(gr).n]),miss:miss.length}; ESTADOES=''; prog(); pintarStats(); pintarFranja(); calcularPrecio();
   traducirMazo();
 }
 // Encabezados de cada grupo y enlaces para saltar entre ellos
@@ -2196,7 +2289,7 @@ $('dborrar').onclick=()=>{$('deck').value=''; contar(); $('deck').focus()};
 $('dfiltro').addEventListener('input',()=>{
   const q=norm($('dfiltro').value.trim()); let vis=0;
   for(const t of TL){const ok=!q||norm(t.e.name).includes(q)||(t.c&&norm(fname(t.c)).includes(q))||(t.vista&&norm(nombreVisto(t.vista)).includes(q)); t.el.hidden=!ok; if(ok)vis++}
-  document.querySelectorAll('.dgrupo').forEach(s=>{s.hidden=!!q&&!s.querySelector('.tile:not([hidden])')});
+  document.querySelectorAll('.dsub,.dgrupo').forEach(s=>{s.hidden=!!q&&!s.querySelector('.tile:not([hidden])')});
   $('dvacio').hidden=vis>0;
 });
 function dl(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4e3)}
@@ -3159,7 +3252,7 @@ function pintarStats(){
   const T=TL.filter(t=>t.c&&t.e.grupo==='Mazo'),tipos={},col={W:0,U:0,B:0,R:0,G:0,C:0},curva=new Array(8).fill(0);
   let bas=0,sinDatos=0,sumCmc=0,nCmc=0,total=0;
   for(const t of T){
-    const q=t.e.q,tl=(t.c.type_line||'').split(' // ')[0],k=TIPOS.find(x=>new RegExp('\\b'+x+'\\b').test(tl))||'otros'; total+=q;
+    const q=t.e.q,k=tipoCarta(t.c); total+=q;
     tipos[k]=(tipos[k]||0)+q; if(esBasica(t))bas+=q;
     const tierra=k==='Land'||esBasica(t);
     if(t.c.cmc==null||!Array.isArray(t.c.color_identity)){if(!tierra)sinDatos+=q; continue}
@@ -3175,6 +3268,121 @@ function pintarStats(){
     +'</div><p class="stnota">'+esc(tx('stNota'))+(sinDatos?' '+esc(tx('stSinDatos',sinDatos)):'')+'</p>';
 }
 $('dstats').addEventListener('toggle',pintarStats);
+
+/* ---- Mi mazo: agrupado por tipo de carta (dentro del grupo «Mazo») ---- */
+const TORD=['Commander','Creature','Planeswalker','Battle','Artifact','Enchantment','Instant','Sorcery','Land','otros'];
+// Tipo principal (cara frontal): las tierras primero, así una tierra artefacto o criatura va con las tierras
+const tipoCarta=c=>{const tl=((c&&c.type_line)||'').split(' // ')[0]; if(/\bLand\b/.test(tl))return 'Land'; return ['Creature','Planeswalker','Battle','Instant','Sorcery','Artifact','Enchantment'].find(x=>new RegExp('\\b'+x+'\\b').test(tl))||'otros'};
+const esComandante=e=>e.grupo==='Mazo'&&/^(commander|comandante)\b/i.test(e.cat);
+// Lleva la tarjeta a su subgrupo (se crea al hacer falta); mientras no se sabe el tipo espera al final del grupo
+function ubicar(t){
+  if(t.e.grupo!=='Mazo'||!t.el.parentNode)return;
+  const sec=t.el.closest('.dgrupo'),k=esComandante(t.e)?'Commander':t.c?tipoCarta(t.c):t.perdida?'otros':null;
+  let box=sec.querySelector('.dpend');
+  if(k){
+    let sub=sec.querySelector('.dsub[data-tipo="'+k+'"]');
+    if(!sub){
+      sub=document.createElement('div'); sub.className='dsub'; sub.dataset.tipo=k; sub.innerHTML='<h4></h4><div class="dg4"></div>';
+      const subs=sec.querySelector('.dsubs'),sig=[...subs.children].find(x=>TORD.indexOf(x.dataset.tipo)>TORD.indexOf(k)); subs.insertBefore(sub,sig||null);
+    }
+    box=sub.querySelector('.dg4');
+  }
+  if(t.el.parentNode===box)return;
+  const sig=[...box.children].find(x=>x._t&&x._t.ord>t.ord); box.insertBefore(t.el,sig||null); subsPronto();
+}
+function pintarSubs(){
+  const N=tx('TIPOSN');
+  document.querySelectorAll('.dsub').forEach(s=>{
+    const T=[...s.querySelectorAll('.tile')].map(x=>x._t); if(!T.length){s.remove(); return}
+    const k=s.dataset.tipo; s.querySelector('h4').innerHTML=esc(k==='Commander'&&T.length>1?N.Commander2:N[k])+' <span>'+T.reduce((a,t)=>a+t.e.q,0)+'</span>';
+  });
+}
+let subsT=0; const subsPronto=()=>{if(!subsT)subsT=setTimeout(()=>{subsT=0; pintarSubs()},60)};
+
+/* ---- Mi mazo: etiqueta corta del selector de diseño («TRC #499 · ES») ---- */
+function pintarSelc(t){
+  const b=t.selc.firstChild,r=t.selc.lastChild,v=t.vista||t.c;
+  if(!v){b.textContent=t.perdida?tx('noEncontrada'):tx('tileCargando'); r.textContent=''; return}
+  b.textContent=String(v.set||'').toUpperCase()+' #'+v.collector_number; r.textContent=LANG==='es'?'· '+String(v.lang||'en').toUpperCase():'';
+}
+
+/* ---- Mi mazo: franja de estadísticas y revisión de Commander ---- */
+// Cartas que permiten más de una copia (el texto de reglas lo dice; si no está guardado, esta lista lo cubre)
+const LIBRES={'relentless rats':1/0,'rat colony':1/0,'shadowborn apostle':1/0,'persistent petitioners':1/0,"dragon's approach":1/0,'slime against humanity':1/0,'hare apparent':1/0,'templar knight':1/0,'tempest hawk':1/0,'cid, timeless artificer':1/0,'seven dwarves':7,'nazgûl':9};
+function copiasPermitidas(t){
+  if(esBasica(t))return 1/0; const n=(t.c?fname(t.c):t.e.name.split(' // ')[0]).toLowerCase(); if(n in LIBRES)return LIBRES[n];
+  const m=((t.c&&t.c.oracle_text)||'').match(/A deck can have (any number|up to (\w+)) cards named/i); return m?(m[2]?{seven:7,nine:9}[m[2].toLowerCase()]||1/0:1/0):1;
+}
+const nomCorto=t=>(t.vista?nombreVisto(t.vista):t.e.name).split(' // ')[0];
+const unos=L=>L.slice(0,3).join(', ')+(L.length>3?' +'+(L.length-3):'');
+let franjaT=0; const franjaPronto=()=>{if(!franjaT)franjaT=setTimeout(()=>{franjaT=0; pintarFranja()},250)};
+function pintarFranja(){
+  if(!TL.length||$('dfranja').hidden)return;
+  const T=TL.filter(t=>t.e.grupo==='Mazo'),curva=new Array(8).fill(0),col={W:0,U:0,B:0,R:0,G:0,C:0},tipos={},listo=deckMsg&&deckMsg.t==='listo'; let sum=0,n=0;
+  for(const t of T){
+    const q=t.e.q,k=esComandante(t.e)?'Commander':t.c?tipoCarta(t.c):null; if(k)tipos[k]=(tipos[k]||0)+q;
+    if(!t.c||tipoCarta(t.c)==='Land'||esBasica(t))continue;
+    if(t.c.cmc!=null){curva[Math.min(7,Math.floor(t.c.cmc))]+=q; sum+=t.c.cmc*q; n+=q}
+    const ci=t.c.color_identity; if(Array.isArray(ci)){if(!ci.length)col.C+=q; else ci.forEach(x=>{if(x in col)col[x]+=q})}
+  }
+  const vm=Math.max(1,...curva),CN=tx('COLN'),TC=tx('TIPOSC');
+  $('fcurva').innerHTML=curva.map((v,i)=>'<div><span>'+(v||'')+'</span><span class="h"><i style="height:'+Math.round(46*v/vm)+'px"></i></span>'+(i===7?'7+':i)+'</div>').join('');
+  $('fcurva').title=n?tx('fCurvaT',(sum/n).toLocaleString(LANG,{maximumFractionDigits:2}),n):'';
+  $('fcolores').innerHTML=Object.keys(col).filter(k=>col[k]).map(k=>'<span title="'+esc(tx('fColorT',CN[k],col[k]))+'"><i style="background:'+COLORES[k]+'"></i>'+col[k]+'</span>').join('')||esc(tx('fCargando'));
+  const tv=TORD.filter(k=>tipos[k]); $('ftipos').innerHTML=tv.map((k,i)=>'<span>'+tipos[k]+' '+esc(TC[k][tipos[k]===1?0:1])+(i<tv.length-1?' <i>·</i>':'')+'</span>').join(' ')||esc(tx('fCargando'));
+  // Revisión de Commander: solo si la lista marca un comandante
+  const cmd=T.filter(t=>esComandante(t.e)); $('frevb').hidden=!cmd.length; if(!cmd.length)return;
+  $('frevb').title=tx('revAyuda');
+  const tot=T.reduce((a,t)=>a+t.e.q,0),li=(c,s)=>'<li class="'+c+'">'+esc(s)+'</li>',cu=new Map();
+  for(const t of T){const k=nkey(t.c?fname(t.c):t.e.name.split(' // ')[0]),x=cu.get(k)||{t,q:0}; x.q+=t.e.q; cu.set(k,x)}
+  const rep=[...cu.values()].filter(x=>x.q>copiasPermitidas(x.t)).map(x=>nomCorto(x.t));
+  const ciDe=t=>t.c&&Array.isArray(t.c.color_identity)?t.c.color_identity:null;
+  let idl;
+  if(cmd.some(t=>!ciDe(t))||(!listo&&T.some(t=>!t.perdida&&!ciDe(t))))idl=li('esp',tx('revIdEsp'));
+  else{const id=new Set(cmd.flatMap(ciDe)),fuera=T.filter(t=>ciDe(t)&&ciDe(t).some(x=>!id.has(x))).map(nomCorto); idl=fuera.length?li('mal',tx('revIdMal',unos(fuera))):li('ok',tx('revIdOk'))}
+  $('frev').innerHTML=li(tot===100?'ok':'mal',tx('revCartas',tot))+(rep.length?li('mal',tx('revRep',unos(rep))):li('ok',tx('revSinRep')))+idl;
+}
+
+/* ---- Mi mazo: precio total (diseños elegidos y versión más barata de cada carta) ---- */
+// Unas 5 consultas por cada 100 cartas: el precio de las impresiones elegidas (de a 75) y la más barata de cada nombre (de a ~40)
+let PRECIORUN=0,PRECIO=null,precioT=0; const PRC=new Map(),BARATO=new Map();
+const precioPronto=()=>{if(deckMsg&&deckMsg.t==='listo'){clearTimeout(precioT); precioT=setTimeout(calcularPrecio,700)}};
+async function calcularPrecio(){
+  const run0=++PRECIORUN,vivo=()=>run0===PRECIORUN,T=TL.filter(t=>t.e.grupo==='Mazo'&&t.c),k=c=>dkey(c.set,c.collector_number);
+  if(!T.length){$('dprecio').hidden=true; return}
+  if(!PRECIO){$('dprecio').hidden=false; $('dprecio').classList.add('calc'); $('dprecioT').textContent='USD …'; $('dprecioS').textContent=tx('precioCalc')}
+  const falta=[...new Map(T.filter(t=>!t.c.prices&&!PRC.has(k(t.c))).map(t=>[k(t.c),t.c])).values()];
+  for(let i=0;i<falta.length;i+=75){
+    const part=falta.slice(i,i+75);
+    try{const j=await api('/cards/collection',true,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(c=>({set:c.set,collector_number:c.collector_number}))})}); (j.data||[]).forEach(c=>PRC.set(k(c),c.prices||{})); part.forEach(c=>{if(!PRC.has(k(c)))PRC.set(k(c),{})})}catch(e){}
+    if(!vivo())return;
+  }
+  const ns=[...new Set(T.map(t=>fname(t.c)))].filter(n=>!BARATO.has(n));
+  for(let i=0;i<ns.length;){
+    const lote=[]; let len=0;
+    while(i<ns.length&&(!lote.length||len+ns[i].length+8<=880)){lote.push(ns[i]); len+=ns[i].length+8; i++}
+    const q='('+lote.map(n=>'!"'+n.replace(/"/g,'')+'"').join(' or ')+') prefer:usd-low game:paper';
+    try{
+      const j=await api('/cards/search?unique=cards&q='+encodeURIComponent(q));
+      for(const c of j.data||[]){const v=refUsd(c.prices); if(v)for(const n of lote)if((c.name===n||fname(c)===n)&&!(BARATO.get(n)<=v))BARATO.set(n,v)}
+      lote.forEach(n=>{if(!BARATO.has(n))BARATO.set(n,0)});
+    }catch(e){if(e.message==='404')lote.forEach(n=>BARATO.set(n,0))}
+    if(!vivo())return;
+  }
+  PRECIO=true; pintarPrecioMazo();
+}
+function pintarPrecioMazo(){
+  if(!PRECIO||!TL.length)return;
+  let tot=0,bar=0,sin=0;
+  for(const t of TL){
+    if(t.e.grupo!=='Mazo'||!t.c)continue;
+    const p=refUsd(t.c.prices||PRC.get(dkey(t.c.set,t.c.collector_number))),b=BARATO.get(fname(t.c))||0;
+    if(p)tot+=p*t.e.q; else sin++;
+    bar+=(p&&b?Math.min(p,b):p||b)*t.e.q;
+  }
+  const d=$('dprecio'); d.hidden=false; d.classList.remove('calc'); d.title=tx('precioAyuda');
+  $('dprecioT').textContent='USD '+numP(tot); $('dprecioS').textContent=tx('precioS',numP(bar),sin);
+}
 
 /* ---- Carga Tu Mazo: galería o lista ---- */
 function ponerVista(v){
@@ -3204,7 +3412,7 @@ function aplicarIdioma(){
   // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
   if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
   if($('dsg').value)pickDesign();
-  pintarTrad(); TL.forEach(retraducirTile); pintarGrupos(); prog(); contar(); pintarRecientes(); pintarEstilos(); pintarMazos(); pintarStats(); pintarTema(); $('dherrest').textContent=''; if(!PDFVIVO)$('pdfest').textContent=''; if(!$('dpdf').hidden)pintarPdf();
+  pintarTrad(); TL.forEach(retraducirTile); pintarGrupos(); prog(); contar(); pintarRecientes(); pintarEstilos(); pintarMazos(); pintarStats(); pintarSubs(); pintarFranja(); pintarPrecioMazo(); pintarTema(); $('dherrest').textContent=''; if(!PDFVIVO)$('pdfest').textContent=''; if(!$('dpdf').hidden)pintarPdf();
   if(LANG==='es'&&TL.length)traducirMazo(); else ESTADOES='';
   if($('dmsg').dataset.k)$('dmsg').textContent=tx($('dmsg').dataset.k);
 }
