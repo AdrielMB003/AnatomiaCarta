@@ -4,7 +4,7 @@ MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45696 (sin texto cargado: 9118)
   caras alineadas renglón por renglón: 44568 (descartadas por distinta cantidad de renglones: 1947)
   frases oficiales distintas: 30579 · plantillas con números o símbolos: 17037 · palabras clave: 210
-  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): 0.53 MB sin comprimir
+  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): 0.54 MB sin comprimir
 
 COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
   cartas: 5642 · renglones de reglas: 9261
@@ -34,8 +34,8 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): 287
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 45
   líneas de tipo traducidas: 6777 de 9949 (68.1 %)
-  cartas guardadas para la página (con algo traducido o explicado): 7821
-  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3272
+  cartas guardadas para la página (con algo traducido o explicado): 7835
+  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3377 · mecánicas mostradas sin nombre en español: 568
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
 MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del texto recordatorio oficial)
