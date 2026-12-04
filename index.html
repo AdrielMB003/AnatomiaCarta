@@ -134,19 +134,35 @@ th{width:34%;color:var(--mut);font-weight:500}
 #dres{margin:14px 0 0}#dres h3{margin-top:6px}#dres p{margin:4px 0}.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.exs figure{margin:0}.exs img{width:100%;border-radius:8px;border:1px solid color-mix(in srgb,var(--marco) 45%,transparent)}.exs figcaption{color:var(--mut);font-size:14px}
 
 /* Carga Tu Mazo */
-.dentrada{display:grid;grid-template-columns:756px minmax(0,1fr);gap:24px;align-items:start}
+.dentrada{display:grid;grid-template-columns:minmax(0,756px) minmax(240px,1fr);gap:24px;align-items:start}
 @media(max-width:1000px){.dentrada{grid-template-columns:minmax(0,1fr)}}
 .dentrada>*{min-width:0}   /* sin esto, el cuadro de 756 px ensancha la columna y el celular achica toda la página */
 .dentrada label.lbl{display:block;font:600 23px var(--serif);margin-bottom:8px}
 #deck{display:block;width:756px;max-width:100%;height:189px;resize:none;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
 .dacciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 #dcuenta{color:var(--mut);font-size:15px}
-.ayuda{font-size:15px;color:var(--mut);padding-top:36px}
-.ayuda h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
-.ayuda p{margin:0 0 10px}
+.ayuda{font-size:15px;color:var(--mut);margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.ayuda summary{cursor:pointer;padding:10px 0;color:var(--ink);font-weight:600}
+.ayuda[open]{padding-bottom:4px}.ayuda p{margin:0 0 10px}
+/* Mis mazos: lista, cada uno con su botón */
+.mismazos h3{margin:0 0 10px;font:600 21px var(--serif);color:var(--ink)}
+#mazolista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#mazolista li{display:flex;gap:6px;align-items:stretch}
+#mazolista .mazoabrir{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+#mazolista .mazoabrir b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mazolista .mazoabrir small{color:var(--mut);font-weight:400;font-size:14px}
+#mazolista li[aria-current] .mazoabrir{border-color:var(--bronce)}
+#mazolista .mazoquitar{border-radius:10px;padding:0 12px;font-size:18px}
+/* Cabecera del mazo cargado */
+.dcab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:4px 0 16px;border-bottom:1px solid var(--line)}
+.dcab .tit{flex:1 1 320px;min-width:0}
+.dcab h2{margin:0;font:700 30px/1.1 var(--serif);overflow-wrap:anywhere}
+.dcab #dmsg{margin:4px 0 0}
 #dmsg{margin:20px 0 8px;font-size:15px;color:var(--mut)}
+.dentrada+.dcab{margin-top:22px}
 /* Interruptor «garantizar traducción sobre diseño» */
-.trad{margin:22px 0 0;max-width:756px}
+.trad{display:flex;align-items:center;gap:6px}
+.trad .interruptor{align-items:center;gap:8px;font-size:15px}
 .interruptor{display:inline-flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:500}
 .interruptor input{position:absolute;opacity:0;width:1px;height:1px}
 .interruptor .pista{flex:none;position:relative;width:44px;height:24px;margin-top:1px;border-radius:12px;background:var(--line)}
@@ -155,14 +171,35 @@ th{width:34%;color:var(--mut);font-weight:500}
 .interruptor input:checked+.pista::after{transform:translateX(20px)}
 .interruptor input:focus-visible+.pista{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.interruptor .pista::after{transition:transform .15s}}
-#tradayuda{margin:6px 0 0 56px;color:var(--mut);font-size:15px}
+#tradayuda{margin:0;color:var(--mut);font-size:15px}
 .tile .idi{position:absolute;top:6px;left:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:700;padding:0 7px;border-radius:10px}
 .tile .idi.es{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 #dbar{container-type:inline-size;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:0 0 18px}   /* se llena con los cinco colores */
 #dbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--m-w) 0 20%,var(--m-u) 0 40%,var(--m-b) 0 60%,var(--m-r) 0 80%,var(--m-g) 0) 0 0/100cqw 100% no-repeat}
 @media(prefers-reduced-motion:no-preference){#dbar span{transition:width .3s}}
-.dherr{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dherr input{flex:0 1 320px}
+.dherr{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.dherr input{flex:1 1 200px;min-width:150px;max-width:340px}
+.dherr .vistas button{padding:8px 11px}
+.dherr .dmenu>summary{gap:6px}
+@media(max-width:600px){.dherr{position:static}.dherr input{max-width:none}}   /* en el celular la barra no queda fija (ocuparía media pantalla) */
+.dherr .dsep{flex:1}
+.dherr>button{padding:9px 16px}
+.dmenu{position:relative}
+.dmenu>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--bronce);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.dmenu>summary::-webkit-details-marker{display:none}
+.dmenu>summary::after{content:"";border:5px solid transparent;border-top-color:currentColor;border-bottom:0;margin-top:2px}
+.dmenu[open]>summary{background:var(--soft)}
+.dmenu>:not(summary){position:absolute;z-index:7;top:calc(100% + 6px);left:0;min-width:260px;max-width:min(360px,90vw);padding:12px;border:1px solid var(--bronce);border-radius:12px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#dexpmenu>:not(summary){left:auto;right:0}
+.dmenu .destilo,.dmenu .dexport{flex-direction:column;align-items:stretch}
+.dmenu .destilo select{width:100%}
+.dinfo>summary{min-height:28px;width:28px;padding:0;justify-content:center;border-color:var(--line);font-size:14px}
+.dinfo>summary::after{display:none}
+.dinfo>p{width:min(340px,80vw);left:auto;right:0}
+.dcab .trad{margin-right:6px}
+.dherrinfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 16px;min-height:0}
+.dherrinfo #dherrest{margin:0;color:var(--mut);font-size:15px}
+.dherrinfo:not(:has(#dherrest:not(:empty))):not(:has(#dsaltos:not(:empty))){display:none}
 #dsaltos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mut);font-size:15px}
 #dvacio{color:var(--mut)}
 /* Autocompletado del nombre */
@@ -238,7 +275,8 @@ label.btn.camara{display:none}
 .legal .lg-legal b{color:var(--ok)}.legal .lg-banned b{color:var(--bad)}.legal .lg-restricted b{color:var(--gold)}.legal .lg-not_legal b{color:var(--mut);font-weight:500}
 
 /* Mis mazos */
-.mismazos{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font-size:15px;color:var(--mut)}
+.mismazos{font-size:15px;color:var(--mut);padding-top:36px}
+@media(max-width:1000px){.mismazos{padding-top:0}}
 .mismazos select{flex:1 1 220px;min-width:0;padding:8px 10px}
 .mismazos button{padding:8px 12px;font-size:15px}
 /* Herramientas del mazo */
@@ -246,12 +284,11 @@ label.btn.camara{display:none}
 .vistas button{padding:8px 12px;font-size:15px;font-weight:500;border-radius:0}
 .vistas button:first-child{border-radius:6px 0 0 6px}.vistas button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 .vistas button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
-.dherr2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:-10px 0 22px}
 .destilo,.dexport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--mut)}
 .destilo select{padding:8px 10px;min-width:0;max-width:100%}
 .destilo button,.dexport button{padding:8px 12px;font-size:15px}
 #dherrest{flex-basis:100%;margin:0;font-size:15px;color:var(--mut)}#dherrest:empty{display:none}
-.dstats{flex-basis:100%;border-radius:10px;background:var(--card);padding:0 16px}
+.dstats{border-radius:10px;background:var(--card);padding:0 16px;margin:0 0 22px}
 .dstats summary{cursor:pointer;padding:12px 0;font:600 21px var(--serif)}
 .dstats[open]{padding-bottom:16px}
 .stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 32px}
@@ -297,7 +334,7 @@ label.btn.camara{display:none}
 .pie{margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.55;max-width:820px}
 .pie a{color:var(--link)}
 /* Celular: dos columnas de cartas */
-@media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}#dgrid .tile select{font-size:13px;padding:7px 6px}.dherr2{margin-top:-4px}.vistas{order:2}}
+@media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}#dgrid .tile select{font-size:13px;padding:7px 6px}.vistas{order:2}}
 /* Panel de impresión */
 #dpdfbtn{margin-left:auto}
 .dpdf{margin:-8px 0 26px;padding:18px 20px 16px;background:var(--card);border-radius:10px}
@@ -613,7 +650,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 </div>
 
 <div id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
-  <div class="dentrada">
+  <div class="dentrada" id="dentrada">
     <div>
       <label class="lbl" for="deck" data-i="deckLbl">Pega la lista de tu mazo</label>
       <textarea id="deck" placeholder="1x Sol Ring (tle) 316&#10;3x Forest (tla) 296&#10;1x Command Tower (sld) 7063 *F*" spellcheck="false"></textarea>
@@ -623,47 +660,56 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
         <button class="alt" id="dborrar" data-i="dborrar">Borrar lista</button>
         <span id="dcuenta" aria-live="polite"></span>
       </div>
-      <div class="mismazos" id="mismazos" hidden>
-        <label for="mazosel" data-i="misMazos">Mis mazos</label>
-        <select id="mazosel"></select>
-        <button class="alt" id="mazoabrir" data-i="abrir">Abrir</button>
-        <button class="alt" id="mazoquitar" data-i="quitar">Quitar</button>
-      </div>
+      <details class="ayuda" id="dayuda">
+        <summary data-i="ayudaH">¿Qué formato acepta?</summary>
+        <p data-i="ayuda1">Una carta por línea: cantidad, nombre, set entre paréntesis y número.</p>
+        <p><code>1x Sol Ring (cmm) 395</code></p>
+        <p data-i="ayuda2">Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.</p>
+        <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
+      </details>
     </div>
-    <aside class="ayuda">
-      <h3 data-i="ayudaH">Formato</h3>
-      <p data-i="ayuda1">Una carta por línea: cantidad, nombre, set entre paréntesis y número.</p>
-      <p><code>1x Sol Ring (cmm) 395</code></p>
-      <p data-i="ayuda2">Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.</p>
-      <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
+    <aside class="mismazos" id="mismazos" hidden aria-labelledby="mismazosH">
+      <h3 id="mismazosH" data-i="misMazos">Mis mazos</h3>
+      <ul id="mazolista"></ul>
     </aside>
   </div>
-  <div class="trad" id="trad" hidden>
-    <label class="interruptor"><input type="checkbox" id="tradchk" role="switch" checked><span class="pista" aria-hidden="true"></span><span id="tradtxt"></span></label>
-    <p id="tradayuda"></p>
+  <!-- Con el mazo cargado, la lista se pliega en esta cabecera -->
+  <div class="dcab" id="dcab" hidden>
+    <div class="tit"><h2 id="dnombre"></h2><p id="dmsg" role="status"></p></div>
+    <div class="trad" id="trad" hidden>
+      <label class="interruptor"><input type="checkbox" id="tradchk" role="switch" checked><span class="pista" aria-hidden="true"></span><span id="tradtxt"></span></label>
+      <details class="dmenu dinfo"><summary aria-label="Qué hace" data-ia="tradInfo">?</summary><p id="tradayuda"></p></details>
+    </div>
+    <button class="alt" id="deditar" aria-expanded="false" aria-controls="dentrada" data-i="editarLista">Editar lista</button>
+    <button class="alt" id="dmazosbtn" aria-expanded="false" aria-controls="dentrada" data-i="misMazosBtn">Mis mazos</button>
   </div>
-  <p id="dmsg" role="status"></p>
   <div id="dbar" hidden><span></span></div>
+  <!-- Barra de herramientas: una sola, fija arriba al bajar -->
   <div class="dherr" id="dherr" hidden>
     <input id="dfiltro" type="search" placeholder="Buscar una carta en el mazo" aria-label="Buscar una carta en el mazo" data-ip="dfiltro" data-ia="dfiltro">
-    <nav id="dsaltos" aria-label="Ir a una sección" data-ia="dsaltosAria"></nav>
     <div class="vistas" role="group" aria-label="Vista del mazo" data-ia="vistasAria"><button class="alt" data-vista="galeria" aria-pressed="true" data-i="vGaleria">Galería</button><button class="alt" data-vista="lista" aria-pressed="false" data-i="vLista">Lista</button></div>
-    <button class="alt" id="dpdfbtn" aria-expanded="false" aria-controls="dpdf" data-i="pdfBtn">Descargar PDF para imprimir</button>
+    <details class="dmenu" id="destilomenu"><summary data-i="estiloLbl">Cambiar diseños</summary>
+      <div class="destilo">
+        <label for="estilosel" data-i="estiloElige">Diseño para todo el mazo</label>
+        <select id="estilosel"></select>
+        <button id="estiloap" data-i="aplicar">Aplicar</button>
+      </div>
+    </details>
+    <span class="dsep"></span>
+    <details class="dmenu" id="dexpmenu"><summary data-i="exportMenu">Exportar</summary>
+      <div class="dexport">
+        <button class="alt" id="dexport" data-i="exportBtn">Copiar lista con mis diseños</button>
+        <button class="alt" id="dexptxt" data-i="exportTxt">Descargar lista (.txt)</button>
+      </div>
+    </details>
+    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf" data-i="pdfBtn">PDF para imprimir</button>
   </div>
-  <div class="dherr2" id="dherr2" hidden>
-    <div class="destilo">
-      <label for="estilosel" data-i="estiloLbl">Diseño para todo el mazo</label>
-      <select id="estilosel"></select>
-      <button class="alt" id="estiloap" data-i="aplicar">Aplicar</button>
-      <button class="alt" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
-    </div>
-    <div class="dexport">
-      <button class="alt" id="dexport" data-i="exportBtn">Copiar lista con mis diseños</button>
-      <button class="alt" id="dexptxt" data-i="exportTxt">Descargar lista (.txt)</button>
-    </div>
+  <div class="dherrinfo" id="dherrinfo" hidden>
+    <nav id="dsaltos" aria-label="Ir a una sección" data-ia="dsaltosAria"></nav>
     <p id="dherrest" role="status" aria-live="polite"></p>
-    <details class="dstats" id="dstats"><summary data-i="statsT">Estadísticas del mazo</summary><div id="dstatsc"></div></details>
+    <button class="alt mini" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
   </div>
+  <details class="dstats" id="dstats" hidden><summary data-i="statsT">Estadísticas del mazo</summary><div id="dstatsc"></div></details>
   <section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
     <h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3>
     <div class="pdfcuerpo">
@@ -763,7 +809,7 @@ es:{
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
   explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, debajo de los ejemplos se muestran sus versiones con ese estilo.',
   dsgAria:'Estilo de carta',dsg0:'Elige un estilo de carta',
-  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'Formato',
+  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
   ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
   ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
   ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
@@ -825,7 +871,7 @@ es:{
   enlace:'Copiar enlace a esta carta',enlaceCopiado:'Enlace copiado.',enlaceNo:'No se pudo copiar el enlace. Cópialo de la barra de direcciones.',
   misMazos:'Mis mazos',abrir:'Abrir',quitar:'Quitar',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' carta':' cartas')+' · '+f,
   vistasAria:'Vista del mazo',vGaleria:'Galería',vLista:'Lista',
-  estiloLbl:'Diseño para todo el mazo',aplicar:'Aplicar',deshacer:'Deshacer',
+  estiloLbl:'Cambiar diseños',aplicar:'Aplicar',deshacer:'Deshacer',
   ESTILOS:{'':'Elige una opción…',nueva:'La impresión más nueva',antigua:'La impresión más antigua',sinborde:'Sin borde, si existe',setcmd:'Del mismo set que el comandante, si existe',espanol:'Una impresión que exista en español',lista:'Volver a las de mi lista'},
   estiloRes:(n,sin,pend)=>(n===1?'Se cambió 1 carta':'Se cambiaron '+n+' cartas')+(sin?'; '+sin+(sin===1?' no tiene esa opción y quedó igual':' no tienen esa opción y quedaron igual'):'')+(pend?'; '+pend+' todavía no cargaron sus diseños':'')+'.',
   estiloDes:n=>n===1?'Se deshizo el cambio de 1 carta.':'Se deshizo el cambio de '+n+' cartas.',estiloElegir:'Elige primero una opción.',
@@ -841,7 +887,7 @@ es:{
   cerrar:'Cerrar',anterior:'‹ Anterior',siguiente:'Siguiente ›',visorInfo:(set,y,n,d)=>set+' ('+y+') · #'+n+' · '+d,
   temaOscuro:'Cambiar a tema oscuro',temaClaro:'Cambiar a tema claro',
   pie:'Imágenes y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Imágenes en español de las cartas que Scryfall solo tiene en inglés: artículos y galerías de cartas de <a href="https://magic.wizards.com/es" rel="noopener">Wizards of the Coast</a>, y fotos de la comunidad. Esta página es contenido de fans no oficial, permitido por la <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Política de contenido de fans</a> de Wizards of the Coast; no está aprobada ni respaldada por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Los PDF son para uso personal: no vendas proxies.',
-  pdfBtn:'Descargar PDF para imprimir',pdfH:'Imprimir el mazo',pdfHoja:'Tamaño de hoja',pdfCal:'Calidad de imagen',
+  pdfBtn:'PDF para imprimir',pdfH:'Imprimir el mazo',pdfHoja:'Tamaño de hoja',pdfCal:'Calidad de imagen',
   pdfSecPapel:'Papel y tamaño',pdfSecCorte:'Corte',pdfSecCartas:'Cartas',pdfSecImagen:'Imagen',
   pdfTam:'Tamaño de carta',pdfTamMtg:'63 × 88 mm (Magic)',pdfTamPoker:'63,5 × 88,9 mm (2,5 × 3,5 pulg., naipe estándar)',
   pdfEsc:'Ajuste de escala',pdfEscAyuda:'Si la regla impresa midió 10,1 cm, pon 99 %; si midió 9,9 cm, pon 101 %.',
@@ -901,7 +947,7 @@ en:{
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
   explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown below the examples.',
   dsgAria:'Card style',dsg0:'Choose a card style',
-  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'Format',
+  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
   ayuda1:'One card per line: quantity, name, set in parentheses and number.',
   ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
   ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
@@ -958,7 +1004,7 @@ en:{
   enlace:'Copy link to this card',enlaceCopiado:'Link copied.',enlaceNo:'The link could not be copied. Copy it from the address bar.',
   misMazos:'My decks',abrir:'Open',quitar:'Remove',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' card':' cards')+' · '+f,
   vistasAria:'Deck view',vGaleria:'Gallery',vLista:'List',
-  estiloLbl:'Design for the whole deck',aplicar:'Apply',deshacer:'Undo',
+  estiloLbl:'Change designs',aplicar:'Apply',deshacer:'Undo',
   ESTILOS:{'':'Choose an option…',nueva:'The newest printing',antigua:'The oldest printing',sinborde:'Borderless, if there is one',setcmd:'From the commander’s set, if there is one',espanol:'A printing that exists in Spanish',lista:'Back to the ones in my list'},
   estiloRes:(n,sin,pend)=>(n===1?'1 card changed':n+' cards changed')+(sin?'; '+sin+(sin===1?' has no such option and stayed the same':' have no such option and stayed the same'):'')+(pend?'; '+pend+' have not loaded their designs yet':'')+'.',
   estiloDes:n=>n===1?'Undid the change to 1 card.':'Undid the change to '+n+' cards.',estiloElegir:'Choose an option first.',
@@ -974,7 +1020,7 @@ en:{
   cerrar:'Close',anterior:'‹ Previous',siguiente:'Next ›',visorInfo:(set,y,n,d)=>set+' ('+y+') · #'+n+' · '+d,
   temaOscuro:'Switch to dark theme',temaClaro:'Switch to light theme',
   pie:'Card images and data: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. This page is unofficial Fan Content permitted under the Wizards of the Coast <a href="https://company.wizards.com/en/legal/fancontentpolicy" rel="noopener">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. PDFs are for personal use: do not sell proxies.',
-  pdfBtn:'Download PDF for printing',pdfH:'Print the deck',pdfHoja:'Paper size',pdfCal:'Image quality',
+  pdfBtn:'PDF for printing',pdfH:'Print the deck',pdfHoja:'Paper size',pdfCal:'Image quality',
   pdfSecPapel:'Paper and size',pdfSecCorte:'Cutting',pdfSecCartas:'Cards',pdfSecImagen:'Image',
   pdfTam:'Card size',pdfTamMtg:'63 × 88 mm (Magic)',pdfTamPoker:'63.5 × 88.9 mm (2.5 × 3.5 in, standard playing card)',
   pdfEsc:'Scale adjustment',pdfEscAyuda:'If the printed ruler measured 10.1 cm, enter 99%; if it measured 9.9 cm, enter 101%.',
@@ -1941,7 +1987,7 @@ function showPrint(t,c){
 let TRAD=LS.get('mtg-traduccion')!=='0';
 function pintarTrad(){
   const ver=LANG!=='en'; $('trad').hidden=!ver; if(!ver)return;
-  const l=tx('LENGmin')[LANG]; $('tradtxt').textContent=tx('tradTxt',l); $('tradayuda').textContent=tx('tradAyuda',l); $('tradchk').checked=TRAD;
+  const l=tx('LENGmin')[LANG]; $('tradtxt').textContent=tx('tradCorto',l); $('tradtxt').title=tx('tradTxt',l); $('tradayuda').textContent=tx('tradTxt',l)+'. '+tx('tradAyuda',l); $('tradchk').checked=TRAD;
 }
 $('tradchk').addEventListener('change',e=>{TRAD=e.target.checked; LS.set('mtg-traduccion',TRAD?'1':'0'); TL.forEach(t=>{t.soloEn=false; if(t.c)showPrint(t,t.c)}); prog()});   // el interruptor vuelve a aplicarse a todas
 // Distancia de una tarjeta a la zona visible (0 = en pantalla); las ocultas por el buscador van al final
@@ -2097,8 +2143,10 @@ async function loadDeck(){
   DECKTXT=$('deck').value; DESHACER=null; $('estilodes').hidden=true; $('dherrest').textContent='';
   const E=parseDeck(DECKTXT).map((e,i)=>[e,i]).sort((a,b)=>GR.indexOf(a[0].grupo)-GR.indexOf(b[0].grupo)||a[1]-b[1]).map(x=>x[0]);   // primero el mazo
   const id=++deckRun,g=$('dgrid'); g.innerHTML=''; PDFJOB++; $('pdfest').textContent=''; $('pdfdespues').hidden=true; PDFULT=null; VPAG=0; TL.length=0; HI.length=0; LO.length=0; deckMsg=''; delete $('dmsg').dataset.k;
-  $('dherr').hidden=true; $('dherr2').hidden=true; $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
-  if(!E.length){$('dmsg').textContent=tx('noCartasMazo'); $('dmsg').dataset.k='noCartasMazo'; return}
+  $('dherr').hidden=true; $('dherrinfo').hidden=true; $('dstats').hidden=true; $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
+  $('dcab').hidden=false; $('dnombre').textContent=E.length?nombreDeMazo(E):''; $('dnombre').hidden=!E.length;
+  if(!E.length){$('dmsg').textContent=tx('noCartasMazo'); $('dmsg').dataset.k='noCartasMazo'; plegarLista(false); return}
+  plegarLista(true);
   deckMsg={t:'cargando',n:E.length}; $('dmsg').textContent=resumenMazo(); $('dmsg').classList.add('cargando'); $('dbar').hidden=false; $('dbar').firstChild.style.width='0%';
   const cuenta=gr=>{const l=E.filter(e=>e.grupo===gr); return {n:l.length,q:l.reduce((a,e)=>a+e.q,0)}};
   const cajas=new Map(GR.filter(gr=>cuenta(gr).n).map(gr=>{
@@ -2108,7 +2156,7 @@ async function loadDeck(){
   pintarGrupos();
   E.forEach(e=>{const t=mkTile(e); TL.push(t); cajas.get(e.grupo).appendChild(t.el)});
   if(!$('dpdf').hidden)pintarPdf();
-  $('dherr').hidden=false; $('dherr2').hidden=false; guardarMazo(DECKTXT,E);
+  $('dherr').hidden=false; $('dherrinfo').hidden=false; $('dstats').hidden=false; guardarMazo(DECKTXT,E);
   await fetchDeck(E,id,(i,c)=>fillTile(TL[i],c));
   if(id!==deckRun)return;
   const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); t.cap.textContent=t.e.name+' · '+tx('noEncontrada'); t.sel.disabled=true});
@@ -3079,11 +3127,13 @@ $('visor').addEventListener('close',()=>{const t=VISOR; VISOR=null; if(t&&t.el.i
 let DECKID=null,GUARDAT=0;
 function mazos(){try{return JSON.parse(LS.get('mtg-mazos')||'[]')||[]}catch(e){return []}}
 function pintarMazos(){
-  const M=mazos(),el=$('mismazos'); el.hidden=!M.length; if(!M.length)return;
-  const v=$('mazosel').value;
-  $('mazosel').innerHTML=M.map(m=>'<option value="'+esc(m.id)+'">'+esc(tx('mazoOpt',m.nombre,m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</option>').join('');
-  if(M.some(m=>m.id===v))$('mazosel').value=v; else if(DECKID&&M.some(m=>m.id===DECKID))$('mazosel').value=DECKID;
+  const M=mazos(),el=$('mismazos'); el.hidden=!M.length; $('dmazosbtn').hidden=!M.length; if(!M.length){$('mazolista').innerHTML=''; return}
+  $('mazolista').innerHTML=M.map(m=>'<li'+(m.id===DECKID?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'"><b>'+esc(m.nombre)+'</b><small>'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</small></button><button class="alt mini mazoquitar" data-id="'+esc(m.id)+'" aria-label="'+esc(tx('quitarMazo',m.nombre))+'" title="'+esc(tx('quitarMazo',m.nombre))+'">×</button></li>').join('');
 }
+// La lista (y «Mis mazos») se pliega cuando hay un mazo cargado; «Editar lista» y «Mis mazos» la vuelven a abrir
+function plegarLista(si){$('dentrada').hidden=si; $('deditar').setAttribute('aria-expanded',String(!si)); $('dmazosbtn').setAttribute('aria-expanded',String(!si))}
+$('deditar').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir); if(abrir)$('deck').focus()};
+$('dmazosbtn').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir); if(abrir){const b=$('mazolista').querySelector('[aria-current] .mazoabrir')||$('mazolista').querySelector('.mazoabrir'); if(b)b.focus()}};
 function nombreDeMazo(E){const c=E.filter(e=>/^(commander|comandante)\b/i.test(e.cat)).slice(0,2).map(e=>e.name.split(' // ')[0]); return c.join(' + ')||(E[0]&&E[0].name)||tx('pdfMazo')}
 function guardarMazo(texto,E){
   const M=mazos(); let m=M.find(x=>x.id===DECKID)||M.find(x=>x.texto===texto);
@@ -3093,8 +3143,14 @@ function guardarMazo(texto,E){
 }
 // Al cambiar diseños se guarda la lista con los sets y números elegidos, para reabrir el mazo tal como quedó
 function guardarMazoLuego(){clearTimeout(GUARDAT); GUARDAT=setTimeout(()=>{if(!DECKID||!TL.length)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; m.texto=listaExportada(); LS.set('mtg-mazos',JSON.stringify(M))},700)}
-$('mazoabrir').onclick=()=>{const m=mazos().find(x=>x.id===$('mazosel').value); if(!m)return; DECKID=m.id; $('deck').value=m.texto; contar(); loadDeck()};
-$('mazoquitar').onclick=()=>{const id=$('mazosel').value; LS.set('mtg-mazos',JSON.stringify(mazos().filter(x=>x.id!==id))); if(DECKID===id)DECKID=null; pintarMazos()};
+$('mazolista').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const id=b.dataset.id;
+  if(b.classList.contains('mazoquitar')){LS.set('mtg-mazos',JSON.stringify(mazos().filter(x=>x.id!==id))); if(DECKID===id)DECKID=null; pintarMazos(); return}
+  const m=mazos().find(x=>x.id===id); if(!m)return; DECKID=m.id; $('deck').value=m.texto; contar(); loadDeck()};
+// Menús de la barra (Diseño para todo el mazo, Exportar, ayuda del interruptor): uno abierto a la vez; se cierran al tocar afuera o con Esc
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('#dherr details[open],#dcab details[open]'))if(!d.contains(e.target))d.open=false});
+$('dherr').addEventListener('toggle',e=>{if(e.target.open)for(const d of document.querySelectorAll('#dherr details[open]'))if(d!==e.target)d.open=false},true);
+for(const z of ['dherr','dcab'])$(z).addEventListener('keydown',e=>{if(e.key==='Escape'){const d=e.target.closest('details[open]'); if(d){d.open=false; d.querySelector('summary').focus()}}});
+for(const id of ['dexport','dexptxt','estiloap'])$(id).addEventListener('click',()=>{const d=$(id).closest('details'); if(d)setTimeout(()=>d.open=false,0)});
 
 /* ---- Carga Tu Mazo: estadísticas (copias del grupo «Mazo») ---- */
 const COLORES={W:'var(--m-w)',U:'var(--m-u)',B:'var(--m-b)',R:'var(--m-r)',G:'var(--m-g)',C:'#a9a3a0'};
