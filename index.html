@@ -756,7 +756,7 @@ es:{
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
   compH:'Composición del diseño',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
   lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
-  prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
+  prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prGrab:'foil grabado',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
   galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
   explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, se muestran sus versiones con ese estilo.',
@@ -894,7 +894,7 @@ en:{
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
   compH:'Design breakdown',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
   lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
-  prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
+  prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prGrab:'etched foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
   galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
   explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown.',
@@ -2840,24 +2840,36 @@ function precios(c){
   PRE.set(k,p); return p;
 }
 const precioDe=(M,p)=>{const b=p._base||p; return (M&&M.get(b.id))||b.prices||null};
+// Precio de referencia en dólares: el normal; si la impresión solo existe en foil (o foil grabado), ese.
+const refUsd=q=>q?+q.usd||+q.usd_foil||+q.usd_etched||0:0;
+const tienePr=q=>!!q&&['usd','eur','usd_foil','eur_foil','usd_etched'].some(k=>q[k]);
+// Todos los precios de una impresión en orden: normal, después foil y foil grabado.
+const listaPr=q=>[['usd','USD',''],['eur','EUR',''],['usd_foil','USD','prFoil'],['eur_foil','EUR','prFoil'],['usd_etched','USD','prGrab']].filter(([k])=>q&&q[k]).map(([k,m,t])=>m+' '+numP(q[k])+(t?' '+tx(t):''));
+// Enlace a Cardmarket sin los datos de seguimiento de Scryfall (con ellos Cardmarket bloquea la visita)
+function enlaceCm(u,nombre){const id=String(u||'').match(/[?&]idProduct=(\d+)/),lg=LANG==='es'?'es':'en';
+  return id?'https://www.cardmarket.com/'+lg+'/Magic/Products?idProduct='+id[1]:'https://www.cardmarket.com/'+lg+'/Magic/Products/Search?searchString='+encodeURIComponent(nombre)}
 const numP=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2});
 async function pintarPrecio(c,vista,id=run){
   const box=$('precio'); if(!box.innerHTML)box.innerHTML='<span class="prlbl">'+esc(tx('prBuscando'))+'</span>';
   let full=null; try{full=await conTextoDe(c)}catch(e){}
+  // Scryfall pone precio y enlace directo de compra solo en la impresión en inglés: para otro idioma se usa la inglesa del mismo set y número
+  let en=null; if(c.lang&&c.lang!=='en'){try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){} if(en&&en.lang!=='en')en=null}
   if(id!==run||!actual||actual.c!==c)return;
   const P=PRE.get(llave(c)),M=P&&P.ok||null;
-  const pr=(full&&full.prices)||c.prices||precioDe(M,c)||{},v=vista||c,esV=v.lang==='es';
-  const lbl=tx('prEsta',esV?'ES':'EN',v.set_name+' ('+(v.released_at||'').slice(0,4)+') #'+v.collector_number);
-  const prin=pr.usd?'USD '+numP(pr.usd):pr.eur?'EUR '+numP(pr.eur):'';
-  const otros=[pr.usd&&pr.eur?'EUR '+numP(pr.eur):'',pr.usd_foil?'USD '+numP(pr.usd_foil)+' '+tx('prFoil'):pr.eur_foil?'EUR '+numP(pr.eur_foil)+' '+tx('prFoil'):''].filter(Boolean);
+  const pr=[full&&full.prices,c.prices,precioDe(M,c),en&&en.prices].find(tienePr)||{};
+  // La etiqueta habla de la impresión del precio: la versión en español solo si es la misma impresión
+  const v=vista||c,mismo=v.set===c.set&&String(v.collector_number)===String(c.collector_number),e=mismo?v:c,id2=(e.lang||'en').toUpperCase();
+  const deIngles=tienePr(pr)&&e.lang!=='en';
+  const lbl=tx('prEsta',id2,e.set_name+' ('+(e.released_at||'').slice(0,4)+') #'+e.collector_number);
+  const lp=listaPr(pr),prin=lp[0]||'',otros=lp.slice(1,3);
   let h='<span class="prlbl">'+esc(lbl)+'</span>';
-  if(prin)h+='<div class="prmain"><b>'+esc(prin)+'</b>'+(otros.length?'<span>'+esc(otros.join(' · '))+'</span>':'')+'</div>'+(esV?'<p class="prnota">'+esc(tx('prEn'))+'</p>':'');
+  if(prin)h+='<div class="prmain"><b>'+esc(prin)+'</b>'+(otros.length?'<span>'+esc(otros.join(' · '))+'</span>':'')+'</div>'+(deIngles?'<p class="prnota">'+esc(tx('prEn'))+'</p>':'');
   else h+='<p class="prnota">'+esc(tx('prSin'))+'</p>';
-  const us=M?[...M.values()].map(x=>+x.usd).filter(x=>x>0):[];
-  if(us.length>1&&pr.usd){const mn=Math.min(...us),mx=Math.max(...us),f=mx>mn?Math.log(+pr.usd/mn)/Math.log(mx/mn):0;
+  const us=M?[...M.values()].map(refUsd).filter(x=>x>0):[],ru=refUsd(pr);
+  if(us.length>1&&ru){const mn=Math.min(...us),mx=Math.max(...us),f=mx>mn?Math.log(ru/mn)/Math.log(mx/mn):0;
     h+='<div class="prrango" aria-hidden="true"><i style="left:'+Math.max(0,Math.min(100,f*100)).toFixed(1)+'%"></i></div><div class="prextremos"><span>'+esc(tx('prBarata','USD '+numP(mn)))+'</span><span>'+esc(tx('prCara','USD '+numP(mx)))+'</span></div>'}
-  const pu=(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
-  const tcg=pu.tcgplayer||'https://www.tcgplayer.com/search/magic/product?q='+nom,cm=pu.cardmarket||'https://www.cardmarket.com/'+(LANG==='es'?'es':'en')+'/Magic/Products/Search?searchString='+nom;
+  const pu=(en&&en.purchase_uris)||(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
+  const tcg=pu.tcgplayer||'https://www.tcgplayer.com/search/magic/product?q='+nom,cm=enlaceCm(pu.cardmarket,c.name);
   h+='<div class="prcomprar"><a class="btnenl lleno" target="_blank" rel="noopener" href="'+esc(tcg)+'">TCGplayer</a><a class="btnenl" target="_blank" rel="noopener" href="'+esc(cm)+'">Cardmarket</a></div><p class="prnota">'+esc(tx('prNota'))+'</p>';
   box.innerHTML=h;
 }
@@ -2876,7 +2888,9 @@ const GAL={f:'baratas',paso:10,n:10};
 function pintarGaleria(){
   const box=$('galeria'); if(!PR.length||!actual){box.innerHTML=''; return}
   const P=PRE.get(llave(actual.c)),M=P&&P.ok||null,falla=!!P&&P.ok===null;
-  const pr=p=>precioDe(M,p)||{},usd=p=>+pr(p).usd||0,foil=p=>+(pr(p).usd_foil||0),cur=CMP.cur;
+  // Las impresiones en otro idioma no traen precio en Scryfall: se usa el de la inglesa del mismo set y número
+  const K=p=>p.set+'|'+p.collector_number,EN=new Map(); for(const p of PR){const b=p._base||p; if(!b.lang||b.lang==='en'){const q=(M&&M.get(b.id))||b.prices; if(tienePr(q))EN.set(K(b),q)}}
+  const pr=p=>{const q=precioDe(M,p); return tienePr(q)?q:EN.get(K(p))||q||{}},usd=p=>refUsd(pr(p)),foil=p=>+(pr(p).usd_foil||0),cur=CMP.cur;
   let L=PR.map((p,i)=>({p,i}));
   if(GAL.f==='es')L=L.filter(x=>esEs(x.p));
   if(GAL.f==='foil')L=L.filter(x=>foil(x.p)>0);
@@ -2888,11 +2902,11 @@ function pintarGaleria(){
   const F=[['baratas','galBaratas'],['nuevas','galNuevas'],['es','galEs'],['foil','galFoil']].filter(([f])=>f!=='es'||LANG==='es');
   let h='<div class="galbar"><span class="gallbl">'+esc(tx('galLbl'))+'</span>'+F.map(([f,t])=>'<button class="fchip" data-f="'+f+'" aria-pressed="'+(GAL.f===f)+'">'+esc(tx(t))+'</button>').join('')+'<span class="galcuenta">'+esc(tx('galCuenta',PR.length,conP))+'</span></div>';
   const vis=L.slice(0,GAL.n),bil=LANG==='es';
-  h+=vis.length?'<div class="galgrid">'+vis.map(({p,i})=>{const u=img0(p)||'',sm=u.replace('/normal/','/small/'),q=pr(p),v=q.usd?'USD '+numP(q.usd):q.eur?'EUR '+numP(q.eur):'—';
+  h+=vis.length?'<div class="galgrid">'+vis.map(({p,i})=>{const u=img0(p)||'',sm=u.replace('/normal/','/small/'),q=pr(p),v=listaPr(q)[0]||'—';
     return '<button class="gimp" data-k="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="gimg">'+(u?'<img src="'+esc(sm)+'" alt="" loading="lazy" decoding="async">':'')+'</span><span class="gpr"><b>'+esc(v)+'</b>'+(bil?'<small class="'+(esEs(p)?'es':'')+'">'+(esEs(p)?'ES':'EN')+'</small>':'')+'</span><span class="gset">'+esc(p.set_name)+'</span><span class="gmeta">'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number+(i===cur?' · '+tx('galLaQueVes'):''))+'</span></button>'}).join('')+'</div>':'<p class="galnota">'+esc(tx('galVacio'))+'</p>';
   if(L.length>GAL.n)h+='<button class="alt galmas" id="galmas">'+esc(tx('galMas',Math.min(GAL.paso,L.length-GAL.n)))+'</button>';
   if(M){const T=PR.map((p,i)=>({p,i})).filter(x=>usd(x.p)>0).sort((a,b)=>usd(b.p)-usd(a.p)).slice(0,3);
-    if(T.length)h+='<div class="galtop"><h4>'+esc(tx('galTop'))+'</h4><ol>'+T.map(({p})=>'<li><span>'+esc(p.set_name)+'<small>'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number)+'</small></span><b>USD '+esc(numP(usd(p)))+'</b></li>').join('')+'</ol></div>'}
+    if(T.length)h+='<div class="galtop"><h4>'+esc(tx('galTop'))+'</h4><ol>'+T.map(({p})=>'<li><span>'+esc(p.set_name)+'<small>'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number)+'</small></span><b>'+esc(listaPr(pr(p))[0])+'</b></li>').join('')+'</ol></div>'}
   if(falla)h+='<p class="galnota">'+esc(tx('galSinPrecios'))+'</p>';
   box.innerHTML=h;
   box.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{GAL.f=b.dataset.f; GAL.n=GAL.paso; pintarGaleria(); const x=box.querySelector('.fchip[data-f="'+GAL.f+'"]'); if(x)x.focus()});
