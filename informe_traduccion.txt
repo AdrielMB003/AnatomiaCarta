@@ -38,6 +38,11 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3272
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
+MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del texto recordatorio oficial)
+  palabras clave en las cartas: 940 · con explicación: 329 (35.0 %)
+  usos en cartas cubiertos: 23933 de 25462 (94.0 %) · formas: 785 · tramos guardados tal cual: 1053 · 257 KB
+  las más usadas sin explicación (palabras de habilidad como «Landfall» no tienen recordatorio): typecycling, explore, draft from a spellbook, basic landcycling, channel, manifest dread, heal, imprint, morbid, converge, alliance, coven, strive, specialize, strange new worlds
+
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
   mecánicas revisadas: 4 · usadas en 45 cartas
