@@ -65,13 +65,13 @@ jobs:
           fi
           echo "indices=ok" >> "$GITHUB_OUTPUT"
       # Traducción no oficial al español (cartas sin versión en español): si falla, los índices ya quedaron publicados igual.
-      - name: Traducción no oficial (traduccion_es.json e informe)
+      - name: Traducción no oficial y mecánicas en inglés (traduccion_es.json, mecanicas_en.json e informe)
         id: traduccion
         continue-on-error: true
         run: |
           python memoria_traduccion.py --archivo all-cards.descarga
           python validar_publicacion.py traduccion
-          git add informe_traduccion.txt traduccion_es.json
+          git add informe_traduccion.txt traduccion_es.json mecanicas_en.json
           if git diff --cached --quiet; then echo "Informe sin cambios"; exit 0; fi
           git commit -m "Traducción no oficial $(date +%F)"
           for intento in 1 2 3 4 5; do
