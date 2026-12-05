@@ -1517,7 +1517,32 @@ function ixFind(e){
     const h=IXSET.get(e.set+'|'+e.num.toLowerCase()); return h?ixCard(h[0],h[1]):null;   // con set y número que el índice no tiene, responde Scryfall
   }
   const v=ixEntry(e.name.split(' // ')[0]); if(!v||!v[6].length)return null;
-  const b=IX.T.border; return ixCard(v,v[6].find(p=>b[p[5]]==='black'&&!p[8].length&&!p[7])||v[6][0]);
+  return ixCard(v,impNormal(v));
+}
+// Línea sin set: se usa la impresión «normal» más reciente (el índice va de la más nueva a la más vieja):
+// borde negro, sin arte completo ni tratamientos especiales (showcase, arte extendido, grabada, invertida…),
+// número sin letras y fuera de los sets de promociones (ptla, pone…). Si ninguna cumple todo, se afloja de a un criterio.
+// Los efectos de marco de las cartas comunes (legendaria, encantamiento, nieve, doble cara…) no cuentan como especiales.
+const FXNORMAL=new Set(['legendary','devoid','enchantment','lesson','snow','draft','originpwdfc','spree','tombstone','sunmoondfc','compasslanddfc','miracle','fandfc','mooneldrazidfc','companion','convertdfc','waxingandwaningmoondfc','upsidedowndfc']);
+// Sets que solo existen en Arena o Magic Online (sin carta física ni precio): según Scryfall, más los de Alchemy que vayan saliendo
+const DIGITALES=new Set('aa1 aa2 aa3 aa4 ajmp akr ana anb ea1 ea2 ea3 ha1 ha2 ha3 ha4 ha5 ha6 ha7 hbg j21 klr me1 me2 me3 me4 oana om1 omb pa1 pana past pio pmoa prm psdg pz1 pz2 sir sis td0 td2 tpr vma xana'.split(' '));
+const esDigital=(set,T)=>DIGITALES.has(set)||/^Alchemy\b/.test((T.set&&T.set[set])||'');
+// Sets de promociones y ediciones de colección (regalos de juez, ligas, From the Vault, Secret Lair…): se prefieren las impresiones de sobres
+const ESPECIAL=/Promos?\b|Judge Gift|Gift|League|Prerelease|Release|Launch|Game Day|Grand Prix|Pro Tour|Championship|MagicFest|Friday Night|Player Rewards|Love Your LGS|Convention|Play Network|Media Inserts|Buy-a-Box|Open House|Summer of Magic|Textless|Tournament|Celebration|Holiday|Junior|Anniversary|Masterpiece|Expeditions|Inventions|Invocations|Mythic Edition|Collector|International Edition|World Championship|Special Guests|Spotlight|Box Topper|From the Vault|Premium Deck|Secret Lair|Lair|Signature Spellbook|Ultimate Box|Special Edition|Art Series/i;
+function impNormal(v,I=IX){
+  // fuera las digitales y las que todavía no salieron (sets anunciados con fecha futura)
+  const T=I.T,hoy=new Date().toISOString().slice(0,10),sale=p=>p[3]||(T.fecha&&T.fecha[p[1]])||'';
+  let P=v[6].filter(p=>!esDigital(p[1],T)); const ya=P.filter(p=>sale(p)<=hoy); if(ya.length)P=ya;
+  const sets=new Set(P.map(p=>p[1]));
+  if(!P.length)return v[6][0];
+  const negro=p=>T.border[p[5]]==='black',liso=p=>!p[7]&&p[8].every(i=>FXNORMAL.has(T.fx[i]));
+  const num=p=>/^\d+$/.test(String(p[2])),noPromo=p=>!(p[1].length===4&&p[1][0]==='p'&&sets.has(p[1].slice(1)))&&!ESPECIAL.test((T.set&&T.set[p[1]])||'');
+  for(const ok of [p=>negro(p)&&liso(p)&&num(p)&&noPromo(p),p=>negro(p)&&liso(p)&&num(p),p=>negro(p)&&liso(p),liso,negro]){
+    const a=P.find(ok); if(!a)continue;
+    // en el mismo set, el número más bajo (las variantes con otro arte suelen ir al final de la colección)
+    return P.filter(p=>p[1]===a[1]&&ok(p)).sort((x,y)=>(parseInt(x[2])||0)-(parseInt(y[2])||0))[0];
+  }
+  return P[0];
 }
 const printsUrl=n=>'/cards/search?unique=prints&include_variations=true&include_extras=true&order=released&q='+encodeURIComponent('!"'+n.replace(/"/g,'')+'" -layout:art_series');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),cache=new Map();

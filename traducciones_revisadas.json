@@ -31,6 +31,26 @@
     "Convert": {
       "nombre": "Convertir",
       "explicacion": "Darle la vuelta a este permanente para que muestre su otra cara."
+    },
+    "Regenerate": {
+      "nombre": "Regenerar"
+    },
+    "Treasure": {
+      "nombre": "Tesoro"
+    },
+    "Food": {
+      "nombre": "Comida"
+    },
+    "Fight": {
+      "nombre": "Pelear"
+    },
+    "Landfall": {
+      "nombre": "Aterrizaje",
+      "explicacion": "Se activa cada vez que una tierra entra al campo de batalla bajo tu control."
+    },
+    "Domain": {
+      "nombre": "Dominio",
+      "explicacion": "Cuenta cuántos tipos básicos de tierra (Llanura, Isla, Pantano, Montaña y Bosque) hay entre las tierras que controlas."
     }
   },
   "cartas": {
