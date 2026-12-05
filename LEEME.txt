@@ -1,6 +1,7 @@
 ANATOMÍA DE UNA CARTA
 =====================
-Página publicada:  https://adrielmb003.github.io/AnatomiaCarta/
+Página publicada:  https://anatomiadeunacarta.com/
+                   (la dirección anterior, https://adrielmb003.github.io/AnatomiaCarta/, redirige a esta)
 Repositorio:       https://github.com/AdrielMB003/AnatomiaCarta
 
 
