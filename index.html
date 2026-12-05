@@ -2265,20 +2265,39 @@ function mkTile(e){
   d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><div class="cap"></div><div class="selw"><button type="button" class="selc" aria-haspopup="listbox" aria-expanded="false"><b></b><span></span><i></i></button><select tabindex="-1" aria-hidden="true"><option></option></select></div><button class="alt retry" hidden></button><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
   const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),selc:d.querySelector('.selc'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
   d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; ponerCap(t,e.name);
-  retraducirTile(t); t.sel.onchange=async()=>{if(!t.flat)return; const v=t.sel.value; if(v==='mas'){await masTile(t); return} if(v==='mia'){usarMia(t,true); return} if(v==='miaedit'){t.sel.value=miaDe(t)?'mia':String(t.cur); abrirMia(t); return} if(MIAS.has(claveMia(t)))usarMia(t,false,true); elegirEnMenu(t,t.flat[+v])};
-  t.rt.onclick=()=>{t.state='idle'; enqueue(t,2)};
-  d.addEventListener('pointerenter',()=>{enqueue(t,2); armarMenu(t)}); t.sel.addEventListener('focus',()=>{enqueue(t,2); armarMenu(t)});
-  ['pointerdown','keydown'].forEach(ev=>t.sel.addEventListener(ev,()=>armarMenu(t)));
-  t.img.addEventListener('load',()=>d.classList.add('img-ok')); t.img.addEventListener('error',()=>d.classList.add('img-ok'));
+  retraducirTile(t);
   d._t=t; return t;
 }
+/* Escuchas de las tarjetas: una sola por tipo de evento para toda la galería, en vez de varias por tarjeta.
+   «change», «load» y «error» no suben hasta la galería, así que se escuchan en la fase de captura (la que baja). */
+const tileDe=x=>{const el=x&&x.closest&&x.closest('.tile'); return el&&el._t};
+async function cambioDiseno(t){
+  if(!t.flat)return; const v=t.sel.value;
+  if(v==='mas'){await masTile(t); return}
+  if(v==='mia'){usarMia(t,true); return}
+  if(v==='miaedit'){t.sel.value=miaDe(t)?'mia':String(t.cur); abrirMia(t); return}
+  if(MIAS.has(claveMia(t)))usarMia(t,false,true); elegirEnMenu(t,t.flat[+v]);
+}
+$('dgrid').addEventListener('change',e=>{if(e.target.matches&&e.target.matches('.selw select')){const t=tileDe(e.target); if(t)cambioDiseno(t)}},true);
+$('dgrid').addEventListener('click',e=>{const r=e.target.closest('.retry'); const t=r&&tileDe(r); if(t){t.state='idle'; enqueue(t,2)}});
+// Al acercarse a una tarjeta (mouse o foco en su selector) se adelanta la carga de sus diseños
+let HOVER=null;
+$('dgrid').addEventListener('pointerover',e=>{const t=tileDe(e.target); if(t&&t!==HOVER){HOVER=t; enqueue(t,2); armarMenu(t)}});
+$('dgrid').addEventListener('focusin',e=>{if(e.target.classList.contains('selc')){const t=tileDe(e.target); if(t){enqueue(t,2); armarMenu(t)}}});
+function alCargarImg(e){
+  const im=e.target; if(im.tagName!=='IMG')return; const t=tileDe(im); if(!t)return;
+  if(im===t.img)t.el.classList.add('img-ok');
+  if(e.type==='load')im.classList.toggle('apaisada',im.naturalWidth>im.naturalHeight);
+}
+$('dgrid').addEventListener('load',alCargarImg,true); $('dgrid').addEventListener('error',alCargarImg,true);
 // Cartas con una imagen por cara (transformables, modales, reversibles…): se muestran las dos.
 const carasImg=c=>(c.card_faces||[]).filter(f=>f.image_uris&&f.image_uris.normal).map(f=>({img:f.image_uris.normal,n:f.name}));
 // t.c es la impresión elegida (el diseño, en inglés); t.vista es la que se ve, que puede ser su versión en español.
 const nombreVisto=c=>c.printed_name||(c.card_faces&&c.card_faces.every(f=>f.printed_name)?c.card_faces.map(f=>f.printed_name).join(' // '):c.name);
 // Marca las imágenes que llegan más anchas que altas para girarlas dentro del marco vertical
 const ponerSrc=(img,u)=>{if(img.getAttribute('src')!==u){const tl=img.closest('.tile'); if(tl&&tl._t&&tl._t.img===img)tl.classList.remove('img-ok'); img.src=u}};   // reasignar la misma dirección vuelve a decodificar
-function orientar(img){const f=()=>img.classList.toggle('apaisada',img.naturalWidth>img.naturalHeight); if(img.complete&&img.naturalWidth)f(); else img.onload=f}
+// Carta apaisada (batallas, planos): si la imagen ya está, se mira ahora; si no, al cargar (alCargarImg)
+function orientar(img){if(img.complete&&img.naturalWidth)img.classList.toggle('apaisada',img.naturalWidth>img.naturalHeight)}
 function showPrint(t,c){
   if(LANG!=='es'&&c.lang==='es'&&t.S){const en=t.S.all.find(x=>mismaImp(x,c)); if(en)c=en}
   if(t.c&&t.c.id!==c.id)precioPronto(); t.c=c; let v=c,esq=null,L=null;
