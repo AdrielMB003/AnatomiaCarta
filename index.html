@@ -459,29 +459,32 @@ label.btn.camara{display:none}
 .lamina{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px 14px;container-type:inline-size;min-width:0}
 .lamcab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
 .lamt{font:600 21px/1.2 var(--serif)}.lamres{color:var(--mut);font-size:14px}
-.lamcuerpo{position:relative;margin:10px auto 4px}
-.lamcarta{position:relative}
+.lamcuerpo{position:relative;margin:12px 0 4px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lamcarta{position:relative;width:min(300px,100%);margin:0 auto}
 .lamcarta #faces img{display:block;width:100%;height:auto;aspect-ratio:488/680;object-fit:cover}
-.lammarcas{position:absolute;inset:0;pointer-events:none}
-.lammarcas i{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 13px/24px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--card)}
-.lametq b{position:absolute;display:block;width:166px;font-weight:600;font-size:15px;line-height:1.25}
-.lametq b span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
-.lametq b.izq{text-align:right}
-.lametq hr{position:absolute;height:0;margin:0;border:0;border-top:1px solid var(--bronce);transform-origin:0 0}
-.lamlista{list-style:none;margin:12px 0 0;padding:0}
-.lamlista li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.lamlista li b{color:var(--gold);min-width:1.2em}.lamlista li span{flex:1 1 auto}.lamlista li em{font-style:normal;color:var(--mut);text-align:right}
-.lampie{margin:6px 0 0;color:var(--mut);font-size:14px}
-/* Con lugar: notas a los costados con su línea. Sin lugar (o sin posiciones para ese marco): números sobre la carta y lista debajo */
-.lamina.lineas .lamcuerpo{width:680px;max-width:100%}
-.lamina.lineas .lamcarta{position:absolute;left:210px;top:30px;width:260px}
-.lamina.lineas .lamlista{display:none}
-.lamina:not(.lineas) .lametq{display:none}
-.lamina:not(.lineas) .lamcarta{width:min(260px,100%);margin:0 auto}
-.lamina.dos:not(.lineas) .lamcarta{width:min(536px,100%)}.lamina.dos #faces{grid-template-columns:1fr 1fr;gap:16px}
-@container (max-width:579px){.lamina.dos:not(.lineas) .lamcarta{width:min(260px,100%)}.lamina.dos #faces{grid-template-columns:1fr}}
+/* Carta grande a la izquierda y la ficha al lado; con poco lugar (o dos caras), la ficha va debajo */
+@container (min-width:600px){.lamina:not(.dos) .lamcuerpo{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}.lamina:not(.dos) .lamcarta{width:100%;margin:0}}
+.lamina.dos .lamcarta{width:min(536px,100%)}.lamina.dos #faces{grid-template-columns:1fr 1fr;gap:16px}
+@container (max-width:579px){.lamina.dos .lamcarta{width:min(300px,100%)}.lamina.dos #faces{grid-template-columns:1fr}}
 .lamina:not(.dos) #faces figcaption{display:none}
-@container (max-width:679px){.lamina.lineas .lamcuerpo{width:auto;height:auto!important}.lamina.lineas .lamcarta{position:relative;left:auto;top:auto;width:min(240px,100%);margin:0 auto}.lamina.lineas .lametq{display:none}.lamina.lineas .lamlista{display:block}}
+.lammarcas{position:absolute;inset:0;pointer-events:none}
+.lammarcas i{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 13px/24px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--card);transition:transform .15s}
+.lammarcas i.on{transform:scale(1.3);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+/* Parte resaltada: un óvalo sobre la carta y el resto en penumbra */
+.lamzonas{position:absolute;inset:0;overflow:hidden;border-radius:4.6%/3.4%;pointer-events:none;container-type:size}
+.lamzona{position:absolute;border:2.5px solid var(--acc);border-radius:999px;box-shadow:0 0 0 2000px rgba(6,16,14,.55),0 0 12px 2px color-mix(in srgb,var(--acc) 70%,transparent)}
+.lamzona.marco{inset:2.6% 3.6% 6.2%;border-radius:2.4%/1.8%;box-shadow:0 0 0 2000px rgba(6,16,14,.3)}
+.lamzona.caja{border-radius:12px}
+.lamzona.borde{inset:0;border:4.2cqw solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:inherit;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.lamzona{transition:left .2s,top .2s,width .2s,height .2s}}
+.lamlista{list-style:none;margin:0;padding:0}
+.lamlista li{display:grid;grid-template-columns:minmax(0,1fr);column-gap:12px;padding:8px 10px;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
+.lamina.marcas .lamlista li{grid-template-columns:1.4em minmax(0,1fr)}
+.lamlista li b{color:var(--gold);grid-row:span 2}.lamlista li span{color:var(--mut);font-size:13.5px}.lamlista li em{font-style:normal}
+.lamlista li[data-i]{cursor:pointer;border-radius:8px}
+.lamlista li[data-i]:hover,.lamlista li.on{background:var(--soft)}
+.lamlista li[data-i]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.lampie{margin:8px 0 0;color:var(--mut);font-size:14px}
 .precio{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .precio:empty{display:none}
 .prlbl{font-size:14px;color:var(--mut)}
@@ -534,6 +537,11 @@ label.btn.camara{display:none}
 .gimp .gpr b{font:700 21px/1.1 var(--serif);color:var(--gold)}.gimp .gpr small{font-size:12px;font-weight:700;color:var(--mut)}.gimp .gpr small.es{color:var(--gold)}
 .gimp .gset{font-size:14px;line-height:1.25}.gimp .gmeta{font-size:12.5px;color:var(--mut)}
 .galmas{margin:14px auto 0;display:flex}
+.prtira{display:none}
+@media(max-width:1060px){.prtira:not([hidden]){display:inline-flex;align-items:baseline;gap:10px;margin-top:10px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:400;cursor:pointer}
+ .prtira b{font:700 22px/1 var(--serif);color:var(--gold)}.prtira span{font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:520px){.galgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gimp{padding:7px}.gimp[aria-current=true]{padding:6px}.gimp .gpr b{font-size:18px}.gimp .gset{font-size:13px}}
+
 .galtop{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .galtop h4{margin:0 0 10px;font-size:16px}
 .galtop ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
@@ -793,10 +801,10 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 </section>
 
 <section id="res" aria-live="polite">
-  <div class="rescab"><h2 id="nm"></h2><p class="tag" id="lnote"></p></div>
+  <div class="rescab"><h2 id="nm"></h2><p class="tag" id="lnote"></p><button type="button" class="prtira" id="prtira" hidden></button></div>
   <figure class="lamina" id="lamina">
     <figcaption class="lamcab"><span class="lamt" data-i="compH">Composición del diseño</span><span class="lamres" id="lamres"></span></figcaption>
-    <div class="lamcuerpo" id="lamcuerpo"><div class="lamcarta" id="lamcarta"><div id="faces"></div><div class="lammarcas" id="lammarcas" aria-hidden="true"></div></div><div class="lametq" id="lametq" aria-hidden="true"></div><ol class="lamlista" id="lamlista"></ol></div>
+    <div class="lamcuerpo" id="lamcuerpo"><div class="lamcarta" id="lamcarta"><div id="faces"></div><div class="lamzonas" aria-hidden="true"><div class="lamzona" id="lamzona" hidden></div></div><div class="lammarcas" id="lammarcas" aria-hidden="true"></div></div><ol class="lamlista" id="lamlista"></ol></div>
     <p class="lampie" id="lampie"></p>
   </figure>
   <div class="resinfo">
@@ -1054,7 +1062,7 @@ es:{
   guia3:'Con la carta en pantalla, elige otra impresión en el menú de debajo para comparar marcos, bordes y artes.',
   consejo:'Para fotos: que el nombre se vea entero, con buena luz, sin reflejos y la carta lo más recta posible.',
   compH:'Composición del diseño',compartir:'Compartir y exportar',escT:'Escanear una carta',escD:'Con la cámara de tu celular',escSep:'o escribe su nombre',detAria:'Detalles de la carta',ptImp:'Impresiones y precios',ptImpC:'Impresiones',ptTexto:'Texto',ptFicha:'Ficha',ptFormatos:'Formatos',txSugH:'¿Ves un error en la traducción?',
-  lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamColeccion:'Línea de colección',RARCOL:{common:'negro',uncommon:'plateado',rare:'dorado',mythic:'naranja rojizo',special:'púrpura',bonus:'púrpura'},lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',
+  lamNombre:'Tipografía del nombre',lamTipo:'Tipografía del tipo',lamMarco:'Marco',lamSimb:'Símbolo de edición',lamColeccion:'Línea de colección',RARCOL:{common:'negro',uncommon:'plateado',rare:'dorado',mythic:'naranja rojizo',special:'púrpura',bonus:'púrpura'},lamTexto:'Tipografía del texto',lamBorde:'Borde',BORDE:{black:'Negro',white:'Blanco',borderless:'Sin borde',silver:'Plateado',gold:'Dorado',yellow:'Amarillo'},lamSinPos:'Este marco no tiene las partes marcadas: la lista resume su composición.',lamGuia:'Pasa el cursor o toca una fila para ver esa parte en la carta.',prVer:'Ver precios y dónde comprar',
   prEsta:(i,s)=>'Esta impresión · '+i+' · '+s,prEn:'precio de la misma impresión en inglés',prFoil:'foil',prGrab:'foil grabado',prSin:'Scryfall no tiene precio para esta impresión.',prBarata:p=>p+' · la más barata',prCara:p=>p+' · la más cara',prNota:'Precios internacionales de Scryfall en dólares y euros, actualizados una vez por día. No reflejan el precio en Argentina.',prBuscando:'Buscando precios…',
   galLbl:'Ordenar y filtrar',galBaratas:'Más baratas',galNuevas:'Más nuevas',galEs:'En español',galFoil:'Foil',galCuenta:(n,p)=>n+' impresiones · '+p+' con precio',galMas:n=>'Ver '+n+' más',galTop:'Las más buscadas',galVacio:'No hay impresiones con este filtro.',galLaQueVes:'la que ves',galSinPrecios:'No se pudieron cargar los precios: se muestran por fecha.',
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
@@ -1213,7 +1221,7 @@ en:{
   guia3:'With the card on screen, pick another printing in the menu below it to compare frames, borders and art.',
   consejo:'For photos: keep the whole name visible, use good light, avoid glare and hold the card as straight as possible.',
   compH:'Design breakdown',compartir:'Share and export',escT:'Scan a card',escD:'With your phone camera',escSep:'or type its name',detAria:'Card details',ptImp:'Printings and prices',ptImpC:'Printings',ptTexto:'Text',ptFicha:'Details',ptFormatos:'Formats',txSugH:'See a translation error?',
-  lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamColeccion:'Collector line',RARCOL:{common:'black',uncommon:'silver',rare:'gold',mythic:'red-orange',special:'purple',bonus:'purple'},lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',
+  lamNombre:'Name typeface',lamTipo:'Type line typeface',lamMarco:'Frame',lamSimb:'Set symbol',lamColeccion:'Collector line',RARCOL:{common:'black',uncommon:'silver',rare:'gold',mythic:'red-orange',special:'purple',bonus:'purple'},lamTexto:'Text typeface',lamBorde:'Border',BORDE:{black:'Black',white:'White',borderless:'Borderless',silver:'Silver',gold:'Gold',yellow:'Yellow'},lamSinPos:'This frame has no marked parts: the list sums up its design.',lamGuia:'Hover over or tap a row to see that part on the card.',prVer:'See prices and where to buy',
   prEsta:(i,s)=>'This printing · '+i+' · '+s,prEn:'price of the same English printing',prFoil:'foil',prGrab:'etched foil',prSin:'Scryfall has no price for this printing.',prBarata:p=>p+' · cheapest',prCara:p=>p+' · most expensive',prNota:'International Scryfall prices in dollars and euros, updated once a day.',prBuscando:'Looking up prices…',
   galLbl:'Sort and filter',galBaratas:'Cheapest',galNuevas:'Newest',galEs:'In Spanish',galFoil:'Foil',galCuenta:(n,p)=>n+' printings · '+p+' with price',galMas:n=>'Show '+n+' more',galTop:'Most sought after',galVacio:'No printings match this filter.',galLaQueVes:'the one shown',galSinPrecios:'Prices could not be loaded: sorted by date.',
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
@@ -1958,10 +1966,27 @@ $('txvoz').onclick=()=>{
     if(i===partes.length-1){u.onend=u.onerror=()=>callar()} speechSynthesis.speak(u)});
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)callar()});
+// Búsqueda por nombre: en vez de la impresión que devuelve Scryfall (suele ser la última, aunque sea especial), la «normal»,
+// con la misma regla que el mazo (impNormal). En español, entre las normales se prefiere una que exista en español,
+// para que la imagen, la ficha y el precio sean de la misma impresión. Sin índice, queda la de Scryfall.
+async function impresionNormal(c){
+  try{
+    if(!await cargarIndice()||!IX)return c; const n=fname(c); await asegurarPartes(IX,[n]);
+    const v=ixEntry(n); if(!v||!v[6].length)return c;
+    let p=null;
+    if(LANG==='es'){cargarIndiceEs(); await versionEs(c); const L=esListaDe(n)||[];
+      const S=new Set(L.map(x=>x.set+'|'+String(x.collector_number).toLowerCase()));
+      const v2=v.slice(); v2[6]=v[6].filter(q=>S.has(q[1]+'|'+String(q[2]).toLowerCase()));
+      if(v2[6].length){const q=impNormal(v2),T=IX.T; if(T.border[q[5]]==='black'&&!q[7]&&q[8].every(i=>FXNORMAL.has(T.fx[i])))p=q}}
+    p=p||impNormal(v); if(!p)return c;
+    const id=ixUuid(p[0]); if(id===c.id)return c;
+    return await api('/cards/'+id);
+  }catch(e){return c}
+}
 async function search(n,local){
   n=n.trim(); if(!n){msg(tx('buscaVacio'));return}
   const id=++run; if(!local)quitarFoto(); msg(tx('buscando',n)); verRes(false); $('note').textContent='';
-  try{const c=await find(n); if(!c)throw 0; if(id===run){await show(c,local,'',id); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name); marcarUrl(c.name)}}}
+  try{let c=await find(n); if(!c)throw 0; if(!local&&id===run)c=await impresionNormal(c); if(id===run){await show(c,local,'',id); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name); marcarUrl(c.name)}}}
   catch(e){if(id===run)msg(e&&e.red||RED.caida?tx('sinRed'):tx('noEncontre'))}
 }
 async function loadDFC(){
@@ -3264,29 +3289,43 @@ function lamPos(c,d){
 }
 // Código de idioma impreso en la línea de colección (el español es «SP»)
 const IDIOMA_IMP={en:'EN',es:'SP',fr:'FR',de:'DE',it:'IT',pt:'PT',ja:'JP',ru:'RU',ko:'KO',zhs:'CS',zht:'CT'};
+// Zona de cada parte para resaltarla sobre la carta (x, y, ancho, alto en % de la carta), en el orden de la lista.
+// El marco y el borde no son un recorte: se marcan con su propia forma.
+const LAMZ={'2015':[[4.5,4,91,6.8],'marco',[3.8,54.6,92.4,6.4],[83.6,54.9,9.6,5.8],[5,61.6,90,31.2,'caja'],'borde',[3,93.5,40,5.2]],
+  '2003':[[5,4.2,90,6.4],'marco',[5,55.2,90,6.2],[77.5,55.2,15,6.2],[6,62.2,88,29.5,'caja'],'borde'],
+  '1997':[[6,4.3,88,6.2],'marco',[6,55.3,88,6.3],[82,55.5,11,5.9],[7,62.3,86,29,'caja'],'borde'],
+  '1993':[[6,4.3,88,6.2],'marco',[6,55.5,88,6.3],[82,55.7,11,5.9],[7,62.5,86,29,'caja'],'borde']};
+let LAMACT=null,LAMFIJA=-1;
 function pintarLamina(c,d){
   const m=marco(c.frame),sv=m.verificado?'':' ('+tx('sinVerif').replace(/[()]/g,'')+')',B=tx('BORDE');
   const fx=[...(c.frame_effects||[]).map(e=>DBD.has('fx:'+e)?disL(DBD.get('fx:'+e)).nombre:e),c.full_art?tx('arteCompleto'):'',c.textless?tx('sinTexto'):''].filter(Boolean).join(', ');
   const it=[[tx('lamNombre'),m.titulo+sv],[tx('lamMarco'),m.nombre+' · '+m.periodo],[tx('lamTipo'),m.linea_tipo+sv],
     [tx('lamSimb'),(tx('RAR')[c.rarity]||c.rarity)+(tx('RARCOL')[c.rarity]?' ('+tx('RARCOL')[c.rarity]+')':'')],[tx('lamTexto'),m.texto_reglas+sv],[tx('lamBorde'),(B[c.border_color]||c.border_color)+(fx?' · '+fx:'')]].map(([k,v])=>[k,String(v).replace(/<[^>]+>/g,'').trim()]);
   if(c.frame==='2015')it.push([tx('lamColeccion'),[({common:'C',uncommon:'U',rare:'R',mythic:'M',special:'S',bonus:'B'})[c.rarity],c.collector_number,c.set.toUpperCase(),IDIOMA_IMP[c.lang]||String(c.lang||'').toUpperCase()].filter(Boolean).join(' · ')]);
-  const pos=lamPos(c,d),L=$('lamina'); L.classList.toggle('lineas',!!pos); L.classList.toggle('dos',!!d.two);
+  const pos=lamPos(c,d),L=$('lamina'); L.classList.toggle('marcas',!!pos); L.classList.toggle('dos',!!d.two);
   $('lamres').textContent=dsgn(c);
-  $('lamlista').innerHTML=it.map(([k,v],i)=>'<li>'+(pos?'<b>'+(i+1)+'</b>':'')+'<span>'+esc(k)+'</span><em>'+esc(v)+'</em></li>').join('');
-  $('lampie').textContent=pos?m.diseno:tx('lamSinPos')+' '+m.diseno;
-  if(!pos){$('lammarcas').innerHTML=''; $('lametq').innerHTML=''; $('lamcuerpo').style.height=''; return}
-  $('lammarcas').innerHTML=pos.map(([x,y],i)=>'<i style="left:'+x+'%;top:'+y+'%">'+(i+1)+'</i>').join('');
-  // Notas a los costados: carta de 260×362 desde x=210, y=30; columna izquierda hasta x=170, derecha desde x=510
-  // Cada lado se ordena de arriba abajo; si dos notas chocan, la de abajo baja y su línea va en diagonal hasta la parte
-  const W=260,H=362,X=210,Y=30; let h='';
-  for(const lado of ['izq','der']){let prev=-99;
-    pos.map(([x,y],i)=>({i,px:X+x*W/100,py:Y+y*H/100,lado:x<50?'izq':'der'})).filter(o=>o.lado===lado).sort((a,b)=>a.py-b.py).forEach(o=>{
-      const top=Math.max(o.py-10,prev+50); prev=top; const ax=lado==='izq'?172:508,ay=top+10,dx=o.px-ax,dy=o.py-ay,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
-      h+='<b class="'+lado+'" style="left:'+(lado==='izq'?0:514)+'px;top:'+top+'px">'+(o.i+1)+' · '+esc(it[o.i][0])+'<span>'+esc(it[o.i][1])+'</span></b>';
-      h+='<hr style="left:'+ax+'px;top:'+ay+'px;width:'+len.toFixed(1)+'px;transform:rotate('+ang.toFixed(2)+'deg)">';
-    })}
-  $('lametq').innerHTML=h; $('lamcuerpo').style.height=(Y+H+30)+'px';
+  $('lamlista').innerHTML=it.map(([k,v],i)=>'<li'+(pos?' data-i="'+i+'" tabindex="0"':'')+'>'+(pos?'<b>'+(i+1)+'</b>':'')+'<span>'+esc(k)+'</span><em>'+esc(v)+'</em></li>').join('');
+  $('lampie').textContent=pos?tx('lamGuia')+' '+m.diseno:tx('lamSinPos')+' '+m.diseno;
+  $('lammarcas').innerHTML=pos?pos.map(([x,y],i)=>'<i data-i="'+i+'" style="left:'+x+'%;top:'+y+'%">'+(i+1)+'</i>').join(''):'';
+  LAMACT=pos?LAMZ[c.frame]||null:null; LAMFIJA=-1; marcarParte(-1);
 }
+// Resalta la parte i sobre la carta (-1: ninguna). Con el mouse o el teclado se ve mientras se está en la fila;
+// tocar o hacer clic en una fila la deja fija hasta tocarla otra vez.
+function marcarParte(i){
+  const Z=$('lamzona'),z=LAMACT&&i>=0?LAMACT[i]:null;
+  document.querySelectorAll('#lamlista li[data-i]').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));
+  document.querySelectorAll('#lammarcas i').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+  if(!z){Z.hidden=true; return}
+  Z.hidden=false; Z.className='lamzona'+(typeof z==='string'?' '+z:z[4]?' '+z[4]:'');
+  Z.style.cssText=Array.isArray(z)?'left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;height:'+z[3]+'%':'';
+}
+{const LL=$('lamlista'),fila=e=>{const li=e.target.closest&&e.target.closest('li[data-i]'); return li?+li.dataset.i:null};
+  LL.addEventListener('pointerover',e=>{const i=fila(e); if(i!==null&&e.pointerType!=='touch')marcarParte(i)});
+  LL.addEventListener('pointerleave',()=>marcarParte(LAMFIJA));
+  LL.addEventListener('focusin',e=>{const i=fila(e); if(i!==null)marcarParte(i)});
+  LL.addEventListener('focusout',()=>marcarParte(LAMFIJA));
+  LL.addEventListener('click',e=>{const i=fila(e); if(i===null)return; LAMFIJA=LAMFIJA===i?-1:i; marcarParte(LAMFIJA)});
+  LL.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return; const i=fila(e); if(i===null)return; e.preventDefault(); LAMFIJA=LAMFIJA===i?-1:i; marcarParte(LAMFIJA>=0?LAMFIJA:i)})}
 // Precios: los trae Scryfall (el índice local no los tiene), guardados un día como el resto. En dos tiempos: la primera
 // página (175 impresiones) enseguida; si hay más (tierras básicas, Sol Ring…), las otras dos recién cuando se mira la galería.
 // p.ok: id → precios; p.lista: las impresiones inglesas traídas (con set, número e ids de compra); p.sig: la página que falta.
@@ -3321,22 +3360,21 @@ function enlaceCm(u,nombre){const id=String(u||'').match(/[?&]idProduct=(\d+)/),
 const numP=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2});
 async function pintarPrecio(c,vista,id=run){
   const box=$('precio'); if(!box.innerHTML)box.innerHTML='<span class="prlbl">'+esc(tx('prBuscando'))+'</span>';
-  let full=null; try{full=await conTextoDe(c)}catch(e){}
-  // Scryfall pone precio y enlace directo de compra solo en la impresión en inglés: para otro idioma se usa la inglesa del mismo set y número
-  // primero entre las impresiones que ya trajo el precio (sin otra consulta); si todavía no llegaron, se repinta al llegar
-  let P=PRE.get(llave(c)),en=null;
-  // si la pestaña de impresiones está abierta, los precios se van a pedir igual: se piden ya y se usa su lista
-  if(c.lang&&c.lang!=='en'){if(!P&&ptab()==='imp')P=precios(c);
-    const mismo=x=>x.set===c.set&&String(x.collector_number)===String(c.collector_number)&&x.lang!=='es';
-    en=P&&P.lista.find(mismo)||null;
-    if(!en&&!(P&&P.ok===undefined)){try{en=await api('/cards/'+c.set+'/'+encodeURIComponent(c.collector_number))}catch(e){} if(en&&en.lang!=='en')en=null}}
+  // El precio es siempre el de la impresión que se ve en pantalla (t). Scryfall pone precio y enlace de compra solo en la
+  // impresión en inglés: para otro idioma se usa la inglesa del mismo set y número (la elegida, si es esa misma impresión;
+  // si no, primero entre las impresiones que ya trajo el precio, sin otra consulta; si todavía no llegaron, se repinta al llegar).
+  const t=vista||c,igual=x=>x&&x.set===t.set&&String(x.collector_number)===String(t.collector_number)&&x.lang!=='es';
+  let P=PRE.get(llave(c)),en=null,full=null;
+  if(!t.lang||t.lang==='en')en=t; else if(igual(c))en=c;
+  else{if(!P&&ptab()==='imp')P=precios(c);
+    en=P&&P.lista.find(igual)||null;
+    if(!en&&!(P&&P.ok===undefined)){try{en=await api('/cards/'+t.set+'/'+encodeURIComponent(t.collector_number))}catch(e){} if(en&&en.lang!=='en')en=null}}
+  if(en)try{full=await conTextoDe(en)}catch(e){}
   if(id!==run||!actual||actual.c!==c)return;
   P=PRE.get(llave(c)); const M=P&&P.ok||null;
-  const pr=[full&&full.prices,c.prices,precioDe(M,c),en&&en.prices].find(tienePr)||{};
-  // La etiqueta habla de la impresión del precio: la versión en español solo si es la misma impresión
-  const v=vista||c,mismo=v.set===c.set&&String(v.collector_number)===String(c.collector_number),e=mismo?v:c,id2=(e.lang||'en').toUpperCase();
-  const deIngles=tienePr(pr)&&e.lang!=='en';
-  const lbl=tx('prEsta',id2,e.set_name+' ('+(e.released_at||'').slice(0,4)+') #'+e.collector_number);
+  const pr=[full&&full.prices,en&&en.prices,en&&precioDe(M,en)].find(tienePr)||{};
+  const id2=(t.lang||'en').toUpperCase(),deIngles=tienePr(pr)&&t.lang&&t.lang!=='en';
+  const lbl=tx('prEsta',id2,t.set_name+' ('+(t.released_at||'').slice(0,4)+') #'+t.collector_number);
   const lp=listaPr(pr),prin=lp[0]||'',otros=lp.slice(1,3);
   let h='<span class="prlbl">'+esc(lbl)+'</span>';
   if(prin)h+='<div class="prmain"><b>'+esc(prin)+'</b>'+(otros.length?'<span>'+esc(otros.join(' · '))+'</span>':'')+'</div>'+(deIngles?'<p class="prnota">'+esc(tx('prEn'))+'</p>':'');
@@ -3345,11 +3383,14 @@ async function pintarPrecio(c,vista,id=run){
   if(us.length>1&&ru){const mn=Math.min(...us),mx=Math.max(...us),f=mx>mn?Math.log(ru/mn)/Math.log(mx/mn):0;
     h+='<div class="prrango" aria-hidden="true"><i style="left:'+Math.max(0,Math.min(100,f*100)).toFixed(1)+'%"></i></div><div class="prextremos"><span>'+esc(tx('prBarata','USD '+numP(mn)))+'</span><span>'+esc(tx('prCara','USD '+numP(mx)))+'</span></div>'}
   // enlaces exactos: los de la carta inglesa entera o, si vino de la lista de precios, sus ids de compra
-  const pu=(en&&en.purchase_uris)||(en&&{tcgplayer:en.tcgplayer_id&&'https://www.tcgplayer.com/product/'+en.tcgplayer_id,cardmarket:en.cardmarket_id&&'?idProduct='+en.cardmarket_id})||(full&&full.purchase_uris)||{},nom=encodeURIComponent(c.name);
+  const pu=(full&&full.purchase_uris)||(en&&en.purchase_uris)||(en&&{tcgplayer:en.tcgplayer_id&&'https://www.tcgplayer.com/product/'+en.tcgplayer_id,cardmarket:en.cardmarket_id&&'?idProduct='+en.cardmarket_id})||{},nom=encodeURIComponent(c.name);
   const tcg=pu.tcgplayer||'https://www.tcgplayer.com/search/magic/product?q='+nom,cm=enlaceCm(pu.cardmarket,c.name);
   h+='<div class="prcomprar"><a class="btnenl lleno" target="_blank" rel="noopener" href="'+esc(tcg)+'">TCGplayer</a><a class="btnenl" target="_blank" rel="noopener" href="'+esc(cm)+'">Cardmarket</a></div><p class="prnota">'+esc(tx('prNota'))+'</p>';
   box.innerHTML=h;
+  // En el celular el detalle queda más abajo: una franja con el precio debajo del nombre lleva hasta él
+  const ti=$('prtira'); ti.hidden=!prin; if(prin)ti.innerHTML='<b>'+esc(prin)+'</b><span>'+esc(tx('prVer'))+'</span>';
 }
+$('prtira').onclick=()=>$('precio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
 // Pestañas de detalle (la elegida se recuerda)
 const ptab=()=>{const b=document.querySelector('#ptabs [aria-selected=true]'); return b?b.dataset.p:'imp'};
 function elegirPtab(n,foco){
