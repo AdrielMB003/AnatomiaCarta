@@ -222,17 +222,6 @@ th{width:34%;color:var(--mut);font-weight:500}
 .dsub+.dsub,.dsub+.dpend:not(:empty){margin-top:26px}
 .dsub h4{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;font:600 19px var(--serif);color:var(--ink)}
 .dsub h4 span{font:500 14px var(--sans);color:var(--mut)}
-/* selector de diseño: etiqueta corta («TRC #499 · ES»); el menú completo se abre igual */
-.tile .selw{position:relative;margin-top:6px}
-.tile .selw select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.tile .selc{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden}
-.tile .selc b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.tile .selc::after{content:"";flex:none;margin-left:auto;border:5px solid transparent;border-top-color:currentColor;border-bottom:0}
-.tile .selw:hover .selc{border-color:var(--bronce)}
-.tile .selw:focus-within .selc{outline:2px solid var(--acc);outline-offset:2px}
-.tile .selw:has(select:disabled) .selc{opacity:.6}
-#dgrid.lista .tile .selw select{position:static;opacity:1;height:auto}
-#dgrid.lista .tile .selc{display:none}
 @media(max-width:600px){
   .dprecio{align-items:flex-start;text-align:left;flex:1 1 100%;margin:0}
   .dcabacc .trad{flex:1 1 100%}.dcabacc>button{flex:1 1 0;justify-content:center}
