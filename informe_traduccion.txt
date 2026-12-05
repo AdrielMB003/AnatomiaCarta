@@ -1,4 +1,4 @@
-Informe de la prueba de traducción no oficial al español — 2026-12-04
+Informe de la prueba de traducción no oficial al español — 2026-12-05
 
 MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45696 (sin texto cargado: 9118)
@@ -35,7 +35,7 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 45
   líneas de tipo traducidas: 6777 de 9949 (68.1 %)
   cartas guardadas para la página (con algo traducido o explicado): 7835
-  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3377 · mecánicas mostradas sin nombre en español: 568
+  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3377 · mecánicas mostradas sin nombre en español: 227
   mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
 
 MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del texto recordatorio oficial)
@@ -45,7 +45,7 @@ MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del 
 
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
-  mecánicas revisadas: 4 · usadas en 45 cartas
+  mecánicas revisadas: 10 · usadas en 386 cartas
   cartas revisadas aplicadas: 30 — Captain America, First Avenger, Alchemax Slayer-Bots, Prowler, Misguided Mentor, Megatron, Tyrant // Megatron, Destructive Force, Galadriel's Dismissal, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Lyla, Holographic Assistant, Amateur Hero, Soundwave, Sonic Spy // Soundwave, Superior Captain, Spider-Man, Peter Parker, MJ, Rising Star, Laserbeak, Venom Blast, Venom, Eddie Brock, Rampaging Classmate, Grendel, Spawn of Knull, Spider-Man, Miles Morales, Future Flight, Symbiote Spawn, The Mary Janes
   imágenes en español: 555 — Optimus Prime, Hero // Optimus Prime, Autobot Leader (BOT #13), Megatron, Tyrant // Megatron, Destructive Force (BOT #12), Soundwave, Sonic Spy // Soundwave, Superior Captain (BOT #14), Arcee, Sharpshooter // Arcee, Acrobatic Coupe (BOT #7), Ravage (TBOT #2), Laserbeak (TBOT #1), Amateur Hero (SPE #1), Amazing Alliance (SPE #2), MJ, Rising Star (SPE #3), Spider-Man, Peter Parker (SPE #4), Alchemax Slayer-Bots (SPE #5), Future Flight (SPE #6), Lyla, Holographic Assistant (SPE #7), Spider-Man 2099, Miguel O'Hara (SPE #8), Grendel, Spawn of Knull (SPE #9), Lethal Protection (SPE #10), Symbiote Spawn (SPE #11), Venom, Eddie Brock (SPE #12), Double Trouble (SPE #13), Ghost-Spider, Gwen Stacy (SPE #14)
 
