@@ -17,7 +17,9 @@ import json
 import os
 import shutil
 
-PARTES = 256
+# 1024 pedazos de unos 12 KB: un mazo de 100 cartas baja ~1,2 MB comprimidos en vez de ~3,4 MB con 256 (casi
+# siempre se usa una sola carta de cada pedazo). La página lee la cantidad de la cabecera: no hay que tocarla.
+PARTES = 1024
 
 
 def fnv1a(texto):

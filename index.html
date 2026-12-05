@@ -178,15 +178,11 @@ th{width:34%;color:var(--mut);font-weight:500}
 #dbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--m-w) 0 20%,var(--m-u) 0 40%,var(--m-b) 0 60%,var(--m-r) 0 80%,var(--m-g) 0) 0 0/100cqw 100% no-repeat}
 @media(prefers-reduced-motion:no-preference){#dbar span{transition:width .3s}}
 .dherr{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
-.dherr input{flex:1 1 200px;min-width:150px;max-width:340px}
-.dherr .vistas button{padding:8px 11px}
 .dherr .dmenu>summary{gap:6px}
 @media(max-width:600px){.dherr{position:static}.dherr input{max-width:none}}   /* en el celular la barra no queda fija (ocuparía media pantalla) */
 .dherr .dsep{flex:1}
-.dherr>button,.dacc>button{padding:9px 16px}
 .dacc{display:contents}
 .dcabacc{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:flex-end}
-.dcabacc .trad{margin-right:auto}
 .dacc .corto{display:none}
 /* precio total en la cabecera */
 .dprecio{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin-right:4px}
@@ -219,12 +215,11 @@ th{width:34%;color:var(--mut);font-weight:500}
 .dfranja .dstats[open]{justify-self:stretch;margin:0;padding:0}
 .dfranja .dstats[open]>summary{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
 /* el mazo, por tipo de carta */
-.dsub+.dsub,.dsub+.dpend:not(:empty){margin-top:26px}
 .dsub h4{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;font:600 19px var(--serif);color:var(--ink)}
 .dsub h4 span{font:500 14px var(--sans);color:var(--mut)}
 @media(max-width:600px){
   .dprecio{align-items:flex-start;text-align:left;flex:1 1 100%;margin:0}
-  .dcabacc .trad{flex:1 1 100%}.dcabacc>button{flex:1 1 0;justify-content:center}
+  .dcabacc>button{flex:1 1 0;justify-content:center}
   .dprecio b{font-size:23px}
   .dfranja{grid-template-columns:auto minmax(0,1fr);gap:14px 22px;padding:12px 14px}
   .dfranja .fbtipos,#frevb{grid-column:1/-1}
@@ -251,7 +246,6 @@ th{width:34%;color:var(--mut);font-weight:500}
 .dinfo>summary{min-height:28px;width:28px;padding:0;justify-content:center;border-color:var(--line);font-size:14px}
 .dinfo>summary::after{display:none}
 .dinfo>p{width:min(340px,80vw);left:auto;right:0}
-.dcab .trad{margin-right:auto}
 .dherrinfo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 16px;min-height:0}
 .dherrinfo #dherrest{margin:0;color:var(--mut);font-size:15px}
 .dherrinfo:not(:has(#dherrest:not(:empty))):not(:has(#dsaltos:not(:empty))){display:none}
@@ -330,22 +324,13 @@ label.btn.camara{display:none}
 .legal .lg-legal b{color:var(--ok)}.legal .lg-banned b{color:var(--bad)}.legal .lg-restricted b{color:var(--gold)}.legal .lg-not_legal b{color:var(--mut);font-weight:500}
 
 /* Mis mazos */
-.mismazos{font-size:15px;color:var(--mut);padding-top:36px}
-@media(max-width:1000px){.mismazos{padding-top:0}}
-.mismazos select{flex:1 1 220px;min-width:0;padding:8px 10px}
-.mismazos button{padding:8px 12px;font-size:15px}
+.mismazos{font-size:15px;color:var(--mut)}
 /* Herramientas del mazo */
 .vistas{display:flex}
-.vistas button{padding:8px 12px;font-size:15px;font-weight:500;border-radius:0}
-.vistas button:first-child{border-radius:6px 0 0 6px}.vistas button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
-.vistas button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .destilo,.dexport{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--mut)}
 .destilo select{padding:8px 10px;min-width:0;max-width:100%}
 .destilo button,.dexport button{padding:8px 12px;font-size:15px}
 #dherrest{flex-basis:100%;margin:0;font-size:15px;color:var(--mut)}#dherrest:empty{display:none}
-.dstats{border-radius:10px;background:var(--card);padding:0 16px;margin:0 0 22px}
-.dstats summary{cursor:pointer;padding:12px 0;font:600 21px var(--serif)}
-.dstats[open]{padding-bottom:16px}
 .stgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 32px}
 .stgrid h4{margin:0 0 8px;font-size:15px;color:var(--mut);font-weight:600}
 .stfila{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;gap:8px;align-items:center;font-size:14.5px;margin:3px 0}
@@ -367,7 +352,6 @@ label.btn.camara{display:none}
 #dgrid.lista .tile .cw{border-radius:5px}
 #dgrid.lista .tile .qty,#dgrid.lista .tile .idi{font-size:10.5px;padding:0 5px;top:3px}
 #dgrid.lista .tile .qty{right:3px}#dgrid.lista .tile .idi{left:3px}
-#dgrid.lista .tile select{margin-top:0;max-width:640px}
 /* Carga: brillo mientras llega la imagen */
 .tile:not(.img-ok):not(.perdida) .caras>.cw:first-child{background-color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.tile:not(.img-ok):not(.perdida) .caras>.cw:first-child{background-image:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--card) 70%,transparent) 50%,transparent 70%);background-size:250% 100%;animation:brillo 1.4s linear infinite}}
@@ -409,7 +393,7 @@ label.btn.camara{display:none}
 .pie{margin:56px 0 8px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.55;max-width:820px}
 .pie a{color:var(--link)}
 /* Celular: dos columnas de cartas */
-@media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}#dgrid .tile select{font-size:13px;padding:7px 6px}.vistas{order:2}}
+@media(max-width:600px){#dgrid .dg4{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#dgrid .tile .cap{font-size:13px}.vistas{order:2}}
 /* Panel de impresión */
 #dpdfbtn{margin-left:auto}
 .dpdf{margin:-8px 0 26px;padding:18px 20px 16px;background:var(--card);border-radius:10px}
@@ -451,9 +435,7 @@ label.btn.camara{display:none}
 #dgrid{width:100%;max-width:calc(4*var(--cw) + 3*16px)}
 .dg4{display:grid;grid-template-columns:repeat(4,minmax(0,var(--cw)));gap:22px 16px}
 .dgrupo{scroll-margin-top:16px}
-.dgrupo h3{margin:0 0 12px}.dgrupo+.dgrupo{margin-top:38px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bronce) 45%,transparent)}
-.dgrupo h3 .tag{font:400 15px var(--sans);margin-left:6px}
-.tile{min-width:0;content-visibility:auto;contain-intrinsic-size:auto 233px auto 400px}   /* las tarjetas fuera de pantalla no se dibujan hasta acercarse */.tile select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.tile{min-width:0;content-visibility:auto;contain-intrinsic-size:auto 233px auto 400px}   /* las tarjetas fuera de pantalla no se dibujan hasta acercarse */
 /* Cartas de dos caras: la tarjeta ocupa dos columnas y muestra frente y reverso al mismo tamaño (233×325) */
 .tile .caras{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .tile.doble{grid-column:span 2}.tile.doble .caras{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -466,7 +448,7 @@ label.btn.camara{display:none}
 .tile .cw img.apaisada{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--mut);font-size:15px}
 .tile .qty{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px}
-.tile select{width:100%;margin-top:6px;padding:8px 10px;font-size:14px}.tile .cap{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.35}.tile .retry{width:100%;margin-top:6px;padding:6px 10px;font-size:14px;justify-content:center}
+.tile .cap{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.35}.tile .retry{width:100%;margin-top:6px;padding:6px 10px;font-size:14px;justify-content:center}
 
 /* ===== Identificador (etapa 2): lámina de composición, precio, pestañas de detalle y galería de impresiones ===== */
 #res{grid-template-columns:minmax(0,1fr) minmax(290px,360px);grid-template-areas:"lam cab" "lam info" "det det";grid-template-rows:auto 1fr auto;gap:18px 28px;align-items:start}
@@ -598,7 +580,7 @@ h1 .logo{width:clamp(44px,6.4vw,62px);height:auto;flex:none}
 .orn i:nth-child(2){background:var(--m-u);box-shadow:none}.orn i:nth-child(3){background:var(--m-b);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent)}.orn i:nth-child(4){background:var(--m-r);box-shadow:none}.orn i:nth-child(5){background:var(--m-g);box-shadow:none}
 .pie::before{content:"";display:block;width:58px;height:10px;margin:0 0 12px;background:radial-gradient(circle closest-side,var(--m-w) 66%,var(--m-w-borde) 70% 86%,transparent 90%) 0 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-u) 66%,transparent 74%) 25% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-b) 66%,transparent 74%) 50% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-r) 66%,transparent 74%) 75% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-g) 66%,transparent 74%) 100% 50%/20% 100% no-repeat}
 /* Marco: borde marrón con filete de bronce, como el marco del dorso */
-.dpdf,.dstats{border:1px solid var(--line);border-radius:16px}
+.dpdf{border:1px solid var(--line);border-radius:16px}
 /* Detalles chicos (los demás están en sus reglas: foco, pestaña activa, insignia ES, avisos) */
 input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum input:focus{border-color:var(--bronce);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--bronce) 25%,transparent)}
 .tile .caras:hover .cw{box-shadow:0 0 0 2px color-mix(in srgb,var(--bronce) 70%,transparent)}
@@ -611,7 +593,6 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
 #deck{width:100%;height:190px;border-radius:12px;font-size:13.5px;line-height:1.55}
 .dentrada .dacciones button{min-height:38px;padding:0 16px;font-size:14.5px}
 .dentrada .ayuda{border-radius:10px;font-size:14.5px}
-.mismazos{padding-top:0}
 .mismazos h3{font:700 19px var(--serif)}
 #mazolista .mazoabrir{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:10px 12px;font-size:14.5px}
 #mazolista .mazoabrir b,#mazolista .mazoabrir small{grid-column:1}
@@ -1083,7 +1064,7 @@ es:{
   ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
   ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
   ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
-  dfiltro:'Buscar una carta en el mazo',dsaltosAria:'Ir a una sección',dvacio:'Ninguna carta del mazo coincide con esa búsqueda.',irA:'Ir a',
+  dfiltro:'Buscar una carta en el mazo',dsaltosAria:'Ir a una sección',dvacio:'Ninguna carta del mazo coincide con esa búsqueda.',
   idxCargando:'Cargando el índice local de diseños…',
   idxSin:'Sin índice local de diseños (falta indice_disenos.js junto a esta página): se usa Scryfall, que es más lento y tiene límites.',
   idxOk:(n,c,f,d)=>'Índice local de diseños: '+n.toLocaleString('es')+' impresiones de '+c.toLocaleString('es')+' cartas, generado el '+f+'. Los diseños se cargan sin consultar a Scryfall.'+(d>45?' Tiene '+d+' días: puede faltar lo más reciente; vuelve a ejecutar generar_indice_disenos.py.':''),
@@ -1139,7 +1120,7 @@ es:{
   LEG:{legal:'Legal',not_legal:'No legal',banned:'Prohibida',restricted:'Restringida'},
   
   enlace:'Copiar enlace a esta carta',enlaceCopiado:'Enlace copiado.',enlaceNo:'No se pudo copiar el enlace. Cópialo de la barra de direcciones.',
-  misMazos:'Mis mazos',abrir:'Abrir',quitar:'Quitar',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' carta':' cartas')+' · '+f,
+  misMazos:'Mis mazos',abrir:'Abrir',
   vistasAria:'Vista del mazo',vGaleria:'Galería',vLista:'Lista',
   estiloLbl:'Cambiar diseños',aplicar:'Aplicar',deshacer:'Deshacer',
   ESTILOS:{'':'Elige una opción…',nueva:'La impresión más nueva',antigua:'La impresión más antigua',sinborde:'Sin borde, si existe',setcmd:'Del mismo set que el comandante, si existe',espanol:'Una impresión que exista en español',lista:'Volver a las de mi lista'},
@@ -1242,7 +1223,7 @@ en:{
   ayuda1:'One card per line: quantity, name, set in parentheses and number.',
   ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
   ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
-  dfiltro:'Find a card in the deck',dsaltosAria:'Go to a section',dvacio:'No card in the deck matches that search.',irA:'Go to',
+  dfiltro:'Find a card in the deck',dsaltosAria:'Go to a section',dvacio:'No card in the deck matches that search.',
   idxCargando:'Loading the local design index…',
   idxSin:'No local design index (indice_disenos.js is missing next to this page): using Scryfall, which is slower and rate-limited.',
   idxOk:(n,c,f,d)=>'Local design index: '+n.toLocaleString('en')+' printings of '+c.toLocaleString('en')+' cards, generated on '+f+'. Designs load without querying Scryfall.'+(d>45?' It is '+d+' days old and may miss the latest cards; run generar_indice_disenos.py again.':''),
@@ -1293,7 +1274,7 @@ en:{
   LEG:{legal:'Legal',not_legal:'Not legal',banned:'Banned',restricted:'Restricted'},
   
   enlace:'Copy link to this card',enlaceCopiado:'Link copied.',enlaceNo:'The link could not be copied. Copy it from the address bar.',
-  misMazos:'My decks',abrir:'Open',quitar:'Remove',mazoOpt:(n,c,f)=>n+' · '+c+(c===1?' card':' cards')+' · '+f,
+  misMazos:'My decks',abrir:'Open',
   vistasAria:'Deck view',vGaleria:'Gallery',vLista:'List',
   estiloLbl:'Change designs',aplicar:'Apply',deshacer:'Undo',
   ESTILOS:{'':'Choose an option…',nueva:'The newest printing',antigua:'The oldest printing',sinborde:'Borderless, if there is one',setcmd:'From the commander’s set, if there is one',espanol:'A printing that exists in Spanish',lista:'Back to the ones in my list'},
@@ -2216,7 +2197,7 @@ function pintarDpr(S,curId,id,aviso){
 }
 
 /* ---- pestañas y carga del mazo ---- */
-function tab(n){callar(); [0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice().then(i=>{if(i&&i.parcial)cargarNombres()}); if(LANG==='es')cargarIndiceEs()}}   // partido: las sugerencias de nombres salen del índice de nombres
+function tab(n){callar(); [0,1].forEach(i=>{$('tab'+(i+1)).setAttribute('aria-selected',i===n); $('p'+(i+1)).hidden=i!==n}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()}}
 $('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1);
 $('tabs').onkeydown=e=>{const k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?0:-1; if(k>=0){tab(k); $('tab'+(k+1)).focus()}};
 function parseDeck(txt){
