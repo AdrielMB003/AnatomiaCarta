@@ -5,8 +5,8 @@
    - indice_*_version.js y los .json (traducción, mecánicas, imágenes en español): primero la red; sin conexión, la última
      guardada (una sola copia por archivo).
    - Scryfall y otros sitios no pasan por aquí. */
-const CACHE='mtg-v3';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
-const BASE=['./','index.html','manifest.webmanifest','icono-192.png','icono-512.png','compartir.png'];
+const CACHE='mtg-v4';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
+const BASE=['./','index.html','manifest.webmanifest','favicon.ico','icono.svg','icono-192.png','icono-512.png','compartir.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function redPrimero(req,clave){

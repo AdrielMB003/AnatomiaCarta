@@ -12,6 +12,7 @@ La página
   manifest.webmanifest        nombre, colores e íconos para instalarla en el celular
   sw.js                       la deja abrir sin conexión y guarda cada índice una sola vez por versión
   icono-192.png, icono-512.png, icono-maskable-512.png   íconos de la app instalada
+  favicon.ico, icono.svg       ícono de la pestaña del navegador (la carta con lupa)
   compartir.png               imagen que muestran WhatsApp y las redes al pegar el enlace
 
 Lo que editas a mano
