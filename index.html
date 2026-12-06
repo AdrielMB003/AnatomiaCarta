@@ -162,6 +162,11 @@ th{width:34%;color:var(--mut);font-weight:500}
 #mazolista li.fijo .mazoabrir{border-left:3px solid var(--bronce)}
 .mazoaviso{margin:10px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
 .mazoaviso button{margin-left:4px}
+.mazovacio{margin:0;line-height:1.45}
+.mazocopia{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.mazovacio:not([hidden])~.mazocopia{margin-top:10px;padding-top:0;border-top:0}
+.mazocopia p{margin:0 0 8px}
+.mazocopiab{display:flex;flex-wrap:wrap;gap:8px}
 /* Cabecera del mazo cargado */
 .dcab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:4px 0 16px;border-bottom:1px solid var(--line)}
 .dcab .tit{flex:1 1 320px;min-width:0}
@@ -894,10 +899,16 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
         <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
       </details>
     </div>
-    <aside class="mismazos" id="mismazos" hidden aria-labelledby="mismazosH">
+    <aside class="mismazos" id="mismazos" aria-labelledby="mismazosH">
       <h3 id="mismazosH" data-i="misMazos">Mis mazos</h3>
       <ul id="mazolista"></ul>
+      <p class="mazovacio" id="mazovacio" data-i="mazoVacio" hidden>Todavía no hay mazos guardados en este navegador. Se guardan solos al cargarlos; si tienes una copia, puedes restaurarla.</p>
       <p class="mazoaviso" id="mazoaviso" role="status" hidden><span id="mazoavisot"></span> <button class="alt mini" id="mazorecup" hidden></button></p>
+      <div class="mazocopia">
+        <p id="mazocopianota" data-i="mazoCopiaNota">Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.</p>
+        <div class="mazocopiab"><button class="alt mini" id="mazoexp" data-i="mazoExp">Guardar copia</button><button class="alt mini" id="mazoimp" data-i="mazoImp">Restaurar copia</button></div>
+        <input type="file" id="mazoarch" accept=".json,application/json" hidden>
+      </div>
     </aside>
   </div>
   <!-- El mazo cargado va en un panel: cabecera, barra de herramientas, franja de estadísticas y las cartas -->
@@ -1078,7 +1089,7 @@ es:{
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
   explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, debajo de los ejemplos se muestran sus versiones con ese estilo.',
   dsgAria:'Estilo de carta',dsg0:'Elige un estilo de carta',
-  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',fijarMazo:n=>'Fijar «'+n+'» arriba',desfijarMazo:n=>'Dejar de fijar «'+n+'»',mazoQuitado:L=>'Mis mazos guarda hasta '+MAXMAZOS+': '+(L.length===1?'se quitó «'+L[0]+'», el más antiguo sin fijar.':'se quitaron '+L.length+' mazos antiguos sin fijar.'),recuperar:n=>n===1?'Recuperarlo':'Recuperarlos',mazoRecuperado:L=>L.length===1?'«'+L[0]+'» volvió a Mis mazos.':L.length+' mazos volvieron a Mis mazos.',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
+  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',fijarMazo:n=>'Fijar «'+n+'» arriba',mazoVacio:'Todavía no hay mazos guardados en este navegador. Se guardan solos al cargarlos; si tienes una copia, puedes restaurarla.',mazoCopiaNota:'Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.',mazoExp:'Guardar copia',mazoImp:'Restaurar copia',copiaArchivo:'mis-mazos',copiaLista:n=>'Copia guardada con '+n+(n===1?' mazo.':' mazos.')+' Búscala en tus descargas.',copiaRest:(n,a,i)=>n||a?'Copia restaurada: '+[n?n+(n===1?' mazo nuevo':' mazos nuevos'):'',a?a+(a===1?' actualizado':' actualizados'):'',i?i+' ya '+(i===1?'estaba':'estaban'):''].filter(Boolean).join(', ')+'.':'Esa copia no trae nada nuevo: '+(i===1?'su mazo ya estaba':'sus '+i+' mazos ya estaban')+' en Mis mazos.',copiaMas:n=>' Ahora hay '+n+' mazos: al guardar uno nuevo se quitará el más antiguo sin fijar.',copiaMal:'Ese archivo no es una copia de Mis mazos de esta página.',copiaLleno:'No se pudo guardar: el navegador no tiene lugar para tantos mazos.',desfijarMazo:n=>'Dejar de fijar «'+n+'»',mazoQuitado:L=>'Mis mazos guarda hasta '+MAXMAZOS+': '+(L.length===1?'se quitó «'+L[0]+'», el más antiguo sin fijar.':'se quitaron '+L.length+' mazos antiguos sin fijar.'),recuperar:n=>n===1?'Recuperarlo':'Recuperarlos',mazoRecuperado:L=>L.length===1?'«'+L[0]+'» volvió a Mis mazos.':L.length+' mazos volvieron a Mis mazos.',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
   ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
   ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
   ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
@@ -1237,7 +1248,7 @@ en:{
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
   explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown below the examples.',
   dsgAria:'Card style',dsg0:'Choose a card style',
-  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',fijarMazo:n=>'Pin “'+n+'” to the top',desfijarMazo:n=>'Unpin “'+n+'”',mazoQuitado:L=>'My decks keeps up to '+MAXMAZOS+': '+(L.length===1?'“'+L[0]+'”, the oldest unpinned deck, was removed.':L.length+' older unpinned decks were removed.'),recuperar:()=>'Restore',mazoRecuperado:L=>L.length===1?'“'+L[0]+'” is back in My decks.':L.length+' decks are back in My decks.',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
+  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',fijarMazo:n=>'Pin “'+n+'” to the top',mazoVacio:'No decks saved in this browser yet. They are saved automatically when you load them; if you have a backup, you can restore it.',mazoCopiaNota:'Your decks are saved only in this browser. A backup lets you move them to another device or get them back if the browser data is cleared.',mazoExp:'Save backup',mazoImp:'Restore backup',copiaArchivo:'my-decks',copiaLista:n=>'Backup saved with '+n+(n===1?' deck.':' decks.')+' Look for it in your downloads.',copiaRest:(n,a,i)=>n||a?'Backup restored: '+[n?n+(n===1?' new deck':' new decks'):'',a?a+' updated':'',i?i+' already there':''].filter(Boolean).join(', ')+'.':'Nothing new in that backup: '+(i===1?'its deck is':'its '+i+' decks are')+' already in My decks.',copiaMas:n=>' There are now '+n+' decks: saving a new one will remove the oldest unpinned deck.',copiaMal:'That file is not a My decks backup from this page.',copiaLleno:'Couldn’t save: the browser has no room for that many decks.',desfijarMazo:n=>'Unpin “'+n+'”',mazoQuitado:L=>'My decks keeps up to '+MAXMAZOS+': '+(L.length===1?'“'+L[0]+'”, the oldest unpinned deck, was removed.':L.length+' older unpinned decks were removed.'),recuperar:()=>'Restore',mazoRecuperado:L=>L.length===1?'“'+L[0]+'” is back in My decks.':L.length+' decks are back in My decks.',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
   ayuda1:'One card per line: quantity, name, set in parentheses and number.',
   ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
   ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
@@ -3622,7 +3633,7 @@ const MAXMAZOS=50,PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3
 const ordenarMazos=M=>M.filter(m=>m.fijo).sort((a,b)=>a.fijo-b.fijo).concat(M.filter(m=>!m.fijo));
 function mazos(){try{return JSON.parse(LS.get('mtg-mazos')||'[]')||[]}catch(e){return []}}
 function pintarMazos(){
-  const M=mazos(),el=$('mismazos'); el.hidden=!M.length; $('dmazosbtn').hidden=!M.length; if(!M.length){$('mazolista').innerHTML=''; return}
+  const M=mazos(); $('dmazosbtn').hidden=!M.length; $('mazovacio').hidden=!!M.length; $('mazolista').hidden=$('mazoexp').hidden=$('mazocopianota').hidden=!M.length; if(!M.length){$('mazolista').innerHTML=''; return}
   $('mazolista').innerHTML=M.map(m=>'<li'+(m.fijo?' class="fijo"':'')+(m.id===DECKID?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'"><b>'+esc(m.nombre)+'</b><small>'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</small><span class="abr" aria-hidden="true">'+esc(tx('abrir'))+'</span></button>'+
     '<button class="alt mini mazofijar" data-id="'+esc(m.id)+'" aria-pressed="'+!!m.fijo+'" aria-label="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'" title="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'">'+PIN+'</button><button class="alt mini mazoquitar" data-id="'+esc(m.id)+'" aria-label="'+esc(tx('quitarMazo',m.nombre))+'" title="'+esc(tx('quitarMazo',m.nombre))+'">×</button></li>').join('');
 }
@@ -3647,16 +3658,46 @@ function guardarMazo(texto,E){
   while(L.length>MAXMAZOS){let i=-1; for(let j=L.length-1;j>=0;j--)if(!L[j].fijo&&L[j]!==m){i=j; break} if(i<0)break; fuera.push(L.splice(i,1)[0])}
   LS.set('mtg-mazos',JSON.stringify(L)); pintarMazos(); avisoMazos(fuera);
 }
-function avisoMazos(fuera,recuperados){
+function avisoMazos(fuera,recuperados,texto){
   QUITADOS=fuera||[]; const a=$('mazoaviso'),b=$('mazorecup');
-  a.hidden=!QUITADOS.length&&!recuperados; b.hidden=!QUITADOS.length;
-  $('mazoavisot').textContent=QUITADOS.length?tx('mazoQuitado',QUITADOS.map(m=>m.nombre)):recuperados?tx('mazoRecuperado',recuperados.map(m=>m.nombre)):'';
+  a.hidden=!QUITADOS.length&&!recuperados&&!texto; b.hidden=!QUITADOS.length;
+  $('mazoavisot').textContent=QUITADOS.length?tx('mazoQuitado',QUITADOS.map(m=>m.nombre)):recuperados?tx('mazoRecuperado',recuperados.map(m=>m.nombre)):texto||'';
   if(QUITADOS.length){b.textContent=tx('recuperar',QUITADOS.length); if(!$('dentrada').hidden)a.scrollIntoView({block:'nearest'})}
 }
 // Recuperar lo quitado: vuelve aunque se pase del límite (el próximo mazo nuevo vuelve a quitar el más antiguo, con aviso)
 $('mazorecup').onclick=()=>{const M=mazos(),R=QUITADOS.filter(q=>!M.some(x=>x.id===q.id)); LS.set('mtg-mazos',JSON.stringify(ordenarMazos(M.concat(R)))); pintarMazos(); avisoMazos([],R); const ab=R[0]&&$('mazolista').querySelector('.mazoabrir[data-id="'+CSS.escape(R[0].id)+'"]'); if(ab)ab.focus()};
 // Al cambiar diseños se guarda la lista con los sets y números elegidos, para reabrir el mazo tal como quedó
 function guardarMazoLuego(){clearTimeout(GUARDAT); GUARDAT=setTimeout(()=>{if(!DECKID||!TL.length)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; m.texto=listaExportada(); LS.set('mtg-mazos',JSON.stringify(M))},700)}
+/* Copia de seguridad de Mis mazos: un archivo .json con todos los mazos (lista, nombre, fecha y si está fijado).
+   Restaurar suma los mazos de la copia a los que ya hay: no borra nada. Un mazo que ya está queda con la versión más reciente. */
+$('mazoexp').onclick=()=>{const M=mazos(); if(!M.length)return;
+  dl(tx('copiaArchivo')+'-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'Anatomía de una Carta',tipo:'mis-mazos',version:1,fecha:new Date().toISOString(),mazos:M},null,1),'application/json');
+  avisoMazos([],null,tx('copiaLista',M.length))};
+$('mazoimp').onclick=()=>{$('mazoarch').value=''; $('mazoarch').click()};
+function mazoDeCopia(x){
+  if(!x||typeof x!=='object'||typeof x.texto!=='string'||!x.texto.trim()||x.texto.length>200000)return null;
+  const E=parseDeck(x.texto); if(!E.length)return null;
+  const num=v=>typeof v==='number'&&isFinite(v)&&v>0?v:null,m={
+    id:typeof x.id==='string'&&/^[\w-]{1,40}$/.test(x.id)?x.id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    texto:x.texto,orig:typeof x.orig==='string'&&x.orig.length<=200000?x.orig:x.texto,
+    nombre:typeof x.nombre==='string'&&x.nombre.trim()?x.nombre.trim().slice(0,200):nombreDeMazo(E),
+    n:num(x.n)||E.filter(e=>e.grupo==='Mazo').reduce((a,e)=>a+e.q,0),fecha:num(x.fecha)||Date.now()};
+  if(num(x.fijo))m.fijo=x.fijo; return m;
+}
+$('mazoarch').onchange=async()=>{
+  const f=$('mazoarch').files[0]; if(!f)return; let J=null;
+  try{if(f.size<=8e6)J=JSON.parse(await f.text())}catch(e){}
+  const L=(Array.isArray(J)?J:J&&J.tipo==='mis-mazos'&&Array.isArray(J.mazos)?J.mazos:[]).map(mazoDeCopia).filter(Boolean);
+  if(!L.length){avisoMazos([],null,tx('copiaMal')); return}
+  const M=mazos(); let nuevos=0,act=0,iguales=0;
+  for(const m of L){const ya=M.find(x=>x.id===m.id)||M.find(x=>x.texto===m.texto);
+    if(!ya){M.push(m); nuevos++}
+    else if(m.fecha>ya.fecha&&m.texto!==ya.texto){Object.assign(ya,m,{id:ya.id}); act++}
+    else iguales++}
+  const T=JSON.stringify(ordenarMazos(M)); LS.set('mtg-mazos',T);
+  if(LS.get('mtg-mazos')!==T){avisoMazos([],null,tx('copiaLleno')); return}
+  pintarMazos(); avisoMazos([],null,tx('copiaRest',nuevos,act,iguales)+(M.length>MAXMAZOS?tx('copiaMas',M.length):''));
+};
 $('mazolista').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const id=b.dataset.id;
   if(b.classList.contains('mazofijar')){const M=mazos(),m=M.find(x=>x.id===id); if(!m)return;
     // Al fijarlo pasa debajo de los ya fijados; al dejar de fijarlo queda primero entre los no fijados
