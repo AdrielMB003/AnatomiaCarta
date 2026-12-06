@@ -2646,8 +2646,8 @@ function contar(){
   $('dcuenta').textContent=E.length?tx('contar',m.length,ap):'';
 }
 $('deck').addEventListener('input',contar);
-$('dejemplo').onclick=()=>{$('deck').value=EJEMPLO; contar(); loadDeck()};
-$('dborrar').onclick=()=>{$('deck').value=''; contar(); $('deck').focus()};
+$('dejemplo').onclick=()=>{DECKID=null; $('deck').value=EJEMPLO; contar(); loadDeck()};
+$('dborrar').onclick=()=>{DECKID=null; $('deck').value=''; contar(); $('deck').focus()};
 $('dfiltro').addEventListener('input',()=>{
   const q=norm($('dfiltro').value.trim()); let vis=0;
   for(const t of TL){const ok=!q||norm(t.e.name).includes(q)||(t.c&&norm(fname(t.c)).includes(q))||(t.vista&&norm(nombreVisto(t.vista)).includes(q)); t.el.hidden=!ok; if(ok)vis++}
@@ -3619,10 +3619,16 @@ $('deditar').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir);
 $('dfranjabtn').onclick=()=>{const si=$('dpanel').classList.toggle('verfranja'); $('dfranjabtn').setAttribute('aria-expanded',String(si))};
 $('dmazosbtn').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir); if(abrir){const b=$('mazolista').querySelector('[aria-current] .mazoabrir')||$('mazolista').querySelector('.mazoabrir'); if(b)b.focus()}};
 function nombreDeMazo(E){const c=E.filter(e=>/^(commander|comandante)\b/i.test(e.cat)).slice(0,2).map(e=>e.name.split(' // ')[0]); return c.join(' + ')||(E[0]&&E[0].name)||tx('pdfMazo')}
+// ¿La lista nueva es el mismo mazo que el abierto, editado? Sí, si comparten al menos la mitad de las cartas (de la lista más corta).
+// Así «Editar lista» actualiza el mazo guardado, y pegar una lista distinta lo guarda aparte sin pisar el anterior.
+function mismoMazo(m,E){
+  if(!m)return false; const nom=L=>new Set(L.map(e=>norm(e.name)).filter(Boolean)),A=nom(E),B=nom(parseDeck((m.texto||'')+'\n'+(m.orig||'')));
+  if(!A.size||!B.size)return false; let k=0; for(const x of A)if(B.has(x))k++; return k/Math.min(A.size,B.size)>=0.5;
+}
 function guardarMazo(texto,E){
-  const M=mazos(); let m=M.find(x=>x.id===DECKID)||M.find(x=>x.texto===texto);
+  const M=mazos(),abierto=M.find(x=>x.id===DECKID); let m=M.find(x=>x.texto===texto||x.orig===texto)||(mismoMazo(abierto,E)?abierto:null);
   if(!m){m={id:'m'+Date.now().toString(36)}; M.unshift(m)} else {M.splice(M.indexOf(m),1); M.unshift(m)}
-  Object.assign(m,{texto,nombre:nombreDeMazo(E),n:E.filter(e=>e.grupo==='Mazo').reduce((a,e)=>a+e.q,0),fecha:Date.now()}); DECKID=m.id;
+  Object.assign(m,{texto,orig:texto,nombre:nombreDeMazo(E),n:E.filter(e=>e.grupo==='Mazo').reduce((a,e)=>a+e.q,0),fecha:Date.now()}); DECKID=m.id;
   LS.set('mtg-mazos',JSON.stringify(M.slice(0,12))); pintarMazos();
 }
 // Al cambiar diseños se guarda la lista con los sets y números elegidos, para reabrir el mazo tal como quedó
