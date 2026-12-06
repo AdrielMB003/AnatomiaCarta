@@ -147,13 +147,21 @@ th{width:34%;color:var(--mut);font-weight:500}
 .ayuda[open]{padding-bottom:4px}.ayuda p{margin:0 0 10px}
 /* Mis mazos: lista, cada uno con su botón */
 .mismazos h3{margin:0 0 10px;font:600 21px var(--serif);color:var(--ink)}
-#mazolista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#mazolista{list-style:none;margin:0;padding:3px 6px 3px 3px;display:flex;flex-direction:column;gap:8px;max-height:min(62vh,470px);overflow-y:auto;overscroll-behavior:contain}
 #mazolista li{display:flex;gap:6px;align-items:stretch}
 #mazolista .mazoabrir{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
 #mazolista .mazoabrir b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mazolista .mazoabrir small{color:var(--mut);font-weight:400;font-size:14px}
 #mazolista li[aria-current] .mazoabrir{border-color:var(--bronce)}
 #mazolista .mazoquitar{border-radius:10px;padding:0 12px;font-size:18px}
+#mazolista .mazofijar{border-radius:10px;padding:0 10px;display:grid;place-items:center;color:var(--mut)}
+#mazolista .mazofijar svg{width:18px;height:18px}
+#mazolista .mazofijar path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#mazolista .mazofijar[aria-pressed="true"]{color:var(--bronce);border-color:var(--bronce)}
+#mazolista .mazofijar[aria-pressed="true"] path{fill:currentColor}
+#mazolista li.fijo .mazoabrir{border-left:3px solid var(--bronce)}
+.mazoaviso{margin:10px 0 0;font-size:14px;color:var(--mut);line-height:1.45}
+.mazoaviso button{margin-left:4px}
 /* Cabecera del mazo cargado */
 .dcab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:4px 0 16px;border-bottom:1px solid var(--line)}
 .dcab .tit{flex:1 1 320px;min-width:0}
@@ -889,6 +897,7 @@ input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum
     <aside class="mismazos" id="mismazos" hidden aria-labelledby="mismazosH">
       <h3 id="mismazosH" data-i="misMazos">Mis mazos</h3>
       <ul id="mazolista"></ul>
+      <p class="mazoaviso" id="mazoaviso" role="status" hidden><span id="mazoavisot"></span> <button class="alt mini" id="mazorecup" hidden></button></p>
     </aside>
   </div>
   <!-- El mazo cargado va en un panel: cabecera, barra de herramientas, franja de estadísticas y las cartas -->
@@ -1069,7 +1078,7 @@ es:{
   csv:'Exportar carta (CSV)',dfc:'Descargar lista de cartas de doble cara (CSV)',dbj:'Descargar base de diseño (JSON)',
   explorarT:'Explorar estilos de carta',explorarD:'Mira ejemplos de cada marco, borde y tratamiento: borderless, showcase, arte extendido y más. Si tienes una carta en pantalla, debajo de los ejemplos se muestran sus versiones con ese estilo.',
   dsgAria:'Estilo de carta',dsg0:'Elige un estilo de carta',
-  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
+  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',fijarMazo:n=>'Fijar «'+n+'» arriba',desfijarMazo:n=>'Dejar de fijar «'+n+'»',mazoQuitado:L=>'Mis mazos guarda hasta '+MAXMAZOS+': '+(L.length===1?'se quitó «'+L[0]+'», el más antiguo sin fijar.':'se quitaron '+L.length+' mazos antiguos sin fijar.'),recuperar:n=>n===1?'Recuperarlo':'Recuperarlos',mazoRecuperado:L=>L.length===1?'«'+L[0]+'» volvió a Mis mazos.':L.length+' mazos volvieron a Mis mazos.',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
   ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
   ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
   ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
@@ -1228,7 +1237,7 @@ en:{
   csv:'Export card (CSV)',dfc:'Download list of double-faced cards (CSV)',dbj:'Download design database (JSON)',
   explorarT:'Explore card styles',explorarD:'See examples of each frame, border and treatment: borderless, showcase, extended art and more. If a card is on screen, its versions in that style are shown below the examples.',
   dsgAria:'Card style',dsg0:'Choose a card style',
-  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
+  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',fijarMazo:n=>'Pin “'+n+'” to the top',desfijarMazo:n=>'Unpin “'+n+'”',mazoQuitado:L=>'My decks keeps up to '+MAXMAZOS+': '+(L.length===1?'“'+L[0]+'”, the oldest unpinned deck, was removed.':L.length+' older unpinned decks were removed.'),recuperar:()=>'Restore',mazoRecuperado:L=>L.length===1?'“'+L[0]+'” is back in My decks.':L.length+' decks are back in My decks.',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
   ayuda1:'One card per line: quantity, name, set in parentheses and number.',
   ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
   ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
@@ -3607,11 +3616,15 @@ $('visor').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moverVisor(-1);
 $('visor').addEventListener('close',()=>{const t=VISOR; VISOR=null; if(t&&t.el.isConnected)t.el.querySelector('.caras').focus({preventScroll:true})});
 
 /* ---- Carga Tu Mazo: mis mazos (en este navegador) ---- */
-let DECKID=null,GUARDAT=0;
+let DECKID=null,GUARDAT=0,QUITADOS=[];
+// Hasta 50 mazos. Los fijados van primero, en el orden en que se fijaron y nunca se quitan solos; los demás, del más usado al más antiguo.
+const MAXMAZOS=50,PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1.2 6.2L18 13v2h-5v5.5L12 22l-1-1.5V15H6v-2l4.2-3.8z"/></svg>';
+const ordenarMazos=M=>M.filter(m=>m.fijo).sort((a,b)=>a.fijo-b.fijo).concat(M.filter(m=>!m.fijo));
 function mazos(){try{return JSON.parse(LS.get('mtg-mazos')||'[]')||[]}catch(e){return []}}
 function pintarMazos(){
   const M=mazos(),el=$('mismazos'); el.hidden=!M.length; $('dmazosbtn').hidden=!M.length; if(!M.length){$('mazolista').innerHTML=''; return}
-  $('mazolista').innerHTML=M.map(m=>'<li'+(m.id===DECKID?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'"><b>'+esc(m.nombre)+'</b><small>'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</small><span class="abr" aria-hidden="true">'+esc(tx('abrir'))+'</span></button><button class="alt mini mazoquitar" data-id="'+esc(m.id)+'" aria-label="'+esc(tx('quitarMazo',m.nombre))+'" title="'+esc(tx('quitarMazo',m.nombre))+'">×</button></li>').join('');
+  $('mazolista').innerHTML=M.map(m=>'<li'+(m.fijo?' class="fijo"':'')+(m.id===DECKID?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'"><b>'+esc(m.nombre)+'</b><small>'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</small><span class="abr" aria-hidden="true">'+esc(tx('abrir'))+'</span></button>'+
+    '<button class="alt mini mazofijar" data-id="'+esc(m.id)+'" aria-pressed="'+!!m.fijo+'" aria-label="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'" title="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'">'+PIN+'</button><button class="alt mini mazoquitar" data-id="'+esc(m.id)+'" aria-label="'+esc(tx('quitarMazo',m.nombre))+'" title="'+esc(tx('quitarMazo',m.nombre))+'">×</button></li>').join('');
 }
 // La lista (y «Mis mazos») se pliega cuando hay un mazo cargado; «Editar lista» y «Mis mazos» la vuelven a abrir
 function plegarLista(si){$('dentrada').hidden=si; $('deditar').setAttribute('aria-expanded',String(!si)); $('dmazosbtn').setAttribute('aria-expanded',String(!si))}
@@ -3627,13 +3640,29 @@ function mismoMazo(m,E){
 }
 function guardarMazo(texto,E){
   const M=mazos(),abierto=M.find(x=>x.id===DECKID); let m=M.find(x=>x.texto===texto||x.orig===texto)||(mismoMazo(abierto,E)?abierto:null);
-  if(!m){m={id:'m'+Date.now().toString(36)}; M.unshift(m)} else {M.splice(M.indexOf(m),1); M.unshift(m)}
+  if(!m){m={id:'m'+Date.now().toString(36)}; M.unshift(m)} else if(!m.fijo){M.splice(M.indexOf(m),1); M.unshift(m)}   // un mazo fijado no se mueve
   Object.assign(m,{texto,orig:texto,nombre:nombreDeMazo(E),n:E.filter(e=>e.grupo==='Mazo').reduce((a,e)=>a+e.q,0),fecha:Date.now()}); DECKID=m.id;
-  LS.set('mtg-mazos',JSON.stringify(M.slice(0,12))); pintarMazos();
+  // Pasado el límite se quita el más antiguo sin fijar (nunca el que se acaba de guardar) y se avisa, con la opción de recuperarlo
+  const L=ordenarMazos(M),fuera=[];
+  while(L.length>MAXMAZOS){let i=-1; for(let j=L.length-1;j>=0;j--)if(!L[j].fijo&&L[j]!==m){i=j; break} if(i<0)break; fuera.push(L.splice(i,1)[0])}
+  LS.set('mtg-mazos',JSON.stringify(L)); pintarMazos(); avisoMazos(fuera);
 }
+function avisoMazos(fuera,recuperados){
+  QUITADOS=fuera||[]; const a=$('mazoaviso'),b=$('mazorecup');
+  a.hidden=!QUITADOS.length&&!recuperados; b.hidden=!QUITADOS.length;
+  $('mazoavisot').textContent=QUITADOS.length?tx('mazoQuitado',QUITADOS.map(m=>m.nombre)):recuperados?tx('mazoRecuperado',recuperados.map(m=>m.nombre)):'';
+  if(QUITADOS.length){b.textContent=tx('recuperar',QUITADOS.length); if(!$('dentrada').hidden)a.scrollIntoView({block:'nearest'})}
+}
+// Recuperar lo quitado: vuelve aunque se pase del límite (el próximo mazo nuevo vuelve a quitar el más antiguo, con aviso)
+$('mazorecup').onclick=()=>{const M=mazos(),R=QUITADOS.filter(q=>!M.some(x=>x.id===q.id)); LS.set('mtg-mazos',JSON.stringify(ordenarMazos(M.concat(R)))); pintarMazos(); avisoMazos([],R); const ab=R[0]&&$('mazolista').querySelector('.mazoabrir[data-id="'+CSS.escape(R[0].id)+'"]'); if(ab)ab.focus()};
 // Al cambiar diseños se guarda la lista con los sets y números elegidos, para reabrir el mazo tal como quedó
 function guardarMazoLuego(){clearTimeout(GUARDAT); GUARDAT=setTimeout(()=>{if(!DECKID||!TL.length)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; m.texto=listaExportada(); LS.set('mtg-mazos',JSON.stringify(M))},700)}
 $('mazolista').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const id=b.dataset.id;
+  if(b.classList.contains('mazofijar')){const M=mazos(),m=M.find(x=>x.id===id); if(!m)return;
+    // Al fijarlo pasa debajo de los ya fijados; al dejar de fijarlo queda primero entre los no fijados
+    if(m.fijo)delete m.fijo; else m.fijo=Date.now();
+    M.splice(M.indexOf(m),1); const k=M.findIndex(x=>!x.fijo); M.splice(k<0?M.length:k,0,m);
+    LS.set('mtg-mazos',JSON.stringify(ordenarMazos(M))); pintarMazos(); const nb=$('mazolista').querySelector('.mazofijar[data-id="'+CSS.escape(id)+'"]'); if(nb){nb.focus(); nb.scrollIntoView({block:'nearest'})} return}
   if(b.classList.contains('mazoquitar')){LS.set('mtg-mazos',JSON.stringify(mazos().filter(x=>x.id!==id))); if(DECKID===id)DECKID=null; pintarMazos(); return}
   const m=mazos().find(x=>x.id===id); if(!m)return; DECKID=m.id; $('deck').value=m.texto; contar(); loadDeck()};
 // Menús de la barra (Diseño para todo el mazo, Exportar, ayuda del interruptor): uno abierto a la vez; se cierran al tocar afuera o con Esc
