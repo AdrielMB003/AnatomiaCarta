@@ -1,0 +1,1 @@
+window.MTG_INDEX_VERSION="2026-12-07-0d4ee38f6f";
