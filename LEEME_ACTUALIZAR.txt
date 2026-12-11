@@ -1,0 +1,30 @@
+ACTUALIZAR ANATOMÍA DE UNA CARTA · 10 de diciembre de 2026
+==========================================================
+
+QUÉ SUBIR
+Solo un archivo: index.html (esta carpeta). Reemplaza al que está en el repositorio.
+El resto del repositorio (sw.js, manifest, íconos, traducción, índices y tareas automáticas) no cambia.
+
+CÓMO SUBIRLO
+1. Abre https://github.com/AdrielMB003/AnatomiaCarta
+2. «Add file» > «Upload files» y arrastra este index.html.
+3. Abajo, «Commit changes» (directo a main).
+4. La tarea «Publicar la página» corre sola; en uno o dos minutos la página se actualiza.
+   Si el navegador muestra la versión vieja, recarga la página una vez.
+
+QUÉ TRAE ESTA VERSIÓN (respecto de la publicada el 6 de diciembre)
+- Pestaña nueva «Creador»: cartas de prueba con plantillas, marcos propios, dos caras, deshacer y rehacer,
+  borrador automático, duplicar cartas y PDF.
+- Pestañas renombradas: Identificador · Mazos · Creador; el encabezado nombra las tres herramientas.
+- Ficha de la carta: composición y precio plegables en el celular; en la computadora, sin el espacio vacío
+  y con «Comparar» y «Compartir» en una fila.
+- Pestañas de la carta: «Texto» primero. Galería «Más baratas vs Más buscadas», con imágenes.
+- Relámpago y otras cartas: si la impresión no existe en español, se muestra la versión en español
+  de diseño más parecido (antes, la más nueva).
+- Mismo ancho en todas las pestañas; secciones plegables con un solo estilo; el dato del índice
+  pasa al pie de «Mazos»; inicio más corto en el celular.
+
+SI ALGO SALE MAL
+La versión anterior es la del commit 5ae4a64 (6 de diciembre). En el repositorio: abre index.html >
+«History» > ese commit > «...» > «View file» > descárgalo y súbelo de nuevo.
+También está en tu carpeta crear_carta\respaldo\.
