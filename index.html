@@ -1351,7 +1351,10 @@ main{max-width:1280px;padding:26px 40px 56px}
 /* quien vuelve: buscador a la derecha del título y sin rueda (salvo «¿Qué hace cada sección?») */
 .ini.vuelve .inicab{grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-areas:"tx bw";align-items:center}
 .ini.vuelve .rueda,.ini.vuelve .inisec3{display:none}
-.ini.vuelve.qh .rueda{display:block;grid-area:auto;grid-column:1/-1;justify-self:center;margin-top:10px}
+.ini.vuelve.qh .inicab{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"tx rueda" "bw rueda";align-items:start}
+.ini.vuelve.qh .rueda{display:block;grid-area:rueda;margin:-10px 0 0}
+.ini.vuelve.qh .ini-s{font-size:18px}
+#init:focus{outline:none}
 .ini.vuelve.qh .inisec3{display:grid}
 .ini.vuelve .ini-s{font-size:16px}
 .inib{display:flex;flex-direction:column;gap:14px;min-width:0}.inib[hidden]{display:none}
@@ -1385,8 +1388,8 @@ main{max-width:1280px;padding:26px 40px 56px}
 @media (max-width:1100px){.inimz{grid-template-columns:repeat(2,minmax(0,1fr))}.inidos{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:980px){
   .idtit{font-size:56px}
-  .inicab,.ini.vuelve .inicab{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "bw" "rueda"}
-  .rueda{justify-self:center;margin:0}.ini-t{font-size:52px}
+  .inicab,.ini.vuelve .inicab,.ini.vuelve.qh .inicab{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "bw" "rueda"}
+  .rueda,.ini.vuelve.qh .rueda{justify-self:center;margin:0}.ini-t{font-size:52px}
   .inisec3{grid-template-columns:minmax(0,1fr)}.s3+.s3{border-left:0;border-top-width:4px}
 }
 @media (max-width:720px){
@@ -6149,8 +6152,9 @@ async function pintarInicio(){
   const vuelve=!!(R.length||M.length||C.length),cel=matchMedia('(max-width:720px)').matches;
   $('ini').classList.toggle('vuelve',vuelve); $('ini').classList.toggle('qh',vuelve&&INIQH);
   $('init').textContent=tx(vuelve?'iniVuelve':'iniPrimera');
-  $('inis').textContent=vuelve?tx('iniResumen',R.length,M.length,C.length):tx('iniPrimeraD');
-  $('iniprueba').hidden=vuelve; $('iniqhw').hidden=!vuelve;
+  const qh=vuelve&&INIQH;   // «¿Qué hace cada sección?»: la presentación de la primera visita, con el título de quien vuelve
+  $('inis').textContent=vuelve&&!qh?tx('iniResumen',R.length,M.length,C.length):tx('iniPrimeraD');
+  $('iniprueba').hidden=vuelve&&!qh; $('iniqhw').hidden=!vuelve;
   $('iniqh').textContent=tx(INIQH?'ocultarQue':'queHace'); $('iniqh').setAttribute('aria-expanded',String(INIQH));
   // Tus mazos
   $('inimazos').hidden=!M.length;
@@ -6179,7 +6183,7 @@ $('iniform').onsubmit=e=>{e.preventDefault(); const v=$('iq').value.trim(); if(!
 $('iniprueba').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('inirecl').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('iniborrar').onclick=()=>{LS.set('mtg-recientes','[]'); pintarRecientes(); pintarInicio()};
-$('iniqh').onclick=()=>{INIQH=!INIQH; pintarInicio()};
+$('iniqh').onclick=async()=>{INIQH=!INIQH; await pintarInicio(); if(INIQH){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); $('init').setAttribute('tabindex','-1'); $('init').focus({preventScroll:true})}};
 $('inivermz').onclick=()=>{tab(1); plegarLista(false); scrollTo({top:0})};
 $('inivercr').onclick=()=>{tab(2); scrollTo({top:0})};
 document.querySelectorAll('#ini [data-ir]').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); $('tab'+(+b.dataset.ir+1)).focus({preventScroll:true}); scrollTo({top:0}); if(b.dataset.ir==='1')plegarLista(false)});
