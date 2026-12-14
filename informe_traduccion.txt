@@ -1,4 +1,4 @@
-Informe de la prueba de traducción no oficial al español — 2026-12-13
+Informe de la prueba de traducción no oficial al español — 2026-12-14
 
 MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45696 (sin texto cargado: 9118)
@@ -57,12 +57,12 @@ LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para pri
     #484  Pyroblast — 2 de 3 renglones sin traducir
     #732  Lion's Eye Diamond — 1 de 1 renglones sin traducir
     #936  Demonic Consultation — 1 de 1 renglones sin traducir
-   #1032  Necromancy — 1 de 2 renglones sin traducir
+   #1031  Necromancy — 1 de 2 renglones sin traducir
    #1120  City of Traitors — 1 de 2 renglones sin traducir
    #1392  Carpet of Flowers — 1 de 1 renglones sin traducir
    #1432  Legolas's Quick Reflexes — 1 de 2 renglones sin traducir
    #1530  Tortured Existence — 1 de 1 renglones sin traducir
-   #1538  Horizon of Progress — 1 de 3 renglones sin traducir
+   #1537  Horizon of Progress — 1 de 3 renglones sin traducir
    #1623  Galadriel's Dismissal — 1 de 2 renglones sin traducir
    #1705  Allosaurus Shepherd — 2 de 3 renglones sin traducir
    #1715  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
@@ -70,11 +70,11 @@ LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para pri
    #1851  Lazotep Quarry — 2 de 3 renglones sin traducir
    #1916  Eldritch Immunity — 1 de 2 renglones sin traducir
    #2029  Auton Soldier — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2034  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2035  Intuition — 1 de 1 renglones sin traducir
-   #2057  The Cabbage Merchant — 3 de 3 renglones sin traducir
+   #2033  Intuition — 1 de 1 renglones sin traducir
+   #2036  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2055  The Cabbage Merchant — 3 de 3 renglones sin traducir
    #2082  Horn of Greed — 1 de 1 renglones sin traducir
-   #2109  Everybody Lives! — 1 de 1 renglones sin traducir
+   #2110  Everybody Lives! — 1 de 1 renglones sin traducir
    #2113  Super State — 2 de 3 renglones sin traducir
    #2150  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
    #2151  Food Chain — 1 de 1 renglones sin traducir
@@ -82,25 +82,25 @@ LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para pri
    #2247  Treasonous Ogre — 1 de 2 renglones sin traducir
    #2254  Glacial Chasm — 3 de 4 renglones sin traducir
    #2270  Dance of the Dead — 2 de 4 renglones sin traducir
-   #2280  Hermit Druid — 1 de 1 renglones sin traducir
+   #2279  Hermit Druid — 1 de 1 renglones sin traducir
    #2330  Constant Mists — 1 de 2 renglones sin traducir
-   #2368  Survival of the Fittest — 1 de 1 renglones sin traducir
-   #2376  Darksteel Monolith — 1 de 2 renglones sin traducir
+   #2366  Survival of the Fittest — 1 de 1 renglones sin traducir
+   #2377  Darksteel Monolith — 1 de 2 renglones sin traducir
    #2379  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
-   #2410  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
-   #2455  Tinder Wall — 1 de 3 renglones sin traducir
-   #2530  Blood Pet — 1 de 1 renglones sin traducir
+   #2407  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2454  Tinder Wall — 1 de 3 renglones sin traducir
+   #2528  Blood Pet — 1 de 1 renglones sin traducir
    #2590  Eldrazi Confluence — 2 de 4 renglones sin traducir
-   #2594  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
-   #2600  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
-   #2614  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
-   #2618  Planar Nexus — 1 de 3 renglones sin traducir
-   #2620  The Lord of Pain — 1 de 3 renglones sin traducir
+   #2593  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
+   #2599  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
+   #2613  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2619  Planar Nexus — 1 de 3 renglones sin traducir
+   #2622  The Lord of Pain — 1 de 3 renglones sin traducir
    #2624  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
-   #2693  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
-   #2695  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
-   #2755  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2759  Gilded Drake — 1 de 2 renglones sin traducir
+   #2694  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
+   #2696  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
+   #2756  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2758  Gilded Drake — 1 de 2 renglones sin traducir
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
