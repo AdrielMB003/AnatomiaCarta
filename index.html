@@ -1905,6 +1905,169 @@ body:not(.enini) .pie .iniqh{display:none!important}
 .s3 p{font-size:17px;line-height:1.5}
 .s3 .lnk{margin-top:0;padding-top:4px;font-size:17px}
 }
+
+/* ===== Etapa 5: pantallas intermedias (lienzo «Pantallas intermedias») ===== */
+.idioma{position:relative}
+.ban .bchev{display:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.idmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:160px;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px rgba(8,26,22,.2)}
+.idmenu[hidden]{display:none}
+.idmenu button{height:40px;min-height:0;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 15px var(--sans);text-align:left;box-shadow:none;justify-content:flex-start}
+.idmenu button[aria-checked=true]{background:var(--sel-f);font-weight:700}
+.idmenu button:hover{background:var(--cuero)}
+@media (min-width:721px) and (max-width:1199px){
+  .cab .idioma .ban[aria-pressed=false]{display:none}
+  .cab .idioma .ban[aria-pressed=true]{display:flex;align-items:center;gap:4px;padding:0 10px 0 14px;font:700 15px var(--sans)}
+  .ban .bchev{display:block}
+}
+
+@media (min-width:900px) and (max-width:1199px){
+  main{padding:24px 40px 48px}
+  .cab{flex-wrap:nowrap;gap:16px;margin:0 0 32px}
+  .cablogo{gap:10px;white-space:nowrap}.cablogo .logo{width:40px;height:40px}.cablogo span{font-size:24px}
+  .cab .tabs{order:0;width:auto;gap:2px;overflow:visible;justify-content:flex-start}
+  .cab .tabs button{padding:9px 13px;font-size:16px;gap:0;white-space:nowrap}.cab .tabs .tpt{display:none}
+  .barfila{flex-wrap:nowrap;gap:16px}.barfila .bar{flex:0 1 560px}
+  #p1.concarta .bhint{display:block!important;font-size:15px;margin:0}
+  #res{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"izq der1" "izq der2";grid-template-rows:auto 1fr;gap:24px;margin-top:32px}
+  .fder1{grid-area:der1;display:flex}.fizq{grid-area:izq;display:flex}.fder2{grid-area:der2;display:flex}
+  .fder1,.fizq,.fder2{flex-direction:column;gap:24px;min-width:0}
+  #res .fizq>*,#res .fder1>*,#res .fder2>*{order:0}
+  .fizq{gap:24px}
+  .fizq .lamina{padding:0}
+  .fizq .lamcarta,.fizq .lamina.dos .lamcarta,.fizq .lamina.voltea .lamcarta,.fizq .lamina.bat:not(.dorso) .lamcarta{width:276px}
+  .fnav{width:300px;margin:-10px auto 0}
+  .fizq .lamcara{margin:-10px 0 0}
+  .lammarcas .mk{width:24px;height:24px;margin-top:-12px;font-size:12px}
+  .lammarcas .mk.mi{left:-28px}.lammarcas .mk.md{left:calc(100% + 4px)}
+  .lammarcas .mkl.mi{left:-4px}.lammarcas .mkl.md{right:-4px}
+  .rescab .compartir summary{width:44px;height:44px;padding:0;justify-content:center}
+  .rescab .compartir summary>span,.rescab .compartir summary .chev{display:none}
+  .fnom{flex-wrap:nowrap;align-items:flex-start;gap:14px}.fnomtx{flex:1 1 0;gap:8px}
+  #nm,#nm.largo{font-size:72px;line-height:.95}#nm.muylargo{font-size:56px}
+  .fen{font-size:19px}
+  .prtira{display:none!important}
+  .ftarj{padding:24px 26px}
+  .fanat{padding:25px 27px 8px;background:none;border:0}
+  .fh h2{font-size:26px}
+  .fprev{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fprev .fpc:nth-child(n+3){display:flex}
+  .ftec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px) and (max-width:1199px){.fanat .fh h2{white-space:nowrap}}
+@media (min-width:900px) and (max-width:999px){
+  main{padding:24px 32px 48px}
+  .cablogo span{font-size:22px}
+  #p1.concarta .bhint{display:none!important}
+  #res{grid-template-columns:300px minmax(0,1fr)}
+  .fizq .lamcarta,.fizq .lamina.dos .lamcarta,.fizq .lamina.voltea .lamcarta,.fizq .lamina.bat:not(.dorso) .lamcarta{width:236px}
+  .fnav{width:260px}
+  #nm,#nm.largo{font-size:64px}#nm.muylargo{font-size:50px}
+  .fprev{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fprev .fpc:nth-child(n+4){display:none}
+}
+
+@media (min-width:721px) and (max-width:899px){
+  main{padding:20px 28px calc(130px + env(safe-area-inset-bottom))}
+  .cab{flex-wrap:nowrap;gap:16px;margin:0 0 26px}
+  .cablogo{gap:10px;white-space:nowrap}.cablogo .logo{width:40px;height:40px}.cablogo span{font-size:24px}
+  .cab .tabs{display:none}
+  .navcel{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;align-items:flex-end;justify-content:space-around;padding:4px 4px calc(18px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(8,26,22,.08)}
+  .navcel button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;padding:8px 0 6px;border:0;background:none;box-shadow:none;color:var(--mut);font:600 11.5px var(--sans)}
+  .navcel .nci{width:50px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:15px}
+  .navcel .nci svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .navcel button[aria-current=page]{color:var(--ink);font-weight:700}
+  .navcel button[aria-current=page] .nci{background:var(--sel-f)}
+  .navcel .ncesc{color:var(--ink);font-weight:700;padding:0 0 6px;gap:1px}
+  .navcel .ncesc .nci{width:60px;height:60px;margin-top:-28px;border-radius:50%;background:none}
+  .navcel .ncesc .nci svg{width:60px;height:60px;stroke:none}
+  .navcel .ncfondo{fill:var(--ink)}
+  .barfila{flex-wrap:nowrap}.barfila .bar{flex:1 1 100%;max-width:none}
+  #p1.concarta .bhint{display:none!important}
+  #res{grid-template-columns:300px 24px max(0px,calc(50% - 334px)) 20px minmax(0,1fr);grid-template-areas:"lam . cab cab cab" "car . cab cab cab" "nav . cab cab cab" "tx tx tx tx tx" "imp imp imp imp imp" "ana ana ana . fmt" "fic fic fic fic fic";grid-template-rows:auto auto auto;column-gap:0;row-gap:0;margin-top:26px;align-items:start}
+  #res .fder1>.ftexto,#res .fder1>.fimp,#res .fizq>.fanat,#res .fizq>#secFmt,#res .fder2>#secFicha{margin-top:26px}
+  .fder1,.fizq,.fder2{display:contents}
+  #res>*>*{min-width:0}
+  #res .fizq>.lamina{grid-area:lam!important;padding:0}
+  #res .fizq>.lamcara{grid-area:car!important;margin:8px 0 0}
+  #res .fizq>.fnav{grid-area:nav!important;margin:14px auto 0;width:260px}
+  #res .fder1>.rescab{grid-area:cab!important}
+  #res .fder1>.ftexto{grid-area:tx!important}
+  #res .fder1>.fimp{grid-area:imp!important}
+  #res .fizq>.fanat{grid-area:ana!important}
+  #res .fizq>#secFmt{grid-area:fmt!important}
+  #res .fder2>#secFicha{grid-area:fic!important}
+  #res .fizq>.resacc,#res .fizq>.lamguia{display:none!important}
+  #res .fizq>.lamina,#res .fder1>.rescab{margin:0}
+  .fizq .lamcarta,.fizq .lamina.dos .lamcarta,.fizq .lamina.voltea .lamcarta,.fizq .lamina.bat:not(.dorso) .lamcarta{width:236px}
+  .lammarcas .mk{width:24px;height:24px;margin-top:-12px;font-size:12px}
+  .lammarcas .mk.mi{left:-28px}.lammarcas .mk.md{left:calc(100% + 4px)}
+  .lammarcas .mkl.mi{left:-4px}.lammarcas .mkl.md{right:-4px}
+  .rescab{gap:12px}
+  .rescab .compartir summary{width:44px;height:44px;padding:0;justify-content:center}
+  .rescab .compartir summary>span,.rescab .compartir summary .chev{display:none}
+  .fnom{flex-wrap:nowrap;align-items:flex-start;gap:14px}.fnomtx{flex:1 1 0;gap:8px}
+  #nm,#nm.largo{font-size:50px;line-height:.95}#nm.muylargo{font-size:40px}
+  .fen{font-size:19px}
+  .prtira{display:none!important}
+  .ftarj{padding:24px 26px}
+  .fanat{padding:24px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+  .fh h2{font-size:26px}
+  .fprev{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fprev .fpc:nth-child(n+3){display:flex}
+  .ftec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pie{margin-top:26px}
+}
+
+@media (min-width:721px) and (max-width:999px){
+  .ini.vuelve:not(.qh) .inicab{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "bw";row-gap:22px}
+  .ini.vuelve:not(.qh) .inibusca{max-width:none}
+  .ini.vuelve:not(.qh) .ini-t{font-size:56px}
+}
+
+/* Texto: estados y formas del lienzo */
+.txcarga{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.txcargat{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--mut);font-size:15px}
+.txcarga .sk{display:block;height:12px;border-radius:6px;background:var(--line);opacity:.8}
+.txerr{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.txerr p{margin:0;display:flex;align-items:center;gap:8px;font-size:15.5px}.txerr p i{width:9px;height:9px;border-radius:50%;background:#c4442e;flex:none}
+.txleal{display:flex;gap:12px;align-items:flex-start}.txleal p{margin:0}
+.txleal .lb{flex:none;width:46px;height:28px;margin-top:1px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 'Barlow Condensed',sans-serif;border:2px solid var(--ink);color:var(--ink);box-sizing:border-box}
+.txleal .lb.neg{background:var(--ink);color:var(--card)}
+.txleal .lb.cap{width:auto;min-width:34px;padding:0 6px;font-size:15px}
+.ftexto .txreglas .rec{font-style:italic;color:var(--mut)}
+.kw{display:inline;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer}
+.kw:hover{color:var(--ident)}
+.ftexto .txmec{margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--cuero)}
+.mecab{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:transparent;color:var(--ink);box-shadow:none;text-align:left}
+.mect{flex:1;font:700 19px/1 'Barlow Condensed',sans-serif}
+.mecn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:12px;background:var(--card);border:1px solid var(--line);font:700 13px/1 var(--sans)}
+.mecab .chev{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2;transition:transform .15s}
+.mecab[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mecuerpo{display:flex;flex-direction:column;gap:6px;padding:0 16px 14px}.mecuerpo[hidden]{display:none}
+.mecuerpo dl{margin:0;font-size:15px}.mecuerpo dt{font-weight:700;margin:0;border-radius:6px}.mecuerpo dt span{font-weight:500;color:var(--mut)}
+.mecuerpo dd{margin:0 0 10px;color:var(--mut)}.mecuerpo p{margin:0;font-size:13px;color:var(--mut)}
+.mecuerpo dt.resalta{background:color-mix(in srgb,var(--ident) 18%,transparent)}
+.ftexto .txsug{margin:0;padding-top:12px;gap:8px 12px;border-top:1px solid var(--line)}
+.ftexto .txsugico{display:none}
+.ftexto .txsugtx{flex:1 1 220px;line-height:1.3}.ftexto .txsugtx strong{font-size:15px}.ftexto .txsugtx span{font-size:13px}
+.ftexto #txsuga{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:11px;border:0;background:#2f6fb2;color:#fff;font:700 15px var(--sans);text-decoration:none}
+.ftexto #txsuga::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16v4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16v4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ftexto .textocarta{align-items:stretch}.ftexto .textocarta>*{align-self:stretch}.ftexto .txbar{align-self:stretch}
+.textocarta.trad .txinfo{display:none!important}
+.textocarta.trad .txbar{order:1}.textocarta.trad #txcaras{order:2}.textocarta.trad #txnota{order:3;margin:0;padding:0;border:0;background:none}.textocarta.trad #txmec{order:4}.textocarta.trad #txsug{order:5}
+.txrevchip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;background:color-mix(in srgb,#2f7d4a 12%,transparent);color:#2b7344;font:700 12.5px var(--sans)}
+.txrevchip svg{width:12px;height:12px}
+
+/* Batalla: el frente apaisado, como se lee (lienzo «batalla: frente apaisado y dorso vertical») */
+#impv .gsel .gimg.apa{height:auto}
+#impv .gsel .gimg.apa img{width:min(100px,66%);transform:rotate(90deg);margin:calc(min(100px,66%) * -0.197) 0 calc(min(100px,66%) * -0.197 + 6px)}
+.ivth figure.apa .ivimg{display:flex;align-items:center;justify-content:center;width:89px;height:64px;overflow:visible}
+.ivth figure.apa img{width:64px;transform:rotate(90deg)}
+.ivth .ivimg{display:block}
+@media (max-width:720px){body.envimp .cab{display:none}body.envimp main{padding-top:16px}}
+
+.txbar #txvoz::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat}
+.txcab{flex-wrap:nowrap;align-items:flex-start}.txcab>span:first-child{flex:1 1 auto;min-width:0}.txcab .txcoste{flex:none;margin-top:3px}
 </style>
 </head>
 <body>
@@ -1920,8 +2083,9 @@ body:not(.enini) .pie .iniqh{display:none!important}
 <div class="arriba">
 <button type="button" class="tema" id="tema"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
 <div class="idioma" role="group" aria-label="Idioma" data-ia="idiomaAria">
-  <button type="button" class="ban" data-lang="es" aria-pressed="true" title="Español"><span>ES</span></button>
-  <button type="button" class="ban" data-lang="en" aria-pressed="false" title="English"><span>EN</span></button>
+  <button type="button" class="ban" data-lang="es" aria-pressed="true" title="Español"><span>ES</span><svg class="bchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button type="button" class="ban" data-lang="en" aria-pressed="false" title="English"><span>EN</span><svg class="bchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="idmenu" id="idmenu" role="menu" hidden><button type="button" role="menuitemradio" data-lang="es" lang="es">Español</button><button type="button" role="menuitemradio" data-lang="en" lang="en">English</button></div>
 </div>
 </div>
 </header>
@@ -2442,13 +2606,15 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  sinFiltroPrev:f=>'El filtro «'+f+'» sigue activo desde la carta anterior. Quítalo para ver todas sus impresiones.',
+  txCriat:'Criatura',txAvent:'Aventura',txMitad1:'Primera mitad',txMitad2:'Segunda mitad',nMec:n=>n===1?'1 mecánica':n+' mecánicas',verMec:'Ver en Mecánicas de esta carta',revComunidad:'Revisada por la comunidad',
   foilBuscadas:'Las foil más buscadas',foilBuscadasN:'Las cuatro foil de mayor precio; el orden sale de los precios en vivo.',antiguasEs:'Las más antiguas en español',antiguasEsN:'Impresas en español, desde la primera.',
   cmEnviar:'Enviar con…',cmEnviarD:'WhatsApp, correo y otras apps',
   explorarC:'Ejemplos de cada estilo de carta.',
   borrarC:'Borrar',verCrC:'Ver todas',
   ivNota:'Precios de referencia de Scryfall, en vivo. La línea muestra dónde queda esta impresión entre la más barata y la más cara.',
   txOficialC:'Oficial (inglés)',
-  lamHab:'Tipografía de habilidad/es',lamArt:'Artista',lamCadaCara:'Tipografía de cada cara',lamCadaMitad:'Tipografía de cada mitad',lamCap:'Tipografía de cada capítulo',lamAvent:'Tipografía de la aventura',lamCriat:'Tipografía de la criatura',lamColor:'Indicador de color',lamColorV:c=>c.charAt(0).toUpperCase()+c.slice(1)+', junto al tipo del dorso',lamCaraMdfc:'Carta modal de doble cara',
+  lamHab:'Tipografía de habilidad/es',lamArt:'Artista',lamCadaCara:'Tipografía de cada cara',lamCadaMitad:'Tipografía de cada mitad',lamCap:'Tipografía de cada capítulo',lamCostes:'Costes de lealtad',lamLealIni:'Lealtad inicial',lamAvent:'Tipografía de la aventura',lamCriat:'Tipografía de la criatura',lamColor:'Indicador de color',lamColorV:c=>c.charAt(0).toUpperCase()+c.slice(1)+', junto al tipo del dorso',lamCaraMdfc:'Carta modal de doble cara',
   cmComparar:'Comparar con otro diseño',cmCompararD:'Esta carta junto a otra impresión',cmPrueba:'Crear carta de prueba',cmPruebaD:'Abre el Creador con esta carta',cmEsta:'Esta carta',txInfo:'Sobre este texto',
   qBorrar:'Borrar lo escrito',qSug:'Sugerencias',qpEleg:'para elegir',qpAbrir:'para abrir',qpCerrar:'para cerrar',
   eNada:q=>'No encontré «'+q+'»',eNadaD:'Revisa cómo está escrito o prueba con el nombre en inglés. Basta con una parte: «relámp» ya sugiere cartas.',eConFoto:'Buscar con una foto',
@@ -2714,13 +2880,15 @@ es:{
   dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
 },
 en:{
+  sinFiltroPrev:f=>'The «'+f+'» filter is still on from the previous card. Remove it to see all its printings.',
+  txCriat:'Creature',txAvent:'Adventure',txMitad1:'First half',txMitad2:'Second half',nMec:n=>n===1?'1 mechanic':n+' mechanics',verMec:'See it in Mechanics on this card',revComunidad:'Community reviewed',
   foilBuscadas:'The most sought-after foils',foilBuscadasN:'The four foils with the highest price; the order comes from live prices.',antiguasEs:'The oldest in Spanish',antiguasEsN:'Printed in Spanish, since the first one.',
   cmEnviar:'Send with…',cmEnviarD:'WhatsApp, email and other apps',
   explorarC:'Examples of each card style.',
   borrarC:'Clear',verCrC:'See all',
   ivNota:'Scryfall reference prices, live. The bar shows where this printing sits between the cheapest and the most expensive.',
   txOficialC:'Official (English)',
-  lamHab:'Ability typeface',lamArt:'Artist',lamCadaCara:'Typeface of each face',lamCadaMitad:'Typeface of each half',lamCap:'Typeface of each chapter',lamAvent:'Adventure typeface',lamCriat:'Creature typeface',lamColor:'Color indicator',lamColorV:c=>c.charAt(0).toUpperCase()+c.slice(1)+', next to the back’s type line',lamCaraMdfc:'Modal double-faced card',
+  lamHab:'Ability typeface',lamArt:'Artist',lamCadaCara:'Typeface of each face',lamCadaMitad:'Typeface of each half',lamCap:'Typeface of each chapter',lamCostes:'Loyalty costs',lamLealIni:'Starting loyalty',lamAvent:'Adventure typeface',lamCriat:'Creature typeface',lamColor:'Color indicator',lamColorV:c=>c.charAt(0).toUpperCase()+c.slice(1)+', next to the back’s type line',lamCaraMdfc:'Modal double-faced card',
   cmComparar:'Compare with another design',cmCompararD:'This card next to another printing',cmPrueba:'Create a test card',cmPruebaD:'Opens the Creator with this card',cmEsta:'This card',txInfo:'About this text',
   qBorrar:'Clear the text',qSug:'Suggestions',qpEleg:'to choose',qpAbrir:'to open',qpCerrar:'to close',
   eNada:q=>'I couldn’t find «'+q+'»',eNadaD:'Check the spelling or try the name in Spanish. Part of the name is enough: «light» already suggests cards.',eConFoto:'Search with a photo',
@@ -3470,7 +3638,10 @@ function tipoImpreso(c,i=0,f=facesDe(c)[i]||c){
 function carasTexto(c,modo,amb){
   return facesDe(c).map((f,i)=>{const imp=modo==='impreso';
     const fr=f.power!=null?[f.power,f.toughness]:null;
-    return {nombre:(imp&&(nombreImpreso(c,i)||f.printed_name))||f.name,coste:f.mana_cost||'',tipo:(imp&&tipoImpreso(c,i,f))||f.type_line||'',texto:(imp?f.printed_text:f.oracle_text)||'',
+    let tipo=(imp&&tipoImpreso(c,i,f))||f.type_line||'',texto=(imp?f.printed_text:f.oracle_text)||'';
+    if(imp&&/[.:)]\s*$/.test(tipo)&&!/[—-]/.test(tipo)){texto=tipo+(texto?'\n'+texto:''); const o=facesDe(c).findIndex((g,j)=>j!==i&&g.type_line===f.type_line); tipo=(o>=0&&tipoImpreso(c,o,facesDe(c)[o]))||f.type_line||''}
+    const art=[f.artist,c.artist].filter(Boolean); if(texto&&art.length){const L=texto.split('\n'); while(L.length>1&&art.includes(L[L.length-1].trim()))L.pop(); texto=L.join('\n')}
+    return {nombre:(imp&&(nombreImpreso(c,i)||f.printed_name))||f.name,coste:f.mana_cost||'',tipo,texto,
       amb:amb?(amb[i]||''):(f.flavor_text||''),fr,leal:f.loyalty,def:f.defense,en:f.name}});
 }
 // Traducción no oficial de cada cara: renglón por renglón; lo que no se tradujo queda en inglés y marcado «EN».
@@ -3550,7 +3721,7 @@ async function impresoDeOtra(vista,v){
 function caraHtml(f,ci,FA){
   const pt=f.fr?esc(f.fr[0]+'/'+f.fr[1]):f.leal!=null?esc(tx('lealtad')+' '+f.leal):f.def!=null?esc(tx('defensa')+' '+f.def):'',en=marcaEn.replace('%T%',esc(tx('txSinTrad')));
   const reglas=f.lineas&&f.lineas.length?f.lineas.map(l=>l.es?'<p>'+lineaHtml(l.t)+'</p>':'<p class="sintrad">'+en+lineaHtml(l.t)+'</p>').join(''):!f.lineas&&f.texto?reglasHtml(f.texto):'<p class="tag">'+esc(tx('txSinTexto'))+'</p>';   // sin renglones (criatura vainilla): se avisa
-  return '<article class="txcara">'+(FA&&FA.length>1&&last&&last.two?'<span class="txlado">'+esc(tx(ci?'dorso':'frente'))+'</span>':'')+'<h3 class="txcab"><span>'+esc(f.nombre)+(f.nombreEn?'<small class="txnomen" lang="en">'+esc(f.nombreEn)+'</small>':f.en&&norm(f.en)!==norm(f.nombre)?'<small class="txnomen" lang="en">'+esc(f.en)+'</small>':'')+'</span><span class="txcoste">'+simbHtml(f.coste)+'</span></h3>'+
+  return '<article class="txcara">'+(FA&&FA.length>1?(()=>{const lay=actual&&(actual.vista||actual.c).layout,k=last&&last.two?(ci?'dorso':'frente'):lay==='adventure'?(ci?'txAvent':'txCriat'):/split|flip|aftermath/.test(lay||'')?(ci?'txMitad2':'txMitad1'):''; return k?'<span class="txlado">'+esc(tx(k))+'</span>':''})():'')+'<h3 class="txcab"><span>'+esc(f.nombre)+(f.nombreEn?'<small class="txnomen" lang="en">'+esc(f.nombreEn)+'</small>':f.en&&norm(f.en)!==norm(f.nombre)?'<small class="txnomen" lang="en">'+esc(f.en)+'</small>':'')+'</span><span class="txcoste">'+simbHtml(f.coste)+'</span></h3>'+
     (f.tipo?'<p class="txtipo'+(f.lineas&&!f.tipoEs?' sintrad':'')+'">'+(f.lineas&&!f.tipoEs?en:'')+esc(f.tipo)+'</p>':'')+
     '<div class="txreglas">'+reglas+'</div>'+
     (pt?'<span class="txfr">'+pt+'</span>':'')+
@@ -3558,9 +3729,9 @@ function caraHtml(f,ci,FA){
 }
 // c: impresión elegida (en inglés, salvo que se haya elegido una en español); vista: la que se muestra.
 async function pintarTexto(c,vista,soloEn,id){
-  callar(); const box=$('texto'); box.hidden=false; $('txcaras').innerHTML='<p class="tag cargando">'+esc(tx('txCargando'))+'</p>'; $('txnota').textContent=''; $('txmodo').hidden=true; $('txvoz').hidden=true;
+  callar(); const box=$('texto'); box.hidden=false; $('txcaras').innerHTML='<div class="txcarga" role="status"><span class="txcargat">'+ICO.logo+'<span>'+esc(tx('txCargando'))+'</span></span><span class="sk" style="width:40%"></span><span class="sk" style="width:24%"></span><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:62%"></span></div>'; $('texto').classList.remove('trad'); $('txnota').textContent=''; $('txmodo').hidden=true; $('txvoz').hidden=true;
   const v=await conTextoDe(vista); if(id!==run)return;
-  if(!v){$('txcaras').innerHTML='<p class="tag">'+esc(tx('txNoDisp'))+'</p>'; TXEST=null; return}
+  if(!v){$('txcaras').innerHTML='<div class="txerr"><p><i aria-hidden="true"></i>'+esc(tx('txNoDisp'))+'</p><button type="button" class="ebtn" id="txreint">'+esc(tx('eReint'))+'</button></div>'; $('txreint').onclick=()=>pintarTexto(c,vista,soloEn,run); TXEST=null; return}
   const esp=LANG==='es'&&!soloEn;
   // Si la carta tiene alguna impresión en español con texto, la ficha sale en español aunque esta impresión no lo tenga
   let src=v,prest=null;
@@ -3587,13 +3758,39 @@ async function pintarTexto(c,vista,soloEn,id){
     imp||tr?tx('txNotaOf'):v.lang==='es'?tx('txSinEs'):'';
   // Mecánicas: nombre y explicación oficiales en español de las palabras clave de la carta (salen de otras cartas impresas en español)
   let M=esp&&!imp?mecT(T):[];
+  if(esp&&imp){const J=await cargarTrad(); if(id!==run)return; const K=new Set([...(v.keywords||[]),...(v.card_faces||[]).flatMap(f=>f.keywords||[])].map(k=>String(k).toLowerCase())),V=new Set();
+    M=(J&&J.mec||[]).filter(m=>m&&K.has(String(m[0]).toLowerCase())&&!V.has(m[0])&&V.add(m[0]))}
   if(LANG!=='es'){M=await mecEn(v); if(id!==run)return}   // en inglés: las explicaciones oficiales de mecanicas_en.json
   $('txmec').hidden=!M.length;
-  $('txmec').innerHTML=M.length?'<h4>'+esc(tx('txMec'))+'</h4><dl>'+M.map(([k,n,r,rv])=>'<dt>'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p>':'';
+  $('txmec').innerHTML=M.length?'<button type="button" class="mecab" id="mecab" aria-expanded="false" aria-controls="mecuerpo"><span class="mect">'+esc(tx('txMec'))+'</span><span class="mecn" aria-label="'+esc(tx('nMec',M.length))+'">'+M.length+'</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mecuerpo" id="mecuerpo" hidden><dl>'+M.map(([k,n,r,rv],i)=>'<dt id="mec'+i+'">'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p></div>':'';
+  if(M.length){$('mecab').onclick=()=>mecAbrir($('mecab').getAttribute('aria-expanded')!=='true'); marcarMec(M)}
+  marcarLineas(); $('texto').classList.toggle('trad',modo==='traduccion'); if(modo==='traduccion'&&$('txnota').textContent)$('txnota').hidden=false;
+  if(modo==='traduccion'&&todoRev){const a=$('txcaras').querySelector('.txcara'); if(a)a.insertAdjacentHTML('afterbegin','<span class="txrevchip">'+ICO.ok+esc(tx('revComunidad'))+'</span>')}
   // Sugerir una traducción: un reporte en GitHub con el texto de la carta y un bloque listo para pegar en traducciones_revisadas.json
   $('txsug').hidden=!(esp&&!imp); if(esp&&!imp)$('txsuga').href=urlSugerencia(v,T);
   TXEST={c,vista,soloEn,F,M,en:modo==='oficial'||LANG!=='es'};
   $('txvoz').hidden=!('speechSynthesis' in window);
+}
+// Planeswalker: el coste de lealtad en un recuadro (los negativos, relleno); saga: el número de capítulo en un recuadro
+function marcarLineas(){
+  $('txcaras').querySelectorAll('.txreglas>p').forEach(p=>{const h=p.innerHTML,t=p.textContent;
+    let m=t.match(/^\s*([+−\-–]?(?:\d+|X)):\s/); if(m&&/^[+−\-–0-9X]/.test(m[1])){const v=m[1].replace(/^[-–]/,'−'),neg=/^−/.test(v);
+      const r=h.replace(/^\s*[+−\-–]?(?:\d+|X):\s*/,''); p.outerHTML='<div class="txleal"><span class="lb'+(neg?' neg':'')+'">'+esc(v)+'</span><p>'+r+'</p></div>'; return}
+    m=t.match(/^\s*((?:I|II|III|IV|V|VI)(?:\s*,\s*(?:I|II|III|IV|V|VI))*)\s*[—–-]\s/); if(m){const r=h.replace(/^\s*(?:I|II|III|IV|V|VI)(?:\s*,\s*(?:I|II|III|IV|V|VI))*\s*[—–-]\s*/,'');
+      p.outerHTML='<div class="txleal"><span class="lb cap">'+esc(m[1].replace(/\s+/g,''))+'</span><p>'+r+'</p></div>'}});
+}
+function mecAbrir(o,i){const b=$('mecab'); if(!b)return; b.setAttribute('aria-expanded',String(o)); $('mecuerpo').hidden=!o; $('txmec').classList.toggle('abierta',o);
+  if(o&&i!=null){const d=$('mec'+i); if(d){d.scrollIntoView({block:'nearest',behavior:'smooth'}); d.classList.add('resalta'); setTimeout(()=>d.classList.remove('resalta'),1600)}}}
+// Las palabras clave del texto, subrayadas: al tocarlas se abre su explicación en «Mecánicas de esta carta»
+function marcarMec(M){
+  const N=M.map(([k,n],i)=>[n||k,i]).filter(([n])=>n&&n.length>2).sort((a,b)=>b[0].length-a[0].length); if(!N.length)return;
+  const rx=new RegExp('(^|[^\\p{L}])('+N.map(([n])=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','giu');
+  const W=document.createTreeWalker($('txcaras'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.txreglas,.txtipo')&&!n.parentElement.closest('.kw')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}),T=[];
+  while(W.nextNode())T.push(W.currentNode);
+  T.forEach(nd=>{const s=nd.nodeValue; if(!rx.test(s))return; rx.lastIndex=0; const f=document.createDocumentFragment(); let k=0;
+    s.replace(rx,(m,pre,w,o)=>{const a=o+pre.length; f.append(s.slice(k,a)); const i=(N.find(([n])=>n.toLowerCase()===w.toLowerCase())||[])[1];
+      const b=document.createElement('button'); b.type='button'; b.className='kw'; b.textContent=w; b.title=tx('verMec'); b.onclick=()=>mecAbrir(true,i); f.append(b); k=a+w.length; return m});
+    f.append(s.slice(k)); nd.replaceWith(f)});
 }
 const REPO='AdrielMB003/AnatomiaCarta';
 function urlSugerencia(v,T){
@@ -5102,7 +5299,8 @@ let LAMACT=null,LAMFIJA=-1;
 // Partes que se señalan, según el tipo de carta (lienzo «La anatomía con cartas reales»). Cada número: [parte (1…), lado, alto %, punta %]
 // lado L/R: a qué costado de la carta va el círculo; la punta es hasta dónde entra la línea, en % del ancho de la carta.
 const ANP={normal:[[1,'L',6,5],[2,'L',56.5,5],[3,'R',56.5,93],[4,'R',70,95],[5,'L',95.5,14]],
-  pw:[[1,'L',5.5,5],[2,'L',53.5,5],[3,'R',53.5,93],[4,'R',78,95],[5,'L',96.5,14]],
+  pw:[[1,'L',5.5,5],[2,'L',53.5,5],[3,'R',53.5,93],[4,'L',59.5,6],[5,'R',72,95],[6,'R',91.5,92],[7,'L',96.5,14]],pw5:[[1,'L',5.5,5],[2,'L',53.5,5],[3,'R',53.5,93],[4,'R',78,95],[5,'L',96.5,14]],
+  split:[[1,'L',88,12],[2,'L',70,45],[3,'L',26,45],[4,'R',75,80],[5,'L',96.5,14]],
   saga:[[1,'L',6.5,5],[2,'L',60,12],[3,'L',87.5,4],[4,'R',87.5,93],[5,'L',96.5,14]],
   aventura:[[1,'L',6.5,5],[2,'L',58.5,5],[3,'R',58.5,93],[4,'L',80,4],[5,'R',72,95],[6,'L',96.5,14]],
   tierra:[[1,'L',6.5,5],[2,'L',87,5],[3,'R',87,93],[4,'L',96.5,14]],
@@ -5126,14 +5324,15 @@ function anatomia(c,d){
     else{it=[ind,cara,tipo,hab]; if(ci.length)it.push([tx('lamColor'),tx('lamColorV',ci.map(k=>(COLN[k]||[k,k])[LANG==='es'?0:1]).join(LANG==='es'?' y ':' and '))]);
       it.push(art); const nA=it.length,nC=ci.length?5:0;
       if(moderno&&!raro){pf=ANP.dfc.map(([n,...r])=>[n||nA,...r]); pb=ANP.dfcB.filter(x=>x[0]>0||nC).map(([n,...r])=>[n<0?nC:n,...r])}}
-  }else if(lay==='split'||lay==='flip'||lay==='aftermath'){it=[[tx('lamCadaMitad'),corto(m.titulo)],hab,art]}
+  }else if(lay==='split'||lay==='flip'||lay==='aftermath'){const F=c.card_faces||[],G=(actual&&actual.c.card_faces)||[],mit=k=>{if(!F[k])return ''; const ok=x=>x&&!/[.:]/.test(x)&&x.length<60,tp=j=>F[j]&&(F[j].printed_type_line||String(c.printed_type_line||'').split(' // ')[j]),en=j=>F[j]&&(F[j].type_line||(G[j]&&G[j].type_line)); let t=LANG==='en'?en(k):tp(k); if(LANG!=='en'&&!ok(t)){const o=1-k; t=ok(tp(o))&&en(o)===en(k)?tp(o):''} let nm=LANG==='en'?F[k].name:F[k].printed_name||F[k].name; if(/ \/\/ /.test(nm||''))nm=nm.split(' // ')[k]; return nm+(t?' — '+t:'')};it=[[tx('lamCadaMitad'),corto(m.titulo)],[tx('txMitad1'),mit(0)],[tx('txMitad2'),mit(1)],hab,art]; if(lay==='split'&&moderno&&!raro&&F.length===2)pf=ANP.split}
+  else if(/Planeswalker/.test(tl)&&!(c.card_faces&&c.card_faces.length)&&!raro&&moderno&&(c.loyalty||(actual&&actual.c.loyalty))){const lo=c.loyalty||actual.c.loyalty,cs=(String(c.oracle_text||(actual&&actual.c.oracle_text)||'').match(/^[+−\-]?[0-9X]+(?=:)/gm)||[]).map(x=>x.replace('-','−'));it=[nombre,tipo,simb,[tx('lamCostes'),cs.join(' · ')],hab,[tx('lamLealIni'),String(lo)],art]; pf=ANP.pw}
   else if(lay==='saga'){it=[nombre,[tx('lamCap'),tipoTexto(m.texto_reglas)],tipo,simb,art]; if(moderno&&!raro)pf=ANP.saga}
   else if(lay==='adventure'){it=[nombre,tipo,simb,[tx('lamAvent'),tipoTexto(m.texto_reglas)],[tx('lamCriat'),tipoTexto(m.texto_reglas)],art]; if(moderno&&!raro)pf=ANP.aventura}
   else if(/token/.test(lay)){it=[nombre,tipo,hab,art]; if(moderno&&!raro)pf=ANP.ficha}
   else if(c.full_art&&/\bLand\b|\bTierra\b/.test(tl)){it=[nombre,tipo,simb,art]; if(moderno&&!raro)pf=ANP.tierra}
   else{it=[nombre,tipo,simb,hab,art];
     if(!raro&&!/planar|scheme|emblem|art_series/.test(lay)&&!c.full_art){
-      if(moderno)pf=/Planeswalker/.test(tl)?ANP.pw:ANP.normal;
+      if(moderno)pf=/Planeswalker/.test(tl)?ANP.pw5:ANP.normal;
       else if(LAMPOS[c.frame]){const P=LAMPOS[c.frame]; pf=[[1,'L',P[0][1],6],[2,'L',P[2][1],6],[3,'R',P[3][1],92],[4,'R',(P[4][1]+P[5][1])/2-8,94],[5,'L',95,14]]}}}
   return {it:it.filter(x=>x&&x[1]),pf,pb};
 }
@@ -5411,7 +5610,7 @@ function pintarGaleria(){
   const tarjeta=({p,i})=>{const dos=!!(p.card_faces&&p.card_faces[1]&&p.card_faces[1].image_uris),dor=dos&&GAL.dorso.has(i);
     const u=(dor?p.card_faces[1].image_uris.normal:img0(p))||'',sm=u.replace('/normal/','/small/'),q=pr(p),v=M?(listaPr(q)[0]||'—'):'',y=(p.released_at||'').slice(0,4),yo=i===cur;
     return '<li class="gimp'+(yo?' yo':'')+(dor?' dor':'')+'"><button type="button" class="gsel" data-k="'+i+'"'+(yo?' aria-current="true"':'')+' aria-label="'+esc(p.set_name+', '+y+', #'+p.collector_number+(v?'. '+v:'')+(yo?'. '+tx('enPantalla'):''))+'">'
-      +'<span class="gimg">'+(u?'<img src="'+esc(sm)+'" alt="" loading="lazy" decoding="async">':'')+(dor?'<span class="gdor">'+esc(tx('dorso'))+'</span>':'')+'</span>'
+      +'<span class="gimg'+(esBatalla(p)&&!dor?' apa':'')+'">'+(u?'<img src="'+esc(sm)+'" alt="" loading="lazy" decoding="async">':'')+(dor?'<span class="gdor">'+esc(tx('dorso'))+'</span>':'')+'</span>'
       +'<span class="gpr">'+(v?'<b>'+esc(v)+'</b>':'<i class="fgris"></i>')+'<span>'+esc(mcorto(p))+'</span></span>'
       +'<span class="gset">'+esc(p.set_name)+'</span><span class="gmeta">'+esc(y+' · #'+p.collector_number+(bil?' · '+(esEs(p)?'ES':'EN'):''))+'</span>'
       +(yo?'<span class="gya"><i></i>'+esc(tx('enPantalla'))+'</span>':'')+'</button>'
@@ -5421,12 +5620,12 @@ function pintarGaleria(){
   const vis=L.slice(0,GAL.n),nomC=actual?nombreVisto(actual.vista||actual.c)||actual.c.name:'';
   if(vis.length)h+='<ul class="galgrid">'+vis.map(tarjeta).join('')+'</ul>';
   else{const fl=GAL.f==='es'?'es':'foil',nf=tx(fl==='es'?'galEs':'galFoil');
-    h+='<div class="galvacio"><span class="gvico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><b>'+esc(tx(fl==='es'?'sinFiltroEs':'sinFiltroFoil',nomC))+'</b><p>'+esc(tx('sinFiltroD',nf))+'</p><button type="button" class="fbtn fosc" id="galquitar">'+esc(tx('quitarFiltro',nf))+'</button></div>'}
+    h+='<div class="galvacio"><span class="gvico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><b>'+esc(tx(fl==='es'?'sinFiltroEs':'sinFiltroFoil',nomC))+'</b><p>'+esc(tx(GAL.fprev?'sinFiltroPrev':'sinFiltroD',nf))+'</p><button type="button" class="fbtn fosc" id="galquitar">'+esc(tx('quitarFiltro',nf))+'</button></div>'}
   if(L.length>vis.length)h+='<div class="galcorte"><button type="button" class="fpill galmas" id="galmas">'+esc(tx('galVerMas',Math.min(paso,L.length-vis.length)))+'</button></div>';
   else if(vis.length&&(GAL.f==='nuevas'||GAL.f==='baratas'))h+='<div class="galcorte"><span class="galtodas">'+esc(tx('sonTodas',PR.length))+'</span></div>';
   if(falla)h+='<p class="galnota">'+esc(tx('galSinPrecios'))+'</p>';
   box.innerHTML=h; pintarPrev(M,pr); navImp(); pintarIvLado(M,pr,usd,L.length);
-  box.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{GAL.f=b.dataset.f; GAL.n=0; pintarGaleria(); const x=box.querySelector('.fchip[data-f="'+GAL.f+'"]'); if(x)x.focus()});
+  box.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{GAL.f=b.dataset.f; GAL.fde=actual&&oid(actual.c); GAL.fprev=false; GAL.n=0; pintarGaleria(); const x=box.querySelector('.fchip[data-f="'+GAL.f+'"]'); if(x)x.focus()});
   box.querySelectorAll('.gsel').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s||b.getAttribute('aria-current'))return; s.value=b.dataset.k; s.dispatchEvent(new Event('change'))});
   box.querySelectorAll('.gvolt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k; GAL.dorso.has(k)?GAL.dorso.delete(k):GAL.dorso.add(k); pintarGaleria(); const x=box.querySelector('.gvolt[data-k="'+k+'"]'); if(x)x.focus()});
   if($('galquitar'))$('galquitar').onclick=()=>{GAL.f='nuevas'; GAL.n=0; pintarGaleria(); const x=box.querySelector('.fchip[data-f="nuevas"]'); if(x)x.focus()};
@@ -5446,7 +5645,7 @@ function pintarIvLado(M,pr,usd,nFil){
   const fs=cur.card_faces&&cur.card_faces[1]&&cur.card_faces[1].image_uris?[img0(cur),cur.card_faces[1].image_uris.normal]:[img0(cur)];
   const y=(cur.released_at||'').slice(0,4);
   if(!$('ivnota')){const n=document.createElement('p'); n.className='fnota ivnota'; n.id='ivnota'; $('precio').after(n)} $('ivnota').textContent=tx('ivNota');
-  $('ivvesc').innerHTML='<div class="ivth'+(fs.length>1?' dos':'')+'">'+fs.map((u,k)=>'<figure><img src="'+esc(String(u||'').replace('/normal/','/small/'))+'" alt="">'+(fs.length>1?'<figcaption>'+esc(tx(k?'dorso':'frente'))+'</figcaption>':'')+'</figure>').join('')+'</div>'
+  $('ivvesc').innerHTML='<div class="ivth'+(fs.length>1?' dos':'')+'">'+fs.map((u,k)=>'<figure'+(k===0&&esBatalla(cur)?' class="apa"':'')+'><span class="ivimg"><img src="'+esc(String(u||'').replace('/normal/','/small/'))+'" alt=""></span>'+(fs.length>1?'<figcaption>'+esc(tx(k?'dorso':'frente'))+'</figcaption>':'')+'</figure>').join('')+'</div>'
     +'<div class="ivvt"><b>'+esc(cur.set_name)+'</b><span>'+esc(y+' · #'+cur.collector_number+' · '+(tx('RAR')[cur.rarity]||cur.rarity||''))+'</span></div>';
   // las más antiguas (por fecha) o las más buscadas (por precio)
   const fo=p=>+(pr(p).usd_foil||0),fecha=(a,b)=>(a.p.released_at||'').localeCompare(b.p.released_at||''),num=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -5463,12 +5662,12 @@ function pintarIvLado(M,pr,usd,nFil){
   box.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s)return; s.value=b.dataset.k; s.dispatchEvent(new Event('change'))});
 }
 function abrirImpv(){
-  if(!actual)return; IMPV.on=true; IMPV.nom=$('nm').textContent.trim(); IMPV.en=fname(actual.c); $('p1').classList.add('vimp'); $('impv').hidden=false; GAL.n=0;
+  if(!actual)return; IMPV.on=true; IMPV.nom=$('nm').textContent.trim().split(' // ')[0]; IMPV.en=fname(actual.c); $('p1').classList.add('vimp'); document.body.classList.add('envimp'); if(GAL.fde!==oid(actual.c))GAL.fprev=GAL.f!=='nuevas'&&GAL.f!=='baratas'; $('impv').hidden=false; GAL.n=0;
   precios(actual.c); preciosResto(actual.c); pintarGaleria(); pintarPrecio(actual.c,actual.vista,run);
   scrollTo({top:0}); $('impvH').focus({preventScroll:true});
 }
 function salirImpv(foco){
-  if(!IMPV.on)return; cerrarIvBusca(); IMPV.on=false; $('p1').classList.remove('vimp'); $('impv').hidden=true;
+  if(!IMPV.on)return; cerrarIvBusca(); IMPV.on=false; $('p1').classList.remove('vimp'); document.body.classList.remove('envimp'); $('impv').hidden=true;
   if(foco){$('fimp').scrollIntoView({block:'start'}); $('fvertodas').focus({preventScroll:true})}
 }
 // «Buscar otra carta»: el mismo buscador de siempre se muestra en la barra de arriba
@@ -6944,7 +7143,7 @@ function aplicarIdioma(){
   document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.ia)));
   document.querySelectorAll('[data-it]').forEach(e=>e.title=tx(e.dataset.it));
   document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=tx(e.dataset.ialt));
-  document.querySelectorAll('.idioma .ban').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  document.querySelectorAll('.idioma .ban').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)); b.setAttribute('aria-haspopup','menu')});
   llenarDsg(); pintarIdx(); if(CRINI)idiomaCr()
   // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
   if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
@@ -6954,7 +7153,14 @@ function aplicarIdioma(){
   if(LANG==='es'&&TL.length)traducirMazo(); else ESTADOES='';
   if($('dmsg').dataset.k)$('dmsg').textContent=tx($('dmsg').dataset.k);
 }
-document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b)return; let L=b.dataset.lang; if(L===LANG){if(!matchMedia('(max-width:720px)').matches)return; L=LANG==='es'?'en':'es'} LANG=L; LS.set('mtg-idioma',LANG); aplicarIdioma()};
+const IDCOMP=matchMedia('(min-width:721px) and (max-width:1199px)');
+function idMenu(o){const m=$('idmenu'),b=document.querySelector('.idioma .ban[aria-pressed=true]'); m.hidden=!o; document.querySelectorAll('.idioma .ban').forEach(x=>x.setAttribute('aria-expanded',String(o&&x===b)));
+  if(o){m.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.lang===LANG))); (m.querySelector('[aria-checked=true]')||m.firstElementChild).focus()}}
+$('idmenu').onclick=e=>{const x=e.target.closest('[data-lang]'); if(!x)return; e.stopPropagation(); idMenu(false); document.querySelector('.idioma .ban[aria-pressed=true]').focus(); if(x.dataset.lang===LANG)return; LANG=x.dataset.lang; LS.set('mtg-idioma',LANG); aplicarIdioma()};
+$('idmenu').onkeydown=e=>{const I=[...$('idmenu').querySelectorAll('[data-lang]')],k=I.indexOf(document.activeElement); if(e.key==='Escape'){idMenu(false); document.querySelector('.idioma .ban[aria-pressed=true]').focus()} else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); I[(k+(e.key==='ArrowDown'?1:I.length-1))%I.length].focus()}};
+document.addEventListener('click',e=>{if(!$('idmenu').hidden&&!e.target.closest('.idioma'))idMenu(false)});
+IDCOMP.addEventListener('change',()=>idMenu(false));
+document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b)return; let L=b.dataset.lang; if(L===LANG){if(IDCOMP.matches){idMenu($('idmenu').hidden); return} if(!matchMedia('(max-width:720px)').matches)return; L=LANG==='es'?'en':'es'} LANG=L; LS.set('mtg-idioma',LANG); aplicarIdioma()};
 aplicarIdioma();
 ponerVista(LS.get('mtg-vista')==='lista'?'lista':'galeria');
 /* ---- Compartir el mazo por enlace: la lista (con los diseños elegidos) viaja comprimida en el propio enlace ----
