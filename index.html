@@ -1691,6 +1691,9 @@ body:not(.enini) .pie .iniqh{display:none!important}
   .compartirmenu .cmsec{margin:12px 0;padding-top:8px;font-size:12.5px}
 }
 
+.lamglobo{transform:translateY(30px)}
+.lamglobo.arriba{transform:translateY(calc(-100% - 30px))}
+
 /* Identificador sin carta: medidas del lienzo */
 @media (min-width:721px){
 #p1:not(.concarta) .idhero{max-width:760px;width:100%;margin:35px auto 0;gap:22px}
@@ -2439,6 +2442,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  foilBuscadas:'Las foil más buscadas',foilBuscadasN:'Las cuatro foil de mayor precio; el orden sale de los precios en vivo.',antiguasEs:'Las más antiguas en español',antiguasEsN:'Impresas en español, desde la primera.',
   cmEnviar:'Enviar con…',cmEnviarD:'WhatsApp, correo y otras apps',
   explorarC:'Ejemplos de cada estilo de carta.',
   borrarC:'Borrar',verCrC:'Ver todas',
@@ -2710,6 +2714,7 @@ es:{
   dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
 },
 en:{
+  foilBuscadas:'The most sought-after foils',foilBuscadasN:'The four foils with the highest price; the order comes from live prices.',antiguasEs:'The oldest in Spanish',antiguasEsN:'Printed in Spanish, since the first one.',
   cmEnviar:'Send with…',cmEnviarD:'WhatsApp, email and other apps',
   explorarC:'Examples of each card style.',
   borrarC:'Clear',verCrC:'See all',
@@ -3609,7 +3614,7 @@ function urlSugerencia(v,T){
   return 'https://github.com/'+REPO+'/issues/new?labels='+encodeURIComponent('traducción')+'&title='+encodeURIComponent('Traducción: '+nombre)+'&body='+encodeURIComponent(txt.join('\n'));
 }
 $('txcaras').addEventListener('error',e=>{const t=e.target; if(t.matches&&t.matches('img.ms'))t.replaceWith(document.createTextNode(t.alt))},true);   // sin conexión: queda «{T}»
-$('txmodo').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m; if(!m||!TXEST)return; const p=m==='oficial'?'oficial':'es'; if(p===TXMODO)return;
+$('txmodo').onclick=e=>{const bm=e.target.closest&&e.target.closest('button[data-m]'),m=bm&&bm.dataset.m; if(!m||!TXEST)return; const p=m==='oficial'?'oficial':'es'; if(p===TXMODO)return;
   TXMODO=p; LS.set('mtg-texto',p); pintarTexto(TXEST.c,TXEST.vista,TXEST.soloEn,run)};
 /* Escuchar: lee nombre, coste, tipo, habilidades, fuerza/resistencia y ambientación con la voz del teléfono o la computadora.
    En la traducción no oficial, lo que quedó en inglés se lee con voz en inglés. */
@@ -3943,11 +3948,18 @@ function pintarDpr(S,curId,id,aviso){
 
 /* ---- pestañas y carga del mazo ---- */
 // -1 es Inicio; 0, 1 y 2 son Identificador, Mazos y Creador (como antes)
+// Pantalla de inicio del Identificador: sin carta, con el buscador vacío y lo buscado hace poco
+function inicioIdent(){
+  run++; if(typeof salirImpv==='function')salirImpv(); cerrarCmp(); FOTOAV=null; estado(null); quitarFoto(); msg(''); cerrarAc();
+  $('q').value=''; $('qx').hidden=true; $('fotoaviso').hidden=true; verRes(false); pintarRecientes();
+  try{const u=new URL(location.href); if(u.searchParams.has('carta')){u.searchParams.delete('carta'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}
+  scrollTo({top:0});
+}
 function tab(n){callar(); document.body.classList.toggle('enini',n===-1); [-1,0,1,2].forEach(i=>{const b=$('tab'+(i+1)); b.setAttribute('aria-selected',i===n); b.tabIndex=i===n?0:-1; $('p'+(i+1)).hidden=i!==n}); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===n)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear()}
-$('tab0').onclick=()=>{tab(-1); pintarInicio()}; $('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1); $('tab3').onclick=()=>tab(2);
+$('tab0').onclick=()=>{tab(-1); pintarInicio()}; $('tab1').onclick=()=>{tab(0); inicioIdent()}; $('tab2').onclick=()=>tab(1); $('tab3').onclick=()=>tab(2);
 document.querySelectorAll('.ini-b').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); $('tab'+(+b.dataset.ir+1)).focus()});
 $('cablogo').onclick=e=>{e.preventDefault(); tab(-1); pintarInicio(); $('tab0').focus()};
-document.querySelectorAll('#navcel [data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t; if(t==='esc'){tab(0); escanear(); return} tab(+t); if(t==='-1')pintarInicio(); scrollTo({top:0})});
+document.querySelectorAll('#navcel [data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t; if(t==='esc'){tab(0); escanear(); return} tab(+t); if(t==='0')inicioIdent(); if(t==='-1')pintarInicio(); scrollTo({top:0})});
 document.querySelector('#navcel [data-t="0"]').setAttribute('aria-current','page');
 $('tabs').onkeydown=e=>{const a=[-1,0,1,2].find(i=>$('tab'+(i+1)).getAttribute('aria-selected')==='true')??0,k=e.key==='ArrowRight'?Math.min(2,a+1):e.key==='ArrowLeft'?Math.max(-1,a-1):e.key==='Home'?-1:e.key==='End'?2:null; if(k!==null){e.preventDefault(); tab(k); $('tab'+(k+1)).focus()}};
 // Encabezados de sección conocidos (en las listas de Moxfield, Archidekt, Arena, MTGO…), para no confundirlos con una carta sin cantidad
@@ -4990,12 +5002,14 @@ function nombresLocales(){
 }
 function sugerirLocal(q,L){
   const k=norm(q),A=[],B=[],C=[];
-  for(const x of L){const i=x.k.indexOf(k); if(i<0)continue; (i===0?A:/[\s,'-]/.test(x.k[i-1])?B:C).push(x); if(A.length>=8)break}
-  const por=(a,b)=>a.k.length-b.k.length; return [...A.sort(por),...B.sort(por),...C.sort(por)].slice(0,8);
+  for(const x of L){const i=x.k.indexOf(k); if(i<0)continue; (i===0?A:/[\s,'-]/.test(x.k[i-1])?B:C).push(x); if(A.length>=24)break}
+  const por=(a,b)=>a.k.length-b.k.length; return [...A.sort(por),...B.sort(por),...C.sort(por)].slice(0,40);
 }
 async function sugerencias(q){
   let L=nombresLocales(); if(!L&&LANG==='es'){await Promise.race([cargarNombres(),new Promise(r=>setTimeout(r,1500))]); L=nombresLocales()}
-  if(L){const R=sugerirLocal(q,L),V=new Set(); return R.filter(x=>{const k=x.t+'|'+x.n; if(V.has(k))return false; V.add(k); return true})}
+  if(L){const R=sugerirLocal(q,L),M=new Map(),pref=x=>LANG==='es'?(x.es?2:x.t===x.n?1:0):(x.t===x.n?2:x.es?0:1);
+    R.forEach((x,i)=>{const o=M.get(x.n); if(!o)M.set(x.n,{x,i}); else if(pref(x)>pref(o.x))o.x=x});
+    return [...M.values()].sort((a,b)=>a.i-b.i).map(o=>o.x).slice(0,8)}
   if(q.length<2)return [];
   try{const r=await pedir('/cards/autocomplete?q='+encodeURIComponent(q)); return (r.data||[]).slice(0,8).map(n=>({t:n,n,k:norm(n)}))}catch(e){return []}
 }
@@ -5435,13 +5449,17 @@ function pintarIvLado(M,pr,usd,nFil){
   $('ivvesc').innerHTML='<div class="ivth'+(fs.length>1?' dos':'')+'">'+fs.map((u,k)=>'<figure><img src="'+esc(String(u||'').replace('/normal/','/small/'))+'" alt="">'+(fs.length>1?'<figcaption>'+esc(tx(k?'dorso':'frente'))+'</figcaption>':'')+'</figure>').join('')+'</div>'
     +'<div class="ivvt"><b>'+esc(cur.set_name)+'</b><span>'+esc(y+' · #'+cur.collector_number+' · '+(tx('RAR')[cur.rarity]||cur.rarity||''))+'</span></div>';
   // las más antiguas (por fecha) o las más buscadas (por precio)
-  const caro=GAL.f==='baratas'&&M,L=PR.map((p,i)=>({p,i}));
-  const T=caro?L.filter(x=>usd(x.p)>0).sort((a,b)=>usd(b.p)-usd(a.p)).slice(0,4):L.slice().sort((a,b)=>(a.p.released_at||'').localeCompare(b.p.released_at||'')).slice(0,4);
-  const box=$('ivtop'); box.hidden=!T.length||PR.length<=4&&!caro; if(box.hidden){box.innerHTML=''; return}
+  const fo=p=>+(pr(p).usd_foil||0),fecha=(a,b)=>(a.p.released_at||'').localeCompare(b.p.released_at||''),num=v=>(+v).toLocaleString(LANG,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const modo=GAL.f==='baratas'&&M?'caro':GAL.f==='foil'&&M?'foil':GAL.f==='es'?'es':'viejo',caro=modo==='caro'||modo==='foil',L=PR.map((p,i)=>({p,i}));
+  const T=modo==='caro'?L.filter(x=>usd(x.p)>0).sort((a,b)=>usd(b.p)-usd(a.p)).slice(0,4)
+    :modo==='foil'?L.filter(x=>fo(x.p)>0).sort((a,b)=>fo(b.p)-fo(a.p)).slice(0,4)
+    :modo==='es'?L.filter(x=>esEs(x.p)).sort(fecha).slice(0,4):L.slice().sort(fecha).slice(0,4);
+  const box=$('ivtop'); box.hidden=!T.length||(modo==='viejo'&&PR.length<=4); if(box.hidden){box.innerHTML=''; return}
   const prim=(PR.slice().sort((a,b)=>(a.released_at||'').localeCompare(b.released_at||''))[0]||{}).released_at||'';
-  box.innerHTML='<h3>'+esc(tx(caro?'masBuscadas':'masAntiguas'))+'</h3><ul>'+T.map(({p,i})=>{const v=M?(listaPr(pr(p))[0]||'—'):'';
+  const TIT={caro:['masBuscadas','masBuscadasN'],foil:['foilBuscadas','foilBuscadasN'],es:['antiguasEs','antiguasEsN'],viejo:['masAntiguas','masAntiguasN']}[modo];
+  box.innerHTML='<h3>'+esc(tx(TIT[0]))+'</h3><ul>'+T.map(({p,i})=>{const v=modo==='foil'?'USD '+num(fo(p))+' '+tx('prFoil'):M?(listaPr(pr(p))[0]||'—'):'';
       return '<li><button type="button" data-k="'+i+'"'+(i===CMP.cur?' aria-current="true"':'')+'><img src="'+esc((img0(p)||'').replace('/normal/','/small/'))+'" alt="" loading="lazy"><span><b>'+esc(p.set_name)+'</b><small>'+esc((p.released_at||'').slice(0,4)+' · #'+p.collector_number)+'</small></span>'+(v?'<em>'+esc(v)+'</em>':'<i class="fgris"></i>')+'</button></li>'}).join('')+'</ul>'
-    +'<p class="fnota">'+esc(caro?tx('masBuscadasN'):tx('masAntiguasN',prim.slice(0,4)))+'</p>';
+    +'<p class="fnota">'+esc(modo==='viejo'?tx('masAntiguasN',prim.slice(0,4)):tx(TIT[1]))+'</p>';
   box.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s)return; s.value=b.dataset.k; s.dispatchEvent(new Event('change'))});
 }
 function abrirImpv(){
@@ -6900,7 +6918,7 @@ $('iniborrar').onclick=()=>{LS.set('mtg-recientes','[]'); pintarRecientes(); pin
 $('iniqh').onclick=async()=>{INIQH=!INIQH; await pintarInicio(); if(INIQH){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); $('init').setAttribute('tabindex','-1'); $('init').focus({preventScroll:true})}};
 $('inivermz').onclick=()=>{tab(1); plegarLista(false); scrollTo({top:0})};
 $('inivercr').onclick=()=>{tab(2); scrollTo({top:0})};
-document.querySelectorAll('#ini [data-ir]').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); $('tab'+(+b.dataset.ir+1)).focus({preventScroll:true}); scrollTo({top:0}); if(b.dataset.ir==='1')plegarLista(false)});
+document.querySelectorAll('#ini [data-ir]').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); if(b.dataset.ir==='0')inicioIdent(); $('tab'+(+b.dataset.ir+1)).focus({preventScroll:true}); scrollTo({top:0}); if(b.dataset.ir==='1')plegarLista(false)});
 function abrirMazoIni(id,pdf){
   tab(1); scrollTo({top:0}); plegarLista(false); const b=$('mazolista').querySelector('.mazoabrir[data-id="'+CSS.escape(id)+'"]'); if(!b)return; b.click();
   if(pdf){let k=0; const t=setInterval(()=>{k++; if(TL&&TL.length&&!$('dpdfbtn').closest('[hidden]')){clearInterval(t); if($('dpdf').hidden)$('dpdfbtn').click(); $('dpdf').scrollIntoView({block:'start'})} else if(k>80)clearInterval(t)},250)}
