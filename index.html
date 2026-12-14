@@ -2068,6 +2068,942 @@ body:not(.enini) .pie .iniqh{display:none!important}
 
 .txbar #txvoz::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat}
 .txcab{flex-wrap:nowrap;align-items:flex-start}.txcab>span:first-child{flex:1 1 auto;min-width:0}.txcab .txcoste{flex:none;margin-top:3px}
+
+/* ===== Mazos · entrada (lienzo «Mazos · entrada») ===== */
+:root{--maz:#2f7d4a}
+:root[data-theme=dark]{--maz:#7cc495}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--maz:#7cc495}}
+#p2 .dhero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin:-5px 0 30px}
+#p2 .dhero h1{margin:0;font:900 56px/1 var(--archivo);font-stretch:116%;letter-spacing:-1px;color:var(--ink)}
+#p2 .dhero p{margin:0;font-size:19px;line-height:1.5;color:var(--mut)}
+#p2:has(#dcab:not([hidden])) .dhero{display:none}
+#p2 #idxinfo{display:none}
+#p2 .dentrada{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:0;border:0;border-radius:0;background:none;align-items:stretch}
+#p2 .dentrada>div,#p2 .dentrada>.mismazos{display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-sizing:border-box;min-width:0}
+#p2 .dentrada label.lbl,#p2 .mismazos h3{display:flex;align-items:center;gap:10px;margin:0;font:700 24px/1.1 var(--serif);color:var(--ink)}
+#p2 .dentrada label.lbl::before,#p2 .mismazos h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--maz);flex:none}
+#p2 #deck{display:block;width:100%;flex:1 1 340px;min-height:340px;margin:0;box-sizing:border-box;resize:vertical;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:500 16px/1.6 var(--sans)}
+#p2 #deck::placeholder{color:var(--mut)}
+#p2 .dacciones{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+#p2 .dacciones button,#p2 .mismazos .mazocopiab button,#p2 #mazoimp2{display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 16px;border-radius:12px;font:700 15px var(--sans);white-space:nowrap}
+#p2 .dacciones button.alt,#p2 .mismazos .mazocopiab button,#p2 #mazoimp2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#p2 .dacciones #dload{background:var(--acc);color:var(--acc-ink);border:0}
+#p2 .dentrada #dayuda{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0 0;margin:0;box-shadow:none}
+#p2 .dentrada #dayuda>summary{padding:0;min-height:0;gap:6px;font-size:15px;line-height:1.5}
+#p2 .dentrada #dayuda .crsect{font:700 15px var(--sans);color:var(--ink)}
+#p2 .dentrada #dayuda .crres{font:500 15px var(--sans);color:var(--mut)}
+#p2 .dentrada #dayuda .crsecin{padding:8px 0 0;font-size:15px;color:var(--mut)}
+#p2 .dentrada #dayuda .crsecin p{margin:0 0 6px}
+#p2 .dentrada #dayuda code{font-size:14px;color:var(--ink)}
+#p2 .idxayuda{font-size:13.5px}
+/* Mis mazos */
+#p2 #mazolista{max-height:none;overflow:visible;padding:0;gap:8px}
+#p2 #mazolista li{gap:6px}
+#p2 #mazolista .mazoabrir{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 12px 7px 9px;border-radius:14px;border:1px solid var(--line);border-left-width:1px;background:var(--card);color:var(--ink);text-align:left;font-size:15px}
+#p2 #mazolista li[aria-current] .mazoabrir{border-color:var(--maz);box-shadow:inset 3px 0 0 var(--maz)}
+#p2 #mazolista li.fijo .mazoabrir{border-left:1px solid var(--line)}
+#p2 #mazolista li.fijo[aria-current] .mazoabrir{border-left-color:var(--maz)}
+#p2 .mzmini{width:34px;aspect-ratio:63/88;border-radius:2px;background:#161311;overflow:hidden;display:block}
+#p2 .mzmini img{display:block;width:100%;height:100%;object-fit:cover}
+#p2 .mzt{display:flex;flex-direction:column;gap:1px;min-width:0}
+#p2 .mzt>b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .mzmeta{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--mut);white-space:nowrap}
+#p2 .mzcol{display:inline-flex;gap:2px}
+#p2 .mzcol img{width:15px;height:15px;display:block}
+#p2 .mzab{color:var(--maz);font-weight:700}
+#p2 .mzusd{font:700 14px var(--sans);color:var(--gold);white-space:nowrap}
+#p2 .mzusd:empty{display:none}
+#p2 #mazolista .mazofijar,#p2 #mazolista .mazoquitar{width:38px;flex:none;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:20px;min-height:0}
+#p2 #mazolista .mazofijar[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:#d4a64a1f}
+#p2 .mazocopia{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--mut)}
+#p2 .mazocopia p{margin:0}
+#p2 .mazocopiab{gap:8px}
+#p2 #mazoexp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p2 .mazovacio:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border-radius:14px;background:var(--bg);border:1px dashed var(--marco);line-height:1.45}
+#p2 .mazovacio b{font-size:16px;color:var(--ink)}
+#p2 .mazovacio span{font-size:14.5px;color:var(--mut)}
+#p2 .mazovacio:not([hidden])~.mazocopia{display:none}
+
+/* ===== Mazos · mazo cargado (lienzo «Mazos · mazo cargado»), computadora ===== */
+@media (min-width:721px){
+#p2 .dpanel{display:flex;flex-direction:column;gap:26px;margin:0;padding:0;border:0;border-radius:0;background:none}
+#p2 .dentrada+.dpanel{margin-top:26px}
+#p2 .dpanel>[hidden]{display:none!important}
+/* Cabecera */
+#p2 .dcab{display:grid;grid-template-columns:92px minmax(0,1fr) auto;column-gap:22px;row-gap:14px;align-items:center;margin:0;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+#p2 .dcab .dcmini{grid-row:1;grid-column:1;width:92px;aspect-ratio:63/88;border-radius:5px;background:#161311;overflow:hidden;display:block}
+#p2 .dcab .dcmini img{display:block;width:100%;height:100%;object-fit:cover}
+#p2 .dcab .tit{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:8px;min-width:0}
+#p2 .dcab h2{margin:0;font:900 40px/1.02 var(--archivo);font-stretch:112%;letter-spacing:-.5px;color:var(--ink)}
+#p2 .dcab .dres{margin:0;font-size:16px;color:var(--mut)}
+#p2 .dcab .dres b{font-weight:400}
+#p2 .dchips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#p2 .dchips:empty{display:none}
+#p2 .dchip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--ink)}
+#p2 .dchipsim{display:inline-flex;gap:3px}
+#p2 .dchipsim img{width:18px;height:18px;display:block}
+#p2 .dcab .dprecio{grid-row:1;grid-column:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0;padding-left:22px;border-left:1px solid var(--line);text-align:right}
+#p2 .dcab .dprecio .dprl{font-size:14px;font-weight:700;color:var(--mut);margin:0}
+#p2 .dcab .dprecio b{font:900 34px/1 var(--archivo);color:var(--ink);font-variant-numeric:tabular-nums}
+#p2 .dcab .dprecio #dprecioS{font-size:14px;color:var(--mut);margin:0;max-width:300px}
+#p2 .dcabpie{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+#p2 .dcabnota{margin:0;font-size:14px;color:var(--mut)}
+#p2 .dcabacc{flex:none;display:flex;gap:8px}
+#p2 .dcabacc #deditar{order:1}#p2 .dcabacc #dmazosbtn{order:2}#p2 .dcabacc #dcompartir{order:3}
+#p2 .dcabacc>button,#p2 #dplegar{display:inline-flex;align-items:center;height:44px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans)}
+#p2 .dcab .dfranjabtn{display:none}
+#p2 #dbar{margin:-14px 0 0}
+/* Barra fija */
+#p2 .dherr{position:sticky;top:0;z-index:6;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 8px 20px rgba(8,26,22,.06)}
+#p2 .dherr #dfiltro{flex:1 1 auto;min-width:180px;max-width:300px;height:46px;min-height:46px;padding:0 12px 0 38px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6a60' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/17px no-repeat;color:var(--ink);font:500 15px var(--sans)}
+#p2 .dherr .vistas{display:flex;padding:4px;gap:2px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow:visible}
+#p2 .dherr .vistas button{height:34px;min-height:34px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--mut);font:600 14.5px var(--sans);box-shadow:none}
+#p2 .dherr .vistas button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--maz)}
+#p2 .dherr .trad{display:inline-flex;align-items:center;height:46px;min-height:46px;box-sizing:border-box;padding:0 12px;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#p2 .dherr .trad:has(input:checked){border-color:var(--line)}
+#p2 .dherr .trad .interruptor{gap:10px;font:700 14.5px var(--sans);color:var(--ink);align-items:center}
+#p2 .dherr .trad .pista{width:36px;height:20px;border-radius:10px;background:#b9cbc2;margin:0}
+#p2 .dherr .trad .pista::after{top:2px;left:2px;width:16px;height:16px;box-shadow:none;background:#fff}
+#p2 .dherr .trad input:checked+.pista{background:var(--maz)}
+#p2 .dherr .trad input:checked+.pista::after{transform:translateX(16px)}
+#p2 .dherr .trad .dinfo{display:none}
+#p2 .dherr .dacc{display:flex;align-items:center;gap:8px;margin-left:auto;padding-left:16px;border-left:1px solid var(--line)}
+#p2 .dherr .dsep{display:none}
+#p2 .dherr .dmenu>summary{display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 12px 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans)}
+#p2 .dherr .dmenu>summary::after{display:none}
+#p2 .dherr .dmenu[open]>summary{background:var(--bg)}
+#p2 .dchev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#p2 .dmenu[open]>summary .dchev{transform:rotate(180deg)}
+#p2 .dherr #dpdfbtn{display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:700 15px var(--sans);margin:0}
+#p2 .dimpr{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#p2 .dherrinfo{margin:0;padding:0}
+#p2 .dherrinfo:not(:has(#dherrest:not(:empty))):not(:has(#estilodes:not([hidden]))){display:none}
+#p2 .dentrada[hidden]+.dpanel{margin-top:-10px}
+#p2 #dsaltos{display:none}
+/* Estadísticas */
+#p2 .dfranja{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:14px;align-items:stretch;margin:0;padding:0;border:0;border-radius:0;background:none}
+#p2 .dfranja.sinrev{grid-template-columns:1.3fr 1fr 1fr}
+#p2 .dfranja .fb{display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-width:0}
+#p2 .dfranja .fb[hidden]{display:none}
+#p2 .dfranja .fb>small{display:block;margin:0;font:700 18px/1.2 var(--serif);color:var(--ink)}
+#p2 #fcurva{flex:1;min-height:120px;display:flex;align-items:stretch;gap:2px}
+#p2 #fcurva>div{flex:1;min-width:0;width:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;font:400 12.5px var(--sans);color:var(--mut)}
+#p2 #fcurva .fn{text-align:center;font-weight:700;min-height:16px}
+#p2 #fcurva .fx{text-align:center}
+#p2 #fcurva .h{flex:1;height:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 3px}
+#p2 #fcurva .hp{display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden}
+#p2 #fcurva .hp i{display:block;width:auto;min-height:0;border-radius:0;box-shadow:inset 0 0 0 1px #00000018}
+#p2 #fcurva .h0{height:3px;border-radius:2px;background:var(--line)}
+#p2 .fleyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut)}
+#p2 .fleyenda:empty{display:none}
+#p2 .fleyenda span{display:inline-flex;align-items:center;gap:5px}
+#p2 .fleyenda i{width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px #0000002e}
+#p2 #fcolores{display:flex;flex-direction:column;gap:14px;font-size:15px}
+#p2 .fcbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+#p2 #fcolores .fcbar i{display:block;width:auto;height:auto;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #00000018}
+#p2 #fcolores ul,#p2 #ftipos ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--ink)}
+#p2 #fcolores li{display:flex;align-items:center;gap:8px}
+#p2 #fcolores li img{width:18px;height:18px}
+#p2 #fcolores li span{flex:1}
+#p2 #ftipos li{display:flex;justify-content:space-between;gap:10px}
+#p2 .fnota{margin:auto 0 0;font-size:13px;color:var(--mut)}
+#p2 .frev{gap:8px;font-size:15px;color:var(--ink)}
+#p2 .frev li{align-items:center;gap:8px}
+#p2 .frev li::before{width:20px;height:20px;margin:0;font:700 12px/20px var(--sans);color:#fff}
+#p2 .frev .ok::before{background:var(--maz);color:#fff}
+#p2 .frev .mal{font-weight:500}
+#p2 .frev .mal::before{background:var(--bad);color:#fff}
+#p2 .fver{margin-top:auto;align-self:flex-start;padding:0;min-height:0;border:0;background:none;color:var(--gold);font:700 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#p2 .dfranja .dstats{grid-column:1/-1;margin:0;padding:0;border:0}
+#p2 .dfranja .dstats:not([open]){display:none}
+#p2 .dfranja .dstats>summary{display:none}
+#p2 .dfranja .dstats[open]{padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+/* Ir a, fila de grupos */
+#p2 .dira{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#p2 .dira .dirt{font-size:14px;font-weight:700;color:var(--mut);margin-right:4px}
+#p2 .dira a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+#p2 .dira a span{color:var(--mut)}
+#p2 .dira a.fuera{border:1px dashed var(--marco);background:var(--bg)}
+#p2 .dira a:hover{border-color:var(--maz)}
+#p2 .dirsep{width:1px;height:24px;background:var(--line);margin:0 6px}
+#p2 .dgfila{display:flex;align-items:center;justify-content:space-between;margin-bottom:-8px}
+#p2 .dgfila>span{font-size:14.5px;font-weight:700;color:var(--mut)}
+#p2 #dplegar{height:40px;min-height:40px;padding:0 14px;border-radius:10px;font-size:14.5px}
+/* Galería */
+#p2 #dgrid{padding:0;max-width:none;display:flex;flex-direction:column;gap:26px}
+#p2 .dgrupo{padding:0;margin:0;border:0}
+#p2 .dgrupo+.dgrupo{margin:0;padding:0;border:0}
+#p2 #dgrid:not(.lista) .dsubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 18px;align-items:start}
+#p2 #dgrid:not(.lista) .dsub{grid-column:span var(--n,1);min-width:0;margin:0;scroll-margin-top:96px}
+#p2 #dgrid:not(.lista) .dsub+.dsub{margin:0}
+#p2 #dgrid:not(.lista) .dsub>.dg4{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:18px;max-width:none}
+#p2 .dsub h4{margin:0 0 12px;font:inherit}
+#p2 .dsubt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px 0 4px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:700 22px/1.1 var(--serif)}
+#p2 .dsubt:hover{background:var(--bg)}
+#p2 .dsubt .pt,#p2 .dgrupo .pt{width:10px;height:10px;border-radius:50%;background:var(--maz);flex:none}
+#p2 .dsubt .nm{flex:none;font:inherit;color:inherit}
+#p2 .dsubt .n{font:600 15px var(--sans);color:var(--mut);flex:1;padding-top:3px}
+#p2 .dsubt .pt,#p2 .dsubt .dchev{align-self:center}
+#p2 .dsubt .usd{font:400 13px var(--sans);align-self:center;color:var(--mut);white-space:nowrap}
+#p2 .dsub:not([data-cols="1"]) .dsubt .usd:not(:empty)~.dchev{margin-left:0}
+#p2 .dsub[data-cols="1"] .dsubt .usd{display:none}
+#p2 .dsubt .dchev{width:18px;height:18px;color:var(--mut)}
+#p2 .dsubt .res{display:none}
+#p2 #dgrid:not(.lista) .dsub.plegado{grid-column:1/-1}
+#p2 .dsub.plegado>.dg4{display:none!important}
+#p2 .dsub.plegado h4{margin:0}
+#p2 .dsub.plegado .dsubt{min-height:60px;padding:8px 14px 8px 16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px}
+#p2 .dsub.plegado .dsubt .n{flex:none}
+#p2 .dsub.plegado .dsubt .res{align-self:center;display:flex;flex:1;min-width:0;align-items:center;gap:12px;padding-left:14px;border-left:1px solid var(--line);font:400 14.5px var(--sans);color:var(--mut)}
+#p2 .dsub.plegado .dsubt .resim{display:flex;gap:4px;flex:none}
+#p2 .dsub.plegado .dsubt .resim i{width:24px;aspect-ratio:63/88;border-radius:2px;background:#161311;overflow:hidden;display:block}
+#p2 .dsub.plegado .dsubt .resim img{width:100%;height:100%;object-fit:cover;display:block}
+#p2 .dsub.plegado .dsubt .resn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .dsub.plegado .dsubt .usd{display:inline}
+#p2 .dsub.plegado .dsubt .dchev{transform:rotate(180deg)}
+#p2 .dsub.plegado+.dsub.plegado{margin-top:-18px}
+/* Tarjeta */
+#p2 #dgrid:not(.lista) .tile{position:relative;display:flex;flex-direction:column;gap:9px;contain-intrinsic-size:auto 225px auto 418px}
+#p2 #dgrid:not(.lista) .tile.doble{grid-column:auto}
+#p2 #dgrid:not(.lista) .tile .caras{display:block;position:relative}
+#p2 #dgrid:not(.lista) .tile.doble .caras{display:block}
+#p2 #dgrid:not(.lista) .tile .cw{border:0;border-radius:11px;background:#161311}
+#p2 #dgrid:not(.lista) .tile.doble .cw.dorso{display:none}
+#p2 #dgrid:not(.lista) .tile.doble.volteada .cw:first-child{display:none}
+#p2 #dgrid:not(.lista) .tile.doble.volteada .cw.dorso{display:block}
+#p2 #dgrid:not(.lista) .tile .caras:hover .cw{box-shadow:0 0 0 2px var(--acc)}
+#p2 .tile .idi{top:7px;left:7px;height:20px;padding:0 7px;border:0;border-radius:6px;font:700 12px/20px var(--sans);background:#fff;color:#12302a;box-shadow:inset 0 0 0 1px #12302a33}
+#p2 .tile .idi.es{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+#p2 .tile .qty{top:7px;right:7px;height:20px;padding:0 7px;border-radius:6px;background:#12302a;color:#fff;font:700 12px/20px var(--sans)}
+#p2 .tile .lado{left:7px;bottom:7px;height:20px;padding:0 7px;border-radius:6px;background:#12302a;color:#fff;font:700 12px/20px var(--sans)}
+#p2 #dgrid:not(.lista) .tile .voltea{position:absolute;right:-12px;top:calc((100% - 57px - 48px - 18px) / 2 - 16px);z-index:2;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(8,26,22,.18)}
+#p2 #dgrid:not(.lista) .tile .voltea[hidden]{display:none}
+#p2 #dgrid:not(.lista) .tile .voltea[aria-pressed=true]{background:#2f6fb2;border-color:#2f6fb2;color:#fff}
+#p2 .tile .voltea svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p2 #dgrid.lista .tile .voltea{display:none}
+#p2 #dgrid:not(.lista) .tile .cap{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0;white-space:normal;overflow:visible;line-height:1.25}
+#p2 #dgrid:not(.lista) .tile .cap b{font:700 15px/1.25 var(--sans);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+#p2 .tile .tusd{flex:none;margin-top:2px;font-size:13px;color:var(--mut);white-space:nowrap}
+#p2 #dgrid.lista .tile .tusd{margin-left:8px}
+#p2 #dgrid:not(.lista) .tile .selw{margin-top:auto}
+#p2 #dgrid:not(.lista) .tile button.selc{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;width:100%;min-height:48px;box-sizing:border-box;padding:6px 10px 6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);text-align:left;line-height:1.2;align-content:center;row-gap:0}
+#p2 #dgrid:not(.lista) .tile .selc b{grid-column:1;grid-row:1;font:700 14px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid:not(.lista) .tile .selc span{grid-column:1;grid-row:2;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid:not(.lista) .tile .selc i{display:none}
+#p2 #dgrid:not(.lista) .tile .selc::after{grid-column:2;grid-row:1/span 2;content:"";width:16px;height:16px;border:0;margin:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+#p2 #dgrid:not(.lista) .tile .selc[aria-expanded=true]{border-color:var(--acc)}
+#p2 #dgrid:not(.lista) .tile .selc[aria-expanded=true]::after{transform:rotate(180deg);border:0}
+/* Fuera del mazo */
+#p2 .dfuera{display:flex;flex-direction:column;padding:20px 22px 6px;border-radius:20px;border:1.5px dashed var(--marco)}
+#p2 .dfcab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px}
+#p2 .dfcab h2{margin:0;font:700 24px var(--serif);color:var(--ink)}
+#p2 .dfcab span{font-size:14.5px;color:var(--mut)}
+#p2 .dfcol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:49px;padding:18px 0;border-top:1px solid var(--line)}
+#p2 .dfuera .dgrupo{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+#p2 .dfuera .dgrupo+.dgrupo::before{content:"";position:absolute;left:-25px;top:0;bottom:0;width:1px;background:var(--line)}
+#p2 .dfuera .dgrupo h3{display:flex;align-items:baseline;gap:10px;margin:0;font:700 22px/1.1 var(--serif);color:var(--ink)}
+#p2 .dfuera .dgrupo h3 .pt{align-self:center;background:none;border:2px dashed var(--maz);box-sizing:border-box}
+#p2 .dfuera .dgrupo h3 .n{font:600 15px var(--sans);color:var(--mut)}
+#p2 .dgcab{display:flex;flex-direction:column;gap:6px;margin-top:-8px}
+#p2 .dgcab p{margin:0;font-size:14.5px;color:var(--mut)}
+#p2 .dgcab p:empty{display:none}
+#p2 .dgctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#p2 .dgusd{font-size:14px;color:var(--mut)}
+#p2 .dgusd:empty{display:none}
+#p2 .dgpdf{display:inline-flex;align-items:center;gap:10px;min-height:36px;font:700 14.5px var(--sans);color:var(--ink);cursor:pointer}
+#p2 .dgpdf input{position:absolute;opacity:0;width:1px;height:1px}
+#p2 .dgpdf .pista{position:relative;flex:none;width:36px;height:20px;border-radius:10px;background:#b9cbc2}
+#p2 .dgpdf .pista::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+#p2 .dgpdf input:checked+.pista{background:var(--maz)}
+#p2 .dgpdf input:checked+.pista::after{left:18px}
+#p2 .dgpdf input:focus-visible+.pista{outline:3px solid #2f6fb2;outline-offset:2px}
+#p2 .dgpdf .v{font-weight:600;color:var(--mut)}
+#p2 #dgrid:not(.lista) .dfuera .dg4{display:grid;grid-template-columns:repeat(auto-fill,200px);gap:18px;align-items:stretch;max-width:none}
+#p2 #dgrid.lista .dfuera .dg4{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== Mazos · vista «Lista» y grupos plegados, computadora ===== */
+#p2 .tile .cidi,#p2 .tile .ctipo{display:none}
+#p2 #dgrid:not(.lista) .tile .cnom{display:block;flex:1;min-width:0}
+#p2 .dlcab{display:none}
+@media (min-width:721px){
+#p2 #dpanel:has(#dgrid.lista) #dfranja{display:none}
+#p2 #dgrid.lista .dlcab{display:grid;grid-template-columns:44px 44px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.3fr) 90px;gap:14px;padding:0 30px;margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--mut)}
+#p2 .dlcab .r{text-align:right}
+#p2 #dgrid.lista .dsubs{display:flex;flex-direction:column;gap:10px}
+#p2 #dgrid.lista .dsub{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin:0}
+#p2 #dgrid.lista .dsub+.dsub{margin:0}
+#p2 #dgrid.lista .dsub h4{margin:0}
+#p2 #dgrid.lista .dsubt{min-height:52px;padding:0 16px;border-radius:0;font-size:21px;background:none;box-shadow:none}
+#p2 #dgrid.lista .dsubt:hover{background:var(--bg)}
+#p2 #dgrid.lista .dsub .dsubt .usd{display:inline}
+#p2 #dgrid.lista .dsub.plegado .dsubt .res{display:none}
+#p2 #dgrid.lista .dsub.plegado .dsubt .n{flex:1}
+#p2 #dgrid.lista .dsub.plegado+.dsub.plegado{margin-top:0}
+#p2 #dgrid.lista .dg4{display:block;max-width:none}
+#p2 #dgrid.lista .tile{position:relative;display:grid;grid-template-columns:44px 44px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.3fr) 90px;align-items:center;column-gap:14px;min-height:64px;padding:6px 14px;border-top:1px solid var(--line);border-bottom:0;contain-intrinsic-size:auto 1100px auto 64px}
+#p2 #dgrid.lista .tile>.caras{grid-column:2;grid-row:1;display:block;width:38px}
+#p2 #dgrid.lista .tile .cw{position:static;width:38px;border:0;border-radius:3px;background:#161311}
+#p2 #dgrid.lista .tile .idi,#p2 #dgrid.lista .tile .lado,#p2 #dgrid.lista .tile .ph{display:none}
+#p2 #dgrid.lista .tile .qty{position:absolute;left:14px;top:50%;right:auto;width:44px;transform:translateY(-50%);padding:0;border-radius:0;background:none;color:var(--ink);font-size:0;text-align:right;height:auto}
+#p2 #dgrid.lista .tile .qty::after{content:attr(data-q);font:700 16px var(--sans)}
+#p2 #dgrid.lista .tile .cap{display:contents}
+#p2 #dgrid.lista .tile .cnom{grid-column:3;grid-row:1;display:flex;align-items:center;gap:8px;min-width:0}
+#p2 #dgrid.lista .tile .cnom b{font:700 15.5px var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .cidi:not([hidden]){display:inline-block;flex:none;height:20px;padding:0 6px;border-radius:6px;background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font:700 11.5px/20px var(--sans)}
+#p2 #dgrid.lista .tile .cidi.es{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+#p2 #dgrid.lista .tile .cat{display:none}
+#p2 #dgrid.lista .tile .cap.aviso .cat{display:inline;grid-column:4;grid-row:1;color:var(--bad);font-size:14px}
+#p2 #dgrid.lista .tile .ctipo{display:block;grid-column:4;grid-row:1;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .selw{grid-column:5;grid-row:1;margin:0}
+#p2 #dgrid.lista .tile .tusd{grid-column:6;grid-row:1;justify-self:end;margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+#p2 #dgrid.lista .tile .retry{grid-column:3/-1;grid-row:2}
+#p2 #dgrid.lista .tile .impchk{grid-column:3;grid-row:2}
+#p2 #dgrid.lista .tile button.selc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;align-content:center;align-items:center;width:100%;max-width:none;min-height:48px;box-sizing:border-box;padding:6px 10px 6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);text-align:left;line-height:1.2}
+#p2 #dgrid.lista .tile .selc b{grid-column:1;grid-row:1;font:700 14px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .selc span{grid-column:1;grid-row:2;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .selc i{display:none}
+#p2 #dgrid.lista .tile .selc::after{grid-column:2;grid-row:1/span 2;content:"";width:16px;height:16px;border:0;margin:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+#p2 #dgrid.lista .dfuera .dg4{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+#p2 #dgrid.lista .dfuera .dg4>.tile:first-child{border-top:0}
+#p2 #dgrid.lista .dfuera .tile{grid-template-columns:44px 44px minmax(0,1fr) minmax(0,1fr) 90px}
+#p2 #dgrid.lista .dfuera .tile .ctipo{display:none}
+#p2 #dgrid.lista .dfuera .tile .selw{grid-column:4}
+#p2 #dgrid.lista .dfuera .tile .tusd{grid-column:5}
+#p2 #dgrid.lista .dfcol{grid-auto-flow:row;row-gap:24px}
+#p2 #dgrid.lista .dfuera .dgrupo+.dgrupo::before{display:none}
+}
+
+/* ===== Mazos en el celular ===== */
+#p2 .dcorto,#p2 .mzplg,#p2 .fdots,#p2 .mzsec{display:none}
+#p2 .mazocuerpo{display:contents}
+#p2 .mzbusca[hidden],#p2 .mznada[hidden],#p2 .mzvertodos[hidden]{display:none}
+#p2 .dres .rcmd,#p2 .dres .rp:has(.rcmd){display:none}
+#p2 .dsubmas{display:none}
+#p2 .dchev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#p2 .dimpr{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#p2 .dpanel>.dstats:not([open]){display:none}
+#p2 .dpanel>.dstats{margin:0;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+#p2 .dpanel>.dstats>summary{display:none}
+@media (min-width:721px){#p2 .mzbusca input{width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--sans)}
+  #p2 .mzbusca{margin:0}#p2 .mznada{margin:0;font-size:14px;color:var(--mut)}#p2 .mzvertodos{display:none}}
+@media (max-width:720px){
+/* Entrada */
+#p2 .dhero{align-items:flex-start;text-align:left;gap:4px;margin:0 0 16px}
+#p2 .dhero h1{font:900 34px/1.02 var(--archivo);font-stretch:112%;letter-spacing:-.5px;text-wrap:balance}
+#p2 .dhero p{font-size:15.5px;line-height:1.45}
+#p2 .dentrada{display:flex;flex-direction:column;gap:16px;padding:0;border:0;background:none}
+#p2 .dentrada>div,#p2 .dentrada>.mismazos{padding:16px;border-radius:20px;gap:14px}
+#p2 .dentrada label.lbl,#p2 .mismazos h3{font-size:21px}
+#p2 #deck{flex:none;height:190px;min-height:190px;padding:12px 14px;font:500 15px/1.6 var(--sans)}
+#p2 .dacciones{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#p2 .dacciones #dload{grid-column:1/-1;height:48px;min-height:48px;justify-content:center;font-size:16px}
+#p2 .dacciones button.alt{justify-content:center;padding:0 10px}
+#p2 .dacciones #dcuenta{grid-column:1/-1}#p2 .dacciones #dcuenta:empty{display:none}
+#p2 .dlargo{display:none}#p2 .dcorto{display:inline}
+#p2 .dentrada #dayuda{padding-top:10px}
+#p2 .dentrada #dayuda>summary{font-size:14.5px;min-height:28px}
+/* Mis mazos plegable */
+#p2 .dentrada>.mismazos{padding:0;gap:0;border-radius:18px}
+#p2 .mismazos h3{display:none}
+#p2 .mzplg{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:6px 16px;border:0;border-radius:18px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+#p2 .mzplg .pt{width:10px;height:10px;border-radius:50%;background:var(--maz);flex:none}
+#p2 .mzplgt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.2}
+#p2 .mzplgt>span{display:flex;align-items:baseline;gap:8px}
+#p2 .mzplgt b{font:700 21px var(--serif)}
+#p2 #mzplgn{font:600 14px var(--sans);color:var(--mut)}
+#p2 #mzplgs{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #mzplgs:empty{display:none}
+#p2 .mzplg .dchev{width:18px;height:18px}
+#p2 .mzplg[aria-expanded=true] .dchev{transform:rotate(180deg)}
+#p2 .mismazos:has(#mazovacio:not([hidden])) .mzplg{display:none}
+#p2 .mismazos:has(#mazovacio:not([hidden])) h3{display:flex;padding:16px 16px 0}
+#p2 .mismazos:has(#mazovacio:not([hidden])) .mazocuerpo{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+#p2 .mazocuerpo{display:none}
+#p2 .mismazos.abierto .mazocuerpo{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
+#p2 .mzbusca input{width:100%;height:44px;padding:0 12px 0 38px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6a60' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/17px no-repeat;color:var(--ink);font:500 15px var(--sans)}
+#p2 #mazolista{gap:6px}
+#p2 #mazolista li.mzsec:not([hidden]){display:flex;align-items:center;gap:6px;padding:4px 2px 0;font-size:13px;font-weight:700;color:var(--mut)}
+#p2 #mazolista li.mzsec span{font-weight:600}
+#p2 #mazolista .mazoabrir{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:7px 10px 7px 8px;border-radius:13px}
+#p2 .mzmini{width:30px}
+#p2 .mzmeta{font-size:13px;gap:6px}
+#p2 .mzcol img{width:14px;height:14px}
+#p2 .mzusd{display:none}
+#p2 #mazolista .mazofijar,#p2 #mazolista .mazoquitar{width:40px}
+#p2 .mzvertodos:not([hidden]){display:flex;justify-content:center;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px var(--sans)}
+#p2 .mazocopia{margin-top:0}
+/* Mazo cargado: cabecera */
+#p2 .dpanel{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;border:0;border-radius:0;background:none}
+#p2 .dpanel>[hidden]{display:none!important}
+#p2 .dentrada+.dpanel{margin-top:16px}
+#p2 .dcab{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:14px;row-gap:14px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+#p2 .dcab .dcmini{grid-column:1;grid-row:1;width:58px;aspect-ratio:63/88;border-radius:3px;background:#161311;overflow:hidden;display:block}
+#p2 .dcab .dcmini img{display:block;width:100%;height:100%;object-fit:cover}
+#p2 .dcab .tit{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+#p2 .dcab h2{margin:0;font:900 25px/1.05 var(--archivo);font-stretch:110%;color:var(--ink)}
+#p2 .dcab .dres{margin:0;font-size:14px;color:var(--mut)}
+#p2 .dcab .dres b{font-weight:400}
+#p2 .dres .rp:has(.rdist),#p2 .dres .rp:has(.rdis){display:none}
+#p2 .dres .rp:has(.rcmd){display:inline}#p2 .dres .rcmd{display:inline}
+#p2 .dchips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#p2 .dchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut)}
+#p2 .dchip:first-child:not(:has(.dchipsim)){display:none}
+#p2 .dchipsim{display:inline-flex;gap:2px}
+#p2 .dchipsim img{width:16px;height:16px;display:block}
+#p2 .dcab .dprecio{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;margin:0;padding:10px 0 0;border-top:1px solid var(--line);text-align:left}
+#p2 .dcab .dprecio .dprl{grid-column:1;grid-row:1;font-size:14px;font-weight:700;color:var(--mut);margin:0}
+#p2 .dcab .dprecio #dprecioS{grid-column:1;grid-row:2;font-size:13px;color:var(--mut);margin:0}
+#p2 .dcab .dprecio b{grid-column:2;grid-row:1/span 2;font:900 22px/1 var(--archivo);color:var(--ink)}
+#p2 .dcabpie{grid-column:1/-1;display:block;padding:0;border:0}
+#p2 .dcabnota{display:none}
+#p2 .dcabacc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#p2 .dcabacc #deditar{order:1}#p2 .dcabacc #dmazosbtn{order:2}#p2 .dcabacc #dcompartir{order:3}
+#p2 .dcabacc>button{display:flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans);white-space:nowrap}
+#p2 #dcab .dfranjabtn{display:none}
+#p2 #dpanel #dfranja:not([hidden]){display:grid}
+/* Acciones, buscador, interruptor y vista */
+#p2 .dherr{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"acc acc" "bus trad" "vis vis";gap:16px 8px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#p2 .dherr .dacc{grid-area:acc;position:static;display:grid;grid-template-columns:1.45fr 1fr .95fr;gap:8px;padding:0;margin:0;border:0;background:none;box-shadow:none}
+#p2 .dherr .dacc>*{min-width:0;flex:none}
+#p2 .dherr .dsep,#p2 .dherr #dcompartir2{display:none}
+#p2 .dherr .dmenu{display:flex}
+#p2 .dherr .dmenu>summary{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:44px;min-height:44px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans);white-space:nowrap}
+#p2 .dherr .dmenu>summary::after{display:none}
+#p2 .dherr .dmenu .largo{display:inline}#p2 .dherr .dmenu .corto{display:none}
+#p2 #dacc .dmenu>:not(summary){position:absolute;top:calc(100% + 6px);bottom:auto;left:0;right:auto;width:min(300px,calc(100vw - 36px));min-width:0;max-width:none}
+#p2 #dacc #dexpmenu>:not(summary){left:auto;right:0}
+#p2 .dherr #dpdfbtn{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-height:44px;padding:0 8px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:700 14px var(--sans);margin:0}
+#p2 .dherr #dpdfbtn .largo{display:none}#p2 .dherr #dpdfbtn .corto{display:inline}
+#p2 .dherr #dfiltro{grid-area:bus;width:100%;min-width:0;max-width:none;height:44px;min-height:44px;padding:0 12px 0 38px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f6a60' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px center/17px no-repeat;color:var(--ink);font:500 15px var(--sans)}
+#p2 .dherr .trad{grid-area:trad;display:inline-flex;align-items:center;height:44px;min-height:44px;padding:0 10px;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#p2 .dherr .trad .interruptor{gap:8px;font:700 14px var(--sans);color:var(--ink);align-items:center;white-space:nowrap}
+#p2 .dherr .trad .pista{width:36px;height:20px;border-radius:10px;background:#b9cbc2;margin:0}
+#p2 .dherr .trad .pista::after{top:2px;left:2px;width:16px;height:16px;box-shadow:none;background:#fff}
+#p2 .dherr .trad input:checked+.pista{background:var(--maz)}
+#p2 .dherr .trad input:checked+.pista::after{transform:translateX(16px)}
+#p2 .dherr .trad .dinfo{display:none}
+#p2 .dherr .vistas{grid-area:vis;display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:2px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow:visible;order:0}
+#p2 .dherr .vistas button{height:34px;min-height:34px;padding:0;border-radius:9px;border:0;background:transparent;color:var(--mut);font:600 14.5px var(--sans);justify-content:center}
+#p2 .dherr .vistas button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--maz)}
+#p2 .dherrinfo{margin:0;padding:0}
+#p2 .dherrinfo:not(:has(#dherrest:not(:empty))):not(:has(#estilodes:not([hidden]))){display:none}
+#p2 #dsaltos{display:none}
+/* Estadísticas que se deslizan */
+#p2 .dfranja{display:grid;grid-auto-flow:column;grid-auto-columns:286px;grid-template-columns:none;gap:12px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;border:0;border-radius:0;background:none;scrollbar-width:none}
+#p2 .dfranja::-webkit-scrollbar{display:none}
+#p2 .dfranja .fb{scroll-snap-align:center;display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-width:0;grid-column:auto}
+#p2 .dfranja .fb[hidden]{display:none}
+#p2 .dfranja .fb>small{display:block;margin:0;font:700 18px/1.2 var(--serif);color:var(--ink)}
+#p2 #fcurva{flex:1;min-height:120px;display:flex;align-items:stretch;gap:2px}
+#p2 #fcurva>div{flex:1;min-width:0;width:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;font:400 12.5px var(--sans);color:var(--mut)}
+#p2 #fcurva .fn{text-align:center;font-weight:700;min-height:16px}
+#p2 #fcurva .fx{text-align:center}
+#p2 #fcurva .h{flex:1;height:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 3px}
+#p2 #fcurva .hp{display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden}
+#p2 #fcurva .hp i{display:block;width:auto;min-height:0;border-radius:0;box-shadow:inset 0 0 0 1px #00000018}
+#p2 #fcurva .h0{height:3px;border-radius:2px;background:var(--line)}
+#p2 .fleyenda{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}
+#p2 .fleyenda span{display:inline-flex;align-items:center;gap:5px}
+#p2 .fleyenda i{width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px #0000002e}
+#p2 #fcolores{display:flex;flex-direction:column;gap:14px;font-size:15px}
+#p2 .fcbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+#p2 #fcolores .fcbar i{display:block;width:auto;height:auto;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #00000018}
+#p2 #fcolores ul,#p2 #ftipos ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--ink)}
+#p2 #fcolores li{display:flex;align-items:center;gap:8px}
+#p2 #fcolores li img{width:18px;height:18px}
+#p2 #fcolores li span{flex:1}
+#p2 #ftipos li{display:flex;justify-content:space-between;gap:10px}
+#p2 .fnota{margin:auto 0 0;font-size:13px;color:var(--mut)}
+#p2 .frev{gap:8px;font-size:15px;color:var(--ink)}
+#p2 .frev li{align-items:center;gap:8px}
+#p2 .frev li::before{width:20px;height:20px;margin:0;font:700 12px/20px var(--sans);color:#fff}
+#p2 .frev .ok::before{background:var(--maz);color:#fff}
+#p2 .frev .mal{font-weight:500}
+#p2 .frev .mal::before{background:var(--bad);color:#fff}
+#p2 .fver{margin-top:auto;align-self:flex-start;padding:0;min-height:0;border:0;background:none;color:var(--gold);font:700 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
+#p2 .fdots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-8px}
+#p2 .fdots .fpts{display:flex;gap:5px}
+#p2 .fdots i{width:7px;height:7px;border-radius:4px;background:#b9cbc2}
+#p2 .fdots i.on{width:18px;background:var(--maz)}
+#p2 .fdots>span:last-child{font-size:13px;color:var(--mut);margin-left:6px}
+#p2 .dpanel:has(#dfranja[hidden]) .fdots,#p2 .dpanel:has(#dgrid.lista) .fdots{display:none}
+#p2 #dpanel:has(#dgrid.lista) #dfranja{display:none}
+#p2 .dstats:not([open]){display:none}
+#p2 .dstats{margin:0;padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+#p2 .dstats>summary{display:none}
+/* Ir a */
+#p2 .dira{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 2px;scrollbar-width:none}
+#p2 .dira::-webkit-scrollbar{display:none}
+#p2 .dira .dirt{display:none}
+#p2 .dira a{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+#p2 .dira a span{color:var(--mut)}
+#p2 .dira a.fuera{border:1px dashed var(--marco);background:var(--bg)}
+#p2 .dirsep{flex:none;width:1px;height:24px;align-self:center;background:var(--line)}
+#p2 .dgfila{display:flex;align-items:center;justify-content:space-between;margin:0}
+#p2 .dgfila>span{font-size:14px;font-weight:700;color:var(--mut)}
+#p2 #dplegar{height:40px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14.5px var(--sans)}
+/* Grupos en tarjetas, de a dos columnas */
+#p2 #dgrid{padding:0;max-width:none;width:auto;display:flex;flex-direction:column;gap:16px}
+#p2 .dgrupo{padding:0;margin:0;border:0}
+#p2 .dgrupo+.dgrupo{margin:0;padding:0;border:0}
+#p2 #dgrid:not(.lista) .dsubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#p2 .dsub{min-width:0;margin:0;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);scroll-margin-top:120px}
+#p2 .dsub+.dsub{margin:0}
+#p2 #dgrid:not(.lista) .dsub{grid-column:span min(var(--n,1),2)}
+#p2 #dgrid:not(.lista) .dsub[data-cols="1"]{grid-column:span 1}
+#p2 #dgrid:not(.lista) .dsub:not([data-cols="1"]){grid-column:1/-1}
+#p2 #dgrid:not(.lista) .dsub>.dg4{display:grid;grid-template-columns:repeat(min(var(--n,1),2),minmax(0,1fr));gap:12px}
+#p2 #dgrid:not(.lista) .dsub[data-cols="1"]>.dg4{grid-template-columns:minmax(0,1fr)}
+#p2 #dgrid:not(.lista) .dsub:not([data-cols="1"])>.dg4{grid-template-columns:repeat(2,minmax(0,1fr))}
+#p2 .dsub:not(.todas)>.dg4>.tile:nth-child(n+3){display:none}
+#p2 .dsubmas{display:flex;justify-content:center;width:100%;margin-top:12px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+#p2 .dsub.plegado .dsubmas{display:none}
+#p2 #dfiltro:not(:placeholder-shown)~* .dsubmas{display:none}
+#p2 .dsub h4{margin:0 0 10px;font:inherit}
+#p2 .dsubt{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 2px 0 4px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;font:700 19px/1.1 var(--serif)}
+#p2 .dsubt .pt{width:10px;height:10px;border-radius:50%;background:var(--maz);flex:none}
+#p2 .dsubt .nm{flex:1;min-width:0;font:inherit;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .dsubt .n{flex:none;font:600 14px var(--sans);color:var(--mut);padding:0}
+#p2 .dsubt .usd{font:400 12.5px var(--sans);color:var(--mut);white-space:nowrap}
+#p2 .dsub[data-cols="1"]:not(.plegado) .dsubt .usd{display:none}
+#p2 .dsubt .dchev{width:18px;height:18px;color:var(--mut);flex:none}
+#p2 .dsubt .res{display:none}
+#p2 .dsub.plegado{grid-column:1/-1!important;padding:0}
+#p2 .dsub.plegado>.dg4{display:none!important}
+#p2 .dsub.plegado h4{margin:0}
+#p2 .dsub.plegado .dsubt{min-height:52px;padding:0 14px}
+#p2 .dsub.plegado .dsubt .dchev{transform:rotate(180deg)}
+/* Tarjeta */
+#p2 #dgrid:not(.lista) .tile{position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;contain-intrinsic-size:auto 160px auto 320px}
+#p2 #dgrid:not(.lista) .tile.doble{grid-column:auto}
+#p2 #dgrid:not(.lista) .tile .caras{display:block;position:relative}
+#p2 #dgrid:not(.lista) .tile .cw{border:0;border-radius:9px;background:#161311}
+#p2 #dgrid:not(.lista) .tile.doble .cw.dorso{display:none}
+#p2 #dgrid:not(.lista) .tile.doble.volteada .cw:first-child{display:none}
+#p2 #dgrid:not(.lista) .tile.doble.volteada .cw.dorso{display:block}
+#p2 .tile .idi{top:7px;left:7px;height:20px;padding:0 7px;border:0;border-radius:6px;font:700 12px/20px var(--sans);background:#fff;color:#12302a;box-shadow:inset 0 0 0 1px #12302a33}
+#p2 .tile .idi.es{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+#p2 .tile .qty{top:7px;right:7px;height:20px;padding:0 7px;border-radius:6px;background:#12302a;color:#fff;font:700 12px/20px var(--sans)}
+#p2 .tile .lado{left:7px;bottom:7px;height:20px;padding:0 8px;border-radius:6px;background:#12302a;color:#fff;font:700 12px/20px var(--sans)}
+#p2 #dgrid:not(.lista) .tile .voltea{position:absolute;right:6px;top:calc((100% - 51px - 44px - 14px) * .42);z-index:2;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(8,26,22,.25)}
+#p2 #dgrid:not(.lista) .tile .voltea[hidden]{display:none}
+#p2 #dgrid:not(.lista) .tile .voltea[aria-pressed=true]{background:#2f6fb2;border-color:#2f6fb2;color:#fff}
+#p2 .tile .voltea svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p2 #dgrid:not(.lista) .tile .cap{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0;white-space:normal;overflow:visible;line-height:1.25;font-size:14px}
+#p2 #dgrid:not(.lista) .tile .cnom{display:block;flex:1;min-width:0}
+#p2 #dgrid:not(.lista) .tile .cap b{font:700 14px/1.25 var(--sans);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#p2 .tile .tusd{flex:none;margin-top:2px;font-size:12.5px;color:var(--mut);white-space:nowrap}
+#p2 #dgrid:not(.lista) .tile .selw{margin-top:auto}
+#p2 #dgrid:not(.lista) .tile button.selc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;row-gap:0;align-content:center;align-items:center;width:100%;min-height:44px;box-sizing:border-box;padding:4px 6px 4px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--mut);text-align:left;line-height:1.2}
+#p2 #dgrid:not(.lista) .tile .selc b{grid-column:1;grid-row:1;font:700 13px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid:not(.lista) .tile .selc span{grid-column:1;grid-row:2;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .tile .selc .sdis{display:none}
+#p2 #dgrid:not(.lista) .tile .selc i{display:none}
+#p2 #dgrid:not(.lista) .tile .selc::after{grid-column:2;grid-row:1/span 2;content:"";width:16px;height:16px;border:0;margin:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Lista en el celular: una fila por carta */
+#p2 #dgrid.lista .dsubs{display:flex;flex-direction:column;gap:12px}
+#p2 #dgrid.lista .dsub{padding:0;overflow:hidden}
+#p2 #dgrid.lista .dsub h4{margin:0}
+#p2 #dgrid.lista .dsubt{min-height:48px;padding:0 14px}
+#p2 #dgrid.lista .dg4{display:block}
+#p2 #dgrid.lista .dsub:not(.todas)>.dg4>.tile:nth-child(n+3){display:grid}
+#p2 #dgrid.lista .dsubmas{display:none}
+#p2 #dgrid.lista .tile{position:relative;display:grid;grid-template-columns:22px 26px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:0;min-height:56px;padding:6px 12px;border-top:1px solid var(--line);border-bottom:0;contain-intrinsic-size:auto 350px auto 56px}
+#p2 #dgrid.lista .tile>.caras{grid-column:2;grid-row:1/span 2;width:26px;display:block}
+#p2 #dgrid.lista .tile .cw{position:static;width:26px;border:0;border-radius:2px;background:#161311}
+#p2 #dgrid.lista .tile .idi,#p2 #dgrid.lista .tile .lado,#p2 #dgrid.lista .tile .ph,#p2 #dgrid.lista .tile .voltea,#p2 #dgrid.lista .tile .ctipo,#p2 #dgrid.lista .tile .cat{display:none}
+#p2 #dgrid.lista .tile .qty{position:absolute;left:12px;top:50%;right:auto;width:22px;transform:translateY(-50%);padding:0;border-radius:0;background:none;color:var(--ink);font-size:0;text-align:right;height:auto}
+#p2 #dgrid.lista .tile .qty::after{content:attr(data-q);font:700 14px var(--sans)}
+#p2 #dgrid.lista .tile .cap{display:contents}
+#p2 #dgrid.lista .tile .cnom{grid-column:3;grid-row:1;display:block;min-width:0}
+#p2 #dgrid.lista .tile .cnom b{display:block;font:700 13.5px/1.25 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .cidi:not([hidden]){display:inline-block;grid-column:4;grid-row:1;height:18px;padding:0 6px;border-radius:5px;background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font:700 11px/18px var(--sans)}
+#p2 #dgrid.lista .tile .cnom .cidi{display:none!important}
+#p2 #dgrid.lista .tile .tusd{grid-column:4;grid-row:2;justify-self:end;font-size:12px}
+#p2 #dgrid.lista .tile .selw{grid-column:3;grid-row:2;margin:0;min-width:0}
+#p2 #dgrid.lista .tile button.selc{display:block;width:100%;min-height:0;padding:0;border:0;background:none;color:var(--mut);font:400 12px/1.3 var(--sans);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 #dgrid.lista .tile .selc b{font:400 12px var(--sans);color:var(--mut)}
+#p2 #dgrid.lista .tile .selc span::before{content:" · "}
+#p2 #dgrid.lista .tile .selc i,#p2 #dgrid.lista .tile .selc::after,#p2 #dgrid.lista .tile .selc .sdis{display:none}
+#p2 .dlcab{display:none!important}
+/* Fuera del mazo */
+#p2 .dfuera{display:flex;flex-direction:column;padding:16px 14px 6px;border-radius:20px;border:1.5px dashed var(--marco)}
+#p2 .dfcab{display:flex;flex-direction:column;gap:4px;padding-bottom:12px}
+#p2 .dfcab h2{margin:0;font:700 21px var(--serif);color:var(--ink)}
+#p2 .dfcab span{font-size:13.5px;color:var(--mut)}
+#p2 .dfcol{display:flex;flex-direction:column;gap:0}
+#p2 .dfuera .dgrupo{display:flex;flex-direction:column;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#p2 .dfuera .dgrupo h3{display:flex;align-items:baseline;gap:10px;margin:0;font:700 19px/1.1 var(--serif);color:var(--ink)}
+#p2 .dfuera .dgrupo .pt{width:10px;height:10px;border-radius:50%;align-self:center;border:2px dashed var(--maz);box-sizing:border-box;flex:none}
+#p2 .dfuera .dgrupo h3 .n{font:600 14px var(--sans);color:var(--mut)}
+#p2 .dgcab{display:flex;flex-direction:column;gap:6px;margin-top:-6px}
+#p2 .dgcab p{margin:0;font-size:13.5px;color:var(--mut)}
+#p2 .dgcab p:empty{display:none}
+#p2 .dgctl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#p2 .dgusd{font-size:13.5px;color:var(--mut)}
+#p2 .dgpdf{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-left:auto;font:700 14px var(--sans);color:var(--ink)}
+#p2 .dgpdf input{position:absolute;opacity:0;width:1px;height:1px}
+#p2 .dgpdf .pista{position:relative;flex:none;width:36px;height:20px;border-radius:10px;background:#b9cbc2}
+#p2 .dgpdf .pista::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+#p2 .dgpdf input:checked+.pista{background:var(--maz)}
+#p2 .dgpdf input:checked+.pista::after{left:18px}
+#p2 .dgpdf .v{display:none}
+#p2 #dgrid:not(.lista) .dfuera .dg4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#p2 #dgrid.lista .dfuera .dg4{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+#p2 #dgrid.lista .dfuera .dg4>.tile:first-child{border-top:0}
+}
+
+/* ===== Barra compacta del celular ===== */
+#p2 .dbarcel{display:none}
+@media (max-width:720px){
+#p2 .dbarcel:not([hidden]){display:flex;flex-direction:column;gap:8px;position:fixed;top:0;left:0;right:0;z-index:30;padding:10px 18px 10px;background:var(--fondo);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(8,26,22,.12)}
+#p2 .dbcfila{position:relative;display:flex;align-items:center;gap:10px}
+#p2 .dbcmini{width:24px;aspect-ratio:63/88;border-radius:2px;background:#161311;overflow:hidden;flex:none}
+#p2 .dbcmini img{display:block;width:100%;height:100%;object-fit:cover}
+#p2 .dbct{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+#p2 .dbct b{font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .dbct small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .dbcpdf{display:inline-flex;align-items:center;gap:6px;height:40px;min-height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:700 14px var(--sans);flex:none}
+#p2 .dbcmas{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+#p2 .dbcmas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#p2 .dbcmas[aria-expanded=true]{background:var(--bg)}
+#p2 .dbcmenu:not([hidden]){position:absolute;top:calc(100% + 6px);right:0;z-index:2;display:flex;flex-direction:column;min-width:200px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px rgba(8,26,22,.22)}
+#p2 .dbcmenu button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px var(--sans);text-align:left}
+#p2 .dbcmenu button:hover,#p2 .dbcmenu button:focus-visible{background:var(--bg)}
+#p2 .dbcira{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+#p2 .dbcira::-webkit-scrollbar{display:none}
+#p2 .dbcira .dirt{display:none}
+#p2 .dbcira a{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}
+#p2 .dbcira a span{color:var(--mut)}
+#p2 .dbcira a.fuera{border:1px dashed var(--marco);background:var(--bg)}
+#p2 .dbcira a.on{border:1.5px solid var(--maz);background:color-mix(in srgb,var(--maz) 14%,var(--card))}
+#p2 .dbcira .dirsep{flex:none;width:1px;height:22px;align-self:center;background:var(--line)}
+body.conbarcel #p2 .dsub,body.conbarcel #p2 .dfuera .dgrupo{scroll-margin-top:118px}
+#p2 .dsubt{gap:6px;font-size:18px}
+}
+
+/* ===== Mazos en anchos intermedios (721–1199 px) ===== */
+@media (min-width:721px) and (max-width:1199px){
+#p2 .dherr #dpdfbtn .largo{display:none}#p2 .dherr #dpdfbtn .corto{display:inline}
+#p2 .dherr .trad .interruptor{white-space:nowrap}
+#p2 .dherr #dfiltro{min-width:140px}
+}
+@media (min-width:721px) and (max-width:999px){
+#p2 .dherr{flex-wrap:wrap;row-gap:10px}
+#p2 .dherr #dfiltro{max-width:none}
+#p2 .dherr .dacc{flex:1 1 100%;margin-left:0;padding:10px 0 0;border-left:0;border-top:1px solid var(--line);justify-content:flex-end}
+#p2 .dfranja,#p2 .dfranja.sinrev{grid-template-columns:1fr 1fr}
+#p2 #dgrid:not(.lista) .dsubs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#p2 #dgrid:not(.lista) .dsub[data-cols="4"],#p2 #dgrid:not(.lista) .dsub[data-cols="5"]{grid-column:span 3}
+#p2 #dgrid:not(.lista) .dsub[data-cols="4"]>.dg4,#p2 #dgrid:not(.lista) .dsub[data-cols="5"]>.dg4{grid-template-columns:repeat(3,minmax(0,1fr))}
+#p2 .dcab{grid-template-columns:80px minmax(0,1fr) auto;padding:20px 22px}
+#p2 .dcab .dcmini{width:80px}
+#p2 .dcab h2{font-size:32px}
+#p2 .dcabpie{flex-wrap:wrap}
+#p2 #dgrid.lista .tile,#p2 #dgrid.lista .dlcab{grid-template-columns:36px 40px minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr) 76px;column-gap:10px}
+}
+
+/* ===== Menús «Cambiar diseños» y «Exportar» ===== */
+#p2 .dmcab{display:none}
+#p2 #dacc .dmenu>.destilo,#p2 #dacc .dmenu>.dexport{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 16px 40px rgba(8,26,22,.18)}
+#p2 #dacc .dmenu>.destilo{width:300px;max-width:none}
+#p2 #dacc .dmenu>.dexport{width:270px;max-width:none;padding:8px}
+#p2 .destilo .dmt{margin:0;font:700 15px var(--sans);color:var(--ink)}
+#p2 .destilo .dmn{margin:0 0 6px;font-size:13px;line-height:1.4;color:var(--mut)}
+#p2 .estradios{display:flex;flex-direction:column;gap:2px}
+#p2 .estr{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:9px;font-size:14px;color:var(--ink);cursor:pointer}
+#p2 .estr input{appearance:none;-webkit-appearance:none;flex:none;width:18px;min-width:18px;max-width:18px;height:18px;min-height:0;padding:0;box-sizing:border-box;margin:0;border-radius:50%;border:1.5px solid #b9cbc2;background:var(--card);display:grid;place-items:center}
+#p2 .estr input:checked{border-color:var(--maz)}
+#p2 .estr input:checked::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--maz)}
+#p2 .estr input:focus-visible{outline:3px solid #2f6fb2;outline-offset:2px}
+#p2 .estr:has(input:checked){background:var(--sel-f)}
+#p2 .estr:hover{background:var(--bg)}
+#p2 .estr:has(input:checked):hover{background:var(--sel-f)}
+#p2 .dmbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+#p2 .dmbtn button{height:36px;min-height:36px;padding:0 14px;border-radius:10px;font:700 14px var(--sans)}
+#p2 .dmbtn #estilocan{border:0;background:none;color:var(--ink)}
+#p2 .dmbtn #estiloap{border:0;background:var(--ink);color:var(--bg)}
+#p2 .dexpi{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:0;padding:10px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;white-space:normal}
+#p2 .dexpi:hover{background:var(--bg)}
+#p2 .dexpi svg{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#p2 .dexpi span{display:flex;flex-direction:column;gap:2px}
+#p2 .dexpi b{font:700 14px var(--sans)}
+#p2 .dexpi small{font-size:12.5px;line-height:1.35;color:var(--mut);font-weight:400}
+#p2 .dherr .dmenu[open]>summary{border-color:var(--maz);box-shadow:inset 0 0 0 1px var(--maz);background:var(--card)}
+/* Aviso después de aplicar o copiar */
+#p2 .dpanel>.dherrinfo:not([hidden]):has(#dherrest:not(:empty)){display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--maz)}
+#p2 .dherrinfo #dherrest{flex:1;margin:0;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px}
+#p2 .dherrinfo #dherrest::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--maz) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+#p2 .dherrinfo #estilodes{height:36px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+@media (max-width:720px){
+#p2 #dacc .dmenu>.destilo,#p2 #dacc .dmenu>.dexport{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:61;width:auto;max-width:none;max-height:85vh;overflow:auto;padding:8px 18px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;box-shadow:0 -12px 36px rgba(8,26,22,.25)}
+#p2 #dacc .dmenu>.destilo::before,#p2 #dacc .dmenu>.dexport::before{content:"";align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 6px}
+#p2 #dacc .dmenu[open]::before{content:"";position:fixed;inset:0;z-index:60;background:rgba(8,26,22,.45)}
+#p2 .dmcab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+#p2 .dmcab b{font:700 22px var(--serif);color:var(--ink)}
+#p2 .dmx{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+#p2 .dmx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#p2 .estr{min-height:44px;font-size:15px}
+#p2 .dmbtn button{height:44px;min-height:44px}
+#p2 .dexpi{padding:12px 8px;border-radius:12px}
+body.conhoja .navcel{visibility:hidden}
+}
+
+/* ===== Elegir el diseño de una carta ===== */
+.dsdlg{width:min(1100px,calc(100vw - 40px));max-width:none;max-height:min(820px,calc(100vh - 40px));padding:0;border-radius:22px;border:1px solid var(--line);background:var(--fondo);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;font-family:var(--sans);line-height:1.45}
+.dsdlg[open]{display:flex;flex-direction:column}
+.dsdlg::backdrop{background:rgba(6,20,16,.55)}
+.dscab{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+.dsmini{width:40px;flex:none;aspect-ratio:63/88;border-radius:3px;overflow:hidden;background:#161311}
+.dsmini img{display:block;width:100%;height:100%;object-fit:cover}
+.dscabt{flex:1;min-width:0}
+.dscabt h2{margin:0;font:900 26px/1.05 var(--archivo);font-stretch:110%;color:var(--ink)}
+.dscabt span{font-size:14.5px;color:var(--mut)}
+.dsx{width:44px;height:44px;min-height:0;flex:none;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.dsx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dscuerpo{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;padding:20px 22px}
+.dsizq{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+.dscaja{display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.dscaja h3{margin:0;font:700 18px var(--serif);color:var(--ink)}
+.dsactc{display:flex;gap:12px;align-items:center}
+.dsacti{position:relative;display:block;width:54px;flex:none;aspect-ratio:63/88;border-radius:3px;overflow:hidden;background:#161311}
+.dsacti img{display:block;width:100%;height:100%;object-fit:cover}
+.dsacti i{position:absolute;left:2px;top:2px;padding:0 4px;border-radius:4px;background:var(--acc);color:var(--acc-ink);font:700 10px/16px var(--sans);font-style:normal}
+.dsactt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.25}
+.dsactt b{font:700 19px var(--serif);color:var(--ink)}
+.dsactt>span{font-size:13.5px;color:var(--mut)}
+.dsactf{display:flex;align-items:center;gap:8px;margin-top:4px}
+.dsmiac p{margin:0;font-size:14.5px;color:var(--mut)}
+#dsmia{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.dsmiab{display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans)}
+.dsmiab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dsquitar{border:0;background:none;padding:0;min-height:0;color:var(--bad);font:700 14px var(--sans);cursor:pointer}
+.dsmiaop{display:block;width:100%;cursor:pointer}
+.dsmiaop input{position:absolute;opacity:0;width:1px;height:1px}
+.dsmiac2{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.dsmiaop input:checked+.dsmiac2{border:2px solid var(--maz);background:var(--sel-f);padding:9px}
+.dsmiaop input:focus-visible+.dsmiac2{outline:3px solid #2f6fb2;outline-offset:2px}
+.dsmiac2 .dsacti{width:40px}
+.dsmiac2 .dsactt b{font:700 15px var(--sans)}
+.dsder{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow-y:auto;margin-right:-8px;padding-right:8px;scrollbar-width:thin}
+.dsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsbt{font-size:14px;font-weight:700;color:var(--mut);margin-right:2px}
+.dssep{width:1px;height:24px;background:var(--line);margin:0 6px}
+.dschip{height:38px;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px var(--sans)}
+.dschip[aria-pressed=true]{border-color:var(--maz);background:var(--maz);color:#fff;font-weight:700}
+:root[data-theme=dark] .dschip[aria-pressed=true]{color:#0c1f1a}
+.dsagr{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:38px;font:700 14px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.dsagr input{position:absolute;opacity:0;width:1px;height:1px}
+.dsagr .pista{position:relative;flex:none;width:32px;height:18px;border-radius:9px;background:#b9cbc2}
+.dsagr .pista::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.dsagr input:checked+.pista{background:var(--maz)}
+.dsagr input:checked+.pista::after{left:16px}
+.dsagr input:focus-visible+.pista{outline:3px solid #2f6fb2;outline-offset:2px}
+.dsnota{margin:-4px 0 0;font-size:13.5px;color:var(--mut)}
+.dslista{display:flex;flex-direction:column;gap:10px}
+.dsvacio{margin:0;padding:20px;border-radius:16px;background:var(--card);border:1px dashed var(--marco);color:var(--mut)}
+.dsg{border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dsg>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 16px;cursor:pointer;list-style:none;color:var(--ink)}
+.dsg>summary::-webkit-details-marker{display:none}
+.dsg .pt{width:10px;height:10px;border-radius:50%;background:var(--maz);flex:none}
+.dsgn{flex:1;font:700 21px/1 var(--serif)}
+.dsgc{font-size:14px;color:var(--mut)}
+.dsg .dchev{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dsg[open] .dchev{transform:rotate(180deg)}
+.dsgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;padding:0 12px 12px}
+.dsgrid.plano{grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+.dsop{position:relative;display:block;min-width:0;cursor:pointer}
+.dsop input{position:absolute;opacity:0;width:1px;height:1px}
+.dsopc{display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.dsop:hover .dsopc{border-color:var(--acc)}
+.dsop input:checked+.dsopc{border:2px solid var(--maz);background:var(--sel-f);padding:11px}
+.dsop input:focus-visible+.dsopc{outline:3px solid #2f6fb2;outline-offset:2px}
+.dsopi{display:flex;justify-content:center;padding:4px 0 2px}
+.dsopi img{display:block;width:78px;aspect-ratio:63/88;object-fit:cover;border-radius:4px;background:#161311}
+.dsgrid.plano .dsopi img{width:96px}
+.dsopf{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px}
+.dsopu{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.dsl{height:20px;padding:0 7px;border-radius:6px;background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font:700 12px/20px var(--sans)}
+.dsl.es{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+.dsopt{display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.dsopt b{font-size:14.5px}
+.dsopt>span{font-size:13px;color:var(--mut)}
+.dsopt .dsen,.dsactt .dsen{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#22683b}
+:root[data-theme=dark] .dsen{color:#7cc495!important}
+.dsen::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--maz)}
+.dsmas{align-self:center;height:36px;min-height:36px;padding:0 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+.dspie{display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--card);border-top:1px solid var(--line)}
+#dspien{flex:1;font-size:13.5px;color:var(--mut)}
+#dscan{height:44px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans)}
+#dsok{height:44px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:700 15px var(--sans)}
+@media (max-width:900px) and (min-width:721px){.dscuerpo{grid-template-columns:240px minmax(0,1fr)}.dsgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.dsgrid.plano{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){
+.dsdlg{width:100vw;max-width:100vw;height:auto;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0;border:0}
+.dscab{position:relative;padding:20px 16px 12px;align-items:flex-start}
+.dscab::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.dsmini{display:none}
+.dscabt h2{font-size:22px}
+.dscabt span{font-size:13px}
+.dsx{width:40px;height:40px}
+.dscuerpo{display:flex;flex-direction:column;gap:12px;padding:12px 16px;overflow-y:auto}
+.dscuerpo>*{flex:none;min-height:auto}
+.dsizq{overflow:visible;gap:10px}
+.dsder{overflow:visible;margin:0;padding:0}
+.dscaja{padding:10px 12px;border-radius:16px;gap:6px}
+.dsact h3{font:700 12.5px var(--sans);color:var(--mut)}
+.dsact .dsactc{position:relative}
+.dsact .dsacti{width:36px}
+.dsact .dsactt b{font:700 15px var(--sans)}
+.dsact .dsactt>span{font-size:12.5px}
+.dsact .dsactf{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+.dsact .dsactf .dsopu{display:none}
+.dsmiac{border-style:dashed;background:none}
+.dsmiac h3{display:none}
+.dsmiac p{display:none}
+.dsmiac .dsmiab{width:100%;height:40px;min-height:40px;border:0;background:none;padding:0;justify-content:flex-start}
+.dsbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.dsbar::-webkit-scrollbar{display:none}
+.dschip{flex:none}
+.dsagr{display:inline-flex;flex:none;margin-left:10px}
+.dsgrid,.dsgrid.plano{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 8px 8px}
+.dsgrid.plano{padding:0}
+.dsopi img,.dsgrid.plano .dsopi img{width:72px}
+.dsgn{font-size:18px}
+.dspie{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#dspien{font-size:13px}
+#dscan{display:none}
+}
+
+/* ===== Imprimir el mazo (ventana) ===== */
+.dpdfdlg{width:min(1100px,calc(100vw - 40px));max-width:none;max-height:min(860px,calc(100vh - 40px));padding:0;border-radius:22px;border:1px solid var(--line);background:var(--fondo);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;font-family:var(--sans);line-height:1.45}
+#p2 .dpanel>.dpdfdlg{margin:auto}
+.dpdfdlg::backdrop{background:rgba(6,20,16,.55)}
+.dpdfdlg[open]{display:flex}
+#p2 .dpdfdlg .dpdf{display:flex;flex-direction:column;flex:1;min-width:0;width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none}
+#p2 .dpdfdlg .dpdf[hidden]{display:none}
+#p2 .pdfcab{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--card);border-bottom:1px solid var(--line)}
+#p2 .pdfico{width:40px;height:40px;flex:none;border-radius:12px;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center}
+#p2 .pdfico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#p2 .pdfcabt{flex:1;min-width:0}
+#p2 .pdfcabt h3{margin:0;font:900 26px/1.05 var(--archivo);font-stretch:110%;color:var(--ink)}
+#p2 #pdfsub{font-size:14.5px;color:var(--mut)}
+#p2 .dpdfdlg .pdfcuerpo{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;padding:20px 22px;align-items:start}
+#p2 .dpdfdlg .pdfopc{display:flex;flex-direction:column;gap:14px;min-width:0}
+#p2 .dpdfdlg .pdft{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mut)}
+#p2 .pdfpres{display:flex;flex-direction:column;gap:8px}
+#p2 .pdfpr{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+#p2 .pdfpr input{appearance:none;-webkit-appearance:none;flex:none;width:18px;min-width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border-radius:50%;border:1.5px solid #b9cbc2;background:var(--card);display:grid;place-items:center}
+#p2 .pdfpr input:checked{border-color:var(--maz)}
+#p2 .pdfpr input:checked::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--maz)}
+#p2 .pdfpr:has(input:checked){border:2px solid var(--maz);background:var(--sel-f);padding:11px 13px}
+#p2 .pdfpr:has(input:focus-visible){outline:3px solid #2f6fb2;outline-offset:2px}
+#p2 .pdfpr>span{display:flex;flex-direction:column;gap:2px}
+#p2 .pdfpr b{font:700 15px var(--sans);color:var(--ink)}
+#p2 .pdfpr em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--maz)}
+#p2 .pdfpr small{font-size:13px;color:var(--mut);line-height:1.35}
+#p2 .pdfhojaw label,#p2 .pdfavz .pdfop label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mut)}
+#p2 .dpdfdlg select{width:100%;max-width:100%;min-width:0}
+#p2 .dpdfdlg select,#p2 .dpdfdlg input[type=number]{height:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans)}
+#p2 .pdfseg{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:2px;margin:0 0 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+#p2 .pdfseg button{height:36px;min-height:36px;border:0;border-radius:9px;background:none;color:var(--mut);font:600 14.5px var(--sans)}
+#p2 .pdfseg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--maz)}
+#p2 .dpdfdlg .pdfmodo>label.chk{display:none}
+#p2 .dpdfdlg #pdfgrupos{display:flex;flex-direction:column;gap:4px}
+#p2 .dpdfdlg .pdfmodo #pdfelegir{display:none}
+#p2 .dpdf:not(.modoeleg) .pdfeleg{display:none}
+#p2 .dpdf.modoeleg #pdfgrupos,#p2 .dpdf.modoeleg .pdfque>label.chk{display:none}
+#p2 .dpdfdlg label.chk{display:flex;align-items:center;gap:10px;min-height:32px;font-size:14.5px;color:var(--ink)}
+#p2 .pdfeleg{display:flex;flex-direction:column;gap:8px}
+#p2 .pdfelegbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+#p2 .pdfelegbar input{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px var(--sans)}
+#p2 .pdfelegbar button{height:40px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+#p2 .pdfelegn{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+#p2 .pdfeleglista{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+#p2 .pdfeg{border-radius:12px;background:var(--card);border:1px solid var(--line)}
+#p2 .pdfeg>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;list-style:none;cursor:pointer}
+#p2 .pdfeg>summary::-webkit-details-marker{display:none}
+#p2 .pdfegc{font-size:12px;font-weight:700;color:var(--mut);min-width:30px}
+#p2 .pdfeg b{font:700 16px var(--serif);flex:1}
+#p2 .pdfeg .n{font-size:13px;color:var(--mut)}
+#p2 .pdfeg .dchev{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:2.2}
+#p2 .pdfeg[open] .dchev{transform:rotate(180deg)}
+#p2 .pdfer{display:grid;grid-template-columns:auto 24px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 12px;border-top:1px solid var(--line);cursor:pointer}
+#p2 .pdferi{width:24px;aspect-ratio:63/88;border-radius:2px;background:#161311;overflow:hidden}
+#p2 .pdferi img{display:block;width:100%;height:100%;object-fit:cover}
+#p2 .pdfert{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+#p2 .pdfert b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .pdfert small{font-size:12px;color:var(--mut)}
+#p2 .pdferq{font-size:13px;color:var(--mut)}
+#p2 .pdfavz{border-radius:14px;background:var(--card);border:1px solid var(--line)}
+#p2 .pdfavz>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;list-style:none;cursor:pointer}
+#p2 .pdfavz>summary::-webkit-details-marker{display:none}
+#p2 .pdfavz>summary>span{flex:1;display:flex;flex-direction:column;line-height:1.25}
+#p2 .pdfavz>summary b{font:700 15px var(--sans);color:var(--ink)}
+#p2 .pdfavz>summary small{font-size:12.5px;color:var(--mut)}
+#p2 .pdfavz .dchev{width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.2}
+#p2 .pdfavz[open] .dchev{transform:rotate(180deg)}
+#p2 .pdfavzc{display:flex;flex-direction:column;gap:8px;padding:4px 14px 14px;border-top:1px solid var(--line)}
+#p2 .pdfavz .pdfop{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:10px}
+#p2 .pdfavz .pdfop select{width:100%}
+#p2 .pdfavz .pdfesc small{font-weight:400;font-size:12px}
+#p2 .dpdfdlg .pdfvista{position:sticky;top:0;margin:0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+#p2 .dpdfdlg .pdfvista canvas{width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:4px;box-shadow:0 2px 10px rgba(8,26,22,.15)}
+#p2 .dpdfdlg .pdfvista figcaption{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+#p2 .dpdfdlg .pdfpag{width:36px;height:36px;min-height:0;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--card);justify-content:center}
+#p2 .dpdfdlg #pdfres{order:9;margin:0;padding:14px 22px 0;border-top:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;color:var(--ink)}
+#p2 .dpdfdlg .pdfnota{order:10;margin:0;padding:2px 22px 14px;background:var(--card);font-size:12.5px;color:var(--mut)}
+#p2 .dpdfdlg #dpdf>.dacciones{order:11;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0;padding:0 22px 16px;background:var(--card)}
+#p2 .dpdfdlg #dpdf>.dacciones[hidden]{display:none}
+#p2 .dpdfdlg #pdfcan{height:44px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--sans)}
+#p2 .dpdfdlg #pdfgo{height:44px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:700 15px var(--sans)}
+#p2 .dpdfdlg #pdfprog{flex:1;height:8px;accent-color:var(--acc)}
+#p2 .dpdfdlg #pdfest{font-size:14px;color:var(--ink)}
+#p2 .dpdfdlg #pdfdespues button{height:40px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+#p2 .dpdfdlg .dsx{width:44px;height:44px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
+#p2 .dpdfdlg .dsx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:720px){
+#p2 .dpanel>.dpdfdlg{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0;border:0}
+#p2 .pdfcab{padding:16px}
+#p2 .pdfico{display:none}
+#p2 .pdfcabt h3{font-size:22px}
+#p2 .dpdfdlg .pdfcuerpo{display:flex;flex-direction:column;padding:14px 16px;gap:14px}
+#p2 .dpdfdlg .pdfvista{position:static;width:100%;box-sizing:border-box;order:-1}
+#p2 .dpdfdlg .pdfvista canvas{max-height:260px;width:auto}
+#p2 .pdfavz .pdfop{grid-template-columns:1fr}
+#p2 .pdfelegbar{grid-template-columns:1fr 1fr}
+#p2 .pdfelegbar input{grid-column:1/-1}
+#p2 .dpdfdlg #pdfres,#p2 .dpdfdlg .pdfnota,#p2 .dpdfdlg #dpdf>.dacciones{padding-left:16px;padding-right:16px}
+#p2 .dpdfdlg #pdfcan{display:none}
+}
+
+/* ===== Estados del mazo ===== */
+#p2 #dbar:not([hidden]){display:block;height:6px;margin:0;border-radius:3px;background:var(--line);overflow:hidden}
+#p2 #dbar>span{display:block;height:100%;border-radius:3px;background:var(--maz);transition:width .3s}
+#p2 .dentrada[hidden]+.dpanel #dbar{margin-top:-8px}
+#p2 .daviso:not([hidden]){display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1.5px solid var(--acc)}
+#p2 .daviso>i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font:700 13px/19px var(--sans);font-style:normal;text-align:center}
+#p2 .daviso>div{flex:1;display:flex;flex-direction:column;line-height:1.35}
+#p2 .daviso b{font-size:14.5px;color:var(--ink)}
+#p2 .daviso span{font-size:13.5px;color:var(--mut)}
+#p2 #davisob{height:40px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
+#p2 .tile.perdida .cw{border:1.5px dashed var(--acc)!important;background:var(--card)!important}
+#p2 .tile.perdida .ph{display:flex;flex-direction:column;gap:6px;color:var(--gold);font-size:14px;text-align:center}
+#p2 .tile.perdida .ph i{width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font:700 12px/17px var(--sans);font-style:normal}
+#p2 .tile.perdida .ph b{font-weight:700}
+#p2 .tile.perdida .ph code{font:500 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);word-break:break-word}
+#p2 .tile.perdida .selw{display:none}
+#p2 .tile .dquis{font-size:13px;color:var(--mut)}
+#p2 .tile .dquis b{color:var(--ink)}
+#p2 .dperd{display:flex;flex-direction:column;gap:6px}
+#p2 .dperd button{height:40px;min-height:40px;width:100%;justify-content:center;border-radius:12px;font:700 14px var(--sans)}
+#p2 .dperd .dperdu{border:0;background:var(--ink);color:var(--bg)}
+#p2 .dperd .dperdq{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#p2 .dvacio:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;border-radius:20px;background:var(--bg);border:1px solid var(--line);text-align:center}
+#p2 .dvacio svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#p2 .dvacio b{font-size:16px;color:var(--ink)}
+#p2 .dvacio span{font-size:14px;color:var(--mut)}
+#p2 #dvaciob{height:40px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--sans)}
 </style>
 </head>
 <body>
@@ -2266,13 +3202,14 @@ body:not(.enini) .pie .iniqh{display:none!important}
 </div>
 
 <div id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+  <div class="dhero" id="dhero"><h1 data-i="dheroT">¿Qué mazo imprimimos?</h1><p data-i="dheroS">Pega tu lista, elige el diseño de cada carta e imprime tu mazo a tamaño real.</p></div>
   <div class="dentrada" id="dentrada">
     <div>
       <label class="lbl" for="deck" data-i="deckLbl">Pega la lista de tu mazo</label>
-      <textarea id="deck" placeholder="1x Sol Ring (tle) 316&#10;3x Forest (tla) 296&#10;1x Command Tower (sld) 7063 *F*" spellcheck="false"></textarea>
+      <textarea id="deck" placeholder="1 Captain America, First Avenger (sld) 1726&#10;1 Sol Ring (msc) 214&#10;8 Plains (msh) 277" spellcheck="false"></textarea>
       <div class="dacciones">
         <button id="dload" data-i="dload">Cargar mazo</button>
-        <button class="alt" id="dejemplo" data-i="dejemplo">Usar un mazo de ejemplo</button>
+        <button class="alt" id="dejemplo"><span class="dlargo" data-i="dejemplo">Usar un mazo de ejemplo</span><span class="dcorto" data-i="dejemploC">Usar un ejemplo</span></button>
         <button class="alt" id="dborrar" data-i="dborrar">Borrar lista</button>
         <span id="dcuenta" aria-live="polite"></span>
       </div>
@@ -2283,35 +3220,52 @@ body:not(.enini) .pie .iniqh{display:none!important}
         <p><code>1x Sol Ring (cmm) 395</code></p>
         <p data-i="ayuda2">Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.</p>
         <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
+        <p class="idxayuda" id="idxayuda" hidden></p>
         </div>
       </details>
     </div>
     <aside class="mismazos" id="mismazos" aria-labelledby="mismazosH">
       <h3 id="mismazosH" data-i="misMazos">Mis mazos</h3>
+      <button type="button" class="mzplg" id="mzplg" aria-expanded="false" aria-controls="mazocuerpo"><span class="pt" aria-hidden="true"></span><span class="mzplgt"><span><b data-i="misMazos">Mis mazos</b><span id="mzplgn"></span></span><small id="mzplgs"></small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mazocuerpo" id="mazocuerpo">
+      <div class="mzbusca" id="mzbusca" hidden><input type="search" id="mzfiltro" data-ip="mzBuscar" data-ia="mzBuscar" placeholder="Buscar en tus mazos" aria-label="Buscar en tus mazos"></div>
       <ul id="mazolista"></ul>
-      <p class="mazovacio" id="mazovacio" data-i="mazoVacio" hidden>Todavía no hay mazos guardados en este navegador. Se guardan solos al cargarlos; si tienes una copia, puedes restaurarla.</p>
+      <p class="mznada" id="mznada" hidden data-i="mzNada">Ningún mazo coincide.</p>
+      <button type="button" class="alt mzvertodos" id="mzvertodos" hidden></button>
+      <div class="mazovacio" id="mazovacio" hidden><b data-i="mazoVacioT">Todavía no hay mazos guardados</b><span data-i="mazoVacio2">Se guardan solos al cargarlos. Si tienes una copia, puedes restaurarla.</span><button type="button" class="alt" id="mazoimp2" data-i="mazoImp">Restaurar copia</button></div>
       <p class="mazoaviso" id="mazoaviso" role="status" hidden><span id="mazoavisot"></span> <button class="alt mini" id="mazorecup" hidden></button></p>
       <div class="mazocopia">
-        <p id="mazocopianota" data-i="mazoCopiaNota">Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.</p>
-        <div class="mazocopiab"><button class="alt mini" id="mazoexp" data-i="mazoExp">Guardar copia</button><button class="alt mini" id="mazoimp" data-i="mazoImp">Restaurar copia</button></div>
+        <p id="mazocopianota" data-i="mazoCopiaNota2">Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.</p>
+        <div class="mazocopiab"><button class="alt mini" id="mazoexp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i="mazoExp2">Guardar una copia</span></button><button class="alt mini" id="mazoimp" data-i="mazoImp">Restaurar copia</button></div>
         <input type="file" id="mazoarch" accept=".json,application/json" hidden>
+      </div>
       </div>
     </aside>
   </div>
   <!-- El mazo cargado va en un panel: cabecera, barra de herramientas, franja de estadísticas y las cartas -->
   <div class="dpanel" id="dpanel">
   <!-- Con el mazo cargado, la lista se pliega en esta cabecera -->
+  <div class="dbarcel" id="dbarcel" hidden>
+    <div class="dbcfila"><span class="dbcmini" id="dbcmini" aria-hidden="true"></span><span class="dbct"><b id="dbcnom"></b><small id="dbcres"></small></span>
+      <button type="button" class="dbcpdf" id="dbcpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span data-i="pdfCorto">PDF</span></button>
+      <button type="button" class="dbcmas" id="dbcmas" aria-haspopup="menu" aria-expanded="false" aria-controls="dbcmenu" data-ia="dbcMas" aria-label="Más acciones del mazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="dbcmenu" id="dbcmenu" role="menu" hidden><button type="button" role="menuitem" data-a="disenos" data-i="estiloLbl">Cambiar diseños</button><button type="button" role="menuitem" data-a="exportar" data-i="exportMenu">Exportar</button><button type="button" role="menuitem" data-a="editar" data-i="editarLista">Editar lista</button><button type="button" role="menuitem" data-a="compartir" data-i="compartir">Compartir</button><button type="button" role="menuitem" data-a="arriba" data-i="irArriba">Ir arriba</button></div></div>
+    <nav class="dbcira" id="dbcira" data-ia="dsaltosAria" aria-label="Ir a una sección"></nav>
+  </div>
   <div class="dcab" id="dcab" hidden>
-    <div class="tit"><h2 id="dnombre"></h2><p id="dresumen" class="dres"></p><p id="dmsg" class="sr" role="status"></p></div>
-    <div class="dprecio" id="dprecio" hidden><b id="dprecioT"></b><small id="dprecioS"></small></div>
+    <span class="dcmini" id="dcmini" aria-hidden="true"></span>
+    <div class="tit"><h2 id="dnombre"></h2><p id="dresumen" class="dres"></p><p class="dchips" id="dchips"></p><p id="dmsg" class="sr" role="status"></p></div>
+    <div class="dprecio" id="dprecio" hidden><small class="dprl" data-i="precioL">Con tus diseños</small><b id="dprecioT"></b><small id="dprecioS"></small></div>
+    <div class="dcabpie"><p class="dcabnota" data-i="dcabNota">Precios de referencia de Scryfall, en vivo. Se guarda solo en este navegador.</p>
     <div class="dcabacc">
     <button class="alt" id="dcompartir" aria-haspopup="dialog" data-i="compartir">Compartir</button>
     <button class="alt" id="deditar" aria-expanded="false" aria-controls="dentrada" data-i="editarLista">Editar lista</button>
     <button class="alt" id="dmazosbtn" aria-expanded="false" aria-controls="dentrada" data-i="misMazosBtn">Mis mazos</button>
-    </div>
+    </div></div>
     <button class="alt mini dfranjabtn" id="dfranjabtn" aria-expanded="false" aria-controls="dfranja" data-i="franjaBtn">Estadísticas y revisión</button>
   </div>
   <div id="dbar" hidden><span></span></div>
+  <div class="daviso" id="daviso" hidden role="status"><i aria-hidden="true">!</i><div><b id="davisot"></b><span id="davisod"></span></div><button type="button" class="alt" id="davisob" data-i="editarLista">Editar lista</button></div>
   <!-- Barra de herramientas: una sola, fija arriba al bajar -->
   <div class="dherr" id="dherr" hidden>
     <input id="dfiltro" type="search" placeholder="Buscar en el mazo" aria-label="Buscar una carta en el mazo" data-ip="dfiltroCorto" data-ia="dfiltro">
@@ -2321,22 +3275,27 @@ body:not(.enini) .pie .iniqh{display:none!important}
       <details class="dmenu dinfo"><summary aria-label="Qué hace" data-ia="tradInfo">?</summary><p id="tradayuda"></p></details>
     </div>
     <div class="dacc" id="dacc">
-    <details class="dmenu" id="destilomenu"><summary><span class="largo" data-i="estiloLbl">Cambiar diseños</span><span class="corto" data-i="estiloCorto">Diseño</span></summary>
+    <details class="dmenu" id="destilomenu"><summary><span class="largo" data-i="estiloLbl">Cambiar diseños</span><span class="corto" data-i="estiloCorto">Diseño</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="destilo">
-        <label for="estilosel" data-i="estiloElige">Diseño para todo el mazo</label>
-        <select id="estilosel"></select>
-        <button id="estiloap" data-i="aplicar">Aplicar</button>
+        <div class="dmcab"><b data-i="estiloLbl">Cambiar diseños</b><button type="button" class="dmx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <p class="dmt" id="estiloTitP" data-i="estiloTit">Cambiar el diseño de todas las cartas</p>
+        <p class="dmn" data-i="estiloNota">Las que no tengan esa opción quedan como están. Se puede deshacer.</p>
+        <label for="estilosel" class="sr" data-i="estiloElige">Diseño para todo el mazo</label>
+        <select id="estilosel" class="sr" tabindex="-1"></select>
+        <div class="estradios" id="estradios" role="radiogroup" aria-labelledby="estiloTitP"></div>
+        <div class="dmbtn"><button type="button" class="alt" id="estilocan" data-i="cancelar">Cancelar</button><button id="estiloap" data-i="aplicar">Aplicar</button></div>
       </div>
     </details>
     <button class="alt solocel" id="dcompartir2" aria-haspopup="dialog" data-i="compartir">Compartir</button>
     <span class="dsep"></span>
-    <details class="dmenu" id="dexpmenu"><summary data-i="exportMenu">Exportar</summary>
+    <details class="dmenu" id="dexpmenu"><summary><span data-i="exportMenu">Exportar</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="dexport">
-        <button class="alt" id="dexport" data-i="exportBtn">Copiar lista con mis diseños</button>
-        <button class="alt" id="dexptxt" data-i="exportTxt">Descargar lista (.txt)</button>
+        <div class="dmcab"><b data-i="exportMenu">Exportar</b><button type="button" class="dmx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <button class="alt dexpi" id="dexport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span><b data-i="exportBtn">Copiar lista con mis diseños</b><small data-i="exportBtnD">Con el set y número de cada diseño elegido, para pegar en Moxfield, Archidekt o aquí mismo.</small></span></button>
+        <button class="alt dexpi" id="dexptxt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b data-i="exportTxt">Descargar lista (.txt)</b><small data-i="exportTxtD">El mismo texto, como archivo.</small></span></button>
       </div>
     </details>
-    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf"><span class="largo" data-i="pdfBtn">PDF para imprimir</span><span class="corto" data-i="pdfCorto">PDF</span></button>
+    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span class="largo" data-i="pdfBtn">PDF para imprimir</span><span class="corto" data-i="pdfCorto">PDF</span></button>
     </div>
   </div>
   <div class="dherrinfo" id="dherrinfo" hidden>
@@ -2345,14 +3304,17 @@ body:not(.enini) .pie .iniqh{display:none!important}
     <button class="alt mini" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
   </div>
   <div class="dfranja" id="dfranja" hidden>
-    <div class="fb fbcurva"><small data-i="fCurva">Curva de maná</small><div id="fcurva"></div></div>
-    <div class="fb"><small data-i="fColores">Colores</small><div id="fcolores"></div></div>
+    <h2 class="sr" data-i="fEstH">Estadísticas del mazo</h2>
+    <div class="fb fbcurva"><small data-i="fCurva">Curva de maná</small><div id="fcurva"></div><div class="fleyenda" id="fleyenda"></div></div>
+    <div class="fb fbcol"><small data-i="fColores">Colores</small><div id="fcolores"></div><p class="fnota" data-i="fColNota">Cartas de cada color, sin tierras.</p></div>
     <div class="fb fbtipos"><small data-i="fTipos">Tipos</small><div id="ftipos"></div></div>
-    <div class="fb" id="frevb" hidden><small data-i="fRev">Revisión de Commander</small><ul class="frev" id="frev"></ul></div>
-    <details class="dstats" id="dstats"><summary data-i="statsVer">Ver estadísticas completas</summary><div id="dstatsc"></div></details>
+    <div class="fb fbrev" id="frevb" hidden><small data-i="fRev">Revisión de Commander</small><ul class="frev" id="frev"></ul></div>
+    <button type="button" class="fver" id="fver" aria-controls="dstats" aria-expanded="false" data-i="statsVer">Ver estadísticas completas</button>
   </div>
-  <section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
-    <h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3>
+  <div class="fdots" id="fdots" aria-hidden="true"><span class="fpts"></span><span data-i="fDesliza">Desliza para ver más</span></div>
+  <details class="dstats" id="dstats"><summary data-i="statsVer">Ver estadísticas completas</summary><div id="dstatsc"></div></details>
+  <dialog class="dpdfdlg" id="dpdfdlg" aria-labelledby="dpdfH"><section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
+    <div class="pdfcab"><span class="pdfico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg></span><div class="pdfcabt"><h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3><span id="pdfsub"></span></div><button type="button" class="dsx" id="pdfx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pdfcuerpo">
       <div class="pdfopc">
         <fieldset class="pdfsec"><legend data-i="pdfSecPapel">Papel y tamaño</legend>
@@ -2394,15 +3356,33 @@ body:not(.enini) .pie .iniqh{display:none!important}
       </figure>
     </div>
     <p id="pdfres"></p>
-    <div class="dacciones"><button id="pdfgo" data-i="pdfGo">Generar PDF</button><progress id="pdfprog" max="100" value="0" hidden></progress><span id="pdfest" role="status" aria-live="polite"></span></div>
+    <div class="dacciones"><button type="button" class="alt" id="pdfcan" data-i="cancelar">Cancelar</button><button id="pdfgo" data-i="pdfGo">Generar PDF</button><progress id="pdfprog" max="100" value="0" hidden></progress><span id="pdfest" role="status" aria-live="polite"></span></div>
     <div class="dacciones" id="pdfdespues" hidden><button class="alt" id="pdfotra" data-i="pdfOtra">Descargar de nuevo</button><button class="alt" id="pdfcomp" data-i="pdfComp" hidden>Compartir</button></div>
     <p class="pdfnota" data-i="pdfNota">Al imprimir elige «Tamaño real» o «100 %». Con «Ajustar a la página» las cartas salen más chicas.</p>
-  </section>
-  <p id="dvacio" hidden data-i="dvacio">Ninguna carta del mazo coincide con esa búsqueda.</p>
+  </section></dialog>
+  <nav class="dira" id="dira" aria-label="Ir a una sección" data-ia="dsaltosAria" hidden></nav>
+  <div class="dgfila" id="dgfila" hidden><span id="dgfilan"></span><button type="button" class="alt" id="dplegar" data-i="plegarTodo">Plegar todo</button></div>
+  <div class="dvacio" id="dvacio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b data-i="dvacio">Ninguna carta del mazo coincide con esa búsqueda.</b><span data-i="dvacioD">Busca por nombre en inglés o en español, o por tipo («tierra», «artefacto»).</span><button type="button" class="alt" id="dvaciob" data-i="dvacioB">Borrar la búsqueda</button></div>
   <div id="dgrid"></div>
   </div>
   <p class="minota idxnota" id="idxinfo" role="status" hidden></p>
 </div>
+<dialog class="dsdlg" id="dsdlg" aria-labelledby="dsh">
+  <div class="dscab"><span class="dsmini" id="dsmini" aria-hidden="true"></span><div class="dscabt"><h2 id="dsh"></h2><span id="dss"></span></div><button type="button" class="dsx" id="dsx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dscuerpo">
+    <div class="dsizq">
+      <section class="dscaja dsact"><h3 data-i="dsAhora">La que usas ahora</h3><div class="dsactc" id="dsact"></div></section>
+      <section class="dscaja dsmiac" id="dsmiac"><h3 data-i="dsMia">Mi versión</h3><div id="dsmia"></div></section>
+    </div>
+    <div class="dsder" id="dsder">
+      <div class="dsbar"><span class="dsbt" data-i="dsOrdenar">Ordenar</span><button type="button" class="dschip" data-o="nuevas" aria-pressed="true" data-i="galNuevas2">Más nuevas</button><button type="button" class="dschip" data-o="baratas" aria-pressed="false" data-i="galBaratas2">Más baratas</button><span class="dssep" aria-hidden="true"></span><span class="dsbt" data-i="dsFiltrar">Filtrar</span><button type="button" class="dschip" data-f="es" aria-pressed="false" data-i="galEs2">En español</button><button type="button" class="dschip" data-f="foil" aria-pressed="false">Foil</button>
+        <label class="dsagr"><input type="checkbox" role="switch" id="dsagr"><span class="pista" aria-hidden="true"></span><span data-i="dsAgrupar">Agrupar por estilo</span></label></div>
+      <p class="dsnota" id="dsnota" hidden></p>
+      <div class="dslista" id="dslista" role="radiogroup"></div>
+    </div>
+  </div>
+  <div class="dspie"><span id="dspien"></span><button type="button" class="alt" id="dscan" data-i="cancelar">Cancelar</button><button type="button" id="dsok"></button></div>
+</dialog>
 <div id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
   <div class="crear">
     <div class="crform">
@@ -2606,6 +3586,20 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  dvacioD:'Busca por nombre en inglés o en español, o por tipo («tierra», «artefacto»).',dvacioB:'Borrar la búsqueda',missT:n=>n===1?'1 carta sin encontrar':n+' cartas sin encontrar',missD1:l=>'La línea «'+l+'» no coincide con ninguna carta. Corrígela o quítala: el resto del mazo ya cargó.',missDn:'Esas líneas no coinciden con ninguna carta. Corrígelas o quítalas: el resto del mazo ya cargó.',quisiste:n=>'¿Quisiste decir '+n+'?',usarX:n=>'Usar «'+n+'»',quitarLinea:'Quitar de la lista',
+  pdfSub:n=>n+' · cartas a tamaño real',pdfComo:'Cómo lo quieres',pdfP1:'El de siempre',pdfP1r:'recomendado',pdfP1d:'A4, 63 × 88 mm, guías de corte en el margen y reversos al lado del frente.',pdfP2:'Borrador en gris',pdfP2d:'Para probar el mazo: escala de grises, gasta menos tinta de color.',pdfP3:'Doble faz',pdfP3d:'El reverso de las cartas de dos caras va detrás del frente. Para impresora a doble cara.',pdfQue:'Qué cartas',pdfPorGrupos:'Por grupos',pdfUnaPorUna:'Elegir una por una',pdfAvz:'Opciones avanzadas',pdfAvzD:'Escala, separación, guías, orden, calidad…',pdfBuscar:'Buscar',pdfMarcarT:'Marcar todas',pdfDesmarcarT:'Desmarcar todas',pdfNMarcD:(n,d)=>n+(n===1?' carta marcada':' cartas marcadas')+' · '+d+(d===1?' distinta':' distintas'),
+  dsAhora:'La que usas ahora',dsMia:'Mi versión',dsOrdenar:'Ordenar',dsFiltrar:'Filtrar',galEs2:'En español',dsAgrupar:'Agrupar por estilo',dsTit:n=>'Elegir diseño de «'+n+'»',dsSub:(en,n,dc)=>en+' en inglés · '+n+(n===1?' impresión':' impresiones')+(dc?' · carta de doble cara':''),dsImp:n=>n+(n===1?' impresión':' impresiones'),dsMiaTxt:'¿Tienes la carta o una imagen tuya? Súbela o sácale una foto y se usa en el mazo y en el PDF.',dsMiaUsar:'Usar mi imagen…',dsMiaCambiar:'Cambiar mi imagen…',dsMiaQuitar:'Quitar',dsMiaTu:'Mi versión (tu imagen)',dsMiaGuardada:'Guardada en este navegador',dsEnMazo:'En el mazo',dsVerMas:'Ver más',dsUsar:'Usar este diseño',dsUsarMia:'Usar mi versión',dsPie:q=>(q>1?'Se cambian las '+q+' copias.':'Se cambia en este mazo.')+' Precios de referencia de Scryfall.',dsNotaEs:'Solo las impresiones que existen en español. Con «Priorizar español», la página elige una de estas.',dsNada:'Ninguna impresión cumple ese filtro.',dsCargando:'Cargando los diseños de esta carta…',dsSoloFoil:'Solo foil',dsDosCaras:'2 caras',dsOpcion:(s,y,n,l,en)=>s+', '+y+', número '+n+', '+(l==='es'?'en español':'en inglés')+(en?', la que está en el mazo':''),
+  estiloTit:'Cambiar el diseño de todas las cartas',estiloNota:'Las que no tengan esa opción quedan como están. Se puede deshacer.',exportBtnD:'Con el set y número de cada diseño elegido, para pegar en Moxfield, Archidekt o aquí mismo.',exportTxtD:'El mismo texto, como archivo.',
+  dbcMas:'Más acciones del mazo',irArriba:'Ir arriba',
+  masGrupo:n=>'y '+n+(n===1?' carta más':' cartas más')+' en este grupo',
+  fDesliza:'Desliza para ver más',
+  dejemploC:'Usar un ejemplo',mzFijados:n=>n+(n===1?' fijado':' fijados'),mzAbiertoN:s=>'abierto: '+s,mzBuscar:'Buscar en tus mazos',mzSecFij:'Fijados',mzSecRec:'Recientes',mzVerTodos:n=>'Ver los '+n+' mazos',mzNada:'Ningún mazo coincide.',
+  dosCaras:'2 caras',lCant:'Cant.',lCarta:'Carta',lTipo:'Tipo',lDiseno:'Diseño',lPrecio:'Precio',yMas:(L,n)=>L.join(', ')+(n?' y '+n+' más':''),nCartas:n=>n+(n===1?' carta':' cartas'),
+  plegarTodo:'Plegar todo',desplegarTodo:'Desplegar todo',irA:'Ir a',fueraMazo:'Fuera del mazo',fueraNota:'No cuentan en las cartas del mazo, en sus estadísticas ni en su precio. Tú eliges cuáles van al PDF.',grFila:(g,q)=>g+(g===1?' grupo':' grupos')+' · '+q+(q===1?' carta':' cartas'),grDesc:{'Maybeboard':'Cartas que estás pensando agregar.','Fichas y extras':'Fichas y cartas de ayuda que usa el mazo.','Mazo planar':'Planos y fenómenos para jugar Planechase.'},enPdf:'En el PDF',si:'sí',no:'no',enPdfA:g=>'Incluir '+g+' en el PDF',plegarG:g=>'Plegar '+g,desplegarG:g=>'Desplegar '+g,voltear:'Voltear la carta',girar:'Girar la carta',
+  fEstH:'Estadísticas del mazo',fColNota:'Cartas de cada color, sin tierras.',fMulti:'Multicolor',fIncol:'Incoloro',fCurvaAria:'Curva de maná sin tierras',
+  precioL:'Con tus diseños',dcabNota:'Precios de referencia de Scryfall, en vivo. Se guarda solo en este navegador.',chipCmd:'Commander',coloresY:L=>L.length>1?L.slice(0,-1).join(', ')+' y '+L[L.length-1]:L[0]||'',sinColor:'Incoloro',
+  mazoVacioT:'Todavía no hay mazos guardados',mazoVacio2:'Se guardan solos al cargarlos. Si tienes una copia, puedes restaurarla.',mazoCopiaNota2:'Se guardan solo en este navegador, hasta 50. Fija los que no quieras perder. Con una copia puedes pasarlos a otro dispositivo.',mazoExp2:'Guardar una copia',mzCartas:n=>n+(n===1?' carta':' cartas'),mzAbierto:'abierto',
+  dheroT:'¿Qué mazo imprimimos?',dheroS:'Pega tu lista, elige el diseño de cada carta e imprime tu mazo a tamaño real.',
   sinFiltroPrev:f=>'El filtro «'+f+'» sigue activo desde la carta anterior. Quítalo para ver todas sus impresiones.',
   txCriat:'Criatura',txAvent:'Aventura',txMitad1:'Primera mitad',txMitad2:'Segunda mitad',nMec:n=>n===1?'1 mecánica':n+' mecánicas',verMec:'Ver en Mecánicas de esta carta',revComunidad:'Revisada por la comunidad',
   foilBuscadas:'Las foil más buscadas',foilBuscadasN:'Las cuatro foil de mayor precio; el orden sale de los precios en vivo.',antiguasEs:'Las más antiguas en español',antiguasEsN:'Impresas en español, desde la primera.',
@@ -2738,7 +3732,7 @@ es:{
   crPdfUso:'Cartas de prueba para jugar en casa: no son cartas de Magic ni sirven para torneos. Imprime al 100 % en papel común, recorta por la línea punteada y coloca cada una en un protector, delante de una carta.',
   crPdfAviso:'Anatomía de una Carta es contenido de fans no oficial, permitido por la Política de Contenido de Fans. No está aprobado ni respaldado por Wizards. Partes de los materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC.',
   crPdfListo:(n,h)=>'Listo: '+n+' ('+h+(h===1?' hoja).':' hojas).'),
-  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',fijarMazo:n=>'Fijar «'+n+'» arriba',mazoVacio:'Todavía no hay mazos guardados en este navegador. Se guardan solos al cargarlos; si tienes una copia, puedes restaurarla.',mazoCopiaNota:'Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.',mazoExp:'Guardar copia',mazoImp:'Restaurar copia',copiaArchivo:'mis-mazos',copiaLista:n=>'Copia guardada con '+n+(n===1?' mazo.':' mazos.')+' Búscala en tus descargas.',copiaRest:(n,a,i)=>n||a?'Copia restaurada: '+[n?n+(n===1?' mazo nuevo':' mazos nuevos'):'',a?a+(a===1?' actualizado':' actualizados'):'',i?i+' ya '+(i===1?'estaba':'estaban'):''].filter(Boolean).join(', ')+'.':'Esa copia no trae nada nuevo: '+(i===1?'su mazo ya estaba':'sus '+i+' mazos ya estaban')+' en Mis mazos.',copiaMas:n=>' Ahora hay '+n+' mazos: al guardar uno nuevo se quitará el más antiguo sin fijar.',copiaMal:'Ese archivo no es una copia de Mis mazos de esta página.',copiaLleno:'No se pudo guardar: el navegador no tiene lugar para tantos mazos.',desfijarMazo:n=>'Dejar de fijar «'+n+'»',mazoQuitado:L=>'Mis mazos guarda hasta '+MAXMAZOS+': '+(L.length===1?'se quitó «'+L[0]+'», el más antiguo sin fijar.':'se quitaron '+L.length+' mazos antiguos sin fijar.'),recuperar:n=>n===1?'Recuperarlo':'Recuperarlos',mazoRecuperado:L=>L.length===1?'«'+L[0]+'» volvió a Mis mazos.':L.length+' mazos volvieron a Mis mazos.',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' primero',
+  deckLbl:'Pega la lista de tu mazo',dload:'Cargar mazo',dejemplo:'Usar un mazo de ejemplo',dborrar:'Borrar lista',ayudaH:'¿Qué formato acepta?',editarLista:'Editar lista',misMazosBtn:'Mis mazos',tradInfo:'Qué hace este interruptor',estiloElige:'Diseño para todo el mazo',exportMenu:'Exportar',quitarMazo:n=>'Quitar «'+n+'» de mis mazos',fijarMazo:n=>'Fijar «'+n+'» arriba',mazoVacio:'Todavía no hay mazos guardados en este navegador. Se guardan solos al cargarlos; si tienes una copia, puedes restaurarla.',mazoCopiaNota:'Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.',mazoExp:'Guardar copia',mazoImp:'Restaurar copia',copiaArchivo:'mis-mazos',copiaLista:n=>'Copia guardada con '+n+(n===1?' mazo.':' mazos.')+' Búscala en tus descargas.',copiaRest:(n,a,i)=>n||a?'Copia restaurada: '+[n?n+(n===1?' mazo nuevo':' mazos nuevos'):'',a?a+(a===1?' actualizado':' actualizados'):'',i?i+' ya '+(i===1?'estaba':'estaban'):''].filter(Boolean).join(', ')+'.':'Esa copia no trae nada nuevo: '+(i===1?'su mazo ya estaba':'sus '+i+' mazos ya estaban')+' en Mis mazos.',copiaMas:n=>' Ahora hay '+n+' mazos: al guardar uno nuevo se quitará el más antiguo sin fijar.',copiaMal:'Ese archivo no es una copia de Mis mazos de esta página.',copiaLleno:'No se pudo guardar: el navegador no tiene lugar para tantos mazos.',desfijarMazo:n=>'Dejar de fijar «'+n+'»',mazoQuitado:L=>'Mis mazos guarda hasta '+MAXMAZOS+': '+(L.length===1?'se quitó «'+L[0]+'», el más antiguo sin fijar.':'se quitaron '+L.length+' mazos antiguos sin fijar.'),recuperar:n=>n===1?'Recuperarlo':'Recuperarlos',mazoRecuperado:L=>L.length===1?'«'+L[0]+'» volvió a Mis mazos.':L.length+' mazos volvieron a Mis mazos.',mazoInfo:(c,f)=>c+' cartas · '+f,tradCorto:l=>'Priorizar '+l,
   ayuda1:'Una carta por línea: cantidad, nombre, set entre paréntesis y número.',
   ayuda2:'Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.',
   ayuda3:'El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.',
@@ -2813,7 +3807,7 @@ es:{
   revCartas:n=>n===100?'100 cartas':n+' de 100 cartas',revSinRep:'Sin copias repetidas',revRep:L=>'Repetidas: '+L,
   revIdOk:'Todo dentro de la identidad de color',revIdMal:L=>'Fuera de la identidad de color: '+L,revIdEsp:'Revisando la identidad de color…',
   revAyuda:'Commander: 100 cartas contando al comandante, una copia de cada carta salvo las tierras básicas, y todas dentro de los colores del comandante.',
-  precioS:(b,sin)=>'con tus diseños · USD '+b+' con los más baratos'+(sin?' · '+sin+(sin===1?' carta sin precio':' cartas sin precio'):''),
+  precioS:(b,sin)=>'Con los más baratos: USD '+b+(sin?' · '+sin+(sin===1?' carta sin precio':' cartas sin precio'):''),
   precioCalc:'Calculando el precio…',precioAyuda:'Precio de referencia en dólares de TCGplayer (vía Scryfall). Cuenta solo el mazo, sin Maybeboard ni fichas.',
   miOpcion:'Mi versión (tu imagen)',miNueva:'＋ Usar mi imagen… (archivo o foto)',miCambiar:'Cambiar mi imagen…',miTitulo:n=>'Mi versión de «'+n+'»',
   miAyuda:'Sube una imagen o una foto de tu carta. En una foto, la carta se encuentra y se endereza sola; ajusta el recuadro si hace falta.',miAyudaDoble:' Es de doble cara: puedes subir el frente y el dorso.',
@@ -2880,6 +3874,20 @@ es:{
   dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
 },
 en:{
+  dvacioD:'Search by name in English or Spanish, or by type («land», «artifact»).',dvacioB:'Clear the search',missT:n=>n===1?'1 card not found':n+' cards not found',missD1:l=>'The line «'+l+'» doesn\'t match any card. Fix it or remove it: the rest of the deck already loaded.',missDn:'Those lines don\'t match any card. Fix them or remove them: the rest of the deck already loaded.',quisiste:n=>'Did you mean '+n+'?',usarX:n=>'Use «'+n+'»',quitarLinea:'Remove from the list',
+  pdfSub:n=>n+' · cards at real size',pdfComo:'How you want it',pdfP1:'The usual',pdfP1r:'recommended',pdfP1d:'A4, 63 × 88 mm, cut marks in the margin and backs next to the front.',pdfP2:'Gray draft',pdfP2d:'To test the deck: grayscale, uses less color ink.',pdfP3:'Duplex',pdfP3d:'The back of double-faced cards goes behind the front. For a double-sided printer.',pdfQue:'Which cards',pdfPorGrupos:'By group',pdfUnaPorUna:'Pick one by one',pdfAvz:'Advanced options',pdfAvzD:'Scale, spacing, marks, order, quality…',pdfBuscar:'Search',pdfMarcarT:'Mark all',pdfDesmarcarT:'Unmark all',pdfNMarcD:(n,d)=>n+(n===1?' card marked':' cards marked')+' · '+d+' unique',
+  dsAhora:'The one you use now',dsMia:'My version',dsOrdenar:'Sort',dsFiltrar:'Filter',galEs2:'In Spanish',dsAgrupar:'Group by style',dsTit:n=>'Choose a design for «'+n+'»',dsSub:(en,n,dc)=>en+' in English · '+n+(n===1?' printing':' printings')+(dc?' · double-faced card':''),dsImp:n=>n+(n===1?' printing':' printings'),dsMiaTxt:'Do you have the card or an image of your own? Upload it or take a photo and it is used in the deck and in the PDF.',dsMiaUsar:'Use my image…',dsMiaCambiar:'Change my image…',dsMiaQuitar:'Remove',dsMiaTu:'My version (your image)',dsMiaGuardada:'Saved in this browser',dsEnMazo:'In the deck',dsVerMas:'See more',dsUsar:'Use this design',dsUsarMia:'Use my version',dsPie:q=>(q>1?'All '+q+' copies change.':'It changes in this deck.')+' Scryfall reference prices.',dsNotaEs:'Only the printings that exist in Spanish. With «Prioritize Spanish», the page picks one of these.',dsNada:'No printing matches that filter.',dsCargando:'Loading this card\'s designs…',dsSoloFoil:'Foil only',dsDosCaras:'2 faces',dsOpcion:(s,y,n,l,en)=>s+', '+y+', number '+n+', '+(l==='es'?'in Spanish':'in English')+(en?', the one in the deck':''),
+  estiloTit:'Change the design of every card',estiloNota:'Cards without that option stay as they are. You can undo it.',exportBtnD:'With the set and number of each chosen design, to paste into Moxfield, Archidekt or here.',exportTxtD:'The same text, as a file.',
+  dbcMas:'More deck actions',irArriba:'Back to top',
+  masGrupo:n=>'and '+n+(n===1?' more card':' more cards')+' in this group',
+  fDesliza:'Swipe to see more',
+  dejemploC:'Use a sample',mzFijados:n=>n+' pinned',mzAbiertoN:s=>'open: '+s,mzBuscar:'Search your decks',mzSecFij:'Pinned',mzSecRec:'Recent',mzVerTodos:n=>'See all '+n+' decks',mzNada:'No deck matches.',
+  dosCaras:'2 faces',lCant:'Qty',lCarta:'Card',lTipo:'Type',lDiseno:'Design',lPrecio:'Price',yMas:(L,n)=>L.join(', ')+(n?' and '+n+' more':''),nCartas:n=>n+(n===1?' card':' cards'),
+  plegarTodo:'Collapse all',desplegarTodo:'Expand all',irA:'Go to',fueraMazo:'Outside the deck',fueraNota:'They don\'t count toward the deck\'s cards, statistics or price. You choose which ones go in the PDF.',grFila:(g,q)=>g+(g===1?' group':' groups')+' · '+q+(q===1?' card':' cards'),grDesc:{'Maybeboard':'Cards you are thinking of adding.','Fichas y extras':'Tokens and helper cards the deck uses.','Mazo planar':'Planes and phenomena for Planechase.'},enPdf:'In the PDF',si:'yes',no:'no',enPdfA:g=>'Include '+g+' in the PDF',plegarG:g=>'Collapse '+g,desplegarG:g=>'Expand '+g,voltear:'Flip the card',girar:'Rotate the card',
+  fEstH:'Deck statistics',fColNota:'Cards of each color, without lands.',fMulti:'Multicolor',fIncol:'Colorless',fCurvaAria:'Mana curve without lands',
+  precioL:'With your designs',dcabNota:'Scryfall reference prices, live. Saved only in this browser.',chipCmd:'Commander',coloresY:L=>L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0]||'',sinColor:'Colorless',
+  mazoVacioT:'No saved decks yet',mazoVacio2:'They are saved automatically when you load them. If you have a backup, you can restore it.',mazoCopiaNota2:'Saved only in this browser, up to 50. Pin the ones you don\'t want to lose. A backup lets you move them to another device.',mazoExp2:'Save a backup',mzCartas:n=>n+(n===1?' card':' cards'),mzAbierto:'open',
+  dheroT:'Which deck are we printing?',dheroS:'Paste your list, choose the design of each card and print your deck at real size.',
   sinFiltroPrev:f=>'The «'+f+'» filter is still on from the previous card. Remove it to see all its printings.',
   txCriat:'Creature',txAvent:'Adventure',txMitad1:'First half',txMitad2:'Second half',nMec:n=>n===1?'1 mechanic':n+' mechanics',verMec:'See it in Mechanics on this card',revComunidad:'Community reviewed',
   foilBuscadas:'The most sought-after foils',foilBuscadasN:'The four foils with the highest price; the order comes from live prices.',antiguasEs:'The oldest in Spanish',antiguasEsN:'Printed in Spanish, since the first one.',
@@ -3012,7 +4020,7 @@ en:{
   crPdfUso:'Playtest cards for casual play: they are not Magic cards and aren’t legal in tournaments. Print at 100% on plain paper, cut along the dashed line and put each one in a sleeve, in front of a card.',
   crPdfAviso:'Anatomía de una Carta is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.',
   crPdfListo:(n,h)=>'Done: '+n+' ('+h+(h===1?' sheet).':' sheets).'),
-  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',fijarMazo:n=>'Pin “'+n+'” to the top',mazoVacio:'No decks saved in this browser yet. They are saved automatically when you load them; if you have a backup, you can restore it.',mazoCopiaNota:'Your decks are saved only in this browser. A backup lets you move them to another device or get them back if the browser data is cleared.',mazoExp:'Save backup',mazoImp:'Restore backup',copiaArchivo:'my-decks',copiaLista:n=>'Backup saved with '+n+(n===1?' deck.':' decks.')+' Look for it in your downloads.',copiaRest:(n,a,i)=>n||a?'Backup restored: '+[n?n+(n===1?' new deck':' new decks'):'',a?a+' updated':'',i?i+' already there':''].filter(Boolean).join(', ')+'.':'Nothing new in that backup: '+(i===1?'its deck is':'its '+i+' decks are')+' already in My decks.',copiaMas:n=>' There are now '+n+' decks: saving a new one will remove the oldest unpinned deck.',copiaMal:'That file is not a My decks backup from this page.',copiaLleno:'Couldn’t save: the browser has no room for that many decks.',desfijarMazo:n=>'Unpin “'+n+'”',mazoQuitado:L=>'My decks keeps up to '+MAXMAZOS+': '+(L.length===1?'“'+L[0]+'”, the oldest unpinned deck, was removed.':L.length+' older unpinned decks were removed.'),recuperar:()=>'Restore',mazoRecuperado:L=>L.length===1?'“'+L[0]+'” is back in My decks.':L.length+' decks are back in My decks.',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>l[0].toUpperCase()+l.slice(1)+' first',
+  deckLbl:'Paste your deck list',dload:'Load deck',dejemplo:'Use a sample deck',dborrar:'Clear list',ayudaH:'What format does it accept?',editarLista:'Edit list',misMazosBtn:'My decks',tradInfo:'What this switch does',estiloElige:'Design for the whole deck',exportMenu:'Export',quitarMazo:n=>'Remove “'+n+'” from my decks',fijarMazo:n=>'Pin “'+n+'” to the top',mazoVacio:'No decks saved in this browser yet. They are saved automatically when you load them; if you have a backup, you can restore it.',mazoCopiaNota:'Your decks are saved only in this browser. A backup lets you move them to another device or get them back if the browser data is cleared.',mazoExp:'Save backup',mazoImp:'Restore backup',copiaArchivo:'my-decks',copiaLista:n=>'Backup saved with '+n+(n===1?' deck.':' decks.')+' Look for it in your downloads.',copiaRest:(n,a,i)=>n||a?'Backup restored: '+[n?n+(n===1?' new deck':' new decks'):'',a?a+' updated':'',i?i+' already there':''].filter(Boolean).join(', ')+'.':'Nothing new in that backup: '+(i===1?'its deck is':'its '+i+' decks are')+' already in My decks.',copiaMas:n=>' There are now '+n+' decks: saving a new one will remove the oldest unpinned deck.',copiaMal:'That file is not a My decks backup from this page.',copiaLleno:'Couldn’t save: the browser has no room for that many decks.',desfijarMazo:n=>'Unpin “'+n+'”',mazoQuitado:L=>'My decks keeps up to '+MAXMAZOS+': '+(L.length===1?'“'+L[0]+'”, the oldest unpinned deck, was removed.':L.length+' older unpinned decks were removed.'),recuperar:()=>'Restore',mazoRecuperado:L=>L.length===1?'“'+L[0]+'” is back in My decks.':L.length+' decks are back in My decks.',mazoInfo:(c,f)=>c+' cards · '+f,tradCorto:l=>'Prioritize '+l,
   ayuda1:'One card per line: quantity, name, set in parentheses and number.',
   ayuda2:'With set and number, that exact printing is shown. Text exports from Archidekt or Moxfield work.',
   ayuda3:'The Maybeboard and tokens are shown separately and don’t count toward the deck.',
@@ -3082,7 +4090,7 @@ en:{
   revCartas:n=>n===100?'100 cards':n+' of 100 cards',revSinRep:'No duplicate copies',revRep:L=>'Duplicates: '+L,
   revIdOk:'Everything within the color identity',revIdMal:L=>'Outside the color identity: '+L,revIdEsp:'Checking the color identity…',
   revAyuda:'Commander: 100 cards including the commander, one copy of each card except basic lands, all within the commander\'s colors.',
-  precioS:(b,sin)=>'with your designs · USD '+b+' with the cheapest'+(sin?' · '+sin+(sin===1?' card without a price':' cards without a price'):''),
+  precioS:(b,sin)=>'With the cheapest: USD '+b+(sin?' · '+sin+(sin===1?' card without a price':' cards without a price'):''),
   precioCalc:'Working out the price…',precioAyuda:'Reference price in US dollars from TCGplayer (via Scryfall). Counts the deck only, without Maybeboard or tokens.',
   miOpcion:'My version (your image)',miNueva:'＋ Use my image… (file or photo)',miCambiar:'Change my image…',miTitulo:n=>'My version of “'+n+'”',
   miAyuda:'Upload an image or a photo of your card. In a photo, the card is found and straightened automatically; adjust the box if needed.',miAyudaDoble:' It is double-faced: you can upload the front and the back.',
@@ -3237,7 +4245,7 @@ function parteLista(I,name){
 }
 let IDXEST='';
 function pintarIdx(){
-  const el=$('idxinfo'); if(!IDXEST)return; el.hidden=false;
+  const el=$('idxinfo'); if(!IDXEST)return; el.hidden=false; queueMicrotask(()=>{const a=$('idxayuda'); if(a){a.textContent=el.textContent; a.hidden=!el.textContent}});
   if(IDXEST==='cargando'){el.textContent=tx('idxCargando');return}
   if(!IX){el.textContent=tx('idxSin');return}
   const dias=Math.floor((Date.now()-new Date(IX.fecha+'T00:00:00').getTime())/864e5);
@@ -4242,9 +5250,9 @@ function pump(){
 const io=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target); enqueue(en.target._t,1)}}),{rootMargin:'400px'}):{observe:el=>enqueue(el._t,1),unobserve(){}};
 function mkTile(e){
   const d=document.createElement('div'); d.className='tile';
-  d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><div class="cap"></div><div class="selw"><button type="button" class="selc" aria-haspopup="listbox" aria-expanded="false"><b></b><span></span><i></i></button><select tabindex="-1" aria-hidden="true"><option></option></select></div><button class="alt retry" hidden></button><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
+  d.innerHTML='<div class="caras" tabindex="0" role="button"><div class="cw"><img alt="" loading="lazy" decoding="async" hidden><span class="ph"></span><span class="qty"></span><span class="lado" hidden></span><span class="idi" hidden></span></div><div class="cw dorso" hidden><img alt="" loading="lazy" decoding="async"><span class="lado"></span></div></div><div class="cap"></div><div class="selw"><button type="button" class="selc" aria-haspopup="listbox" aria-expanded="false"><b></b><span></span><i></i></button><select tabindex="-1" aria-hidden="true"><option></option></select></div><button type="button" class="voltea" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></button><button class="alt retry" hidden></button><label class="impchk"><input type="checkbox"><span data-i="impMarca"></span></label>';
   const t={e,run:deckRun,state:'idle',el:d,img:d.querySelector('img'),dorso:d.querySelector('.dorso'),sel:d.querySelector('select'),selc:d.querySelector('.selc'),cap:d.querySelector('.cap'),ph:d.querySelector('.ph'),rt:d.querySelector('.retry')};
-  d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; t.ph.textContent=e.name; ponerCap(t,e.name);
+  d.querySelector('.impchk span').textContent=tx('impMarca'); d.querySelector('.qty').textContent='×'+e.q; d.querySelector('.qty').dataset.q=e.q+'×'; t.ph.textContent=e.name; ponerCap(t,e.name);
   retraducirTile(t);
   d._t=t; return t;
 }
@@ -4259,6 +5267,7 @@ async function cambioDiseno(t){
   if(MIAS.has(claveMia(t)))usarMia(t,false,true); elegirEnMenu(t,t.flat[+v]);
 }
 $('dgrid').addEventListener('change',e=>{if(e.target.matches&&e.target.matches('.selw select')){const t=tileDe(e.target); if(t)cambioDiseno(t)}},true);
+$('dgrid').addEventListener('click',e=>{const v=e.target.closest('.voltea'); if(v){const t=tileDe(v); if(t){const si=t.el.classList.toggle('volteada'); v.setAttribute('aria-pressed',String(si))} return}});
 $('dgrid').addEventListener('click',e=>{const r=e.target.closest('.retry'); const t=r&&tileDe(r); if(t){t.state='idle'; enqueue(t,2)}});
 // Al acercarse a una tarjeta (mouse o foco en su selector) se adelanta la carga de sus diseños
 let HOVER=null;
@@ -4312,7 +5321,7 @@ function showPrint(t,c){
     idi.title=t.soloEn?tx('bEnElegida'):!esq?(L.length?tx('bEnNoExacta'):tx('bEnNo')):(esq.tipo==='exacta'?tx('bExacta'):tx('bOtra',v.set_name,(v.released_at||'').slice(0,4)))+(v._img?' · '+tx(v._img==='wizards'?'imgWiz':'imgCom'):'')}
   t.vista=v; const F=carasImg(v),dos=F.length>1,F2=v.card_faces||[];
   ponerSrc(t.img,(m&&m.urls[0])||(dos?F[0].img:img0(v))||''); t.img.alt=dos?tx('altFrente',F2[0].printed_name||F[0].n):nombreVisto(v); t.img.hidden=false; t.ph.hidden=true;
-  t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; t.el.querySelector('.cw .lado').hidden=!dos;
+  t.el.classList.toggle('doble',dos); t.dorso.hidden=!dos; queueMicrotask(()=>{capExtra(t); subsPronto()}); {const vb=t.el.querySelector('.voltea'); vb.hidden=!dos; vb.setAttribute('aria-label',tx('voltear')+': '+t.e.name); vb.title=tx('voltear'); if(!dos){t.el.classList.remove('volteada'); vb.setAttribute('aria-pressed','false')}} t.el.querySelector('.cw .lado').hidden=!dos;
   const im2=t.dorso.querySelector('img'); if(dos){ponerSrc(im2,(m&&m.urls[1])||F[1].img); im2.alt=tx('altReverso',F2[1].printed_name||F[1].n); orientar(im2)}else im2.removeAttribute('src');
   orientar(t.img);
   if(m){idi.textContent=tx('miMia'); idi.classList.remove('es'); idi.classList.add('mia'); idi.title=tx('miMiaT')}
@@ -4393,11 +5402,12 @@ function prog(){
 }
 function pintarRes(ok,done,bad,esN){
   const el=$('dresumen'); if(!deckMsg||deckMsg.t!=='listo'){el.textContent=$('dmsg').textContent; return}
-  const P=['<b>'+esc(tx('rCartas',deckMsg.q))+'</b>',esc(tx('rDistintas',deckMsg.n))];
+  const P=['<b>'+esc(tx('rCartas',deckMsg.q))+'</b>','<span class="rdist">'+esc(tx('rDistintas',deckMsg.n))+'</span>'];
   if(LANG==='es'&&ESTADOES)P.push(esc(tx('rEs',esN,ESTADOES==='pendiente')));
-  P.push(esc(tx('rDis',done,ok.length)));
+  P.push('<span class="rdis">'+esc(tx('rDis',done,ok.length))+'</span>');
+  if(TL.some(t=>esComandante(t.e)))P.push('<span class="rcmd">'+esc(tx('chipCmd'))+'</span>');
   if(bad)P.push('<span class="mal">'+esc(tx('rErr',bad))+'</span>'); if(deckMsg.miss)P.push('<span class="mal">'+esc(tx('rMiss',deckMsg.miss))+'</span>');
-  el.innerHTML=(RED.caida&&(deckMsg.miss||bad)?'<span class="mal">'+esc(tx('sinRedMazo'))+'</span>':'')+P.join(' · ');
+  el.innerHTML=(RED.caida&&(deckMsg.miss||bad)?'<span class="mal">'+esc(tx('sinRedMazo'))+'</span>':'')+P.map((x,i)=>'<span class="rp">'+(i?'<span class="rs"> · </span>':'')+x+'</span>').join('');
 }
 // deckMsg guarda el estado del mazo, no el texto, para poder escribirlo en cualquier idioma
 const resumenMazo=()=>deckMsg.t==='cargando'?tx('cargandoN',deckMsg.n):tx('resumenMazo',deckMsg.n,deckMsg.q,deckMsg.ap.map(([g,k])=>tx('GR')[g]+' '+k),deckMsg.miss);
@@ -4490,29 +5500,96 @@ async function loadDeck(){
   $('dherr').hidden=true; $('dherrinfo').hidden=true; $('dfranja').hidden=true; $('dprecio').hidden=true; PRECIORUN++; PRECIO=null; clearTimeout(precioT); $('dvacio').hidden=true; $('dfiltro').value=''; $('dbar').hidden=true; $('dmsg').classList.remove('cargando');
   $('dcab').hidden=false; $('dnombre').textContent=E.length?nombreDeMazo(E):''; $('dnombre').hidden=!E.length;
   if(!E.length){$('dmsg').textContent=$('dresumen').textContent=tx('noCartasMazo'); $('dmsg').dataset.k='noCartasMazo'; plegarLista(false); return}
-  plegarLista(true);
+  plegarLista(true); $('daviso').hidden=true;
   deckMsg={t:'cargando',n:E.length}; $('dmsg').textContent=$('dresumen').textContent=resumenMazo(); $('dmsg').classList.add('cargando'); $('dbar').hidden=false; $('dbar').firstChild.style.width='0%';
   const cuenta=gr=>{const l=E.filter(e=>e.grupo===gr); return {n:l.length,q:l.reduce((a,e)=>a+e.q,0)}};
   const cajas=new Map(GR.filter(gr=>cuenta(gr).n).map(gr=>{
     const c=cuenta(gr),sec=document.createElement('section'); sec.className='dgrupo'; sec.dataset.grupo=gr; sec.dataset.n=c.n; sec.dataset.q=c.q;
-    sec.id='grupo-'+GR.indexOf(gr); sec.innerHTML='<h3></h3>'+(gr==='Mazo'?'<div class="dsubs"></div><div class="dg4 dpend"></div>':'<div class="dg4"></div>');
+    sec.id='grupo-'+GR.indexOf(gr); sec.innerHTML='<h3></h3>'+(gr==='Mazo'?'<div class="dlcab" aria-hidden="true"><span class="r"></span><span></span><span></span><span></span><span></span><span class="r"></span></div><div class="dsubs"></div><div class="dg4 dpend"></div>':'<div class="dg4"></div>');
     g.appendChild(sec); return [gr,sec.querySelector('.dg4')]}));
-  const ap=document.createElement('div'); ap.className='daparte'; ap.appendChild($('dsaltos')); const sm=g.querySelector('.dgrupo[data-grupo="Mazo"]'); g.insertBefore(ap,sm?sm.nextSibling:g.firstChild);
+  const fu=document.createElement('section'); fu.className='dfuera'; fu.setAttribute('aria-labelledby','dfueraH'); fu.innerHTML='<div class="dfcab"><h2 id="dfueraH"></h2><span></span></div><div class="dfcol"></div>';
+  g.querySelectorAll('.dgrupo:not([data-grupo="Mazo"])').forEach(x=>fu.querySelector('.dfcol').appendChild(x)); if(fu.querySelector('.dgrupo'))g.appendChild(fu);
   pintarGrupos();
   E.forEach((e,i)=>{const t=mkTile(e); t.ord=i; TL.push(t); cajas.get(e.grupo).appendChild(t.el); ubicar(t)});
   if(!$('dpdf').hidden)pintarPdf();
   $('dherr').hidden=false; $('dherrinfo').hidden=false; $('dfranja').hidden=false; pintarFranja(); guardarMazo(DECKTXT,E);
   await fetchDeck(E,id,(i,c)=>{fillTile(TL[i],c); ubicar(TL[i]); franjaPronto()});
   if(id!==deckRun)return;
-  coloresMazo(); const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); ponerCap(t,t.e.name,tx('noEncontrada')); t.sel.disabled=true; pintarSelc(t); ubicar(t)});
+  coloresMazo(); const miss=TL.filter(t=>!t.c); miss.forEach(t=>{t.perdida=true; t.el.classList.add('perdida'); ponerCap(t,t.e.name,tx('noEncontrada')); t.sel.disabled=true; pintarSelc(t); ubicar(t)}); marcarPerdidas(miss);
   const M=cuenta('Mazo');
   deckMsg={t:'listo',n:M.n,q:M.q,ap:GR.slice(1).filter(gr=>cuenta(gr).n).map(gr=>[gr,cuenta(gr).n]),miss:miss.length}; ESTADOES=''; prog(); pintarStats(); pintarFranja(); calcularPrecio();
   traducirMazo();
 }
 // Encabezados de cada grupo y enlaces para saltar entre ellos
+const PDFG={};
+// Barra compacta del celular: aparece cuando la cabecera del mazo sale de la pantalla
+const CELM=matchMedia('(max-width:720px)'); let BCVIS=false;
+function barraCel(){
+  const b=$('dbarcel'),ok=CELM.matches&&BCVIS&&!$('dcab').hidden&&!$('p2').hidden; b.hidden=!ok; document.body.classList.toggle('conbarcel',ok); if(!ok){menuCel(false); return}
+  $('dbcnom').textContent=$('dnombre').textContent; const n=TL.filter(t=>t.e.grupo==='Mazo').reduce((a,t)=>a+t.e.q,0),p=$('dprecioT').textContent;
+  $('dbcres').textContent=tx('rCartas',n)+(p&&!/…/.test(p)?' · '+p:''); $('dbcmini').innerHTML=$('dcmini').innerHTML;
+  const S=[...document.querySelectorAll('.dsub,.dfuera .dgrupo')].filter(s=>s.querySelector('.tile')); let act=null; for(const s of S){if(s.getBoundingClientRect().top<150)act=s}
+  $('dbcira').querySelectorAll('a').forEach(a=>{const on=!!act&&a.getAttribute('href')==='#'+act.id; a.classList.toggle('on',on); if(on&&a.dataset.on!=='1')a.scrollIntoView({inline:'nearest',block:'nearest'}); a.dataset.on=on?'1':''});
+}
+new IntersectionObserver(E=>{BCVIS=!E[0].isIntersecting&&E[0].boundingClientRect.top<0; barraCel()}).observe($('dcab'));
+CELM.addEventListener('change',barraCel);
+addEventListener('scroll',()=>{if(!$('dbarcel').hidden)requestAnimationFrame(barraCel)},{passive:true});
+function menuCel(o){$('dbcmenu').hidden=!o; $('dbcmas').setAttribute('aria-expanded',String(o)); if(o)$('dbcmenu').querySelector('button').focus()}
+$('dbcmas').onclick=e=>{e.stopPropagation(); menuCel($('dbcmenu').hidden)};
+$('dbcmenu').onkeydown=e=>{const I=[...$('dbcmenu').querySelectorAll('button')],k=I.indexOf(document.activeElement); if(e.key==='Escape'){menuCel(false); $('dbcmas').focus()} else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); I[(k+(e.key==='ArrowDown'?1:I.length-1))%I.length].focus()}};
+document.addEventListener('click',e=>{if(!$('dbcmenu').hidden&&!e.target.closest('#dbcmenu,#dbcmas'))menuCel(false)});
+const abrirMenuMazo=id=>{scrollTo({top:Math.max(0,$('dherr').getBoundingClientRect().top+scrollY-16),behavior:'smooth'}); setTimeout(()=>{const d=$(id); d.open=true; d.querySelector('summary').focus()},350)};
+$('dbcmenu').onclick=e=>{const b=e.target.closest('[data-a]'); if(!b)return; menuCel(false); const a=b.dataset.a;
+  if(a==='disenos')abrirMenuMazo('destilomenu'); else if(a==='exportar')abrirMenuMazo('dexpmenu'); else if(a==='editar')$('deditar').click(); else if(a==='compartir')$('dcompartir').click(); else scrollTo({top:0,behavior:'smooth'})};
+$('dbcpdf').onclick=()=>{$('dpdfbtn').click(); setTimeout(()=>{if(!$('dpdf').hidden)$('dpdf').scrollIntoView({behavior:'smooth',block:'start'})},60)};
+function pintarIrA(){
+  const N=tx('TIPOSN'),G=tx('GR'),subs=[...document.querySelectorAll('.dgrupo[data-grupo="Mazo"] .dsub')].filter(s=>s.querySelector('.tile')),ap=[...document.querySelectorAll('.dfuera .dgrupo')];
+  const nav=$('dira'); nav.hidden=!subs.length&&!ap.length;
+  const q=s=>[...s.querySelectorAll('.tile')].reduce((a,x)=>a+x._t.e.q,0);
+  nav.innerHTML=(subs.length?'<span class="dirt">'+esc(tx('irA'))+'</span>'+subs.map(s=>{const k=s.dataset.tipo; return '<a href="#'+s.id+'">'+esc(k==='Commander'&&s.querySelectorAll('.tile').length>1?N.Commander2:N[k])+'<span>'+q(s)+'</span></a>'}).join(''):'')
+    +(ap.length?(subs.length?'<span class="dirsep" aria-hidden="true"></span>':'')+'<span class="dirt">'+esc(tx('fueraMazo'))+'</span>'+ap.map(s=>'<a class="fuera" href="#'+s.id+'">'+esc(G[s.dataset.grupo])+'<span>'+(+s.dataset.q)+'</span></a>').join(''):'');
+  $('dbcira').innerHTML=nav.innerHTML; barraCel();
+  const f=$('dgfila'); f.hidden=!subs.length; $('dgfilan').textContent=tx('grFila',subs.length,subs.reduce((a,s)=>a+q(s),0));
+  $('dplegar').textContent=tx(subs.length&&subs.every(s=>s.classList.contains('plegado'))?'desplegarTodo':'plegarTodo');
+}
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.dsubt'); if(!b)return; const s=b.closest('.dsub'); plegarSub(s,!s.classList.contains('plegado')); pintarIrA()});
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.dsubmas'); if(!b)return; const s=b.closest('.dsub'); s.classList.add('todas'); b.remove()});
+$('dvaciob').onclick=()=>{$('dfiltro').value=''; $('dfiltro').dispatchEvent(new Event('input')); $('dfiltro').focus()};
+$('davisob').onclick=()=>$('deditar').click();
+// Cartas sin encontrar: aviso arriba, recuadro punteado con la línea, «¿Quisiste decir…?» y «Quitar de la lista»
+const lineaDe=t=>String((DECKTXT||'').split(/\r?\n/)[t.e.linea]||t.e.name).trim();
+function cambiarLinea(t,nueva){const L=String(DECKTXT||$('deck').value).split(/\r?\n/); if(t.e.linea==null||t.e.linea>=L.length)return; if(nueva==null)L.splice(t.e.linea,1); else L[t.e.linea]=nueva; $('deck').value=L.join('\n'); loadDeck()}
+async function marcarPerdidas(miss){
+  const a=$('daviso'); a.hidden=!miss.length; if(!miss.length)return;
+  $('davisot').textContent=tx('missT',miss.length); $('davisod').textContent=miss.length===1?tx('missD1',lineaDe(miss[0])):tx('missDn');
+  for(const t of miss.slice(0,6)){
+    t.ph.innerHTML='<i aria-hidden="true">!</i><b>'+esc(tx('noEncontrada'))+'</b><code>'+esc(lineaDe(t))+'</code>';
+    let x=t.el.querySelector('.dperd'); if(!x){x=document.createElement('div'); x.className='dperd'; t.el.appendChild(x)}
+    x.innerHTML='<button type="button" class="alt dperdq">'+esc(tx('quitarLinea'))+'</button>';
+    x.querySelector('.dperdq').onclick=()=>cambiarLinea(t,null);
+    try{const c=await api('/cards/named?fuzzy='+encodeURIComponent(t.e.name)); if(!c||!c.name||!t.el.isConnected)continue;
+      const n=c.name;
+      t.cap.innerHTML='<span class="dquis">'+esc(tx('quisiste',n)).replace(esc(n),'<b>'+esc(n)+'</b>')+'</span>';
+      const u=document.createElement('button'); u.type='button'; u.className='dperdu'; u.textContent=tx('usarX',n); x.prepend(u);
+      u.onclick=()=>cambiarLinea(t,lineaDe(t).replace(t.e.name,n));
+    }catch(e){}
+  }
+}
+$('dplegar').onclick=()=>{const S=[...document.querySelectorAll('.dsub')],todo=S.every(s=>s.classList.contains('plegado')); S.forEach(s=>plegarSub(s,!todo)); pintarIrA()};
+function plegarSub(s,si){s.classList.toggle('plegado',si); const b=s.querySelector('.dsubt'); if(b){b.setAttribute('aria-expanded',String(!si)); b.setAttribute('aria-label',tx(si?'desplegarG':'plegarG',b.dataset.n||''))}}
 function pintarGrupos(){
   const G=tx('GR'),secs=[...document.querySelectorAll('.dgrupo')];
-  secs.forEach(s=>{s.querySelector('h3').innerHTML=esc(G[s.dataset.grupo])+' <span class="tag">'+esc(tx('grupoInfo',+s.dataset.n,+s.dataset.q,s.dataset.grupo!=='Mazo'))+'</span>'});
+  secs.forEach(s=>{const gr=s.dataset.grupo;
+    if(gr==='Mazo'){s.querySelector('h3').innerHTML=esc(G[gr])+' <span class="tag">'+esc(tx('grupoInfo',+s.dataset.n,+s.dataset.q,false))+'</span>'; return}
+    s.querySelector('h3').innerHTML='<span class="pt" aria-hidden="true"></span>'+esc(G[gr])+'<span class="n">'+(+s.dataset.q)+'</span>';
+    let c=s.querySelector('.dgcab'); if(!c){c=document.createElement('div'); c.className='dgcab'; c.innerHTML='<p></p><div class="dgctl"><span class="dgusd"></span><label class="dgpdf"><input type="checkbox" role="switch"><span class="pista" aria-hidden="true"></span><span class="t"></span><span class="v"></span></label></div>'; s.querySelector('h3').after(c);
+      c.querySelector('input').addEventListener('change',e=>{PDFG[gr]=e.target.checked; const i=[...document.querySelectorAll('#pdfgrupos input')].find(x=>x.value===gr); if(i&&i.checked!==e.target.checked){i.checked=e.target.checked; i.dispatchEvent(new Event('change',{bubbles:true}))} pintarGrupos()})}
+    c.querySelector('p').textContent=(tx('grDesc')||{})[gr]||''; const on=gr in PDFG?PDFG[gr]:gr!=='Maybeboard',i=c.querySelector('input'); i.checked=on; i.setAttribute('aria-label',tx('enPdfA',G[gr]));
+    c.querySelector('.t').textContent=tx('enPdf'); c.querySelector('.v').textContent=tx(on?'si':'no');
+  });
+  document.querySelectorAll('.dlcab').forEach(c=>{const S=c.children; ['lCant','','lCarta','lTipo','lDiseno','lPrecio'].forEach((k,i)=>S[i].textContent=k?tx(k):'')});
+  const fu=document.querySelector('.dfuera'); if(fu){fu.querySelector('h2').textContent=tx('fueraMazo'); fu.querySelector('.dfcab span').textContent=tx('fueraNota')}
+  pintarIrA();
   const ap=secs.filter(s=>s.dataset.grupo!=='Mazo');
   $('dsaltos').innerHTML=ap.length?ap.map(s=>'<span><a href="#'+s.id+'">'+esc(G[s.dataset.grupo])+'</a> '+(+s.dataset.q)+'</span>').join('')+'<span>'+esc(tx('aparteNo'))+'</span>':'';
 }
@@ -5017,10 +6094,11 @@ function pintarHojas(o){
   const html=HOJAS.map(h=>{const [k,w,hh]=h,P=maqueta(o,h); return '<option value="'+k+'">'+esc(tx('hojaOpt',N[k],fmtMm(w),fmtMm(hh),P.porHoja))+'</option>'}).join('');
   if(hs.dataset.html!==html){hs.innerHTML=html; hs.dataset.html=html; hs.value=v||hs.dataset.ini||'A4'}
 }
+$('pdfgrupos').addEventListener('change',e=>{const i=e.target; if(i.matches&&i.matches('input')&&PDFG[i.value]!==i.checked){PDFG[i.value]=i.checked; pintarGrupos()}});
 function pintarPdf(){
   if(!OPCCARGADAS){$('pdfhoja').dataset.ini=cargarOpc(); OPCCARGADAS=true}
   const G=tx('GR'),prev=new Map([...document.querySelectorAll('#pdfgrupos input')].map(i=>[i.value,i.checked]));
-  $('pdfgrupos').innerHTML=[...new Set(TL.map(t=>t.e.grupo))].map(g=>{const n=TL.filter(t=>t.e.grupo===g).reduce((a,t)=>a+t.e.q,0),on=prev.has(g)?prev.get(g):g!=='Maybeboard';
+  $('pdfgrupos').innerHTML=[...new Set(TL.map(t=>t.e.grupo))].map(g=>{const n=TL.filter(t=>t.e.grupo===g).reduce((a,t)=>a+t.e.q,0),on=g in PDFG?PDFG[g]:prev.has(g)?prev.get(g):g!=='Maybeboard';
     return '<label class="chk"><input type="checkbox" value="'+esc(g)+'"'+(on?' checked':'')+'><span>'+esc(G[g])+' ('+n+')</span></label>'}).join('');
   resumenPdf();
   if(!PDFVIVO)$('pdfgo').textContent=tx('pdfGo');
@@ -5047,7 +6125,46 @@ function resumenPdf(){
   if(!PDFVIVO)$('pdfgo').disabled=!listo||!L.caras;
   VPAG=Math.max(0,Math.min(VPAG,pg.length-1)); dibujarVista(o,P,pg);
 }
-$('dpdfbtn').onclick=()=>{const ab=$('dpdf').hidden; $('dpdf').hidden=!ab; $('dpdfbtn').setAttribute('aria-expanded',String(ab)); if(ab){pintarPdf(); $('pdfhoja').focus()} else $('dgrid').classList.remove('elegir')};
+$('dpdfbtn').onclick=()=>{const ab=$('dpdf').hidden; $('dpdf').hidden=!ab; $('dpdfbtn').setAttribute('aria-expanded',String(ab)); if(ab){armarPdfDlg(); pintarPdf(); $('pdfsub').textContent=tx('pdfSub',$('dnombre').textContent); if(!$('dpdfdlg').open)$('dpdfdlg').showModal(); presetPdf(); pintarElegir(); $('pdfx').focus()} else {$('dgrid').classList.remove('elegir'); if($('dpdfdlg').open)$('dpdfdlg').close()}};
+$('dpdfdlg').addEventListener('close',()=>{if(!$('dpdf').hidden){$('dpdf').hidden=true; $('dpdfbtn').setAttribute('aria-expanded','false'); $('dgrid').classList.remove('elegir'); $('dpdfbtn').focus({preventScroll:true})}});
+$('pdfx').onclick=$('pdfcan').onclick=()=>$('dpdfdlg').close();
+// Reordena el panel del PDF como en el lienzo: «Cómo lo quieres», hoja, «Qué cartas» y lo demás en «Opciones avanzadas»
+let PDFARM=false;
+function armarPdfDlg(){
+  if(PDFARM)return; PDFARM=true; const O=document.querySelector('#dpdf .pdfopc'),lab=id=>$(id).closest('label');
+  const P=document.createElement('div'); P.className='pdfpre'; P.innerHTML='<p class="pdft" data-i="pdfComo"></p><div class="pdfpres" role="radiogroup">'+['siempre','gris','doble'].map((k,i)=>'<label class="pdfpr"><input type="radio" name="pdfpre" value="'+k+'"><span><b><span data-i="pdfP'+(i+1)+'"></span>'+(i?'':' <em data-i="pdfP1r"></em>')+'</b><small data-i="pdfP'+(i+1)+'d"></small></span></label>').join('')+'</div>';
+  const H=document.createElement('div'); H.className='pdfhojaw'; H.appendChild(lab('pdfhoja'));
+  const Q=document.createElement('div'); Q.className='pdfque'; Q.innerHTML='<p class="pdft" data-i="pdfQue"></p><div class="pdfseg" role="group"><button type="button" data-m="grupos" data-i="pdfPorGrupos"></button><button type="button" data-m="elegidas" data-i="pdfUnaPorUna"></button></div>';
+  const modo=document.querySelector('#dpdf .pdfmodo'); Q.appendChild(modo); Q.appendChild(lab('pdfbasicas'));
+  const el=document.createElement('div'); el.className='pdfeleg'; el.id='pdfeleg'; el.innerHTML='<div class="pdfelegbar"><input type="search" id="pdfbusca" data-ip="pdfBuscar" placeholder="Buscar" aria-label="Buscar"><button type="button" class="alt" id="pdfmt" data-i="pdfMarcarT"></button><button type="button" class="alt" id="pdfdt" data-i="pdfDesmarcarT"></button></div><p class="pdfelegn" id="pdfelegn"></p><div class="pdfeleglista" id="pdfeleglista"></div>'; Q.appendChild(el);
+  const A=document.createElement('details'); A.className='pdfavz'; A.innerHTML='<summary><span><b data-i="pdfAvz"></b><small data-i="pdfAvzD"></small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pdfavzc"><div class="pdfop"></div></div>';
+  const AC=A.querySelector('.pdfop'); ['pdftam','pdfesc','pdfsep','pdfmarcas','pdforden','pdfdobles','pdfcal'].forEach(id=>AC.appendChild(lab(id)));
+  ['pdfregla','pdfcant','pdfgris'].forEach(id=>A.querySelector('.pdfavzc').appendChild(lab(id)));
+  O.prepend(P,H,Q,A); O.querySelectorAll('fieldset.pdfsec').forEach(f=>f.hidden=true);
+  aplicarIdioma&&document.querySelectorAll('#dpdf [data-i]').forEach(x=>{const v=tx(x.dataset.i); if(typeof v==='string')x.textContent=v});
+  document.querySelectorAll('#dpdf [data-ip]').forEach(x=>{x.placeholder=tx(x.dataset.ip)});
+  P.addEventListener('change',e=>{const v=e.target.value; $('pdfgris').checked=v==='gris'; $('pdfdobles').value=v==='doble'?'detras':'lado'; if(v==='siempre'){$('pdfhoja').value=$('pdfhoja').querySelector('option[value^="A4"]')?$('pdfhoja').querySelector('option[value^="A4"]').value:$('pdfhoja').value; $('pdftam').value='mtg'}
+    $('pdfgris').dispatchEvent(new Event('change',{bubbles:true}))});
+  Q.querySelector('.pdfseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]'); if(!b)return; const r=document.querySelector('#dpdf input[name=pdfmodo][value="'+b.dataset.m+'"]'); if(r&&!r.checked){r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true}))} pintarElegir()});
+  $('pdfmt').onclick=()=>{TL.forEach(t=>{if(t.vista&&filaVisible(t))marcarTile(t,true)}); $('pdfdespues').hidden=true; resumenPdf(); pintarElegir()};
+  $('pdfdt').onclick=()=>{TL.forEach(t=>marcarTile(t,false)); $('pdfdespues').hidden=true; resumenPdf(); pintarElegir()};
+  $('pdfbusca').addEventListener('input',pintarElegir);
+  $('pdfeleglista').addEventListener('change',e=>{const c=e.target; if(!c.dataset.i)return; const t=TL[+c.dataset.i]; if(t){marcarTile(t,c.checked); $('pdfdespues').hidden=true; resumenPdf(); pintarElegir()}});
+  $('dpdf').addEventListener('change',e=>{if(e.target.name!=='pdfpre')presetPdf()});
+}
+function presetPdf(){if(!PDFARM)return; const g=$('pdfgris').checked,d=$('pdfdobles').value==='detras',v=g&&!d?'gris':d&&!g?'doble':!g&&!d?'siempre':''; document.querySelectorAll('#dpdf input[name=pdfpre]').forEach(r=>r.checked=r.value===v);
+  const m=(document.querySelector('#dpdf input[name=pdfmodo]:checked')||{}).value||'grupos'; document.querySelectorAll('#dpdf .pdfseg [data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m))); $('dpdf').classList.toggle('modoeleg',m==='elegidas')}
+const filaVisible=t=>{const q=norm(($('pdfbusca')||{}).value||''); return !q||norm(nomCorto(t)+' '+t.e.name).includes(q)};
+function pintarElegir(){
+  if(!PDFARM)return; presetPdf(); if(!$('dpdf').classList.contains('modoeleg'))return;
+  const N=tx('TIPOSN'),G=tx('GR'),grupos=new Map();
+  TL.forEach((t,i)=>{if(!t.c)return; const k=t.e.grupo==='Mazo'?(esComandante(t.e)?'Commander':tipoCarta(t.c)):'g:'+t.e.grupo; if(!grupos.has(k))grupos.set(k,[]); grupos.get(k).push([t,i])});
+  const orden=[...grupos.keys()].sort((a,b)=>(a.startsWith('g:')-b.startsWith('g:'))||TORD.indexOf(a)-TORD.indexOf(b));
+  const marc=TL.filter(t=>t.imp); $('pdfelegn').textContent=tx('pdfNMarcD',marc.reduce((a,t)=>a+t.e.q,0),marc.length);
+  $('pdfeleglista').innerHTML=orden.map(k=>{const L=grupos.get(k).filter(([t])=>filaVisible(t)); if(!L.length)return ''; const nm=k.startsWith('g:')?G[k.slice(2)]:N[k],m=L.filter(([t])=>t.imp).length;
+    return '<details class="pdfeg" open><summary><span class="pdfegc">'+m+'/'+L.length+'</span><b>'+esc(nm)+'</b><span class="n">'+L.reduce((a,[t])=>a+t.e.q,0)+'</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'
+      +L.map(([t,i])=>{const v=t.vista||t.c,u=t.img&&t.img.getAttribute('src'); return '<label class="pdfer"><input type="checkbox" data-i="'+i+'"'+(t.imp?' checked':'')+'><span class="pdferi">'+(u?'<img src="'+esc(u)+'" alt="">':'')+'</span><span class="pdfert"><b>'+esc(nomCorto(t))+'</b><small>'+esc(v.set_name+' · #'+v.collector_number)+'</small></span><span class="pdferq">×'+t.e.q+'</span></label>'}).join('')+'</details>'}).join('');
+}
 const cambioPdf=e=>{
   if(e&&e.target.id==='pdfesc'&&e.type==='change'){const v=Math.min(102,Math.max(98,parseFloat(String(e.target.value).replace(',','.'))||100)); e.target.value=String(+v.toFixed(1))}
   if(e&&e.target.closest&&e.target.closest('.pdfopc')){guardarOpc(); $('pdfdespues').hidden=true; PDFULT=null}
@@ -5698,9 +6815,9 @@ const slugMazo=()=>{const cmd=TL.filter(t=>/^(commander|comandante)\b/i.test(t.e
 const estHerr=t=>{$('dherrest').textContent=t};
 $('dexport').onclick=async()=>{
   const n=TL.filter(t=>t.c).length,txt=listaExportada();
-  if(await copiarTexto(txt))estHerr(tx('exportOk',n)); else {dl(slugMazo()+'.txt',txt,'text/plain'); estHerr(tx('exportErr'))}
+  $('dexpmenu').open=false; if(await copiarTexto(txt))estHerr(tx('exportOk',n)); else {dl(slugMazo()+'.txt',txt,'text/plain'); estHerr(tx('exportErr'))}
 };
-$('dexptxt').onclick=()=>{dl(slugMazo()+'.txt',listaExportada(),'text/plain'); estHerr(tx('exportArch',TL.filter(t=>t.c).length))};
+$('dexptxt').onclick=()=>{$('dexpmenu').open=false; dl(slugMazo()+'.txt',listaExportada(),'text/plain'); estHerr(tx('exportArch',TL.filter(t=>t.c).length))};
 
 /* ---- Carga Tu Mazo: un mismo criterio de diseño para todas las cartas ---- */
 let DESHACER=null;
@@ -5708,7 +6825,12 @@ function pintarEstilos(){
   const E=tx('ESTILOS'),v=$('estilosel').value;
   $('estilosel').innerHTML=Object.keys(E).filter(k=>k!=='espanol'||LANG==='es').map(k=>'<option value="'+k+'">'+esc(E[k])+'</option>').join('');
   $('estilosel').value=[...$('estilosel').options].some(o=>o.value===v)?v:'';
+  $('estradios').innerHTML=[...$('estilosel').options].filter(o=>o.value).map(o=>'<label class="estr"><input type="radio" name="estr" value="'+esc(o.value)+'"'+(o.value===$('estilosel').value?' checked':'')+'><span>'+esc(o.text)+'</span></label>').join('');
 }
+document.querySelectorAll('#dacc details.dmenu').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#dacc details.dmenu').forEach(o=>{if(o!==d)o.open=false}); document.body.classList.toggle('conhoja',!!document.querySelector('#dacc details.dmenu[open]'))}));
+$('estradios').addEventListener('change',e=>{if(e.target.name==='estr')$('estilosel').value=e.target.value});
+$('estilocan').onclick=()=>{$('destilomenu').open=false; $('destilomenu').querySelector('summary').focus()};
+document.querySelectorAll('#dacc .dmx').forEach(b=>b.onclick=()=>{const d=b.closest('details'); d.open=false; d.querySelector('summary').focus()});
 const masNueva=L=>L.reduce((a,p)=>!a||(p.released_at||'')>(a.released_at||'')?p:a,null);
 function elegirPorEstilo(t,regla,cmd){
   const L=t.S.all;
@@ -5732,7 +6854,7 @@ $('estiloap').onclick=()=>{
     antes.set(t,[t.c,t.soloEn]); elegirDelMenu(t,p);
   }
   DESHACER=antes.size?antes:null; $('estilodes').hidden=!DESHACER;
-  estHerr(tx('estiloRes',antes.size,sin,pend)); guardarMazoLuego(); pintarStats();
+  estHerr(tx('estiloRes',antes.size,sin,pend)); guardarMazoLuego(); pintarStats(); $('destilomenu').open=false;
 };
 $('estilodes').onclick=()=>{
   if(!DESHACER)return; let n=0; for(const [t,[c,s]] of DESHACER)if(t.run===deckRun){t.soloEn=s; showPrint(t,c); n++}
@@ -5768,16 +6890,50 @@ let DECKID=null,GUARDAT=0,QUITADOS=[];
 const MAXMAZOS=50,PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1.2 6.2L18 13v2h-5v5.5L12 22l-1-1.5V15H6v-2l4.2-3.8z"/></svg>';
 const ordenarMazos=M=>M.filter(m=>m.fijo).sort((a,b)=>a.fijo-b.fijo).concat(M.filter(m=>!m.fijo));
 // Colores del mazo (identidad de color de sus cartas), para los puntos del Inicio
-function coloresMazo(){try{if(!DECKID)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; const S=new Set(); TL.forEach(t=>t.c&&(t.c.color_identity||[]).forEach(k=>S.add(k))); const col='WUBRG'.split('').filter(k=>S.has(k)).join(''); if(m.col===col)return; m.col=col; LS.set('mtg-mazos',JSON.stringify(M))}catch(e){}}
+function coloresMazo(){try{if(!DECKID)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m)return; const S=new Set(); TL.forEach(t=>t.c&&(t.c.color_identity||[]).forEach(k=>S.add(k))); const col='WUBRG'.split('').filter(k=>S.has(k)).join('');
+  const cm=TL.find(t=>t.c&&esComandante(t.e))||TL.find(t=>t.c&&t.e.grupo==='Mazo'),F=cm&&carasImg(cm.vista||cm.c),img=String((F&&F.length>1?F[0].img:cm&&img0(cm.vista||cm.c))||'').replace('/normal/','/small/').replace('/large/','/small/');
+  pintarCabMazo(); if(m.col===col&&m.img===img)return; m.col=col; m.img=img; LS.set('mtg-mazos',JSON.stringify(M)); pintarMazos()}catch(e){}}
+function pintarCabMazo(){
+  const cm=TL.find(t=>t.c&&esComandante(t.e))||TL.find(t=>t.c&&t.e.grupo==='Mazo'),F=cm&&carasImg(cm.vista||cm.c),u=String((F&&F.length>1?F[0].img:cm&&img0(cm.vista||cm.c))||'');
+  $('dcmini').innerHTML=u?'<img src="'+esc(u)+'" alt="">':''; $('dcmini').classList.toggle('con',!!u);
+  const S=new Set(); TL.forEach(t=>t.c&&t.e.grupo==='Mazo'&&(t.c.color_identity||[]).forEach(k=>S.add(k))); const col='WUBRG'.split('').filter(k=>S.has(k)),CN=tx('COLN');
+  const chip=h=>'<span class="dchip">'+h+'</span>';
+  $('dchips').innerHTML=(TL.some(t=>esComandante(t.e))?chip(esc(tx('chipCmd'))):'')+(TL.some(t=>t.c)?chip('<span class="dchipsim">'+(col.length?col:['C']).map(k=>'<img class="ms" src="https://svgs.scryfall.io/card-symbols/'+k+'.svg" alt="">').join('')+'</span><span>'+esc(col.length?tx('coloresY',col.map((k,i)=>i?CN[k].toLowerCase():CN[k])):tx('sinColor'))+'</span>'):'');
+}
+function precioMazo(v){try{if(!DECKID)return; const M=mazos(),m=M.find(x=>x.id===DECKID); if(!m||m.usd===v)return; m.usd=v; LS.set('mtg-mazos',JSON.stringify(M)); pintarMazos()}catch(e){}}
 function mazos(){try{return JSON.parse(LS.get('mtg-mazos')||'[]')||[]}catch(e){return []}}
+let MZTODOS=false;
+function resumenMazos(){const M=mazos(),f=M.filter(m=>m.fijo).length,a=TL.length&&M.find(m=>m.id===DECKID);
+  $('mzplgn').textContent=M.length||''; $('mzplgs').textContent=[f?tx('mzFijados',f):'',a?tx('mzAbiertoN',a.nombre):''].filter(Boolean).join(' · ');
+  $('mzbusca').hidden=M.length<6; const q=norm($('mzfiltro').value||''); let n=0,vis=0; const cel=matchMedia('(max-width:720px)').matches,lim=cel&&!MZTODOS&&!q?6:1/0;
+  $('mazolista').querySelectorAll('li').forEach(li=>{if(li.classList.contains('mzsec'))return; const b=li.querySelector('.mazoabrir'),ok=!q||norm(b.textContent).includes(q); n++; li.hidden=!ok||vis>=lim; if(ok&&!li.hidden)vis++});
+  $('mazolista').querySelectorAll('li.mzsec').forEach(li=>{let x=li.nextElementSibling,v=false; while(x&&!x.classList.contains('mzsec')){if(!x.hidden)v=true; x=x.nextElementSibling} li.hidden=!v});
+  $('mznada').hidden=!q||vis>0; const tot=M.length; $('mzvertodos').hidden=!(cel&&!MZTODOS&&!q&&tot>6); $('mzvertodos').textContent=tx('mzVerTodos',tot);
+}
+$('mzplg').onclick=()=>{const a=$('mzplg').getAttribute('aria-expanded')!=='true'; $('mzplg').setAttribute('aria-expanded',String(a)); $('mismazos').classList.toggle('abierto',a)};
+$('mzfiltro').addEventListener('input',resumenMazos);
+$('mzvertodos').onclick=()=>{MZTODOS=true; resumenMazos()};
 function pintarMazos(){
   const M=mazos(); $('dmazosbtn').hidden=!M.length; $('mazovacio').hidden=!!M.length; $('mazolista').hidden=$('mazoexp').hidden=$('mazocopianota').hidden=!M.length; if(!M.length){$('mazolista').innerHTML=''; return}
-  $('mazolista').innerHTML=M.map(m=>'<li'+(m.fijo?' class="fijo"':'')+(m.id===DECKID?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'"><b>'+esc(m.nombre)+'</b><small>'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'</small><span class="abr" aria-hidden="true">'+esc(tx('abrir'))+'</span></button>'+
+  $('mazolista').innerHTML=M.map(m=>'<li'+(m.fijo?' class="fijo"':'')+(m.id===DECKID&&TL.length?' aria-current="true"':'')+'><button class="mazoabrir" data-id="'+esc(m.id)+'" title="'+esc(tx('mazoInfo',m.n,new Date(m.fecha).toLocaleDateString(LANG,{day:'numeric',month:'short'})))+'">'
+    +'<span class="mzmini" aria-hidden="true">'+(m.img?'<img src="'+esc(m.img)+'" alt="" loading="lazy">':'')+'</span>'
+    +'<span class="mzt"><b>'+esc(m.nombre)+'</b><span class="mzmeta">'+(m.col?'<span class="mzcol">'+m.col.split('').map(k=>'<img class="ms" src="https://svgs.scryfall.io/card-symbols/'+k+'.svg" alt="{'+k+'}">').join('')+'</span>':'')
+    +'<span>'+esc(tx('mzCartas',m.n))+(m.id===DECKID&&TL.length?' · <b class="mzab">'+esc(tx('mzAbierto'))+'</b>':'')+'</span></span></span>'
+    +'<span class="mzusd">'+(m.usd?'USD '+esc(numP(m.usd)):'')+'</span></button>'+
     '<button class="alt mini mazofijar" data-id="'+esc(m.id)+'" aria-pressed="'+!!m.fijo+'" aria-label="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'" title="'+esc(tx(m.fijo?'desfijarMazo':'fijarMazo',m.nombre))+'">'+PIN+'</button><button class="alt mini mazoquitar" data-id="'+esc(m.id)+'" aria-label="'+esc(tx('quitarMazo',m.nombre))+'" title="'+esc(tx('quitarMazo',m.nombre))+'">×</button></li>').join('');
 }
 // La lista (y «Mis mazos») se pliega cuando hay un mazo cargado; «Editar lista» y «Mis mazos» la vuelven a abrir
+const _pintarMazos=pintarMazos;
+pintarMazos=function(){_pintarMazos(); const L=$('mazolista'),fij=[...L.children].filter(li=>li.classList.contains('fijo')),rec=[...L.children].filter(li=>!li.classList.contains('fijo'));
+  if(fij.length){L.insertAdjacentHTML('afterbegin','<li class="mzsec" aria-hidden="true">'+esc(tx('mzSecFij'))+'<span>'+fij.length+'</span></li>'); if(rec.length)rec[0].insertAdjacentHTML('beforebegin','<li class="mzsec" aria-hidden="true">'+esc(tx('mzSecRec'))+'<span>'+rec.length+'</span></li>')}
+  resumenMazos()};
 function plegarLista(si){$('dentrada').hidden=si; $('deditar').setAttribute('aria-expanded',String(!si)); $('dmazosbtn').setAttribute('aria-expanded',String(!si))}
 $('deditar').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir); if(abrir)$('deck').focus()};
+function puntosFranja(){const F=$('dfranja'),C=[...F.querySelectorAll('.fb')].filter(x=>!x.hidden),P=$('fdots').querySelector('.fpts'); if(!C.length)return; const w=C[0].getBoundingClientRect().width+12,i=Math.min(C.length-1,Math.round(F.scrollLeft/w));
+  P.innerHTML=C.map((_,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')}
+$('dfranja').addEventListener('scroll',()=>requestAnimationFrame(puntosFranja),{passive:true});
+$('fver').onclick=()=>{const d=$('dstats'); d.open=!d.open; $('fver').setAttribute('aria-expanded',String(d.open)); if(d.open){pintarStats(); d.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('dstats').addEventListener('toggle',()=>{$('fver').setAttribute('aria-expanded',String($('dstats').open)); $('dpanel').classList.toggle('constats',$('dstats').open)});
 $('dfranjabtn').onclick=()=>{const si=$('dpanel').classList.toggle('verfranja'); $('dfranjabtn').setAttribute('aria-expanded',String(si))};
 $('dmazosbtn').onclick=()=>{const abrir=$('dentrada').hidden; plegarLista(!abrir); if(abrir){const b=$('mazolista').querySelector('[aria-current] .mazoabrir')||$('mazolista').querySelector('.mazoabrir'); if(b)b.focus()}};
 function nombreDeMazo(E){const c=E.filter(e=>/^(commander|comandante)\b/i.test(e.cat)).slice(0,2).map(e=>e.name.split(' // ')[0]); return c.join(' + ')||(E[0]&&E[0].name)||tx('pdfMazo')}
@@ -5811,7 +6967,7 @@ function guardarMazoLuego(){clearTimeout(GUARDAT); GUARDAT=setTimeout(()=>{if(!D
 $('mazoexp').onclick=()=>{const M=mazos(); if(!M.length)return;
   dl(tx('copiaArchivo')+'-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'Anatomía de una Carta',tipo:'mis-mazos',version:1,fecha:new Date().toISOString(),mazos:M},null,1),'application/json');
   avisoMazos([],null,tx('copiaLista',M.length))};
-$('mazoimp').onclick=()=>{$('mazoarch').value=''; $('mazoarch').click()};
+$('mazoimp').onclick=()=>{$('mazoarch').value=''; $('mazoarch').click()}; $('mazoimp2').onclick=()=>$('mazoimp').click();
 function mazoDeCopia(x){
   if(!x||typeof x!=='object'||typeof x.texto!=='string'||!x.texto.trim()||x.texto.length>200000)return null;
   const E=parseDeck(x.texto); if(!E.length)return null;
@@ -5895,6 +7051,71 @@ function crearPop(){
   });
   return d;
 }
+/* ---- Elegir el diseño de una carta: ventana con la que usas ahora, «Mi versión», orden, filtros y grupos por estilo ---- */
+const DSSUB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></svg>';
+const DS={t:null,sel:null,orden:'nuevas',f:null,agr:true,abiertos:new Set(),mas:false,esp:0};
+const dsImg=p=>String(img0(p)||'').replace('/normal/','/small/').replace('/large/','/small/');
+const dsUsd=p=>refUsd(p&&p.prices||PRC.get(dkey(p.set,p.collector_number)));
+const dsFoil=p=>(p.finishes||[]).includes('foil')||p.foil===true;
+function abrirSel(t){
+  if(!t||!t.c||t.perdida)return; DS.t=t; DS.orden='nuevas'; DS.f=null; DS.mas=false; DS.abiertos=new Set();
+  DS.sel=miaDe(t)?'mia':(t.vista||t.c).id; if(!t.flat){enqueue(t,2); clearInterval(DS.esp); DS.esp=setInterval(()=>{if(t.flat||!$('dsdlg').open){clearInterval(DS.esp); if($('dsdlg').open&&DS.t===t){DS.agr=t.G&&t.G.size>1&&t.flat.length>8; pintarSel()}}},400)}
+  DS.agr=!!(t.flat&&t.G&&t.G.size>1&&t.flat.length>8);
+  pintarSel(); if(!$('dsdlg').open)$('dsdlg').showModal(); $('dsx').focus();
+}
+function dsCard(p,cuenta,enGrupo){
+  const t=DS.t,act=(t.vista||t.c).id===p.id&&!miaDe(t),u=dsUsd(p),yr=(p.released_at||'').slice(0,4),extras=[];
+  if(!enGrupo)extras.push(...partesDis(p).slice(0,2)); if(dsFoil(p)&&!(p.finishes||[]).includes('nonfoil'))extras.push(tx('dsSoloFoil')); if(carasImg(p).length>1)extras.push(tx('dsDosCaras'));
+  return '<label class="dsop"><input type="radio" name="dsop" value="'+esc(p.id)+'"'+(DS.sel===p.id?' checked':'')+' aria-label="'+esc(tx('dsOpcion',p.set_name,yr,p.collector_number,p.lang,act))+'"><span class="dsopc"><span class="dsopi"><img src="'+esc(dsImg(p))+'" alt="" loading="lazy"></span>'
+    +'<span class="dsopf"><span class="dsopu">'+(u?'USD '+numP(u):'')+'</span><span class="dsl'+(p.lang==='es'?' es':'')+'">'+(p.lang==='es'?'ES':'EN')+'</span></span>'
+    +'<span class="dsopt"><b>'+esc(p.set_name)+'</b><span>'+esc([yr,'#'+p.collector_number,...extras].filter(Boolean).join(' · '))+'</span>'+(act?'<span class="dsen">'+esc(tx('dsEnMazo'))+'</span>':'')+'</span></span></label>';
+}
+function pintarSel(){
+  const t=DS.t; if(!t)return; const v=t.vista||t.c,m=miaDe(t),nm=nomCorto(t),total=(t.S&&t.S.total)||(t.flat||[]).length;
+  $('dsh').textContent=tx('dsTit',nm); $('dss').textContent=tx('dsSub',fname(t.c),total||((t.flat||[]).length),carasImg(t.c).length>1);
+  $('dsmini').innerHTML=m?'<img src="'+esc(m.urls[0])+'" alt="">':'<img src="'+esc(dsImg(v))+'" alt="">';
+  const u=dsUsd(v); $('dsact').innerHTML='<span class="dsacti"><img src="'+esc(m?m.urls[0]:dsImg(v))+'" alt=""></span><span class="dsactt"><b>'+esc(m?tx('dsMiaTu'):v.set_name)+'</b><span>'+esc(m?tx('dsMiaGuardada'):[(v.released_at||'').slice(0,4),'#'+v.collector_number,...partesDis(v).slice(0,1)].join(' · '))+'</span><span class="dsactf">'+(u&&!m?'<span class="dsopu">USD '+numP(u)+'</span>':'')+(m?'':'<span class="dsl'+(v.lang==='es'?' es':'')+'">'+(v.lang==='es'?'ES':'EN')+'</span>')+'</span></span>';
+  const mm=MIAS.get(claveMia(t));
+  $('dsmia').innerHTML=mm?'<label class="dsmiaop"><input type="radio" name="dsop" value="mia"'+(DS.sel==='mia'?' checked':'')+'><span class="dsmiac2"><span class="dsacti"><img src="'+esc(mm.urls[0])+'" alt=""><i>'+esc(LANG==='es'?'Mía':'Mine')+'</i></span><span class="dsactt"><b>'+esc(tx('dsMiaTu'))+'</b><span>'+esc(tx('dsMiaGuardada'))+'</span>'+(m?'<span class="dsen">'+esc(tx('dsEnMazo'))+'</span>':'')+'</span></span></label><button type="button" class="alt dsmiab" data-a="editar">'+DSSUB+esc(tx('dsMiaCambiar'))+'</button><button type="button" class="dsquitar" data-a="quitar">✕ '+esc(tx('dsMiaQuitar'))+'</button>'
+    :'<p>'+esc(tx('dsMiaTxt'))+'</p><button type="button" class="alt dsmiab" data-a="nueva">'+DSSUB+esc(tx('dsMiaUsar'))+'</button>';
+  document.querySelectorAll('#dsdlg .dschip[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===DS.orden)));
+  document.querySelectorAll('#dsdlg .dschip[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===DS.f)));
+  $('dsagr').checked=DS.agr; $('dsnota').hidden=DS.f!=='es'; $('dsnota').textContent=tx('dsNotaEs');
+  const q=t.e.q; $('dspien').textContent=tx('dsPie',q); $('dsok').textContent=tx(DS.sel==='mia'?'dsUsarMia':'dsUsar');
+  const L=$('dslista');
+  if(!t.flat){L.innerHTML='<p class="dsvacio">'+esc(tx('dsCargando'))+'</p>'; return}
+  let P=t.flat.slice(); if(DS.f==='es')P=P.filter(esEs); if(DS.f==='foil')P=P.filter(dsFoil);
+  const fecha=p=>p.released_at||''; if(DS.orden==='nuevas')P.sort((a,b)=>fecha(b).localeCompare(fecha(a))); else P.sort((a,b)=>(dsUsd(a)||1e9)-(dsUsd(b)||1e9));
+  if(!P.length){L.innerHTML='<p class="dsvacio">'+esc(tx('dsNada'))+'</p>'; return}
+  const mas=(t.S&&t.S.next)?'<button type="button" class="alt dsmas" data-a="mas">'+esc(tx('dsVerMas'))+'</button>':'';
+  if(DS.agr&&t.G&&t.G.size>1){
+    const grupos=[...t.G].map(([k,l])=>[k,P.filter(p=>l.includes(p))]).filter(g=>g[1].length).sort((a,b)=>b[1].length-a[1].length);
+    if(!DS.abiertos.size){const g=grupos.find(g=>g[1].some(p=>p.id===DS.sel))||grupos[0]; if(g)DS.abiertos.add(g[0])}
+    L.className='dslista agr';
+    L.innerHTML=grupos.map(([k,l])=>'<details class="dsg" data-k="'+esc(k)+'"'+(DS.abiertos.has(k)?' open':'')+'><summary><span class="pt" aria-hidden="true"></span><span class="dsgn">'+esc(partesDis(l[0]).join(' · ')||tx('disEstandar'))+'</span><span class="dsgc">'+esc(tx('dsImp',l.length))+'</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dsgrid">'+l.map(p=>dsCard(p,0,true)).join('')+'</div></details>').join('')+mas;
+  }else{
+    const lim=DS.mas?P.length:8; L.className='dslista';
+    L.innerHTML='<div class="dsgrid plano">'+P.slice(0,lim).map(p=>dsCard(p,0,false)).join('')+'</div>'+(P.length>lim?'<button type="button" class="alt dsmas" data-a="vermas">'+esc(tx('dsVerMas'))+'</button>':mas);
+  }
+}
+$('dsdlg').addEventListener('change',e=>{const i=e.target; if(i.name==='dsop'){DS.sel=i.value; $('dsok').textContent=tx(DS.sel==='mia'?'dsUsarMia':'dsUsar')} else if(i.id==='dsagr'){DS.agr=i.checked; pintarSel()}});
+$('dsdlg').addEventListener('toggle',e=>{const d=e.target; if(d.classList&&d.classList.contains('dsg')){if(d.open)DS.abiertos.add(d.dataset.k); else DS.abiertos.delete(d.dataset.k)}},true);
+$('dsdlg').addEventListener('click',async e=>{
+  const o=e.target.closest('[data-o]'),f=e.target.closest('[data-f]'),a=e.target.closest('[data-a]'),t=DS.t;
+  if(o){DS.orden=o.dataset.o; pintarSel(); return}
+  if(f){DS.f=DS.f===f.dataset.f?null:f.dataset.f; pintarSel(); return}
+  if(!a||!t)return;
+  if(a.dataset.a==='vermas'){DS.mas=true; pintarSel()}
+  else if(a.dataset.a==='mas'){a.disabled=true; await masTile(t); DS.mas=true; pintarSel()}
+  else if(a.dataset.a==='nueva'||a.dataset.a==='editar'){$('dsdlg').close(); abrirMia(t)}
+  else if(a.dataset.a==='quitar'){const k=claveMia(t),m=MIAS.get(k); try{await MDB.quitar(k)}catch(err){return} if(m)m.urls.forEach(u=>u&&URL.revokeObjectURL(u)); MIAS.delete(k); refrescarMia(k); DS.sel=(t.vista||t.c).id; pintarSel()}
+});
+$('dsx').onclick=$('dscan').onclick=()=>$('dsdlg').close();
+$('dsdlg').addEventListener('click',e=>{if(e.target===$('dsdlg'))$('dsdlg').close()});
+$('dsok').onclick=()=>{const t=DS.t; if(!t)return; $('dsdlg').close();
+  if(DS.sel==='mia'){usarMia(t,true); return}
+  const p=(t.flat||[]).find(x=>x.id===DS.sel); if(!p)return; if(miaDe(t))usarMia(t,false); if(p.id!==(t.vista||t.c).id||miaDe(t))elegirEnMenu(t,p)};
+$('dsdlg').addEventListener('close',()=>{clearInterval(DS.esp); const t=DS.t; DS.t=null; if(t&&t.el.isConnected)t.selc.focus({preventScroll:true})});
 function abrirPop(t){
   if(POP.t===t){cerrarPop(true); return} cerrarPop(); if(!t.c||t.sel.disabled)return;
   armarMenu(t);
@@ -5925,7 +7146,7 @@ function elegirPop(v){
   if(v===null){abrirMia(t); return}
   if(t.sel.value===v&&v!=='mas')return; t.sel.value=v; t.sel.dispatchEvent(new Event('change'));
 }
-$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.selc'); if(b){const t=b.closest('.tile')._t; if(t)abrirPop(t)}});
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.selc'); if(b){const t=b.closest('.tile')._t; if(t)abrirSel(t)}});
 document.addEventListener('pointerdown',e=>{if(POP.t&&!POP.el.contains(e.target)&&!POP.t.selc.contains(e.target))cerrarPop()});
 addEventListener('resize',()=>{if(POP.t&&innerWidth>600)cerrarPop()});
 
@@ -5942,8 +7163,9 @@ function ubicar(t){
   if(k){
     let sub=sec.querySelector('.dsub[data-tipo="'+k+'"]');
     if(!sub){
-      sub=document.createElement('div'); sub.className='dsub'; sub.dataset.tipo=k; sub.innerHTML='<h4></h4><div class="dg4"></div>';
+      sub=document.createElement('div'); sub.className='dsub'; sub.dataset.tipo=k; sub.id='sub-'+k; sub.innerHTML='<h4><button type="button" class="dsubt" aria-expanded="true"><span class="pt" aria-hidden="true"></span><span class="nm"></span><span class="n"></span><span class="res" aria-hidden="true"><span class="resim"></span><span class="resn"></span></span><span class="usd"></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></h4><div class="dg4"></div>';
       const subs=sec.querySelector('.dsubs'),sig=[...subs.children].find(x=>TORD.indexOf(x.dataset.tipo)>TORD.indexOf(k)); subs.insertBefore(sub,sig||null);
+      if(k!=='Commander'&&TL.filter(x=>x.e.grupo==='Mazo').reduce((a,x)=>a+x.e.q,0)>30)plegarSub(sub,true);
     }
     box=sub.querySelector('.dg4');
   }
@@ -5954,8 +7176,14 @@ function pintarSubs(){
   const N=tx('TIPOSN');
   document.querySelectorAll('.dsub').forEach(s=>{
     const T=[...s.querySelectorAll('.tile')].map(x=>x._t); if(!T.length){s.remove(); return}
-    const k=s.dataset.tipo; s.querySelector('h4').innerHTML=esc(k==='Commander'&&T.length>1?N.Commander2:N[k])+' <span>'+T.reduce((a,t)=>a+t.e.q,0)+'</span>';
+    const k=s.dataset.tipo,nm=k==='Commander'&&T.length>1?N.Commander2:N[k],b=s.querySelector('.dsubt'); b.dataset.n=nm;
+    b.querySelector('.nm').textContent=nm; b.querySelector('.n').textContent=T.reduce((a,t)=>a+t.e.q,0); s.style.setProperty('--n',Math.min(5,T.length)); s.dataset.cols=Math.min(5,T.length);
+    b.querySelector('.resim').innerHTML=T.slice(0,8).map(t=>{const u=t.img&&t.img.getAttribute('src'); return '<i>'+(u?'<img src="'+esc(u)+'" alt="">':'')+'</i>'}).join('');
+    const C=T.filter(t=>t.vista); b.querySelector('.resn').textContent=C.length?tx('yMas',C.slice(0,2).map(nomCorto),T.length-Math.min(2,C.length)):tx('nCartas',T.reduce((a,t)=>a+t.e.q,0));
+    b.setAttribute('aria-label',tx(s.classList.contains('plegado')?'desplegarG':'plegarG',nm)); usdSub(s);
+    let m=s.querySelector('.dsubmas'); const resto=T.length-2; if(resto>0&&!s.classList.contains('todas')){if(!m){m=document.createElement('button'); m.type='button'; m.className='alt dsubmas'; s.appendChild(m)} m.textContent=tx('masGrupo',resto)} else if(m)m.remove();
   });
+  pintarIrA();
 }
 let subsT=0; const subsPronto=()=>{if(!subsT)subsT=setTimeout(()=>{subsT=0; pintarSubs()},60)};
 
@@ -5964,12 +7192,22 @@ function pintarSelc(t){
   const [b,r,l]=t.selc.children,v=t.vista||t.c,m=v&&miaDe(t),o=t.sel.selectedOptions&&t.sel.selectedOptions[0];
   if(!v){b.textContent=t.perdida?tx('noEncontrada'):tx('tileCargando'); r.textContent=''}
   else if(m){b.textContent=tx('miOpcion').split(' (')[0]; r.textContent='· '+tx('miOrigen')[m.origen==='foto'?'foto':'archivo']}
-  else{b.textContent=String(v.set||'').toUpperCase()+' #'+v.collector_number; r.textContent=LANG==='es'?'· '+String(v.lang||'en').toUpperCase():''}
+  else{b.textContent=v.set_name||String(v.set||'').toUpperCase(); const ds=dsgn(v).split(' · ').map(x=>x.replace(/\s*\([^)]*\)/g,'').trim()).filter(Boolean).map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x); r.innerHTML=esc([(v.released_at||'').slice(0,4),'#'+v.collector_number].filter(Boolean).join(' · '))+(ds.length?'<em class="sdis"> · '+esc(ds.join(' · '))+'</em>':'')}
   l.textContent=t.flat&&o&&!m?o.text:'';
-  t.selc.disabled=!!t.perdida; t.selc.setAttribute('aria-label',tx('disenoDe',t.e.name)+': '+b.textContent+' '+r.textContent.replace('·','').trim());
+  t.selc.disabled=!!t.perdida; t.selc.setAttribute('aria-label',tx('disenoDe',t.e.name)+': '+b.textContent+', '+r.textContent.replace(/ · /g,', ')+(v&&!m&&v.lang?', '+(tx('LENG')[v.lang]||v.lang):''));
 }
 // Nombre de la carta en la tarjeta; la etiqueta de la lista (Ramp, Removal…) se ve en la vista Lista
-function ponerCap(t,nombre,extra){t.cap.innerHTML='<b>'+esc(nombre)+'</b><span class="cat"> · '+esc(extra||t.e.cat)+'</span>'; t.cap.title=nombre+(extra||t.e.cat?' · '+(extra||t.e.cat):''); t.cap.classList.toggle('aviso',!!extra)}
+function capExtra(t){const v=t.vista,ci=t.cap.querySelector('.cidi'),ct=t.cap.querySelector('.ctipo'),idi=t.el.querySelector('.idi'); if(!ci)return;
+  ci.textContent=idi.textContent; ci.hidden=idi.hidden||!idi.textContent; ci.classList.toggle('es',idi.classList.contains('es'));
+  const en=v?String((v.card_faces&&v.card_faces[0].type_line)||v.type_line||'').split(' // ')[0].split(/ [—–-] /)[0]:'',es=v&&LANG==='es'?(v.lang==='es'&&String(tipoImpreso(v)||'').split(' // ')[0].split(/ [—–-] /)[0])||tipoEsCorto(en):'',tl=LANG==='es'?es:en;
+  ct.textContent=tl?tl+(t.el.classList.contains('doble')?' · '+tx('dosCaras'):''):''}
+// Tipo en español sin subtipos, para la lista: «Legendary Artifact Creature» → «Criatura artefacto legendaria»
+const TIPES={Creature:['Criatura','f'],Artifact:['Artefacto','m'],Enchantment:['Encantamiento','m'],Instant:['Instantáneo','m'],Sorcery:['Conjuro','m'],Land:['Tierra','f'],Planeswalker:['Planeswalker','m'],Battle:['Batalla','f'],Kindred:['Tribal','m'],Tribal:['Tribal','m'],Token:['Ficha','f'],Emblem:['Emblema','m'],Plane:['Plano','m'],Phenomenon:['Fenómeno','m'],Dungeon:['Mazmorra','f']};
+const SUPES={Legendary:['legendario','legendaria'],Basic:['básico','básica'],Snow:['nevado','nevada'],World:['mundial','mundial'],Ongoing:['continuo','continua']};
+function tipoEsCorto(en){const W=en.split(/ +/).filter(Boolean),T=W.filter(w=>TIPES[w]),S=W.filter(w=>SUPES[w]); if(!T.length)return en;
+  T.sort((a,b)=>(b==='Creature')-(a==='Creature')); const g=TIPES[T[0]][1],n=T.map((w,i)=>i?TIPES[w][0].toLowerCase():TIPES[w][0]);
+  return n.concat(S.map(w=>SUPES[w][g==='f'?1:0])).join(' ')}
+function ponerCap(t,nombre,extra){t.cap.innerHTML='<span class="cnom"><b>'+esc(nombre)+'</b><span class="cidi" hidden></span></span><span class="cat"> · '+esc(extra||t.e.cat)+'</span><span class="ctipo"></span><span class="tusd">'+(t.usd?'USD '+numP(t.usd):'')+'</span>'; capExtra(t); t.cap.title=nombre+(extra||t.e.cat?' · '+(extra||t.e.cat):''); t.cap.classList.toggle('aviso',!!extra)}
 
 /* ---- Mi mazo: franja de estadísticas y revisión de Commander ---- */
 // Cartas que permiten más de una copia (el texto de reglas lo dice; si no está guardado, esta lista lo cubre)
@@ -5991,12 +7229,18 @@ function pintarFranja(){
     const ci=t.c.color_identity; if(Array.isArray(ci)){if(!ci.length)col.C+=q; else ci.forEach(x=>{if(x in col)col[x]+=q})}
   }
   const vm=Math.max(1,...curva),CN=tx('COLN'),TC=tx('TIPOSC');
-  $('fcurva').innerHTML=curva.map((v,i)=>'<div><span>'+(v||'')+'</span><span class="h"><i style="height:'+Math.round(46*v/vm)+'px"></i></span>'+(i===7?'7+':i)+'</div>').join('');
+  const CAT={W:'var(--m-w)',U:'var(--m-u)',B:'var(--m-b)',R:'var(--m-r)',G:'var(--m-g)',M:'#d4a64a',C:'#a9a39b'},catN={...CN,M:tx('fMulti'),C:tx('fIncol')},pila=[...Array(8)].map(()=>({})),usadas=new Set();
+  for(const t of T){if(!t.c||tipoCarta(t.c)==='Land'||esBasica(t)||t.c.cmc==null)continue; const cs=t.c.colors||(t.c.card_faces&&t.c.card_faces[0].colors)||t.c.color_identity||[],k=cs.length>1?'M':cs.length?cs[0]:'C',i=Math.min(7,Math.floor(t.c.cmc)); pila[i][k]=(pila[i][k]||0)+t.e.q; usadas.add(k)}
+  const ORDC=['W','U','B','R','G','M','C'];
+  $('fcurva').innerHTML=curva.map((v,i)=>'<div><span class="fn">'+(v||'')+'</span><span class="h">'+(v?'<span class="hp" style="height:'+Math.round(100*v/vm)+'%">'+ORDC.filter(k=>pila[i][k]).map(k=>'<i style="flex:'+pila[i][k]+';background:'+CAT[k]+'"></i>').join('')+'</span>':'<span class="h0"></span>')+'</span><span class="fx">'+(i===7?'7+':i)+'</span></div>').join('');
+  $('fcurva').setAttribute('role','img'); $('fcurva').setAttribute('aria-label',tx('fCurvaAria')+': '+curva.map((v,i)=>v?(i===7?'7+':i)+': '+v:'').filter(Boolean).join(', '));
+  $('fleyenda').innerHTML=ORDC.filter(k=>usadas.has(k)).map(k=>'<span><i style="background:'+CAT[k]+'"></i>'+esc(catN[k])+'</span>').join('');
   $('fcurva').title=n?tx('fCurvaT',(sum/n).toLocaleString(LANG,{maximumFractionDigits:2}),n):'';
-  $('fcolores').innerHTML=Object.keys(col).filter(k=>col[k]).map(k=>'<span title="'+esc(tx('fColorT',CN[k],col[k]))+'"><i style="background:'+COLORES[k]+'"></i>'+col[k]+'</span>').join('')||esc(tx('fCargando'));
-  const tv=TORD.filter(k=>tipos[k]); $('ftipos').innerHTML=tv.map((k,i)=>'<span>'+tipos[k]+' '+esc(TC[k][tipos[k]===1?0:1])+(i<tv.length-1?' <i>·</i>':'')+'</span>').join(' ')||esc(tx('fCargando'));
+  const ck=Object.keys(col).filter(k=>col[k]),CB={...COLORES,W:'var(--m-w)',C:'#a9a39b'},cN=k=>k==='C'?tx('fIncol'):CN[k];
+  $('fcolores').innerHTML=ck.length?'<div class="fcbar" role="img" aria-label="'+esc(ck.map(k=>cN(k)+': '+col[k]).join(', '))+'">'+ck.map(k=>'<i style="flex:'+col[k]+';background:'+CB[k]+'"></i>').join('')+'</div><ul aria-hidden="true">'+ck.map(k=>'<li><img class="ms" src="https://svgs.scryfall.io/card-symbols/'+k+'.svg" alt=""><span>'+esc(cN(k))+'</span><b>'+col[k]+'</b></li>').join('')+'</ul>':esc(tx('fCargando'));
+  const tv=TORD.filter(k=>tipos[k]),TN=tx('TIPOSN'); $('ftipos').innerHTML=tv.length?'<ul>'+tv.map(k=>'<li><span>'+esc(k==='Commander'&&tipos[k]>1?TN.Commander2:TN[k])+'</span><b>'+tipos[k]+'</b></li>').join('')+'</ul>':esc(tx('fCargando'));
   // Revisión de Commander: solo si la lista marca un comandante
-  const cmd=T.filter(t=>esComandante(t.e)); $('frevb').hidden=!cmd.length; if(!cmd.length)return;
+  queueMicrotask(puntosFranja); const cmd=T.filter(t=>esComandante(t.e)); $('frevb').hidden=!cmd.length; $('dfranja').classList.toggle('sinrev',!cmd.length); (cmd.length?$('frevb'):document.querySelector('.fbtipos')).appendChild($('fver')); if(!cmd.length)return;
   $('frevb').title=tx('revAyuda');
   const tot=T.reduce((a,t)=>a+t.e.q,0),li=(c,s)=>'<li class="'+c+'">'+esc(s)+'</li>',cu=new Map();
   for(const t of T){const k=nkey(t.c?fname(t.c):t.e.name.split(' // ')[0]),x=cu.get(k)||{t,q:0}; x.q+=t.e.q; cu.set(k,x)}
@@ -6016,7 +7260,7 @@ async function calcularPrecio(){
   const run0=++PRECIORUN,vivo=()=>run0===PRECIORUN,T=TL.filter(t=>t.e.grupo==='Mazo'&&t.c),k=c=>dkey(c.set,c.collector_number);
   if(!T.length){$('dprecio').hidden=true; return}
   if(!PRECIO){$('dprecio').hidden=false; $('dprecio').classList.add('calc'); $('dprecioT').textContent='USD …'; $('dprecioS').textContent=tx('precioCalc')}
-  const falta=[...new Map(T.filter(t=>!t.c.prices&&!PRC.has(k(t.c))).map(t=>[k(t.c),t.c])).values()];
+  const falta=[...new Map(TL.filter(t=>t.c&&!t.c.prices&&!PRC.has(k(t.c))).map(t=>[k(t.c),t.c])).values()];
   for(let i=0;i<falta.length;i+=75){
     const part=falta.slice(i,i+75);
     try{const j=await api('/cards/collection',true,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(c=>({set:c.set,collector_number:c.collector_number}))})}); (j.data||[]).forEach(c=>PRC.set(k(c),c.prices||{})); part.forEach(c=>{if(!PRC.has(k(c)))PRC.set(k(c),{})})}catch(e){}
@@ -6036,6 +7280,7 @@ async function calcularPrecio(){
   }
   PRECIO=true; pintarPrecioMazo();
 }
+function usdSub(s){const T=[...s.querySelectorAll('.tile')].map(x=>x._t),v=T.reduce((a,t)=>a+(t.usd||0)*t.e.q,0),u=s.querySelector('.dsubt .usd'); if(u)u.textContent=v?'USD '+numP(v):''}
 function pintarPrecioMazo(){
   if(!PRECIO||!TL.length)return;
   let tot=0,bar=0,sin=0;
@@ -6045,8 +7290,11 @@ function pintarPrecioMazo(){
     if(p)tot+=p*t.e.q; else sin++;
     bar+=(p&&b?Math.min(p,b):p||b)*t.e.q;
   }
+  for(const t of TL){const p=t.c?refUsd(t.c.prices||PRC.get(dkey(t.c.set,t.c.collector_number))):0; t.usd=p||0; const u=t.cap.querySelector('.tusd'); if(u)u.textContent=p?'USD '+numP(p):''}
+  document.querySelectorAll('.dsub').forEach(usdSub);
+  document.querySelectorAll('.dfuera .dgrupo').forEach(s=>{const T=[...s.querySelectorAll('.tile')].map(x=>x._t),v=T.reduce((a,t)=>a+(t.usd||0)*t.e.q,0),u=s.querySelector('.dgusd'); if(u)u.textContent=v?'USD '+numP(v):''});
   const d=$('dprecio'); d.hidden=false; d.classList.remove('calc'); d.title=tx('precioAyuda');
-  $('dprecioT').textContent='USD '+numP(tot); $('dprecioS').textContent=tx('precioS',numP(bar),sin);
+  $('dprecioT').textContent='USD '+numP(tot); $('dprecioS').textContent=tx('precioS',numP(bar),sin); precioMazo(Math.round(tot*100)/100);
 }
 
 /* ---- Mi versión: la imagen propia de una carta (un archivo o una foto), guardada en este navegador ---- */
