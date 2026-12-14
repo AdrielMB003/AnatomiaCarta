@@ -1562,7 +1562,7 @@ main{max-width:1280px;box-sizing:border-box;padding:26px 40px 56px}
 @media (min-width:721px){
 .ini{gap:40px;padding:0}
 #p0{margin-top:9px}
-body:has(#p0:not([hidden])) .pie{margin-top:40px}
+body.enini .pie{margin-top:40px}
 .pie .iniqh .lnk{font-size:13.5px;font-weight:400}
 .ini.vuelve:not(.qh) .inicab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:end}
 .ini.vuelve:not(.qh) .initx{gap:12px}
@@ -1596,11 +1596,12 @@ body:has(#p0:not([hidden])) .pie{margin-top:40px}
 .imzdots .cd-W{box-shadow:none}
 .pie{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .pie .iniqh{margin:0;white-space:nowrap;flex:none}
-body:has(#p0[hidden]) .pie .iniqh{display:none}
+body:not(.enini) .pie .iniqh{display:none!important}
 }
 @media (max-width:720px){.pie{flex-direction:column;gap:12px}.ini.vuelve:not(.qh) .inicab{grid-template-columns:minmax(0,1fr)}}
 
 .tcorto{display:none}
+body:not(.enini) .pie .iniqh{display:none!important}
 .imzpin2{display:none}
 .imzcol{display:flex;align-items:center;gap:10px;height:16px}
 .imzdots{display:flex;padding-left:4px}.imzdots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--card);margin-left:-4px;box-sizing:content-box}
@@ -1665,6 +1666,29 @@ body:has(#p0[hidden]) .pie .iniqh{display:none}
   .ini .rueda .ru-leer{left:125px;top:0}.ini .rueda .ru-ident{left:237px;top:82px}.ini .rueda .ru-precios{left:194px;top:213px}.ini .rueda .ru-crear{left:56px;top:213px}.ini .rueda .ru-mazos{left:13px;top:82px}
   .ini .rueda .ru-leer button{background:#efe3b8;color:#2b2410;box-shadow:inset 0 0 0 2px #9c8a55}
   .ini .rueda .rucentro{left:117px;top:150px;width:120px;transform:none;font:700 17px/1.1 'Barlow Condensed',sans-serif;color:#2c5249}
+}
+
+.fpc .fpset b{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.fpc .fppr{line-height:16px;height:16px}
+.fvermas .fpill{height:42px}
+.ftexto .txcara::after{content:none;display:none}
+.ftexto #txcaras{margin:0}
+.ftexto .txtipo{line-height:1.45}
+
+.cmcab,#cmenviar,.cmfondo{display:none}
+@media (max-width:720px){
+  .rescab .compartir[open] .cmfondo{display:block;position:fixed;inset:0;z-index:65;background:rgba(8,20,16,.45)}
+  .rescab .compartir .compartirmenu{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;width:auto;max-height:88vh;overflow:auto;box-sizing:border-box;gap:0;padding:10px 18px calc(28px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;box-shadow:none}
+  .cmcab{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+  .cmasa{align-self:center;width:44px;height:5px;border-radius:3px;background:var(--line)}
+  .cmtit{display:flex;align-items:center;justify-content:space-between}.cmtit b{font:700 23px/1 'Barlow Condensed',sans-serif}
+  .cmx{width:40px;height:40px;min-height:0;padding:0;border:0;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;box-shadow:none}
+  #cmenviar:not([hidden]){display:flex}
+  .compartirmenu .cmit{align-items:center;padding:10px 14px;border-radius:10px}
+  .compartirmenu .cmico{width:36px;height:36px;background:var(--cuero);border-color:var(--cuero-osc)}
+  .compartirmenu .cmtx b{font-size:15.5px}.compartirmenu .cmtx small{font-size:13px}
+  #enlaceurl,#csv small{display:none}
+  .compartirmenu .cmsec{margin:12px 0;padding-top:8px;font-size:12.5px}
 }
 
 /* Identificador sin carta: medidas del lienzo */
@@ -1790,7 +1814,7 @@ body:has(#p0[hidden]) .pie .iniqh{display:none}
 .fpc{align-items:stretch}.fpc .fpset,.fpc .fppr{text-align:left}.fpc .fpset{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
 .fpc .fpset b{font-size:15px}.fpc .fpset>span{font-size:13px;color:var(--mut)}
 /* Texto: el botón ⓘ con la nota y la carta como en el lienzo */
-.ftexto .txbar{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.ftexto .txbar{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0}
 .txinfo{width:36px;height:36px;min-height:0;flex:none;padding:0;box-sizing:border-box;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:inline-flex;align-items:center;justify-content:center;box-shadow:none;cursor:pointer}
 .txinfo[aria-expanded=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .txinfo[hidden]{display:none}
@@ -1826,6 +1850,7 @@ body:has(#p0[hidden]) .pie .iniqh{display:none}
   .fizq .lamcara{margin:-10px 0 0}
   .fnav{width:100%;margin:-10px 0 0}
   .ftarj>.fh,.fanat>.fh{margin-bottom:-12px}
+  .ftarj.secpleg>.fh,.fanat.secpleg>.fh{margin-bottom:0}
   .ftexto .textocarta{gap:12px}
   .rescab{gap:8px}.fnomtx{gap:6px}.fnom{align-items:flex-start;gap:10px}
   #nm,#nm.largo{font-size:42px;line-height:.95;font-stretch:114%;letter-spacing:-.6px}
@@ -1966,8 +1991,11 @@ body:has(#p0[hidden]) .pie .iniqh{display:none}
    <div class="fnom"><div class="fnomtx"><h1 id="nm"></h1><p class="fen" id="fen"></p></div>
     <details class="compartir" id="compartir">
       <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg><span data-i="compartirC">Compartir</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="cmfondo" id="cmfondo" aria-hidden="true"></div>
       <div class="compartirmenu">
+        <div class="cmcab"><span class="cmasa" aria-hidden="true"></span><div class="cmtit"><b data-i="compartirC">Compartir</b><button type="button" class="cmx" id="cmx" data-ia="cerrar2" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
         <button type="button" class="cmit" id="enlace"><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="cmtx"><b data-i="enlace">Copiar enlace a esta carta</b><small id="enlaceurl"></small></span></button>
+        <button type="button" class="cmit" id="cmenviar" hidden><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg></span><span class="cmtx"><b data-i="cmEnviar">Enviar con…</b><small data-i="cmEnviarD">WhatsApp, correo y otras apps</small></span></button>
         <button type="button" class="cmit" id="csv"><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span class="cmtx"><b data-i="csvC">Exportar esta carta (CSV)</b><small data-i="csvSub">Nombre, IDs, set, marco, tipografías…</small></span></button>
         <button type="button" class="cmit" id="cmcomparar" hidden><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg></span><span class="cmtx"><b data-i="cmComparar">Comparar con otro diseño</b><small data-i="cmCompararD">Esta carta junto a otra impresión</small></span></button>
         <button type="button" class="cmit" id="cmprueba"><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="11" height="16" rx="2"/><path d="M13 15l6-6 2 2-6 6h-2z"/></svg></span><span class="cmtx"><b data-i="cmPrueba">Crear carta de prueba</b><small data-i="cmPruebaD">Abre el Creador con esta carta</small></span></button>
@@ -2411,6 +2439,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  cmEnviar:'Enviar con…',cmEnviarD:'WhatsApp, correo y otras apps',
   explorarC:'Ejemplos de cada estilo de carta.',
   borrarC:'Borrar',verCrC:'Ver todas',
   ivNota:'Precios de referencia de Scryfall, en vivo. La línea muestra dónde queda esta impresión entre la más barata y la más cara.',
@@ -2681,6 +2710,7 @@ es:{
   dudaNombre:'No estoy seguro del nombre. ¿Es alguna de estas?',noLeer:'No pude leer el nombre en la imagen. Escríbelo en el cuadro de texto.'
 },
 en:{
+  cmEnviar:'Send with…',cmEnviarD:'WhatsApp, email and other apps',
   explorarC:'Examples of each card style.',
   borrarC:'Clear',verCrC:'See all',
   ivNota:'Scryfall reference prices, live. The bar shows where this printing sits between the cheapest and the most expensive.',
@@ -3913,7 +3943,7 @@ function pintarDpr(S,curId,id,aviso){
 
 /* ---- pestañas y carga del mazo ---- */
 // -1 es Inicio; 0, 1 y 2 son Identificador, Mazos y Creador (como antes)
-function tab(n){callar(); [-1,0,1,2].forEach(i=>{const b=$('tab'+(i+1)); b.setAttribute('aria-selected',i===n); b.tabIndex=i===n?0:-1; $('p'+(i+1)).hidden=i!==n}); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===n)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear()}
+function tab(n){callar(); document.body.classList.toggle('enini',n===-1); [-1,0,1,2].forEach(i=>{const b=$('tab'+(i+1)); b.setAttribute('aria-selected',i===n); b.tabIndex=i===n?0:-1; $('p'+(i+1)).hidden=i!==n}); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===n)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear()}
 $('tab0').onclick=()=>{tab(-1); pintarInicio()}; $('tab1').onclick=()=>tab(0); $('tab2').onclick=()=>tab(1); $('tab3').onclick=()=>tab(2);
 document.querySelectorAll('.ini-b').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); $('tab'+(+b.dataset.ir+1)).focus()});
 $('cablogo').onclick=e=>{e.preventDefault(); tab(-1); pintarInicio(); $('tab0').focus()};
@@ -5012,6 +5042,10 @@ async function copiarTexto(t){
   try{await navigator.clipboard.writeText(t); return true}catch(e){}
   try{const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok}catch(e){return false}
 }
+$('cmfondo').onclick=()=>{$('compartir').open=false};
+$('cmx').onclick=()=>{$('compartir').open=false; $('compartir').querySelector('summary').focus()};
+$('cmenviar').hidden=!navigator.share;
+$('cmenviar').onclick=async()=>{if(!actual)return; $('compartir').open=false; try{await navigator.share({title:actual.vistaNombre||actual.c.name,url:enlaceCarta(actual.c.name)})}catch(e){}};
 $('enlace').onclick=async()=>{if(!actual)return; aviso2(await copiarTexto(enlaceCarta(actual.c.name))?tx('enlaceCopiado'):tx('enlaceNo'))};
 // Formatos y precio de referencia (de la impresión en inglés que se eligió)
 const FORMATOS=['commander','standard','pioneer','modern','legacy','vintage','pauper'],LEGAL=new Map();
@@ -5315,7 +5349,7 @@ function pintarPrev(M,pr){
   box.innerHTML=L.map(({p,i})=>{const u=img0(p)||'',sm=u.replace('/normal/','/small/'),q=pr(p),v=M?(listaPr(q)[0]||'—'):'',yo=i===cur,y=(p.released_at||'').slice(0,4);
     return '<button type="button" class="fpc" data-k="'+i+'"'+(yo?' aria-current="true"':'')+' aria-label="'+esc(p.set_name+', '+y+', #'+p.collector_number+(v?'. '+v:'')+(yo?'. '+tx('enPantalla'):''))+'"><span class="fpimg">'+(u?'<img src="'+esc(sm)+'" alt="" loading="lazy" decoding="async">':'')+'</span>'
       +'<span class="fppr">'+(v?'<b>'+esc(v)+'</b>':'<i class="fgris"></i>')+'<span>'+esc(mcorto(p))+'</span></span>'
-      +'<span class="fpset"><b>'+esc(p.set_name)+'</b><span>'+esc(y+' · #'+p.collector_number+(bil?' · '+(esEs(p)?'ES':'EN'):''))+'</span>'+(yo?'<span class="fpya"><i></i>'+esc(tx('enPantalla'))+'</span>':'')+'</span></button>'}).join('');
+      +'<span class="fpset"><b title="'+esc(p.set_name)+'">'+esc(p.set_name)+'</b><span>'+esc(y+' · #'+p.collector_number+(bil?' · '+(esEs(p)?'ES':'EN'):''))+'</span>'+(yo?'<span class="fpya"><i></i>'+esc(tx('enPantalla'))+'</span>':'')+'</span></button>'}).join('');
   box.querySelectorAll('.fpc').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s||b.getAttribute('aria-current'))return; s.value=b.dataset.k; s.dispatchEvent(new Event('change')); navImp()});
   $('fcuenta').innerHTML=esc(String(PR.length))+'<span class="fclargo">'+esc(tx('nImp',PR.length).replace(/^[\d.,\s]+/,' '))+'</span>';
   $('fvertodas').textContent=tx('verTodas',PR.length); $('fvertodas').removeAttribute('aria-expanded'); $('fvertodas').setAttribute('aria-haspopup','false');
