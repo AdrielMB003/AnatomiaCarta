@@ -1,0 +1,56 @@
+# Publica la página en GitHub Pages: los archivos de main más los índices de la rama «indices».
+# Corre sola en cada cambio de main y al final de «Índice semanal». También a mano: Actions > «Publicar la página».
+# Requiere Settings > Pages > «Build and deployment» > Source: «GitHub Actions».
+name: Publicar la página
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
+      # Siempre la última versión de main (cuando la llama «Índice semanal», incluye la traducción recién publicada).
+      # Toda la historia, por si la rama «indices» todavía no existe y hay que sacar los índices del último commit que los tenía.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Traer la rama de los índices
+        run: |
+          git fetch --depth=1 origin indices:refs/remotes/origin/indices || echo "Todavía no hay rama «indices»; se usan los de la historia de main."
+      - name: Armar la página (main + índices)
+        run: python3 armar_pagina.py
+      - uses: actions/configure-pages@v6
+      # El paquete lleva el número de intento: así «Re-run jobs» no choca con el paquete del intento anterior
+      # («Multiple artifacts named github-pages»).
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          name: github-pages-${{ github.run_attempt }}
+      # A veces GitHub tarda en ver el paquete recién subido («No artifacts named … were found»):
+      # si la publicación falla, espera 30 segundos y la intenta una vez más.
+      - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Esperar antes de reintentar
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
