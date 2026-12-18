@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("arranque");setTimeout(function(){document.documentElement.classList.remove("arranque")},2500)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anatomía de una Carta</title>
 <meta name="description" content="Identifica una carta de Magic: The Gathering, conoce su diseño y todas sus impresiones, carga tu mazo, elige el diseño de cada carta e imprímelo en PDF.">
@@ -3231,6 +3232,9 @@ body.constats .navcel{visibility:hidden}
 @media (max-width:720px){.ini .rueda,.ini.vuelve.qh .rueda{justify-self:center}}
 #impv.cambiando .ivcuerpo,#impv.cambiando .ivh{opacity:.45;transition:opacity .2s;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#impv.cambiando .ivcuerpo,#impv.cambiando .ivh{transition:none}}
+
+/* Etapa 12 */
+html.arranque main>[role=tabpanel]{visibility:hidden}
 </style>
 </head>
 <body>
@@ -8737,9 +8741,17 @@ $('inicrl').onclick=async e=>{const b=e.target.closest('button'); if(!b)return; 
   const v=(CRL||[]).find(x=>x.id===b.dataset.cr); if(v)await abrirEnCr(v)};
 $('idmano').onclick=()=>escanear();
 document.querySelector('.pie').appendChild($('iniqhw'));
-pintarInicio();
-// Se abre en el Inicio, salvo que el enlace traiga una carta o un mazo
-if(!new URLSearchParams(location.search).get('carta')&&!/^#mazo=/.test(location.hash))tab(-1);
+const INI0=pintarInicio();
+// Se abre en el Inicio, salvo que el enlace traiga una carta o un mazo. Al recargar, vuelve a la pestaña (y al mazo) que estaba abierta.
+let SESION=null; try{SESION=JSON.parse(sessionStorage.getItem('mtg-sesion')||'null'); sessionStorage.removeItem('mtg-sesion'); const nv=performance.getEntriesByType('navigation')[0]; if(!nv||nv.type!=='reload')SESION=null}catch(e){SESION=null}   // solo al recargar: un enlace abierto en la misma pestaña manda
+if(/^#mazo=/.test(location.hash)||!SESION||![-1,0,1,2].includes(SESION.tab))SESION=null;   // un enlace de mazo manda
+{const conCarta=!!new URLSearchParams(location.search).get('carta'); let espera=null;
+  if(SESION&&SESION.tab===1){tab(1); if(SESION.mazo&&mazos().some(m=>m.id===SESION.mazo)){const id=SESION.mazo; espera=new Promise(r=>setTimeout(()=>{try{abrirMazoIni(id,false)}finally{r()}},0))} else plegarLista(false)}
+  else if(SESION&&SESION.tab===2)tab(2);
+  else if(SESION&&SESION.tab===0){tab(0); if(!conCarta)inicioIdent()}
+  else if((SESION&&SESION.tab===-1)||(!conCarta&&!/^#mazo=/.test(location.hash))){tab(-1); espera=INI0}
+  Promise.resolve(espera).catch(()=>{}).then(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('arranque')))}
+addEventListener('pagehide',()=>{try{const t=[-1,0,1,2].find(i=>!$('p'+(i+1)).hidden); sessionStorage.setItem('mtg-sesion',JSON.stringify({tab:t,mazo:t===1&&TL.length?DECKID:null}))}catch(e){}});
 /* ---- Instalable (solo cuando la página está publicada en un sitio) ---- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---- cambio de idioma ---- */
@@ -8811,7 +8823,7 @@ $('compsis').onclick=async()=>{const u=$('compurl').value; if(!u)return; if(type
 $('compdlg').addEventListener('click',e=>{if(e.target===$('compdlg'))$('compdlg').close()});
 abrirCompartido();
 if(!matchMedia('(max-width:720px)').matches)$('guia').open=true;
-{const n=new URLSearchParams(location.search).get('carta'); if(n){tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre
+{const n=new URLSearchParams(location.search).get('carta'); if(n){if(!SESION||SESION.tab===0)tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre
 </script>
 </body>
 </html>
