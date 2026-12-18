@@ -1,0 +1,1 @@
+window.MTG_NOMBRES_VERSION="2026-12-18-4bb4b8b4a7";

@@ -1,0 +1,1 @@
+window.MTG_PARTES_VERSION="2026-12-18-4d582dfad6";
