@@ -5440,7 +5440,7 @@ async function fetchDeck(E,id,on){
   // también va a la impresión «normal», como las demás, y no a la que Scryfall elige (a veces una Secret Lair)
   const normal=async(e,c)=>{if(!c||(e.set&&e.num)||!IX)return c; try{await asegurarPartes(IX,[fname(c)]); const v=ixEntry(fname(c)); return v&&v[6].length?ixCard(v,impNormal(v)):c}catch(err){return c}};
   await cargarIndice(); await asegurarPartes(IX,E.map(e=>e.name.split(' // ')[0])); if(id!==deckRun)return;
-  if(IX)E.forEach((e,i)=>{const c=ixFind(e); if(c)hit(i,c)});
+  if(IX){const pausa=reloj(); for(let i=0;i<E.length;i++){const c=ixFind(E[i]); if(c)hit(i,c); await pausa(); if(id!==deckRun)return}}
   // Líneas sin set con el nombre en español («Relámpago»): se pasan al nombre en inglés con el índice de nombres
   for(let i=0;i<E.length&&id===deckRun;i++){const e=E[i]; if(e.got||(e.set&&e.num))continue;
     const en=await nombreIngles(e.name.split(' // ')[0]); if(!en)continue; e.en=en;
@@ -5452,7 +5452,8 @@ async function fetchDeck(E,id,on){
       const idx=pend.slice(i,i+75),part=idx.map(k=>E[k]);
       const j=await api('/cards/collection',true,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(e=>e.set&&e.num?{set:e.set,collector_number:e.num}:{name:e.en||e.name.split(' // ')[0]})})});
       const M=new Map(); j.data.forEach(c=>{M.set(dkey(c.set,c.collector_number),c); M.set('n|'+fname(c).toLowerCase(),c)});
-      for(let k=0;k<part.length;k++){const e=part[k],c=M.get(e.set&&e.num?dkey(e.set,e.num):'n|'+(e.en||e.name.split(' // ')[0]).toLowerCase()); if(c)hit(idx[k],await normal(e,c))}
+      const pausa=reloj();
+      for(let k=0;k<part.length;k++){const e=part[k],c=M.get(e.set&&e.num?dkey(e.set,e.num):'n|'+(e.en||e.name.split(' // ')[0]).toLowerCase()); if(c)hit(idx[k],await normal(e,c)); await pausa(); if(id!==deckRun)return}
     }
   }catch(err){}
   for(let i=0;i<E.length&&id===deckRun;i++){
@@ -5461,6 +5462,9 @@ async function fetchDeck(E,id,on){
   }
 }
 let deckRun=0,deckMsg='',active=0; const TL=[],HI=[],LO=[];
+// Ceder el turno al navegador: entre tanda y tanda pinta y responde a los toques (celulares lentos y mazos grandes)
+const ceder=()=>window.scheduler&&typeof scheduler.yield==='function'?scheduler.yield():new Promise(r=>setTimeout(r,0));
+function reloj(ms=30){let t=performance.now(); return async()=>{if(performance.now()-t>ms){await ceder(); t=performance.now()}}}
 function enqueue(t,pri){
   if(!t.c||t.state==='done'||t.state==='loading'||t.state==='failed')return;
   const l=HI.indexOf(t),k=LO.indexOf(t);
@@ -5623,7 +5627,7 @@ async function traducirMazo(){
       await asegurarBasica(t.c); if(!vivo())return; refrescar(new Set([nkey(fname(t.c))]));
     }
   }
-  TL.forEach(t=>{if(t.c)showPrint(t,t.c)}); ESTADOES='listo'; prog(); pintarIdx();
+  {const pausa=reloj(); for(const t of TL.slice()){if(t.c)showPrint(t,t.c); await pausa(); if(!vivo())return}} ESTADOES='listo'; prog(); pintarIdx();
 }
 // Textos de una tarjeta en el idioma actual (al crearla y al cambiar de idioma)
 function retraducirTile(t){
@@ -6550,15 +6554,33 @@ function cargarNombres(){
 }
 // Nombre en español escrito tal cual (sin importar mayúsculas ni tildes) → nombre en inglés, con el índice de nombres.
 // Va antes de la búsqueda aproximada de Scryfall, que con nombres en español a veces elige otra carta.
-let NOMESL=null,NOMESM=null;
+let NOMESL=null,NOMESM=null,NOMPREP=null;
+// Arma por tandas la misma lista que nombresLocales() (decenas de miles de nombres): la primera vez tardaba un tirón largo
+function prepararNombres(){
+  return NOMPREP||(NOMPREP=(async()=>{try{
+    const pausa=reloj(25),arma=async(src,f)=>{const L=[]; for(let i=0;i<src.length;i++){f(src[i],L); if(!(i&511))await pausa()} return L};
+    if(!IX||IX.parcial){
+      if(!NOMLIV||NOMBRES)return;
+      const L=await arma(NOMLIV.en,(n,L)=>L.push({t:n,n,k:norm(n)}));
+      L.push(...await arma(NOMLIV.es,([t,i],L)=>{if(NOMLIV.en[i])L.push({t,n:NOMLIV.en[i],k:norm(t),es:true})}));
+      L.push(...await arma(NOMLIV.fl||[],([t,i],L)=>{if(NOMLIV.en[i])L.push({t,n:NOMLIV.en[i],k:norm(t)})}));
+      caras(L); if(!NOMBRES){NOMBRES=L; NOMBRESES=true} return;
+    }
+    if(!NOMBRES){const L=await arma(Object.values(IX.c),(v,L)=>{if(typeof v!=='string')L.push({t:v[0],n:v[0],k:norm(v[0])})}); if(!NOMBRES)NOMBRES=L}
+    if(IXES&&!NOMBRESES){NOMBRESES=true; NOMBRES.push(...esMayoria(Object.values(IXES.c)))}
+  }catch(e){}finally{NOMPREP=null}})());
+}
 async function nombreIngles(n){
   const k=norm(String(n||'').trim()); if(!k)return null;
   try{await cargarNombres()}catch(e){}
-  const L=nombresLocales(); if(!L)return null;
-  if(NOMESL!==L||NOMESM.size===0){NOMESL=L; NOMESM=new Map(); for(const x of L)if(x.es&&!NOMESM.has(x.k))NOMESM.set(x.k,x.n)}
+  await prepararNombres(); const L=nombresLocales(); if(!L)return null;
+  if(NOMESL!==L||!NOMESM||NOMESM.size===0){const M=new Map(),pausa=reloj(25); for(let i=0;i<L.length;i++){const x=L[i]; if(x.es&&!M.has(x.k))M.set(x.k,x.n); if(!(i&1023))await pausa()} NOMESL=L; NOMESM=M}
   return NOMESM.get(k)||null;
 }
 function caras(L){const n=L.length; for(let i=0;i<n;i++){const x=L[i]; if(x.t.includes(' // '))for(const f of x.t.split(' // '))L.push({t:f,n:x.n,k:norm(f),es:x.es})}}
+// Nombres impresos en español de todas las impresiones; si un nombre aparece en cartas distintas, gana la que más lo usa
+function esMayoria(vals){const C=new Map(); for(const v of vals){if(typeof v==='string')continue; for(const p of v[6]){const imp=Array.isArray(p[12])?p[12].join(' // '):p[12]; if(!imp||imp===v[0])continue; let m=C.get(imp); if(!m)C.set(imp,m=new Map()); m.set(v[0],(m.get(v[0])||0)+1)}}
+  const A=[]; for(const [imp,m] of C){let g=null,b=0; for(const [n,c] of m)if(c>b){g=n; b=c} A.push({t:imp,n:g,k:norm(imp),es:true})} return A}
 function nombresLocales(){
   if(!IX||IX.parcial){
     if(!NOMLIV)return null;
@@ -6567,10 +6589,7 @@ function nombresLocales(){
     return NOMBRES;
   }
   if(!NOMBRES){NOMBRES=[]; for(const v of Object.values(IX.c))if(typeof v!=='string')NOMBRES.push({t:v[0],n:v[0],k:norm(v[0])})}
-  if(IXES&&!NOMBRESES){
-    NOMBRESES=true; const vistos=new Set();
-    for(const v of Object.values(IXES.c)){if(typeof v==='string')continue; for(const p of v[6]){const imp=Array.isArray(p[12])?p[12].join(' // '):p[12]; if(!imp||imp===v[0]||vistos.has(imp))continue; vistos.add(imp); NOMBRES.push({t:imp,n:v[0],k:norm(imp),es:true})}}
-  }
+  if(IXES&&!NOMBRESES){NOMBRESES=true; NOMBRES.push(...esMayoria(Object.values(IXES.c)))}
   return NOMBRES;
 }
 function sugerirLocal(q,L){
@@ -7210,7 +7229,8 @@ $('dcancelar').onclick=$('edx').onclick=()=>{plegarLista(true); $('deditar').foc
 $('deditar').onclick=()=>{const abrir=$('dentrada').hidden||!$('p2').classList.contains('editando'); plegarLista(!abrir,true); if(abrir){const d=$('deck'); try{d.setSelectionRange(0,0)}catch(e){} d.focus({preventScroll:true}); d.scrollLeft=0}};
 function puntosFranja(){const F=$('dfranja'),C=[...F.querySelectorAll('.fb')].filter(x=>!x.hidden),P=$('fdots').querySelector('.fpts'); if(!C.length)return; const w=C[0].getBoundingClientRect().width+12,i=Math.min(C.length-1,Math.round(F.scrollLeft/w));
   P.innerHTML=C.map((_,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join('')}
-$('dfranja').addEventListener('scroll',()=>requestAnimationFrame(puntosFranja),{passive:true});
+let PFR=0; const puntosPronto=()=>{if(!PFR)PFR=requestAnimationFrame(()=>{PFR=0; puntosFranja()})};
+$('dfranja').addEventListener('scroll',puntosPronto,{passive:true});
 $('fver').onclick=()=>{const d=$('dstats'); d.open=!d.open; $('fver').setAttribute('aria-expanded',String(d.open)); if(d.open){pintarStats(); d.scrollIntoView({block:'nearest',behavior:'smooth'})}};
 $('stx').onclick=()=>{$('dstats').open=false; $('fver').focus()};
 document.addEventListener('click',e=>{if(e.target!==document.body)return; if($('dstats').open&&document.body.classList.contains('constats'))$('dstats').open=false; if(document.body.classList.contains('conedicion'))plegarLista(true)});
@@ -7519,7 +7539,7 @@ function pintarFranja(){
   $('fcolores').innerHTML=ck.length?'<div class="fcbar" role="img" aria-label="'+esc(ck.map(k=>cN(k)+': '+col[k]).join(', '))+'">'+ck.map(k=>'<i style="flex:'+col[k]+';background:'+CB[k]+'"></i>').join('')+'</div><ul aria-hidden="true">'+ck.map(k=>'<li><img class="ms" src="https://svgs.scryfall.io/card-symbols/'+k+'.svg" alt=""><span>'+esc(cN(k))+'</span><b>'+col[k]+'</b></li>').join('')+'</ul>':esc(tx('fCargando'));
   const tv=TORD.filter(k=>tipos[k]),TN=tx('TIPOSN'); $('ftipos').innerHTML=tv.length?'<ul>'+tv.map(k=>'<li><span>'+esc(k==='Commander'&&tipos[k]>1?TN.Commander2:TN[k])+'</span><b>'+tipos[k]+'</b></li>').join('')+'</ul>':esc(tx('fCargando'));
   // Revisión de Commander: solo si la lista marca un comandante
-  queueMicrotask(puntosFranja); const cmd=T.filter(t=>esComandante(t.e)); $('frevb').hidden=!cmd.length; $('dfranja').classList.toggle('sinrev',!cmd.length); (cmd.length?$('frevb'):document.querySelector('.fbtipos')).appendChild($('fver')); if(!cmd.length)return;
+  puntosPronto(); const cmd=T.filter(t=>esComandante(t.e)); $('frevb').hidden=!cmd.length; $('dfranja').classList.toggle('sinrev',!cmd.length); (cmd.length?$('frevb'):document.querySelector('.fbtipos')).appendChild($('fver')); if(!cmd.length)return;
   $('frevb').title=tx('revAyuda');
   const tot=T.reduce((a,t)=>a+t.e.q,0),li=(c,s)=>'<li class="'+c+'">'+esc(s)+'</li>',cu=new Map();
   for(const t of T){const k=nkey(t.c?fname(t.c):t.e.name.split(' // ')[0]),x=cu.get(k)||{t,q:0}; x.q+=t.e.q; cu.set(k,x)}

@@ -31,7 +31,10 @@ def main():
     en_ix = leer(a.en)
     en = sorted({e[0] for e in en_ix["c"].values() if isinstance(e, list)}, key=str.lower)
     pos = {n: i for i, n in enumerate(en)}
-    es, vistos = [], set()
+    # Un nombre en español puede aparecer en impresiones de cartas distintas por errores en los datos de Scryfall
+    # (hay cuatro «Swamp» con el nombre impreso «Llanura»). Gana la carta con más impresiones con ese nombre;
+    # si empatan, la primera que aparece.
+    es, cuenta, orden = [], {}, []
     if os.path.exists(a.es):
         for e in leer(a.es)["c"].values():
             if not isinstance(e, list) or e[0] not in pos:
@@ -39,9 +42,15 @@ def main():
             for p in e[6]:
                 imp = p[12] if len(p) > 12 else ""
                 imp = " // ".join(imp) if isinstance(imp, list) else imp
-                if imp and imp != e[0] and imp not in vistos:
-                    vistos.add(imp)
-                    es.append([imp, pos[e[0]]])
+                if imp and imp != e[0]:
+                    if imp not in cuenta:
+                        cuenta[imp] = {}
+                        orden.append(imp)
+                    cuenta[imp][e[0]] = cuenta[imp].get(e[0], 0) + 1
+        for imp in orden:
+            c = cuenta[imp]
+            gana = max(c, key=lambda n: c[n])   # max() devuelve el primero entre los empatados
+            es.append([imp, pos[gana]])
     es.sort(key=lambda x: x[0].lower())
     # nombres alternativos impresos (Universes Beyond, Secret Lair…): los guarda generar_indice_disenos.py en «alt»
     fl = [[a, pos[n]] for a, n in en_ix.get("alt", []) if n in pos and a not in pos]
