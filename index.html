@@ -3211,6 +3211,26 @@ body.constats .navcel{visibility:hidden}
 #p2 #dgrid.lista .tile .cw.sinimg .simg{position:static;width:100%;aspect-ratio:63/88;padding:4px;justify-content:center;align-items:center}
 #p2 #dgrid.lista .tile .cw.sinimg .simg>:not(.simgc){display:none}
 .imgfallo{visibility:hidden}
+
+/* Etapa 11 */
+@media (min-width:721px){
+#p2 #dgrid:not(.lista) .dsub{grid-column:span var(--nd,var(--n,1))}
+#p2 #dgrid:not(.lista) .dsub>.dg4{grid-template-columns:repeat(var(--nd,var(--n,1)),minmax(0,1fr))}
+#p2 #dgrid:not(.lista) .tile.doble{grid-column:span 2}
+#p2 #dgrid:not(.lista) .tile.doble .caras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#p2 #dgrid:not(.lista) .tile.doble .cw.dorso,#p2 #dgrid:not(.lista) .tile.doble.volteada .cw:first-child{display:block}
+#p2 #dgrid:not(.lista) .tile.doble .voltea{display:none}
+#p2 #dgrid:not(.lista) .tile.doble .girar:not([hidden]){right:calc(50% - 11px)}
+#p2 #dgrid:not(.lista) .tile.doble.girada:not(.volteada) .caras{display:grid!important;aspect-ratio:auto}
+#p2 #dgrid:not(.lista) .tile.doble.girada:not(.volteada) .cw:first-child{align-self:center}
+}
+@media (min-width:721px) and (max-width:999px){
+#p2 #dgrid:not(.lista) .dsub[data-colsd="4"],#p2 #dgrid:not(.lista) .dsub[data-colsd="5"]{grid-column:span 3}
+#p2 #dgrid:not(.lista) .dsub[data-colsd="4"]>.dg4,#p2 #dgrid:not(.lista) .dsub[data-colsd="5"]>.dg4{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:720px){.ini .rueda,.ini.vuelve.qh .rueda{justify-self:center}}
+#impv.cambiando .ivcuerpo,#impv.cambiando .ivh{opacity:.45;transition:opacity .2s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#impv.cambiando .ivcuerpo,#impv.cambiando .ivh{transition:none}}
 </style>
 </head>
 <body>
@@ -4810,7 +4830,7 @@ let actual=null;   // impresión elegida (en inglés) que está en pantalla, par
 // soloEn: se eligió en el menú una impresión «EN»: la imagen se muestra tal cual, sin pasar a su versión en español.
 // El texto no cambia de idioma por eso: sigue en español (texto impreso o traducción) salvo que se elija «Texto oficial (inglés)».
 async function show(c,local,info,id=run,keep=false,soloEn=false){
-  if(IMPV.on&&!keep)salirImpv();
+  if(IMPV.on&&!keep&&!IMPV.sigue)salirImpv();
   // Con la página en inglés se muestra siempre la impresión inglesa (la original del mismo set y número).
   if(LANG!=='es'&&c.lang==='es'){
     let en=ixFind({set:c.set,num:String(c.collector_number)});
@@ -5095,8 +5115,10 @@ async function impresionNormal(c){
 async function search(n,local){
   n=n.trim(); if(!n){msg(tx('buscaVacio'));return}
   const id=++run; if(!local){quitarFoto(); FOTOAV=null} estado(null); msg(tx('buscando',n)); verRes(false); $('note').textContent='';
-  try{let c=await find(n); if(!c)throw 0; if(!local&&id===run)c=await impresionNormal(c); if(id===run){await show(c,local,'',id); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name,(c.colors||(c.card_faces&&c.card_faces[0].colors)||c.color_identity||[]).join('')); marcarUrl(c.name)}}}
-  catch(e){if(id!==run)return; msg('');
+  // Desde «Impresiones y precios» (o justo después de un aviso que salió de ahí) la carta nueva se abre en esa pantalla
+  const enImp=IMPV.on||IMPV.retomar; IMPV.retomar=false; if(IMPV.on)cambiandoImp(true);
+  try{let c=await find(n); if(!c)throw 0; if(!local&&id===run)c=await impresionNormal(c); if(id===run){IMPV.sigue=enImp&&IMPV.on; try{await show(c,local,'',id)}finally{IMPV.sigue=false} if(id===run&&enImp){cerrarIvBusca(); abrirImpv()} if(id===run)cambiandoImp(false); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name,(c.colors||(c.card_faces&&c.card_faces[0].colors)||c.color_identity||[]).join('')); marcarUrl(c.name)}}}
+  catch(e){if(id!==run)return; msg(''); cambiandoImp(false); if(enImp){salirImpv(); IMPV.retomar=true; $('q').focus({preventScroll:true})}
     if(e&&e.red||RED.caida)estado('red',{q:n});
     else{let L=[]; if(e&&e.ambiguo)try{L=(await api('/cards/search?unique=cards&order=edhrec&q='+encodeURIComponent('name:"'+n+'"'))).data.map(c=>({t:c.name,n:c.name}))}catch(er){}
       if(L.length<2)try{L=await sugerencias(n)}catch(er){} L=L.filter((x,i,A)=>A.findIndex(y=>y.n===x.n||y.t===x.t)===i); if(id!==run)return;
@@ -7023,7 +7045,9 @@ function pintarGaleria(){
 }
 
 /* ---- Pantalla «Impresiones y precios»: abrir, volver, «La que ves» y la lista del costado ---- */
-const IMPV={on:false,nom:'',en:''};
+const IMPV={on:false,nom:'',en:'',sigue:false,retomar:false};
+// Mientras llega la carta buscada, «Impresiones y precios» se atenúa y avisa que está cargando
+function cambiandoImp(si){const v=$('impv'); if(!v)return; v.classList.toggle('cambiando',si); v.setAttribute('aria-busy',si?'true':'false')}
 function pintarIvLado(M,pr,usd,nFil){
   if(!actual)return; const c=actual.c,v=actual.vista||c,cur=PR[CMP.cur]||v;
   // cabecera
@@ -7476,7 +7500,7 @@ function pintarSubs(){
   document.querySelectorAll('.dsub').forEach(s=>{
     const T=[...s.querySelectorAll('.tile')].map(x=>x._t); if(!T.length){s.remove(); return}
     const k=s.dataset.tipo,nm=k==='Commander'&&T.length>1?N.Commander2:N[k],b=s.querySelector('.dsubt'); b.dataset.n=nm;
-    b.querySelector('.nm').textContent=nm; b.querySelector('.n').textContent=T.reduce((a,t)=>a+t.e.q,0); s.style.setProperty('--n',Math.min(5,T.length)); s.dataset.cols=Math.min(5,T.length);
+    b.querySelector('.nm').textContent=nm; b.querySelector('.n').textContent=T.reduce((a,t)=>a+t.e.q,0); s.style.setProperty('--n',Math.min(5,T.length)); s.dataset.cols=Math.min(5,T.length); {const nd=Math.min(5,T.reduce((a,t)=>a+(t.el.classList.contains('doble')?2:1),0)); s.style.setProperty('--nd',nd); s.dataset.colsd=nd}
     b.querySelector('.resim').innerHTML=T.slice(0,8).map(t=>{const u=t.img&&t.img.getAttribute('src'); return '<i>'+(u?'<img src="'+esc(u)+'" alt="">':'')+'</i>'}).join('');
     const C=T.filter(t=>t.vista); b.querySelector('.resn').textContent=C.length?tx('yMas',C.slice(0,2).map(nomCorto),T.length-Math.min(2,C.length)):tx('nCartas',T.reduce((a,t)=>a+t.e.q,0));
     b.setAttribute('aria-label',tx(s.classList.contains('plegado')?'desplegarG':'plegarG',nm)); usdSub(s);
