@@ -1,4 +1,4 @@
-Informe de la prueba de traducción no oficial al español — 2026-12-18
+Informe de la prueba de traducción no oficial al español — 2026-12-21
 
 MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45696 (sin texto cargado: 9118)
@@ -55,52 +55,52 @@ LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para pri
     #305  Phyrexian Altar — 1 de 1 renglones sin traducir
     #459  Red Elemental Blast — 2 de 3 renglones sin traducir
     #484  Pyroblast — 2 de 3 renglones sin traducir
-    #730  Lion's Eye Diamond — 1 de 1 renglones sin traducir
-    #934  Demonic Consultation — 1 de 1 renglones sin traducir
-   #1014  Necromancy — 1 de 2 renglones sin traducir
-   #1117  City of Traitors — 1 de 2 renglones sin traducir
-   #1392  Carpet of Flowers — 1 de 1 renglones sin traducir
-   #1430  Legolas's Quick Reflexes — 1 de 2 renglones sin traducir
-   #1520  Tortured Existence — 1 de 1 renglones sin traducir
-   #1538  Horizon of Progress — 1 de 3 renglones sin traducir
-   #1622  Galadriel's Dismissal — 1 de 2 renglones sin traducir
-   #1705  Allosaurus Shepherd — 2 de 3 renglones sin traducir
-   #1707  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
-   #1774  Call Forth the Tempest — 1 de 2 renglones sin traducir
-   #1849  Lazotep Quarry — 2 de 3 renglones sin traducir
+    #729  Lion's Eye Diamond — 1 de 1 renglones sin traducir
+    #933  Demonic Consultation — 1 de 1 renglones sin traducir
+   #1011  Necromancy — 1 de 2 renglones sin traducir
+   #1114  City of Traitors — 1 de 2 renglones sin traducir
+   #1395  Carpet of Flowers — 1 de 1 renglones sin traducir
+   #1432  Legolas's Quick Reflexes — 1 de 2 renglones sin traducir
+   #1521  Tortured Existence — 1 de 1 renglones sin traducir
+   #1539  Horizon of Progress — 1 de 3 renglones sin traducir
+   #1624  Galadriel's Dismissal — 1 de 2 renglones sin traducir
+   #1700  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
+   #1703  Allosaurus Shepherd — 2 de 3 renglones sin traducir
+   #1771  Call Forth the Tempest — 1 de 2 renglones sin traducir
+   #1848  Lazotep Quarry — 2 de 3 renglones sin traducir
    #1917  Eldritch Immunity — 1 de 2 renglones sin traducir
    #2030  Auton Soldier — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2031  Intuition — 1 de 1 renglones sin traducir
-   #2038  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2040  The Cabbage Merchant — 3 de 3 renglones sin traducir
-   #2077  Horn of Greed — 1 de 1 renglones sin traducir
-   #2097  Super State — 2 de 3 renglones sin traducir
+   #2032  Intuition — 1 de 1 renglones sin traducir
+   #2035  The Cabbage Merchant — 3 de 3 renglones sin traducir
+   #2040  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2074  Horn of Greed — 1 de 1 renglones sin traducir
+   #2091  Super State — 2 de 3 renglones sin traducir
    #2112  Everybody Lives! — 1 de 1 renglones sin traducir
-   #2148  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
-   #2149  Food Chain — 1 de 1 renglones sin traducir
-   #2154  Bubbling Muck — 1 de 1 renglones sin traducir
-   #2241  Dance of the Dead — 2 de 4 renglones sin traducir
+   #2145  Bubbling Muck — 1 de 1 renglones sin traducir
+   #2149  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
+   #2151  Food Chain — 1 de 1 renglones sin traducir
+   #2237  Dance of the Dead — 2 de 4 renglones sin traducir
    #2246  Treasonous Ogre — 1 de 2 renglones sin traducir
-   #2254  Glacial Chasm — 3 de 4 renglones sin traducir
-   #2275  Hermit Druid — 1 de 1 renglones sin traducir
-   #2326  Constant Mists — 1 de 2 renglones sin traducir
-   #2356  Survival of the Fittest — 1 de 1 renglones sin traducir
-   #2382  Darksteel Monolith — 1 de 2 renglones sin traducir
-   #2387  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
-   #2398  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
-   #2445  Tinder Wall — 1 de 3 renglones sin traducir
-   #2512  Blood Pet — 1 de 1 renglones sin traducir
-   #2575  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
-   #2591  Eldrazi Confluence — 2 de 4 renglones sin traducir
-   #2605  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
-   #2609  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2256  Glacial Chasm — 3 de 4 renglones sin traducir
+   #2274  Hermit Druid — 1 de 1 renglones sin traducir
+   #2324  Constant Mists — 1 de 2 renglones sin traducir
+   #2354  Survival of the Fittest — 1 de 1 renglones sin traducir
+   #2381  Darksteel Monolith — 1 de 2 renglones sin traducir
+   #2390  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2391  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
+   #2443  Tinder Wall — 1 de 3 renglones sin traducir
+   #2498  Blood Pet — 1 de 1 renglones sin traducir
+   #2570  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
+   #2593  Eldrazi Confluence — 2 de 4 renglones sin traducir
+   #2606  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2607  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
    #2618  Planar Nexus — 1 de 3 renglones sin traducir
-   #2631  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
-   #2634  The Lord of Pain — 1 de 3 renglones sin traducir
-   #2693  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
-   #2699  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
-   #2759  Gilded Drake — 1 de 2 renglones sin traducir
-   #2760  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2633  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
+   #2639  The Lord of Pain — 1 de 3 renglones sin traducir
+   #2696  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
+   #2702  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
+   #2758  Gilded Drake — 1 de 2 renglones sin traducir
+   #2762  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
