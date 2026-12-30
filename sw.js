@@ -5,7 +5,7 @@
    - indice_*_version.js y los .json (traducción, mecánicas, imágenes en español): primero la red; sin conexión, la última
      guardada (una sola copia por archivo).
    - Scryfall y otros sitios no pasan por aquí. */
-const CACHE='mtg-v4';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
+const CACHE='mtg-v5';   // cambiar el número al modificar el manifiesto, los íconos o la imagen para compartir
 const BASE=['./','index.html','manifest.webmanifest','favicon.ico','icono.svg','icono-192.png','icono-512.png','compartir.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -23,7 +23,8 @@ async function unaVezPorVersion(req,url){
 self.addEventListener('fetch',e=>{
   const req=e.request,url=new URL(req.url);
   if(req.method!=='GET'||url.origin!==location.origin)return;
-  if(req.mode==='navigate'){e.respondWith(redPrimero(req,'index.html')); return}
+  // La portada se guarda como index.html; las páginas de cartas (/carta/…), cada una con su dirección
+  if(req.mode==='navigate'){e.respondWith(/^\/(index\.html)?$/.test(url.pathname)?redPrimero(req,'index.html'):redPrimero(req,url.pathname)); return}
   if(/\/(indice_(disenos|es|nombres)\.js|indice_partes\/[a-z]+_(cab|\d+)\.js)$/.test(url.pathname)&&url.searchParams.has('v')){e.respondWith(unaVezPorVersion(req,url)); return}
   if(/\/indice(_es|_nombres|_partes)?_version\.js$/.test(url.pathname)){e.respondWith(redPrimero(req,url.pathname)); return}
   // traducción, mecánicas e imágenes en español (los cambia la tarea semanal o la comunidad): primero la red; sin conexión, la guardada

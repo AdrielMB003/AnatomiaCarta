@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Anatomía de una Carta: identifica cartas de Magic y elige el diseño de tu mazo">
 <meta property="og:url" content="https://anatomiadeunacarta.com/">
+<link rel="canonical" href="https://anatomiadeunacarta.com/">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{const t=localStorage.getItem('mtg-tema'); if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://api.scryfall.com" crossorigin>
@@ -3235,6 +3236,8 @@ body.constats .navcel{visibility:hidden}
 
 /* Etapa 12 */
 html.arranque main>[role=tabpanel]{visibility:hidden}
+
+.piecartas{display:flex;align-items:center;min-height:44px;width:max-content;margin-top:4px;color:var(--link);font-weight:700}
 </style>
 </head>
 <body>
@@ -3800,7 +3803,7 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
   <p class="tag" id="visorinfo"></p>
   <div class="visornav"><button class="alt" id="visorant" data-i="anterior">‹ Anterior</button><button class="alt" id="visorsig" data-i="siguiente">Siguiente ›</button></div>
 </dialog>
-<footer class="pie"><span data-ih="pie"></span></footer>
+<footer class="pie"><div><span data-ih="pie"></span><a class="piecartas" href="/carta/" data-i="pieCartas">Cartas populares en español</a></div></footer>
 <nav class="navcel" id="navcel" data-ia="navCel" aria-label="Secciones">
   <button type="button" data-t="-1"><span class="nci"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#c8962e"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span><span data-i="tab0n">Inicio</span></button>
   <button type="button" data-t="0"><span class="nci"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#2f6fb2"><rect x="4" y="3" width="11" height="15" rx="2"/><circle cx="15" cy="14" r="4"/><path d="M18 17l3 3"/></svg></span><span data-i="tab1n">Identificador</span></button>
@@ -3827,6 +3830,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  pieCartas:'Cartas populares en español',
   copiaLista2:(n,i)=>'Copia guardada con '+n+(n===1?' mazo':' mazos')+(i?' y '+i+(i===1?' imagen propia':' imágenes propias'):'')+'. Búscala en tus descargas.',copiaRestMias:n=>' '+n+(n===1?' imagen de «Mi versión» restaurada.':' imágenes de «Mi versión» restauradas.'),copiaNunca:'Todavía no guardaste una copia. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',copiaHace:n=>'Tu última copia es de hace '+n+(n===1?' día':' días')+' y desde entonces hubo cambios. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',mazoCopiaNota3:'Se guardan solo en este navegador, hasta 50. Fija los que no quieras perder. La copia incluye tus imágenes de «Mi versión» y sirve para pasarlos a otro dispositivo.',sinImg:'Sin imagen',
   dRedD:'Las imágenes, los precios y las cartas que no están en el índice de la página llegan desde Scryfall. Revisa tu conexión e inténtalo de nuevo.',sinPrecioT:'Sin precio',sinPrecioRed:'No pude traer los precios de Scryfall.',
   miEsqAyuda:'La lupa muestra de cerca la esquina que mueves. Con el teclado, Tab pasa de una esquina a otra y las flechas la mueven: con Mayúsculas, más rápido.',miAsi:'Así queda',miConEsquinas:'La carta se endereza con las cuatro esquinas que marcaste.',miSinBordes:'No encontré los bordes de la carta: lleva cada esquina del recuadro a una esquina de la carta.',miSuelta:c=>'Suelta aquí la imagen'+(c?' del dorso':''),miCaraN:(c,n)=>(c?'Dorso: ':'Frente: ')+n,miFrenteListo:'El frente está listo. El dorso es opcional.',miEsq:['Esquina superior izquierda','Esquina superior derecha','Esquina inferior derecha','Esquina inferior izquierda'],miEsqA:(n,x,y)=>n+': '+x+' %, '+y+' %',
@@ -4124,6 +4128,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
+  pieCartas:'Popular cards in Spanish',
   copiaLista2:(n,i)=>'Backup saved with '+n+(n===1?' deck':' decks')+(i?' and '+i+(i===1?' image of your own':' images of your own'):'')+'. Look for it in your downloads.',copiaRestMias:n=>' '+n+(n===1?' “My version” image restored.':' “My version” images restored.'),copiaNunca:'You haven\'t saved a backup yet. The browser may delete what you saved if you don\'t visit for a while.',copiaHace:n=>'Your last backup is '+n+(n===1?' day':' days')+' old and things changed since then. The browser may delete what you saved if you don\'t visit for a while.',mazoCopiaNota3:'Saved only in this browser, up to 50. Pin the ones you don\'t want to lose. The backup includes your “My version” images and lets you move them to another device.',sinImg:'No image',
   dRedD:'Images, prices and cards that aren\'t in the page\'s index come from Scryfall. Check your connection and try again.',sinPrecioT:'No price',sinPrecioRed:'I couldn\'t get the prices from Scryfall.',
   miEsqAyuda:'The magnifier shows the corner you move up close. With the keyboard, Tab moves between corners and the arrows move them: with Shift, faster.',miAsi:'Result',miConEsquinas:'The card is straightened with the four corners you marked.',miSinBordes:'I couldn\'t find the card\'s edges: drag each corner of the frame to a corner of the card.',miSuelta:c=>'Drop the '+(c?'back ':'')+'image here',miCaraN:(c,n)=>(c?'Back: ':'Front: ')+n,miFrenteListo:'The front is ready. The back is optional.',miEsq:['Top left corner','Top right corner','Bottom right corner','Bottom left corner'],miEsqA:(n,x,y)=>n+': '+x+' %, '+y+' %',
