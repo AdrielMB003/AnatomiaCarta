@@ -15,7 +15,7 @@ import argparse, datetime, html, json, os, re, sys, time, unicodedata, urllib.er
 
 SITIO = "https://anatomiadeunacarta.com"
 CAB = {"User-Agent": "AnatomiaDeUnaCarta/1.0 (+https://anatomiadeunacarta.com)", "Accept": "application/json"}
-VERSION = 1
+VERSION = 2
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 FORMATOS = [("commander", "Commander"), ("standard", "Estándar"), ("pioneer", "Pioneer"), ("modern", "Modern"), ("legacy", "Legacy"), ("pauper", "Pauper")]
 LEGAL = {"legal": "Legal", "not_legal": "No legal", "banned": "Prohibida", "restricted": "Restringida"}
@@ -187,11 +187,12 @@ def marco(titulo, desc, url, cuerpo, img=None, datos=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@110,900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap">
 <link rel="stylesheet" href="/carta/estilo.css?v=%d">
+<script src="/medir.js" defer></script>
 <script>try{var t=localStorage.getItem('mtg-tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 %s</head><body>
 <header class="cab"><a class="marca" href="/"><img src="/icono.svg" alt="" width="34" height="34">Anatomía de una Carta</a><nav aria-label="Principal"><a href="/">Buscador</a><a href="/carta/">Cartas</a></nav></header>
 <main>%s</main>
-<footer class="pie">Imágenes, precios y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Contenido de fans no oficial, permitido por la Política de contenido de fans de Wizards of the Coast; no está aprobado ni respaldado por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC.</footer>
+<footer class="pie">Imágenes, precios y datos de las cartas: <a href="https://scryfall.com" rel="noopener">Scryfall</a>. Contenido de fans no oficial, permitido por la Política de contenido de fans de Wizards of the Coast; no está aprobado ni respaldado por Wizards. Algunos materiales usados son propiedad de Wizards of the Coast. ©Wizards of the Coast LLC.<br><a class="opina" data-opinion hidden>Danos tu opinión</a></footer>
 </body></html>
 """ % (e(titulo), e(desc), e(url), e(titulo), e(desc), e(url), e(img or SITIO + "/compartir.png"), VERSION,
        '<script type="application/ld+json">%s</script>\n' % json.dumps(datos, ensure_ascii=False).replace("<", "\\u003c") if datos else "", cuerpo)
@@ -281,6 +282,7 @@ ul{list-style:none;margin:0;padding:0}.legal{display:grid;grid-template-columns:
 .otras{display:flex;flex-wrap:wrap;gap:8px}.otras a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
 .az{columns:3 260px;column-gap:28px}.az li{break-inside:avoid;padding:5px 0}.az small{color:var(--mut)}.letras a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-weight:700}
 .pie{margin-top:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.opina:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
 @media (max-width:720px){.ficha{grid-template-columns:minmax(0,1fr);gap:20px}.foto{max-width:280px;margin:0 auto}th,td{padding:10px 9px}tbody th small{display:block}.cab nav a:first-child{padding-left:0}}
 """
 

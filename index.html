@@ -3238,7 +3238,10 @@ body.constats .navcel{visibility:hidden}
 html.arranque main>[role=tabpanel]{visibility:hidden}
 
 .piecartas{display:flex;align-items:center;min-height:44px;width:max-content;margin-top:4px;color:var(--link);font-weight:700}
+.pie .pieopina:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700}
+.pieopina svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
+<script src="/medir.js" defer></script>
 </head>
 <body>
 <main>
@@ -3803,7 +3806,7 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
   <p class="tag" id="visorinfo"></p>
   <div class="visornav"><button class="alt" id="visorant" data-i="anterior">‹ Anterior</button><button class="alt" id="visorsig" data-i="siguiente">Siguiente ›</button></div>
 </dialog>
-<footer class="pie"><div><span data-ih="pie"></span><a class="piecartas" href="/carta/" data-i="pieCartas">Cartas populares en español</a></div></footer>
+<footer class="pie"><div><span data-ih="pie"></span><a class="piecartas" href="/carta/" data-i="pieCartas">Cartas populares en español</a><a class="pieopina" data-opinion hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span data-i="pieOpina">Danos tu opinión</span></a></div></footer>
 <nav class="navcel" id="navcel" data-ia="navCel" aria-label="Secciones">
   <button type="button" data-t="-1"><span class="nci"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#c8962e"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></span><span data-i="tab0n">Inicio</span></button>
   <button type="button" data-t="0"><span class="nci"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#2f6fb2"><rect x="4" y="3" width="11" height="15" rx="2"/><circle cx="15" cy="14" r="4"/><path d="M18 17l3 3"/></svg></span><span data-i="tab1n">Identificador</span></button>
@@ -3830,7 +3833,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
-  pieCartas:'Cartas populares en español',
+  pieCartas:'Cartas populares en español',pieOpina:'Danos tu opinión',
   copiaLista2:(n,i)=>'Copia guardada con '+n+(n===1?' mazo':' mazos')+(i?' y '+i+(i===1?' imagen propia':' imágenes propias'):'')+'. Búscala en tus descargas.',copiaRestMias:n=>' '+n+(n===1?' imagen de «Mi versión» restaurada.':' imágenes de «Mi versión» restauradas.'),copiaNunca:'Todavía no guardaste una copia. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',copiaHace:n=>'Tu última copia es de hace '+n+(n===1?' día':' días')+' y desde entonces hubo cambios. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',mazoCopiaNota3:'Se guardan solo en este navegador, hasta 50. Fija los que no quieras perder. La copia incluye tus imágenes de «Mi versión» y sirve para pasarlos a otro dispositivo.',sinImg:'Sin imagen',
   dRedD:'Las imágenes, los precios y las cartas que no están en el índice de la página llegan desde Scryfall. Revisa tu conexión e inténtalo de nuevo.',sinPrecioT:'Sin precio',sinPrecioRed:'No pude traer los precios de Scryfall.',
   miEsqAyuda:'La lupa muestra de cerca la esquina que mueves. Con el teclado, Tab pasa de una esquina a otra y las flechas la mueven: con Mayúsculas, más rápido.',miAsi:'Así queda',miConEsquinas:'La carta se endereza con las cuatro esquinas que marcaste.',miSinBordes:'No encontré los bordes de la carta: lleva cada esquina del recuadro a una esquina de la carta.',miSuelta:c=>'Suelta aquí la imagen'+(c?' del dorso':''),miCaraN:(c,n)=>(c?'Dorso: ':'Frente: ')+n,miFrenteListo:'El frente está listo. El dorso es opcional.',miEsq:['Esquina superior izquierda','Esquina superior derecha','Esquina inferior derecha','Esquina inferior izquierda'],miEsqA:(n,x,y)=>n+': '+x+' %, '+y+' %',
@@ -4128,7 +4131,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
-  pieCartas:'Popular cards in Spanish',
+  pieCartas:'Popular cards in Spanish',pieOpina:'Give us your feedback',
   copiaLista2:(n,i)=>'Backup saved with '+n+(n===1?' deck':' decks')+(i?' and '+i+(i===1?' image of your own':' images of your own'):'')+'. Look for it in your downloads.',copiaRestMias:n=>' '+n+(n===1?' “My version” image restored.':' “My version” images restored.'),copiaNunca:'You haven\'t saved a backup yet. The browser may delete what you saved if you don\'t visit for a while.',copiaHace:n=>'Your last backup is '+n+(n===1?' day':' days')+' old and things changed since then. The browser may delete what you saved if you don\'t visit for a while.',mazoCopiaNota3:'Saved only in this browser, up to 50. Pin the ones you don\'t want to lose. The backup includes your “My version” images and lets you move them to another device.',sinImg:'No image',
   dRedD:'Images, prices and cards that aren\'t in the page\'s index come from Scryfall. Check your connection and try again.',sinPrecioT:'No price',sinPrecioRed:'I couldn\'t get the prices from Scryfall.',
   miEsqAyuda:'The magnifier shows the corner you move up close. With the keyboard, Tab moves between corners and the arrows move them: with Shift, faster.',miAsi:'Result',miConEsquinas:'The card is straightened with the four corners you marked.',miSinBordes:'I couldn\'t find the card\'s edges: drag each corner of the frame to a corner of the card.',miSuelta:c=>'Drop the '+(c?'back ':'')+'image here',miCaraN:(c,n)=>(c?'Back: ':'Front: ')+n,miFrenteListo:'The front is ready. The back is optional.',miEsq:['Top left corner','Top right corner','Bottom right corner','Bottom left corner'],miEsqA:(n,x,y)=>n+': '+x+' %, '+y+' %',
@@ -5427,7 +5430,7 @@ function inicioIdent(){
   try{const u=new URL(location.href); if(u.searchParams.has('carta')){u.searchParams.delete('carta'); history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(e){}
   scrollTo({top:0});
 }
-function tab(n){callar(); document.body.classList.toggle('enini',n===-1); [-1,0,1,2].forEach(i=>{const b=$('tab'+(i+1)); b.setAttribute('aria-selected',i===n); b.tabIndex=i===n?0:-1; $('p'+(i+1)).hidden=i!==n}); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===n)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear()}
+function tab(n){if(n>=0)medirUso(['identificador','mazos','creador'][n]); callar(); document.body.classList.toggle('enini',n===-1); [-1,0,1,2].forEach(i=>{const b=$('tab'+(i+1)); b.setAttribute('aria-selected',i===n); b.tabIndex=i===n?0:-1; $('p'+(i+1)).hidden=i!==n}); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===n)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear()}
 $('tab0').onclick=()=>{tab(-1); pintarInicio()}; $('tab1').onclick=()=>{tab(0); inicioIdent()}; $('tab2').onclick=()=>tab(1); $('tab3').onclick=()=>tab(2);
 document.querySelectorAll('.ini-b').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); $('tab'+(+b.dataset.ir+1)).focus()});
 $('cablogo').onclick=e=>{e.preventDefault(); tab(-1); pintarInicio(); $('tab0').focus()};
@@ -5773,7 +5776,9 @@ async function loadLote(ts){
   for(const t of sueltas)if(t.state==='loading')await cargarUno(t);
   prog();
 }
-async function loadDeck(){
+// Cuenta el uso de cada parte (medir.js); si el contador no cargó, no hace nada
+function medirUso(n){try{if(window.anotarUsoWeb)window.anotarUsoWeb(n); else addEventListener('load',()=>window.anotarUsoWeb&&window.anotarUsoWeb(n),{once:true})}catch(e){}}
+async function loadDeck(){medirUso('cargar-mazo');
   const GR=['Mazo','Sideboard','Mazo planar','Maybeboard','Fichas y extras'];
   DECKTXT=$('deck').value; DESHACER=null; $('estilodes').hidden=true; $('dherrest').textContent='';
   const E=parseDeck(DECKTXT).map((e,i)=>[e,i]).sort((a,b)=>GR.indexOf(a[0].grupo)-GR.indexOf(b[0].grupo)||a[1]-b[1]).map(x=>x[0]);   // primero el mazo
@@ -6127,7 +6132,7 @@ async function barrido(cv,w,id){
     return mejor;
   }catch(e){return null}finally{await w.setParameters({tessedit_pageseg_mode:'7'}).catch(()=>{})}
 }
-async function leerFoto(f,guia){
+async function leerFoto(f,guia){medirUso('foto');
   if(!f)return; tab(0);
   // Algunos sistemas no informan el tipo de un .webp: en ese caso se mira la extensión.
   if(!(FOTO.test(f.type)||(!f.type&&/\.(png|jpe?g|webp)$/i.test(f.name||'')))){run++; FOTOAV=null; verRes(false); msg(''); estado('formato',{nombre:f.name||''}); return}
@@ -6518,7 +6523,7 @@ async function bajarImagenes(U,o,job,avance){
 }
 
 /* Generar */
-async function generarPdf(){
+async function generarPdf(){medirUso('pdf');
   if(PDFVIVO){PDFJOB++; return}   // el mismo botón cancela
   const o=opcPdf(),L=listaPdf(o),P=maqueta(o),pg=paginasPdf(L,P); if(!L.caras)return;
   const job=++PDFJOB,est=t=>{$('pdfest').textContent=t},vivo=()=>job===PDFJOB,barra=v=>{$('pdfprog').value=v};
@@ -7085,7 +7090,7 @@ function pintarIvLado(M,pr,usd,nFil){
   box.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const s=$('dpr'); if(!s)return; s.value=b.dataset.k; s.dispatchEvent(new Event('change'))});
 }
 function abrirImpv(){
-  if(!actual)return; IMPV.on=true; IMPV.nom=$('nm').textContent.trim().split(' // ')[0]; IMPV.en=fname(actual.c); $('p1').classList.add('vimp'); document.body.classList.add('envimp'); if(GAL.fde!==oid(actual.c))GAL.fprev=GAL.f!=='nuevas'&&GAL.f!=='baratas'; $('impv').hidden=false; GAL.n=0;
+  if(!actual)return; medirUso('impresiones-y-precios'); IMPV.on=true; IMPV.nom=$('nm').textContent.trim().split(' // ')[0]; IMPV.en=fname(actual.c); $('p1').classList.add('vimp'); document.body.classList.add('envimp'); if(GAL.fde!==oid(actual.c))GAL.fprev=GAL.f!=='nuevas'&&GAL.f!=='baratas'; $('impv').hidden=false; GAL.n=0;
   precios(actual.c); preciosResto(actual.c); pintarGaleria(); pintarPrecio(actual.c,actual.vista,run);
   scrollTo({top:0}); $('impvH').focus({preventScroll:true});
 }
