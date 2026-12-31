@@ -4,7 +4,7 @@
    Para no contar tus propias visitas en un navegador, abre una vez: https://anatomiadeunacarta.com/#toggle-goatcounter */
 (function(){
   var CODIGO='adrielmb';       // el nombre elegido en GoatCounter: la parte de adelante de NOMBRE.goatcounter.com
-  var FORMULARIO='';   // el enlace para responder el formulario de Google
+  var FORMULARIO='https://forms.gle/DoEnhPi8BKKfeWpg6';   // el enlace para responder el formulario de Google
 
   // Usos de la página (abrir Mazos, crear un PDF…): uno por visita y por tipo. No se envía el contenido de los mazos ni las fotos.
   var vistos={},cola=[];
