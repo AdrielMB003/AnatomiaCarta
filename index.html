@@ -3240,6 +3240,46 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
 .piecartas{display:flex;align-items:center;min-height:44px;width:max-content;margin-top:4px;color:var(--link);font-weight:700}
 .pie .pieopina:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700}
 .pieopina svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
+/* ===== Intercambio ===== */
+.tqdlg{width:min(1080px,calc(100vw - 40px));max-width:none;height:min(820px,calc(100vh - 40px));max-height:none;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--fondo);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;font-family:var(--sans);line-height:1.4}
+.tqdlg[open]{display:flex;flex-direction:column}.tqdlg::backdrop{background:rgba(6,20,16,.55)}
+.tqdlg svg,.initq svg,.tqbarra svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tqcab{display:flex;align-items:center;gap:12px;padding:16px 22px;background:var(--card);border-bottom:1px solid var(--line)}.tqico{color:var(--gold);display:flex}.tqcabt{flex:1;min-width:0}
+.tqcab h2{margin:0;font:900 26px/1.05 var(--archivo);font-stretch:110%;color:var(--ink)}.tqcab p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.tqdlg .dsx,.tqfoto{width:44px;height:44px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.tqcols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}.tqcol{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:18px 22px;overflow:auto}.tqcol+.tqcol{border-left:1px solid var(--line)}
+.tqh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.tqh h3{margin:0;font:700 23px/1.1 var(--cond,'Barlow Condensed',sans-serif);color:var(--ink)}.tqtot{font-size:19px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tqb{display:flex;gap:8px}.tqin{position:relative;flex:1;min-width:0}
+.tqdlg input[type=text]{box-sizing:border-box;width:100%;height:44px;min-height:0;margin:0;padding:0 14px;border-radius:12px;border:1px solid var(--mut);background:var(--card);color:var(--ink);font:500 16px var(--sans)}
+.tqsug{position:absolute;z-index:5;left:0;right:0;top:48px;margin:0;padding:6px;list-style:none;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.28)}.tqsug[hidden]{display:none}
+.tqsug li{padding:10px;border-radius:8px;cursor:pointer;font-weight:600}.tqsug li small{font-weight:400;color:var(--mut)}.tqsug li:hover,.tqsug li[aria-selected=true]{background:var(--fondo)}
+.tqmsg{margin:0;font-size:14.5px;color:var(--mut)}.tqmsg:empty{display:none}
+.tqlis{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.tqlis li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tqlis .tqnada{border-style:dashed;background:none;color:var(--mut);padding:18px;font-size:15px}
+.tqlis img,.tqsi{flex:none;width:52px;height:72px;border-radius:4px;background:var(--fondo);object-fit:cover}
+.tqm{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.tqm>b{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.tqed{width:100%;height:36px;min-height:0;margin:0;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--fondo);color:var(--ink);font:500 14px var(--sans);text-overflow:ellipsis}
+.tqf{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.tqq{display:flex;align-items:center}.tqq b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.tqq button,.tqqu{width:36px;height:36px;min-height:0;padding:0;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);font:700 18px/1 var(--sans);display:flex;align-items:center;justify-content:center;flex:none}.tqq button:disabled{opacity:.4}.tqqu{position:absolute;top:4px;right:4px;border:0;color:var(--mut)}.tqm>b{padding-right:34px}.tqqu svg{width:16px!important;height:16px!important}
+.tqfo{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14.5px;font-weight:600}.tqfo input{width:18px;height:18px;margin:0}
+.tqp{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px;color:var(--mut)}.tqdlg .tqp input{width:92px;height:36px;padding:0 10px;border-radius:9px;border-color:var(--line);text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.tqdlg .tqp.falta input{border:2px solid var(--gold)}
+.tqm small{font-size:13px;color:var(--mut)}.tqm small.falta{color:var(--gold);font-weight:600}.tqre{font-size:13px;min-height:24px}
+.tqusd span{white-space:nowrap}.tqusd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:var(--mut);font-weight:600}.tqdlg .tqusd input{width:110px;text-align:right}
+.tqpie{display:flex;align-items:center;gap:20px;padding:14px 22px;background:var(--card);border-top:1px solid var(--line)}.tqres{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tqres>b{font:900 21px/1.15 var(--archivo);font-stretch:108%}.tqres>span{font-size:14.5px;color:var(--mut)}
+.tqres[data-e=par]>b{color:var(--maz)}.tqres[data-e=gana]>b,.tqres[data-e=pierde]>b{color:var(--gold)}
+.tqbar{display:block;height:8px;margin-top:6px;border-radius:4px;background:#2f6fb2;overflow:hidden}.tqbar i{display:block;height:100%;background:#c8962e;border-right:2px solid var(--card);transition:width .25s}
+.tqacc{display:flex;gap:8px;flex:none}.tqacc button{justify-content:center;text-align:center;height:44px;min-height:44px;padding:0 16px;border-radius:12px;font:700 15px var(--sans);white-space:nowrap}.tqacc .alt{border:1px solid var(--line);background:none;color:var(--ink)}#tqcomp{border:0;background:var(--ink);color:var(--bg)}.tqacc button:disabled{opacity:.45}
+.tqdlg :focus-visible,.initq:focus-visible,.tqbarra :focus-visible{outline:3px solid #2f6fb2;outline-offset:2px}
+.initq{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;height:auto;margin:0 0 24px;padding:16px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:500 16px/1.35 var(--sans)}.initq svg{width:26px;height:26px;color:var(--gold)}.initq span{flex:1;min-width:0}.initq b{display:block;font:700 21px/1.15 'Barlow Condensed',sans-serif}.initq small{color:var(--mut);font-size:15px}.initq i{font-style:normal;font-weight:700;color:var(--gold);text-decoration:underline;white-space:nowrap}
+.tqbarra{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}.tqbarra>span{display:flex;align-items:center;gap:8px;flex:1 1 170px;font-weight:600;color:var(--ink)}.tqbarra svg{color:var(--gold)}
+.tqbarra button{justify-content:center;text-align:center;height:40px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:700 14.5px var(--sans)}.tqbarra button.pri{background:#d4a64a;border-color:#d4a64a;color:#1c1408}.tqbarra .tqver{border:0;padding:0 6px;text-decoration:underline}.tqbarra.espera{border:2px solid #c8962e}.ivves .tqbarra{background:none;padding:10px}.ivves .tqbarra>span{flex-basis:100%}.ivves .tqbarra button{flex:1;white-space:nowrap;padding:0 8px}.ivves .tqbarra .tqver{flex-basis:100%}
+@media (max-width:900px){.fizq .tqbarra{order:3}.fizq .tqbarra.espera{order:0}}
+@media (max-width:720px){.fizq .tqbarra{margin:0}.tqbarra>span{flex-basis:100%}.tqbarra button{flex:1}.tqbarra .tqver{flex-basis:100%}.tqbarra.espera>span{flex-basis:100%}.tqbarra.espera button{flex:1}.tqdlg{width:100vw;max-width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.tqcab{padding:12px 16px}.tqcab p,.tqico{display:none}.tqcols{display:block;overflow:auto}.tqcol{padding:16px;overflow:visible}.tqcol+.tqcol{border-left:0;border-top:8px solid var(--line)}
+.tqpie{display:block;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.tqacc{margin-top:10px}.tqacc button{flex:1}.initq{flex-wrap:wrap;gap:10px 14px;padding:16px;margin:0 0 20px}.initq i{flex-basis:100%;padding-left:40px}}
+@media (prefers-reduced-motion:reduce){.tqbar i{transition:none}}
+/* En el celular, una palabra larga se achica para no quedar debajo del botón de compartir */
+@media (max-width:720px){#nm,#nm.largo{font-size:min(42px,calc((100vw - 92px)/(var(--pl,1)*.72)))}#nm.muylargo{font-size:min(clamp(28px,8.5vw,36px),calc((100vw - 92px)/(var(--pl,1)*.72)))}}
 </style>
 <script src="/medir.js" defer></script>
 </head>
@@ -3272,6 +3312,7 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
   </div>
   <div class="rueda" id="rueda"><p class="rucentro" data-i="ruCentro">Cinco cosas que puedes hacer aquí</p><ul><li class="ru ru-leer"><button type="button" data-ir="0"><b data-i="ruLeer">Leer en español</b><small data-i="ruLeerD">texto impreso o traducido</small></button></li><li class="ru ru-ident"><button type="button" data-ir="0"><b data-i="ruId">Identificar</b><small data-i="ruIdD">por nombre o por foto</small></button></li><li class="ru ru-precios"><button type="button" data-ir="0"><b data-i="ruPr">Precios</b><small data-i="ruPrD">la más barata y la más buscada</small></button></li><li class="ru ru-crear"><button type="button" data-ir="2"><b data-i="ruCr">Crear</b><small data-i="ruCrD">cartas de prueba propias</small></button></li><li class="ru ru-mazos"><button type="button" data-ir="1"><b data-i="ruMz">Armar mazos</b><small data-i="ruMzD">e imprimirlos en PDF</small></button></li></ul></div>
  </div>
+ <button type="button" class="initq" id="initq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span><b data-i="tqIniT">¿Vas a cambiar cartas?</b><small data-i="tqIniD">Compara lo que das con lo que recibes y mira si está parejo</small></span><i data-i="tqAbrir">Abrir intercambio</i></button>
  <ul class="inisec3" id="inisec3"><li class="s3 s3-0"><h2 data-i="tab1n">Identificador</h2><p data-i="secId">La composición del diseño, el texto en español y la galería de impresiones con precios.</p><button type="button" class="lnk" data-ir="0" data-i="secIdL">Buscar una carta</button></li><li class="s3 s3-1"><h2 data-i="tab2n">Mazos</h2><p data-i="secMz">Pega tu lista de Archidekt o Moxfield, elige el diseño de cada carta y llévala a PDF a tamaño real.</p><button type="button" class="lnk" data-ir="1" data-i="secMzL">Cargar un mazo</button></li><li class="s3 s3-2"><h2 data-i="tab3n">Creador</h2><p data-i="secCr">Plantillas, marcos propios y dos caras para tus cartas de prueba de jugar en casa.</p><button type="button" class="lnk" data-ir="2" data-i="secCrL">Crear una carta</button></li></ul>
  <section class="inib" id="inimazos" hidden><div class="inibh"><h2><i class="ipt ipt-v"></i><span data-i="tusMazos">Tus mazos</span></h2><button type="button" class="lnk" id="inivermz"></button></div><ul class="inimz" id="inimz"></ul></section>
  <div class="inidos">
@@ -3381,6 +3422,7 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
     <button type="button" class="fnb" id="fsig" data-ia="impSig" aria-label="Impresión siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="resacc" id="resacc"><span id="iacc"></span></div>
+  <div class="tqbarra" id="tqb1"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span data-i="tqSumar">Sumar al intercambio</span></span><button type="button" data-tq="d" data-i="tqBDoy">La doy</button><button type="button" data-tq="r" data-i="tqBRec">La recibo</button></div>
   <div class="fanat" id="secAnat">
    <div class="fh"><h2><i class="fpt"></i><span class="largo" data-i="anatH">Anatomía de esta impresión</span><span class="corto" data-i="anatC">Anatomía</span></h2><button type="button" class="fplg" aria-expanded="true" aria-controls="secAnat" data-ia="plegarSec" aria-label="Plegar o desplegar"><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
    <p class="fsubp" data-i="anatSub">Cada número señala una parte de la carta de arriba.</p>
@@ -3413,7 +3455,7 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
  <div class="ivh"><h2 id="impvH" tabindex="-1"><i class="fpt"></i><span data-i="ptImp">Impresiones y precios</span></h2><span class="ivcuenta" id="ivcuenta"></span></div>
  <div class="ivcuerpo">
   <div class="ivizq">
-   <div class="ftarj ivves"><span class="fsub" data-i="laQueVes">La que ves</span><div class="ivvesc" id="ivvesc"></div><div class="precio" id="precio"></div></div>
+   <div class="ftarj ivves"><span class="fsub" data-i="laQueVes">La que ves</span><div class="ivvesc" id="ivvesc"></div><div class="precio" id="precio"></div><div class="tqbarra" id="tqb2"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg><span data-i="tqSumar">Sumar al intercambio</span></span><button type="button" data-tq="d" data-i="tqBDoy">La doy</button><button type="button" data-tq="r" data-i="tqBRec">La recibo</button></div></div>
    <div class="ftarj ivtop" id="ivtop" hidden></div>
   </div>
   <div class="ivder"><div id="galeria" class="galeria"></div></div>
@@ -3771,6 +3813,19 @@ html.arranque main>[role=tabpanel]{visibility:hidden}
   <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
   <div class="cambotones"><button class="camsec" id="camx" data-i="cancelar">Cancelar</button><button class="camdisparo" id="camtiro" data-ia="camTiro" aria-label="Sacar la foto" disabled></button><button class="camsec" id="camluz" aria-pressed="false" data-i="camLuz" hidden>Linterna</button></div>
 </dialog>
+<dialog id="tqdlg" class="tqdlg" aria-labelledby="tqH">
+  <div class="tqcab"><span class="tqico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span><div class="tqcabt"><h2 id="tqH" data-i="tqT">Intercambio</h2><p data-i="tqD">Compara lo que das con lo que recibes. Precios de referencia de Scryfall, en dólares.</p></div><button type="button" class="dsx" id="tqx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="tqcols"><section class="tqcol" data-l="d" aria-labelledby="tqhd"><div class="tqh"><h3 id="tqhd" data-i="tqDoy">Lo que das</h3><b class="tqtot" id="tqtotd"></b></div>
+    <div class="tqb"><div class="tqin"><input type="text" id="tqqd" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="tqld" aria-labelledby="tqhd" autocomplete="off" enterkeyhint="done" data-ip="tqSuma" placeholder="Suma una carta"><ul class="tqsug" id="tqld" role="listbox" aria-labelledby="tqhd" hidden></ul></div><button type="button" class="tqfoto" data-l="d" data-ia="tqFoto" aria-label="Sumar con foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+    <p class="tqmsg" id="tqmd" role="status"></p>
+    <ul class="tqlis" id="tqsd"></ul>
+    <label class="tqusd"><span data-i="tqPlata">Más dinero (USD)</span><input type="text" inputmode="decimal" id="tqdd" placeholder="0" autocomplete="off"></label></section><section class="tqcol" data-l="r" aria-labelledby="tqhr"><div class="tqh"><h3 id="tqhr" data-i="tqRec">Lo que recibes</h3><b class="tqtot" id="tqtotr"></b></div>
+    <div class="tqb"><div class="tqin"><input type="text" id="tqqr" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="tqlr" aria-labelledby="tqhr" autocomplete="off" enterkeyhint="done" data-ip="tqSuma" placeholder="Suma una carta"><ul class="tqsug" id="tqlr" role="listbox" aria-labelledby="tqhr" hidden></ul></div><button type="button" class="tqfoto" data-l="r" data-ia="tqFoto" aria-label="Sumar con foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
+    <p class="tqmsg" id="tqmr" role="status"></p>
+    <ul class="tqlis" id="tqsr"></ul>
+    <label class="tqusd"><span data-i="tqPlata">Más dinero (USD)</span><input type="text" inputmode="decimal" id="tqdr" placeholder="0" autocomplete="off"></label></section></div>
+  <div class="tqpie"><div class="tqres" id="tqres" role="status" aria-live="polite"><b></b><span></span><i class="tqbar" aria-hidden="true"><i></i></i></div><div class="tqacc"><button type="button" class="alt" id="tqvac"></button><button type="button" id="tqcomp" data-i="tqComp">Compartir resumen</button></div></div>
+</dialog>
 <dialog id="compdlg" class="compdlg2" aria-labelledby="comph">
   <div class="c2cab"><span class="c2ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><div class="c2cabt"><h2 id="comph" data-i="compTitulo">Compartir el mazo</h2><span id="compsub"></span></div><button type="button" class="dsx" id="compx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="c2cuerpo">
@@ -3833,6 +3888,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  tqT:'Intercambio',tqD:'Compara lo que das con lo que recibes. Precios de referencia de Scryfall, en dólares.',tqDoy:'Lo que das',tqRec:'Lo que recibes',tqSuma:'Suma una carta',tqFoto:'Sumar con foto',tqPlata:'Más dinero (USD)',tqComp:'Compartir resumen',tqVac:'Vaciar',tqDes:'Deshacer',tqSumar:'Sumar al intercambio',tqBDoy:'La doy',tqBRec:'La recibo',tqIniT:'¿Vas a cambiar cartas?',tqIniD:'Compara lo que das con lo que recibes y mira si está parejo',tqAbrir:'Abrir intercambio',tqVacia:'Todavía no hay cartas. Escribe un nombre o usa la cámara.',tqBusc:'Buscando…',tqNo:n=>'No encontré «'+n+'». Revisa el nombre.',tqRed:'No pude conectar con Scryfall. Revisa tu conexión e inténtalo de nuevo.',tqEd:n=>'Edición de '+n,tqPr:n=>'Precio de '+n+' en dólares',tqMenos:n=>'Una copia menos de '+n,tqMas:n=>'Una copia más de '+n,tqQuitar:n=>'Quitar '+n,tqFoil:'Foil',tqTuyo:'Precio puesto por ti',tqRef:'Volver al de Scryfall',tqSinP:'Sin precio: escribe uno',tqR0:'Suma cartas de los dos lados',tqR0s:'Aquí verás si el intercambio está parejo.',tqPar:'Está parejo',tqParS:d=>d?'La diferencia es de USD '+d+'.':'Los dos lados valen lo mismo.',tqGana:d=>'Recibes USD '+d+' de más',tqPier:d=>'Das USD '+d+' de más',tqGanaS:'Para emparejar, suma ese valor en lo que das.',tqPierS:'Para emparejar, pide ese valor en lo que recibes.',tqFalta:n=>n===1?'1 carta sin precio no está sumada.':n+' cartas sin precio no están sumadas.',tqSumada:l=>'Sumada a '+(l==='d'?'lo que das':'lo que recibes'),tqVer:'Ver intercambio',tqCopia:'Resumen copiado',tqNoCopia:'No pude copiar el resumen',tqDinero:'Dinero',tqElige:'Revisa que sea la carta y la edición correctas, y súmala:',
   pieCartas:'Cartas populares en español',pieOpina:'Danos tu opinión',
   copiaLista2:(n,i)=>'Copia guardada con '+n+(n===1?' mazo':' mazos')+(i?' y '+i+(i===1?' imagen propia':' imágenes propias'):'')+'. Búscala en tus descargas.',copiaRestMias:n=>' '+n+(n===1?' imagen de «Mi versión» restaurada.':' imágenes de «Mi versión» restauradas.'),copiaNunca:'Todavía no guardaste una copia. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',copiaHace:n=>'Tu última copia es de hace '+n+(n===1?' día':' días')+' y desde entonces hubo cambios. El navegador puede borrar lo guardado si pasas un tiempo sin entrar.',mazoCopiaNota3:'Se guardan solo en este navegador, hasta 50. Fija los que no quieras perder. La copia incluye tus imágenes de «Mi versión» y sirve para pasarlos a otro dispositivo.',sinImg:'Sin imagen',
   dRedD:'Las imágenes, los precios y las cartas que no están en el índice de la página llegan desde Scryfall. Revisa tu conexión e inténtalo de nuevo.',sinPrecioT:'Sin precio',sinPrecioRed:'No pude traer los precios de Scryfall.',
@@ -4131,6 +4187,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
+  tqT:'Trade',tqD:'Compare what you give with what you get. Reference prices from Scryfall, in US dollars.',tqDoy:'You give',tqRec:'You get',tqSuma:'Add a card',tqFoto:'Add with a photo',tqPlata:'Plus cash (USD)',tqComp:'Share summary',tqVac:'Clear',tqDes:'Undo',tqSumar:'Add to trade',tqBDoy:'I give it',tqBRec:'I get it',tqIniT:'Trading cards?',tqIniD:'Compare what you give with what you get and see if it is even',tqAbrir:'Open trade',tqVacia:'No cards yet. Type a name or use the camera.',tqBusc:'Searching…',tqNo:n=>'I couldn\'t find “'+n+'”. Check the name.',tqRed:'I couldn\'t connect to Scryfall. Check your connection and try again.',tqEd:n=>'Edition of '+n,tqPr:n=>'Price of '+n+' in dollars',tqMenos:n=>'One copy less of '+n,tqMas:n=>'One more copy of '+n,tqQuitar:n=>'Remove '+n,tqFoil:'Foil',tqTuyo:'Price set by you',tqRef:'Back to Scryfall\'s',tqSinP:'No price: type one',tqR0:'Add cards on both sides',tqR0s:'You will see here if the trade is even.',tqPar:'It\'s even',tqParS:d=>d?'The difference is USD '+d+'.':'Both sides are worth the same.',tqGana:d=>'You get USD '+d+' more',tqPier:d=>'You give USD '+d+' more',tqGanaS:'To even it out, add that value to what you give.',tqPierS:'To even it out, ask for that value in what you get.',tqFalta:n=>n===1?'1 card without a price is not included.':n+' cards without a price are not included.',tqSumada:l=>'Added to '+(l==='d'?'what you give':'what you get'),tqVer:'View trade',tqCopia:'Summary copied',tqNoCopia:'I couldn\'t copy the summary',tqDinero:'Cash',tqElige:'Check that the card and edition are right, then add it:',
   pieCartas:'Popular cards in Spanish',pieOpina:'Give us your feedback',
   copiaLista2:(n,i)=>'Backup saved with '+n+(n===1?' deck':' decks')+(i?' and '+i+(i===1?' image of your own':' images of your own'):'')+'. Look for it in your downloads.',copiaRestMias:n=>' '+n+(n===1?' “My version” image restored.':' “My version” images restored.'),copiaNunca:'You haven\'t saved a backup yet. The browser may delete what you saved if you don\'t visit for a while.',copiaHace:n=>'Your last backup is '+n+(n===1?' day':' days')+' old and things changed since then. The browser may delete what you saved if you don\'t visit for a while.',mazoCopiaNota3:'Saved only in this browser, up to 50. Pin the ones you don\'t want to lose. The backup includes your “My version” images and lets you move them to another device.',sinImg:'No image',
   dRedD:'Images, prices and cards that aren\'t in the page\'s index come from Scryfall. Check your connection and try again.',sinPrecioT:'No price',sinPrecioRed:'I couldn\'t get the prices from Scryfall.',
@@ -6936,7 +6993,7 @@ document.addEventListener('click',e=>{if(!$('fpop').hidden&&!e.target.closest('#
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fpop').hidden)cerrarAv(true)});
 function pintarCabF(c,vista,d){
   const nom=nombreVisto(vista)||d.nombre,en=fname(c);
-  $('nm').textContent=nom; $('nm').classList.toggle('largo',nom.length>=11); $('nm').classList.toggle('muylargo',nom.length>=20);
+  $('nm').textContent=nom; $('nm').classList.toggle('largo',nom.length>=11); $('nm').classList.toggle('muylargo',nom.length>=20); $('nm').style.setProperty('--pl',Math.max(...nom.split(/[\s-]+/).map(p=>p.length)));
   $('fen').textContent=en&&en!==nom&&LANG==='es'?tx('enIngles',en):'';
   $('fchips').innerHTML=chipsCarta(c,vista);
   if(!/Coste|Cost/.test($('fchips').textContent)&&!/Land|Tierra/.test(c.type_line||'')){const ac=actual; conTextoDe(vista).then(r=>{if(r&&actual===ac&&r.mana_cost!=null)$('fchips').innerHTML=chipsCarta(r,vista)})}
@@ -8751,6 +8808,101 @@ $('inicrl').onclick=async e=>{const b=e.target.closest('button'); if(!b)return; 
   const v=(CRL||[]).find(x=>x.id===b.dataset.cr); if(v)await abrirEnCr(v)};
 $('idmano').onclick=()=>escanear();
 document.querySelector('.pie').appendChild($('iniqhw'));
+
+/* ---- Intercambio: lo que das y lo que recibes ----
+   Cada carta guarda nombre, edición y precio; se conserva en este navegador (mtg-intercambio). Con más de un día, los precios se vuelven a pedir. */
+const TQ=(()=>{let J=null; try{J=JSON.parse(LS.get('mtg-intercambio')||'null')}catch(e){}
+  const lim=L=>(Array.isArray(L)?L:[]).filter(x=>x&&typeof x.n==='string'&&typeof x.v==='string').slice(0,200).map(x=>({...x,q:Math.min(99,Math.max(1,x.q|0)),foil:!!x.foil,man:typeof x.man==='number'&&isFinite(x.man)?x.man:null}));
+  return {d:lim(J&&J.d),r:lim(J&&J.r),ud:J&&+J.ud||0,ur:J&&+J.ur||0,t:J&&+J.t||0,espera:null,antes:null,imp:new Map()}})();
+const tqGuardar=()=>LS.set('mtg-intercambio',JSON.stringify({d:TQ.d,r:TQ.r,ud:TQ.ud,ur:TQ.ur,t:TQ.t}));
+const tqRef=x=>{const a=+x.usd||0,f=+x.usdf||0; return x.foil?f:a}, tqPrecio=x=>x.man!==null&&x.man!==undefined?x.man:tqRef(x);
+const tqNum=t=>{t=String(t).replace(/[^\d.,]/g,''); if(/,\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.'); else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,''); else t=t.replace(/,/g,''); const n=parseFloat(t); return isFinite(n)?Math.min(1e6,Math.round(n*100)/100):null};
+const tqTotal=l=>TQ[l].reduce((a,x)=>a+x.q*tqPrecio(x),0)+TQ['u'+l];
+async function tqImpresiones(n){
+  if(TQ.imp.has(n))return TQ.imp.get(n);
+  let r=await conReintentos(()=>api(printsUrl(n))),T=r.data; for(let i=2;r.has_more&&i<=6;i++){r=await conReintentos(()=>api(printsUrl(n)+'&page='+i)); T=T.concat(r.data)}
+  const P=T.filter(p=>p.lang==='en'&&!p.digital&&(!p.games||p.games.includes('paper')));
+  TQ.imp.set(n,P); return P}
+function tqPoner(x,p){x.set=p.set; x.num=String(p.collector_number); x.sn=p.set_name; x.y=(p.released_at||'').slice(0,4); const pr=p.prices||{}; x.usd=pr.usd||null; x.usdf=pr.usd_foil||pr.usd_etched||null; x.img=(img0(p)||'').replace('/normal/','/small/');
+  if(!x.usd&&x.usdf)x.foil=true; else if(x.usd&&!x.usdf)x.foil=false}
+// Suma una carta. c: datos de Scryfall. exacta: respeta su set y número (viene de la ficha); si no, una edición normal que tenga precio
+async function tqSumar(l,c,nombre,exacta){
+  const n=c.name,P=await tqImpresiones(n); if(!P.length)throw 0;
+  const igual=p=>p.set===c.set&&String(p.collector_number)===String(c.collector_number); let p=P.find(igual)||(exacta&&!c.digital?c:null);
+  if(!p||(!exacta&&!refUsd(p.prices)))p=(!exacta&&P.find(q=>q.prices&&q.prices.usd&&!q.promo&&!(q.frame_effects||[]).length&&!q.full_art))||P.find(q=>refUsd(q.prices))||p||P[0];
+  const x={n,v:nombre||n,q:1,foil:false,man:null}; tqPoner(x,p);
+  const ya=TQ[l].find(y=>y.n===n&&y.set===x.set&&y.num===x.num&&y.foil===x.foil&&y.man===null); if(ya)ya.q=Math.min(99,ya.q+1); else TQ[l].unshift(x);
+  if(!TQ.t)TQ.t=Date.now(); TQ.antes=null; tqGuardar(); return ya||x}
+function tqFila(l,x,i){
+  const nom=esc(x.v),P=TQ.imp.get(x.n),k=x.set+'|'+x.num,op=(set,num,sn,y,pr)=>'<option value="'+esc(set+'|'+num)+'"'+(set+'|'+num===k?' selected':'')+'>'+esc(sn+(!y||String(sn).endsWith(y)?'':' '+y)+' · #'+num+(pr?' · USD '+numP(pr):''))+'</option>';
+  const ops=P?P.map(p=>op(p.set,String(p.collector_number),p.set_name,(p.released_at||'').slice(0,4),refUsd(p.prices))).join(''):op(x.set,x.num,x.sn,x.y,0);
+  const pr=tqPrecio(x),man=x.man!==null&&x.man!==undefined;
+  return '<li data-i0="'+i+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" width="52" height="72">':'<span class="tqsi"></span>')+'<div class="tqm"><b>'+nom+'</b><select class="tqed" aria-label="'+esc(tx('tqEd',x.v))+'">'+ops+'</select>'+
+    '<div class="tqf"><span class="tqq"><button type="button" class="tqmenos" aria-label="'+esc(tx('tqMenos',x.v))+'"'+(x.q<2?' disabled':'')+'>−</button><b>'+x.q+'</b><button type="button" class="tqmas" aria-label="'+esc(tx('tqMas',x.v))+'">+</button></span>'+
+    (x.usd&&x.usdf?'<label class="tqfo"><input type="checkbox"'+(x.foil?' checked':'')+'>'+esc(tx('tqFoil'))+'</label>':x.usdf?'<span class="tqfo">'+esc(tx('tqFoil'))+'</span>':'')+
+    '<label class="tqp'+(pr?'':' falta')+'"><span>USD</span><input type="text" inputmode="decimal" value="'+(pr||man?numP(pr):'')+'" placeholder="0" aria-label="'+esc(tx('tqPr',x.v))+'"></label></div>'+
+    (man?'<small>'+esc(tx('tqTuyo'))+'. <button type="button" class="lnk tqre">'+esc(tx('tqRef'))+'</button></small>':pr?'':'<small class="falta">'+esc(tx('tqSinP'))+'</small>')+
+    '</div><button type="button" class="tqqu" aria-label="'+esc(tx('tqQuitar',x.v))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>'}
+function tqPintar(l){
+  for(const k of l?[l]:['d','r'])$('tqs'+k).innerHTML=TQ[k].length?TQ[k].map((x,i)=>tqFila(k,x,i)).join(''):'<li class="tqnada">'+esc(tx('tqVacia'))+'</li>';
+  tqResumen()}
+function tqResumen(){
+  const D=tqTotal('d'),A=tqTotal('r'),f=[...TQ.d,...TQ.r].filter(x=>!tqPrecio(x)&&x.man===null).length,hay=TQ.d.length+TQ.r.length>0||TQ.ud||TQ.ur,dos=D>0&&A>0;
+  $('tqtotd').textContent='USD '+numP(D); $('tqtotr').textContent='USD '+numP(A);
+  for(const k of ['d','r'])if(document.activeElement!==$('tqd'+k))$('tqd'+k).value=TQ['u'+k]?numP(TQ['u'+k]):'';
+  // Parejo: hasta USD 0,50 o el 5 % del lado más caro
+  const dif=Math.round((A-D)*100)/100,par=dos&&Math.abs(dif)<=Math.max(.5,Math.max(A,D)*.05),e=!dos?'':par?'par':dif>0?'gana':'pierde',R=$('tqres'); R.dataset.e=e;
+  R.querySelector('b').textContent=!dos?tx('tqR0'):par?tx('tqPar'):tx(dif>0?'tqGana':'tqPier',numP(Math.abs(dif)));
+  R.querySelector('span').textContent=(!dos?tx('tqR0s'):par?tx('tqParS',dif?numP(Math.abs(dif)):''):tx(dif>0?'tqGanaS':'tqPierS'))+(f?' '+tx('tqFalta',f):'');
+  R.querySelector('.tqbar i').style.width=(D+A?100*D/(D+A):50)+'%';
+  const v=$('tqvac'); v.textContent=tx(TQ.antes?'tqDes':'tqVac'); v.disabled=!hay&&!TQ.antes; $('tqcomp').disabled=!hay}
+async function tqActualizar(){   // precios de más de un día y lista de ediciones de lo guardado
+  const viejo=Date.now()-TQ.t>864e5; let ok=true;
+  for(const n of new Set([...TQ.d,...TQ.r].map(x=>x.n))){if(TQ.imp.has(n)&&!viejo)continue;
+    try{if(viejo)TQ.imp.delete(n); const P=await tqImpresiones(n); for(const x of [...TQ.d,...TQ.r])if(x.n===n){const p=P.find(p=>p.set===x.set&&String(p.collector_number)===x.num),fo=x.foil; if(p){tqPoner(x,p); if(x.usd&&x.usdf)x.foil=fo}}}catch(e){ok=false}}
+  if(ok)TQ.t=Date.now(); tqGuardar(); const a=document.activeElement; if($('tqdlg').open&&!(a&&a.closest&&a.closest('.tqlis')))tqPintar()}
+function abrirTrueque(){medirUso('intercambio'); TQ.espera=null; tqBarras(); tqPintar(); if(!$('tqdlg').open)$('tqdlg').showModal(); cargarNombres().catch(()=>{}); if(TQ.d.length+TQ.r.length)tqActualizar()}
+$('initq').onclick=abrirTrueque; $('tqx').onclick=()=>$('tqdlg').close();
+$('tqdlg').addEventListener('click',e=>{if(e.target===$('tqdlg'))$('tqdlg').close()});
+if(location.hash==='#intercambio')setTimeout(abrirTrueque,0); addEventListener('hashchange',()=>{if(location.hash==='#intercambio')abrirTrueque()});
+document.querySelectorAll('.tqlis').forEach(U=>{const l=U.id.slice(3);
+  const de=e=>{const li=e.target.closest('li[data-i0]'); return li?TQ[l][+li.dataset.i0]:null},fin=(i,q)=>{tqGuardar(); tqPintar(l); const li=U.children[i],b=li&&li.querySelector(q); if(b)(b.disabled?li.querySelector('.tqmas'):b).focus()};
+  U.addEventListener('click',e=>{const b=e.target.closest('button'),x=b&&de(e); if(!x)return; const i=TQ[l].indexOf(x); TQ.antes=null;
+    if(b.matches('.tqmenos')){x.q=Math.max(1,x.q-1); fin(i,'.tqmenos')} else if(b.matches('.tqmas')){x.q=Math.min(99,x.q+1); fin(i,'.tqmas')}
+    else if(b.matches('.tqre')){x.man=null; fin(i,'.tqp input')} else if(b.matches('.tqqu')){TQ[l].splice(i,1); tqGuardar(); tqPintar(l); $('tqq'+l).focus({preventScroll:true})}});
+  U.addEventListener('change',e=>{const x=de(e); if(!x)return; const i=TQ[l].indexOf(x);
+    if(e.target.matches('.tqed')){const p=(TQ.imp.get(x.n)||[]).find(p=>p.set+'|'+p.collector_number===e.target.value); if(p){x.man=null; tqPoner(x,p)} fin(i,'.tqed')}
+    else if(e.target.matches('.tqfo input')){x.foil=e.target.checked; x.man=null; fin(i,'.tqfo input')}
+    else if(e.target.matches('.tqp input')){const v=tqNum(e.target.value); x.man=v===null||Math.abs(v-tqRef(x))<.005?null:v; tqGuardar(); tqResumen();
+      // Solo se retoca esta fila: si se redibujara la lista, se perdería el toque o el foco siguiente
+      const li=U.children[i],T=document.createElement('ul'); T.innerHTML=tqFila(l,x,i); const no=T.querySelector('.tqm>small'),vi=li.querySelector('.tqm>small'); if(vi)vi.remove(); if(no)li.querySelector('.tqm').appendChild(no); e.target.value=T.querySelector('.tqp input').value; e.target.closest('.tqp').className=T.querySelector('.tqp').className}});
+  $('tqd'+l).addEventListener('input',()=>{TQ['u'+l]=tqNum($('tqd'+l).value)||0; TQ.antes=null; tqGuardar(); tqResumen()}); $('tqd'+l).addEventListener('blur',()=>setTimeout(tqResumen,0));
+  // Buscador con sugerencias
+  const q=$('tqq'+l),S=$('tql'+l),M=$('tqm'+l); let L=[],I=-1,n=0,ocupado=false;
+  const cerrar=()=>{S.hidden=true; I=-1; q.setAttribute('aria-expanded','false'); q.removeAttribute('aria-activedescendant')};
+  const pintar=()=>{if(!L.length){cerrar(); return} S.innerHTML=L.map((x,i)=>'<li role="option" id="tqo'+l+i+'" aria-selected="'+(i===I)+'">'+esc(x.t)+(x.t!==x.n?' <small>'+esc(x.n)+'</small>':'')+'</li>').join(''); S.hidden=false; q.setAttribute('aria-expanded','true'); if(I>=0)q.setAttribute('aria-activedescendant','tqo'+l+I); else q.removeAttribute('aria-activedescendant')};
+  const sumar=async(t,en)=>{t=t.trim(); if(!t||ocupado)return; n++; ocupado=true; cerrar(); L=[]; M.textContent=tx('tqBusc');
+    try{let c=en?await api('/cards/named?exact='+encodeURIComponent(en.split(' // ')[0])):await find(t); if(!c)throw 0; c=await impresionNormal(c);
+      let v=null; if(LANG==='es')try{const e=await versionEs(c); if(e)v=nombreVisto(e.c)}catch(e){} await tqSumar(l,c,v||c.name); q.value=''; M.textContent=''; tqPintar(l)}
+    catch(e){M.textContent=e&&e.red||RED.caida?tx('tqRed'):tx('tqNo',t)} ocupado=false; q.focus({preventScroll:true})};
+  q.addEventListener('input',()=>{M.textContent=''; const t=q.value.trim(),id=++n; if(t.length<2){L=[]; cerrar(); return} setTimeout(async()=>{if(id!==n)return; const R=await sugerencias(t); if(id!==n)return; L=R.slice(0,6); I=-1; pintar()},120)});
+  q.addEventListener('keydown',e=>{const ab=!S.hidden&&L.length; if(e.key==='ArrowDown'&&ab){e.preventDefault(); I=(I+1)%L.length; pintar()} else if(e.key==='ArrowUp'&&ab){e.preventDefault(); I=I<=0?L.length-1:I-1; pintar()} else if(e.key==='Escape'&&ab){e.preventDefault(); e.stopPropagation(); cerrar()} else if(e.key==='Enter'){e.preventDefault(); if(ab&&I>=0)sumar(L[I].t,L[I].n); else sumar(q.value)}});
+  q.addEventListener('blur',()=>setTimeout(cerrar,150));
+  S.addEventListener('pointerdown',e=>e.preventDefault()); S.addEventListener('click',e=>{const o=e.target.closest('li'); if(o){const x=L[+o.id.slice(4)]; if(x)sumar(x.t,x.n)}});
+});
+// Con foto: se abre el escáner de siempre; en la ficha se confirma la carta y la edición antes de sumarla
+document.querySelectorAll('.tqfoto').forEach(b=>b.onclick=()=>{TQ.espera=b.dataset.l; $('tqdlg').close(); tqBarras(); tab(0); escanear()});
+function tqBarras(txt){document.querySelectorAll('.tqbarra').forEach(B=>{B.classList.toggle('espera',!!TQ.espera); B.querySelector('span span').textContent=txt||tx(TQ.espera?'tqElige':'tqSumar'); B.querySelectorAll('[data-tq]').forEach(b=>b.classList.toggle('pri',b.dataset.tq===TQ.espera))})}
+document.querySelectorAll('.tqbarra').forEach(B=>B.addEventListener('click',async e=>{const b=e.target.closest('button'); if(!b||!actual)return; if(b.matches('.tqver')){abrirTrueque(); return}
+  const l=b.dataset.tq,vuelve=!!TQ.espera; B.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{const x=await tqSumar(l,actual.c,actual.vistaNombre||actual.c.name,true); if(vuelve)abrirTrueque(); else{tqBarras(tx('tqSumada',l)+(x.q>1?' (×'+x.q+')':'')); document.querySelectorAll('.tqbarra').forEach(W=>{if(!W.querySelector('.tqver')){const v=document.createElement('button'); v.type='button'; v.className='tqver lnk'; v.textContent=tx('tqVer'); W.appendChild(v)}})}}
+  catch(err){tqBarras(err===0?tx('tqNo',actual.c.name):tx('tqRed'))} B.querySelectorAll('button').forEach(x=>x.disabled=false)}));
+new MutationObserver(()=>{document.querySelectorAll('.tqver').forEach(b=>b.remove()); tqBarras()}).observe($('nm'),{childList:true,characterData:true,subtree:true});
+$('tqvac').onclick=()=>{if(TQ.antes){Object.assign(TQ,TQ.antes); TQ.antes=null} else{TQ.antes={d:TQ.d,r:TQ.r,ud:TQ.ud,ur:TQ.ur}; TQ.d=[]; TQ.r=[]; TQ.ud=TQ.ur=0} tqGuardar(); tqPintar()};
+function tqTexto(){const L=(l,t)=>[t+' (USD '+numP(tqTotal(l))+')',...TQ[l].map(x=>'- '+x.q+' '+x.v+' ['+x.set.toUpperCase()+' #'+x.num+(x.foil?', '+tx('tqFoil'):'')+']: '+(tqPrecio(x)?'USD '+numP(x.q*tqPrecio(x)):tx('sinPrecioT'))),...(TQ['u'+l]?['- '+tx('tqDinero')+': USD '+numP(TQ['u'+l])]:[])].join('\n');
+  return L('d',tx('tqDoy'))+'\n\n'+L('r',tx('tqRec'))+'\n\n'+$('tqres').querySelector('b').textContent+'\nhttps://anatomiadeunacarta.com/#intercambio'}
+$('tqcomp').onclick=async()=>{const t=tqTexto(); if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch(e){} return}
+  const ok=await copiarTexto(t),b=$('tqcomp'); b.textContent=tx(ok?'tqCopia':'tqNoCopia'); setTimeout(()=>b.textContent=tx('tqComp'),2500)};
 const INI0=pintarInicio();
 // Se abre en el Inicio, salvo que el enlace traiga una carta o un mazo. Al recargar, vuelve a la pestaña (y al mazo) que estaba abierta.
 let SESION=null; try{SESION=JSON.parse(sessionStorage.getItem('mtg-sesion')||'null'); sessionStorage.removeItem('mtg-sesion'); const nv=performance.getEntriesByType('navigation')[0]; if(!nv||nv.type!=='reload')SESION=null}catch(e){SESION=null}   // solo al recargar: un enlace abierto en la misma pestaña manda
@@ -8774,7 +8926,7 @@ function aplicarIdioma(){
   document.querySelectorAll('[data-it]').forEach(e=>e.title=tx(e.dataset.it));
   document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=tx(e.dataset.ialt));
   document.querySelectorAll('.idioma .ban').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)); b.setAttribute('aria-haspopup','menu')});
-  llenarDsg(); pintarIdx(); if(CRINI)idiomaCr()
+  llenarDsg(); pintarIdx(); if(CRINI)idiomaCr(); if(typeof tqBarras==='function')setTimeout(()=>{try{tqBarras(); tqPintar()}catch(e){}},0)
   // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
   if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
   if($('dsg').value)pickDesign();
