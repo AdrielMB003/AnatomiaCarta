@@ -367,6 +367,17 @@
           ]
         }
       ]
+    },
+    "Reflecting Mirror": {
+      "caras": [
+        {
+          "nombre": "Espejo reflectante",
+          "tipo": "Artefacto",
+          "reglas": [
+            "{X}, {T}: Cambia el objetivo del hechizo objetivo que tenga un solo objetivo si ese objetivo eres tú. El nuevo objetivo debe ser un jugador. X es el doble del valor de maná de ese hechizo."
+          ]
+        }
+      ]
     }
   }
 }
