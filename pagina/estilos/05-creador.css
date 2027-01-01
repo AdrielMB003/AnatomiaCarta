@@ -152,3 +152,4 @@ button.crsimb[aria-checked="true"]{border-color:var(--bronce);box-shadow:inset 0
 @media(max-width:640px){.tabs .td{display:none}.tabs button{padding-right:8px}}
 .txbar #txprueba{margin-left:auto}
 
+#p3[aria-busy=true]{opacity:.5;pointer-events:none;cursor:progress}

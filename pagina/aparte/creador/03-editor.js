@@ -1,13 +1,5 @@
 /* Editor */
 const CR={id:null,base:null,arte:null,im:null,arte2:null,im2:null,simb:null,simIm:null,run:0,pend:0,ses:0,ult:null,ult2:null};
-const CRDB={db:null,
-  open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-cartas',1); r.onupgradeneeded=()=>r.result.createObjectStore('c'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
-  async todo(){const d=await this.open(); if(!d)return []; return new Promise(ok=>{try{const out=[],q=d.transaction('c').objectStore('c').openCursor(); q.onsuccess=()=>{const x=q.result; if(!x)return ok(out); if(x.key!==BORR)out.push(x.value); x.continue()}; q.onerror=()=>ok(out)}catch(e){ok([])}})},
-  async cambiar(f){const d=await this.open(); if(!d)throw new Error('db'); return new Promise((ok,ko)=>{try{const t=d.transaction('c','readwrite'); f(t.objectStore('c')); t.oncomplete=()=>ok(); t.onerror=t.onabort=()=>ko(t.error||new Error('db'))}catch(e){ko(e)}})},
-  poner(v){return this.cambiar(o=>o.put(v,v.id))},quitar(id){return this.cambiar(o=>o.delete(id))},
-  async uno(id){const d=await this.open(); if(!d)return null; return new Promise(ok=>{try{const q=d.transaction('c').objectStore('c').get(id); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null)}catch(e){ok(null)}})}
-};
-const BORR='_borrador';
 const CRCAMPOS=['nombre','coste','tipo','texto','amb','fr','nombre2','coste2','tipo2','texto2','fr2','artista','numero','codigo'];
 // Campos de la primera parte (lo que se borra al traer otra carta o empezar otra) y de la segunda
 const CRPRIMERA=['nombre','coste','tipo','texto','amb','fr'],CRSEGUNDA=['nombre2','coste2','tipo2','texto2','fr2'];
@@ -314,13 +306,5 @@ $('crimgb').onclick=()=>$('crimgf').click();
 $('crimgf').onchange=async e=>{const f=e.target.files[0]; e.target.value=''; if(!f)return; try{await imagenCr(await achicarImg(f)); estCr('')}catch(err){estCr(tx('crImgError'))}};
 $('crimgq').onclick=()=>imagenCr(null);
 $('crguardar').onclick=guardarCr; $('crpng').onclick=pngCr; $('crmazo').onclick=mazoCr; $('crnueva').onclick=nuevaCr; $('crpdf').onclick=pdfCr;
-// Desde el Identificador: «Crear carta de prueba» con la carta que está en pantalla
-{const mq=matchMedia('(max-width:720px)'),mover=()=>{const v=$('txvoz'); if(mq.matches)$('txinfo').after(v); else{const fh=$('secTexto').querySelector('.fh'); fh.insertBefore(v,fh.querySelector('.fplg'))}}; mover(); mq.addEventListener('change',mover)}
-new MutationObserver(()=>{const v=!$('txnota').textContent.trim(); $('txinfo').hidden=v; if(v){$('txnota').hidden=true; $('txinfo').setAttribute('aria-expanded','false')}}).observe($('txnota'),{childList:true,characterData:true,subtree:true});
-$('txinfo').onclick=()=>{const b=$('txinfo'),o=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',String(o)); $('txnota').hidden=!o};
-$('cmprueba').onclick=()=>{$('compartir').open=false; $('txprueba').click()};
-$('cmcomparar').onclick=()=>{$('compartir').open=false; if($('dcmp'))abrirCmp()};
-$('txprueba').onclick=()=>{if(!actual)return; tab(2); $('crbase').value=actual.vistaNombre||fname(actual.c); traerCr(actual.c); scrollTo({top:0,behavior:'smooth'})};
-let CRINI=false;
-function abrirCrear(){if(!CRINI){CRINI=true; armarCr(); HCR.pila=[fotoCr()]; HCR.i=0; botonesHCr(); cargarListaCr().then(recuperarBorradorCr)} programarCr()}
+function iniciarCr(){if(!CRINI){CRINI=true; armarCr(); HCR.pila=[fotoCr()]; HCR.i=0; botonesHCr(); cargarListaCr().then(recuperarBorradorCr)} programarCr()}
 

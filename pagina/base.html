@@ -40,6 +40,10 @@
 <main>
 @@secciones@@
 </main>
+<script>@@aparte@@
+/* En inglés, sus textos tienen que estar antes que el código */
+{let l=null; try{l=localStorage.getItem('mtg-idioma')}catch(e){} if((l||(navigator.language||'').toLowerCase().slice(0,2))==='en')document.write('<script src="'+PARTES_APARTE['textos-en']+'"><\/script>')}
+</script>
 <script>
 @@codigo@@
 </script>

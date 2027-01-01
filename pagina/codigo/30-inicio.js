@@ -51,8 +51,8 @@ function abrirMazoIni(id,pdf){
 $('inimz').onclick=e=>{const b=e.target.closest('button'); if(!b)return; if(b.id==='inimznuevo'){tab(1); plegarLista(false); scrollTo({top:0}); setTimeout(()=>$('deck').focus(),50); return}
   abrirMazoIni(b.dataset.id,b.classList.contains('imzpdf'))};
 $('inicrl').onclick=async e=>{const b=e.target.closest('button'); if(!b)return; tab(2); scrollTo({top:0}); if(b.id==='inicrnuevo')return;
-  let k=0; while((!CRL||!CRL.length)&&k<40){await new Promise(r=>setTimeout(r,100)); k++} await new Promise(r=>setTimeout(r,300));
-  const v=(CRL||[]).find(x=>x.id===b.dataset.cr); if(v)await abrirEnCr(v)};
+  if(!await cargarCreador())return; let k=0; while(!CRL.length&&k<40){await new Promise(r=>setTimeout(r,100)); k++} await new Promise(r=>setTimeout(r,300));
+  const v=CRL.find(x=>x.id===b.dataset.cr); if(v)await abrirEnCr(v)};
 $('idmano').onclick=()=>escanear();
 document.querySelector('.pie').appendChild($('iniqhw'));
 

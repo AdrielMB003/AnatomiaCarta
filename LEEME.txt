@@ -12,7 +12,8 @@ La página
     base.html                 el esqueleto
     secciones/                las pantallas: inicio, identificador, mazos, mis cartas, creador, ventanas
     estilos/                  el diseño, por sección
-    codigo/                   lo que hace la página, por función (los textos en español e inglés: 01-textos.js)
+    codigo/                   lo que hace la página, por función (los textos en español: 01-textos.js)
+    aparte/                   el Creador y los textos en inglés: se bajan solo cuando se usan
   unir_pagina.py              une las partes y revisa que no se pisen entre sí
   manifest.webmanifest        nombre, colores e íconos para instalarla en el celular
   sw.js                       la deja abrir sin conexión y guarda cada índice una sola vez por versión

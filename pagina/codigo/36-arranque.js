@@ -10,6 +10,7 @@ addEventListener('pagehide',()=>{try{const t=[-1,0,1,2,3].find(i=>!$('p'+(i+1)).
 /* ---- Instalable (solo cuando la página está publicada en un sitio) ---- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---- cambio de idioma ---- */
+async function ponerIdioma(L){if(L==='en'&&!window.TXEN){try{await aparte('textos-en')}catch(e){aviso2(tx('parteFalla')); return} TX.en=window.TXEN} LANG=L; LS.set('mtg-idioma',L); aplicarIdioma()}
 function aplicarIdioma(){
   document.documentElement.lang=LANG; document.title=tx('pagTitulo');
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));
@@ -31,11 +32,11 @@ function aplicarIdioma(){
 const IDCOMP=matchMedia('(min-width:721px) and (max-width:1199px)');
 function idMenu(o){const m=$('idmenu'),b=document.querySelector('.idioma .ban[aria-pressed=true]'); m.hidden=!o; document.querySelectorAll('.idioma .ban').forEach(x=>x.setAttribute('aria-expanded',String(o&&x===b)));
   if(o){m.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.lang===LANG))); (m.querySelector('[aria-checked=true]')||m.firstElementChild).focus()}}
-$('idmenu').onclick=e=>{const x=e.target.closest('[data-lang]'); if(!x)return; e.stopPropagation(); idMenu(false); document.querySelector('.idioma .ban[aria-pressed=true]').focus(); if(x.dataset.lang===LANG)return; LANG=x.dataset.lang; LS.set('mtg-idioma',LANG); aplicarIdioma()};
+$('idmenu').onclick=e=>{const x=e.target.closest('[data-lang]'); if(!x)return; e.stopPropagation(); idMenu(false); document.querySelector('.idioma .ban[aria-pressed=true]').focus(); if(x.dataset.lang===LANG)return; ponerIdioma(x.dataset.lang)};
 $('idmenu').onkeydown=e=>{const I=[...$('idmenu').querySelectorAll('[data-lang]')],k=I.indexOf(document.activeElement); if(e.key==='Escape'){idMenu(false); document.querySelector('.idioma .ban[aria-pressed=true]').focus()} else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); I[(k+(e.key==='ArrowDown'?1:I.length-1))%I.length].focus()}};
 document.addEventListener('click',e=>{if(!$('idmenu').hidden&&!e.target.closest('.idioma'))idMenu(false)});
 IDCOMP.addEventListener('change',()=>idMenu(false));
-document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b)return; let L=b.dataset.lang; if(L===LANG){if(IDCOMP.matches){idMenu($('idmenu').hidden); return} if(!matchMedia('(max-width:720px)').matches)return; L=LANG==='es'?'en':'es'} LANG=L; LS.set('mtg-idioma',LANG); aplicarIdioma()};
+document.querySelector('.idioma').onclick=e=>{const b=e.target.closest('.ban'); if(!b)return; let L=b.dataset.lang; if(L===LANG){if(IDCOMP.matches){idMenu($('idmenu').hidden); return} if(!matchMedia('(max-width:720px)').matches)return; L=LANG==='es'?'en':'es'} ponerIdioma(L)};
 aplicarIdioma();
 if(MON.m!=='usd')traerDolar();
 ponerVista(LS.get('mtg-vista')==='lista'?'lista':'galeria');
