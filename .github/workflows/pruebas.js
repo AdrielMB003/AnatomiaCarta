@@ -30,7 +30,8 @@ async function abrirNavegador(){const o={args:['--use-fake-device-for-media-stre
   try{return await chromium.launch({...o,channel:'chrome'})}catch(e){return chromium.launch(o)}}
 const slim=j=>JSON.stringify(j,(k,v)=>['related_uris','purchase_uris','prints_search_uri','rulings_uri','set_uri','set_search_uri','scryfall_set_uri','multiverse_ids','artist_ids','preview','games_'].includes(k)?undefined:v);
 async function red(c,E){
-  await c.route(u=>u.hostname!=='127.0.0.1',async ruta=>{const q=ruta.request(),u=new URL(q.url());
+  await c.route(u=>u.hostname!=='127.0.0.1',ruta=>atender(ruta).catch(()=>{}));   // si la página se cierra con una consulta en camino, se ignora
+  const atender=async ruta=>{const q=ruta.request(),u=new URL(q.url());
     if(/goatcounter|zgo\.at/.test(u.hostname))return ruta.abort();                    // las pruebas no cuentan como visitas
     if(E.sinRed)return ruta.abort('internetdisconnected');
     if(/^(cards|c1)\.scryfall\.io$|^media\.wizards\.com$/.test(u.hostname))return ruta.fulfill({status:200,contentType:'image/jpeg',headers:{'access-control-allow-origin':'*'},body:IMAGEN});
@@ -41,10 +42,10 @@ async function red(c,E){
     catch(e){E.caidas.push(u.hostname+' no respondió'); return ruta.abort().catch(()=>{})}
     if(!GRABAR)E.nuevas.add(u.hostname+u.pathname);
     else{const t=r.headers()['content-type']||'',tx=/json|text|javascript|svg/.test(t),b=await r.body(); let s=tx?b.toString('utf8'):b.toString('base64'); if(/json/.test(t))s=slim(JSON.parse(s)); if(r.status()<500&&r.status()!==429)G[k]={s:r.status(),t,b:s,...(tx?{}:{b64:1})}}
-    return ruta.fulfill({response:r}).catch(()=>{})})}
+    return ruta.fulfill({response:r}).catch(()=>{})}}
 async function pagina(E,o={}){
   const cel=!!o.cel,c=await nav.newContext({viewport:cel?{width:390,height:844}:{width:1280,height:900},isMobile:cel,hasTouch:cel,locale:o.locale||'es-AR',colorScheme:o.oscuro?'dark':'light',serviceWorkers:o.sw?'allow':'block',acceptDownloads:true});
-  E.ctx.push(c); await red(c,E); const p=await c.newPage(); E.p=p; p.setDefaultTimeout(12000); p.on('pageerror',e=>E.errores.push(e.message));
+  E.ctx.push(c); await red(c,E); await c.addInitScript(m=>{try{if(!localStorage.getItem('mtg-moneda'))localStorage.setItem('mtg-moneda',m)}catch(e){}},JSON.stringify(o.moneda||{m:'usd'})); const p=await c.newPage(); E.p=p; p.setDefaultTimeout(12000); p.on('pageerror',e=>E.errores.push(e.message));
   await p.goto(BASE+(o.ruta||'')); await p.waitForFunction(()=>document.readyState==='complete'); await esperar(500); return p}
 const buscar=async(p,t,nombre)=>{await p.locator('#tab1:visible, #navcel [data-t="0"]:visible').first().click(); await p.fill('#q',t); await p.press('#q','Enter'); await p.waitForFunction(n=>document.querySelector('#nm').textContent===n,nombre)};
 const claro=m=>{const l=m.split('\n')[0],q=(m.match(/locator\('([^']+)'\)/)||[])[1]; return /Timeout/.test(l)?(/download/.test(l)?'No se descargó ningún archivo':/waitForFunction/.test(l)?'No apareció en la página lo que se esperaba':'No se pudo usar un elemento de la página'+(q?' ('+q+')':''))+' ['+l.slice(0,60)+']':l};
@@ -88,6 +89,10 @@ const PRUEBAS=[
   await suma('d','Relámpago','Relámpago'); await suma('r','Sol Ring','Anillo solar'); const precio=async(l,v)=>{await p.fill('#tqs'+l+' .tqp input',v); await p.press('#tqs'+l+' .tqp input','Tab')};
   await precio('d','10'); await precio('r','4,50'); await p.waitForFunction(()=>/5,50/.test(document.querySelector('#tqres').innerText)).catch(()=>{throw new Error('La diferencia entre 10 y 4,50 no da 5,50')}); await p.click('#tqsd .tqmas'); exigir(/20,00/.test(await texto(p,'#tqtotd')),'Dos copias de 10 no suman 20');
   await p.reload(); await p.waitForFunction(()=>document.readyState==='complete'); await p.goto(BASE+'#intercambio'); if(!await p.locator('#tqdlg').isVisible())await p.evaluate(()=>abrirTrueque()); exigir(/20,00/.test(await texto(p,'#tqtotd')),'El intercambio no se conserva al recargar')}]),
+['Precios en pesos',async E=>{const p=await pagina(E,{moneda:{m:'blue'}}); await p.waitForFunction(()=>tasa()>50).catch(()=>{throw new Error('No llegó la cotización del dólar')}); await buscar(p,'Relámpago','Relámpago'); await p.click('#fvertodas'); await p.waitForFunction(()=>/^\$\s[\d.]+$/.test((document.querySelector('#precio .prmain b')||{}).textContent||'')).catch(()=>{throw new Error('El precio de la carta no aparece en pesos')});
+  await p.locator('.monb:visible').first().click(); await p.fill('#monpropio','2.000'); await p.waitForFunction(()=>tasa()===2000); await p.click('#monx'); await esperar(600); exigir(await p.locator('#impv').isVisible(),'Al cambiar la moneda se cierra «Impresiones y precios»');
+  const x=await p.evaluate(()=>{const t=document.querySelector('#precio').innerText,n=s=>+s.replace(/\./g,'').replace(',','.'); return [n(t.match(/\$\s([\d.]+)/)[1]),n(t.match(/USD ([\d.,]+)/)[1])]}); exigir(Math.abs(x[0]-x[1]*2000)<=10,'La cuenta no da: USD '+x[1]+' a 2.000 muestra $ '+x[0]);
+  await p.evaluate(()=>abrirTrueque()); await p.fill('#tqqd','Sol Ring'); await p.press('#tqqd','Enter'); await p.locator('#tqsd li b').filter({hasText:'Anillo solar'}).first().waitFor(); await p.fill('#tqsd .tqp input','5.000'); await p.press('#tqsd .tqp input','Tab'); await p.fill('#tqdr','3.000'); const r=await texto(p,'#tqres'); exigir(/2\.000 de más/.test(r),'Dar $ 5.000 y recibir $ 3.000 no muestra $ 2.000 de diferencia: '+r.split('\n')[0])}],
 ['Cambiar a inglés y a modo oscuro',async E=>{const p=await pagina(E,{oscuro:true}); await buscar(p,'Sol Ring','Anillo solar'); await p.locator('button:visible').filter({hasText:/^EN$/}).click(); await p.waitForFunction(()=>document.querySelector('#nm').textContent==='Sol Ring'); exigir(!/undefined/.test(await texto(p,'body')),'Aparece «undefined» en inglés');
   const f=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).reduce((a,b)=>a+ +b,0)); exigir(f<200,'El modo oscuro no oscurece el fondo')}],
 ['Celular: nada se sale de la pantalla',async E=>{const p=await pagina(E,{cel:true}); const mal=[]; for(const [n,s] of [[-1,'Inicio'],[0,'Identificador'],[1,'Mazos'],[2,'Creador']]){await p.evaluate(n=>tab(n),n); await esperar(900); const x=await p.evaluate(()=>document.documentElement.scrollWidth-390); if(x>1)mal.push(s+' ('+x+' px)')} 
