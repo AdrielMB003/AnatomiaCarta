@@ -5977,8 +5977,8 @@ Maybeboard
 1x Lightning Greaves (msc) 202 [Maybeboard{noDeck}{noPrice},Protection]
 3x Soldier (t2x2) 7 [Tokens & Extras{noDeck}]`;
 function contar(){
-  const E=parseDeck($('deck').value),m=E.filter(e=>e.grupo==='Mazo'),ap=E.length-m.length;
-  $('dcuenta').textContent=E.length?tx('contar',m.length,ap):'';
+  const E=parseDeck($('deck').value),m=E.filter(e=>e.grupo==='Mazo'),n=L=>L.reduce((a,e)=>a+e.q,0),q=n(m);   // copias, no renglones: «2 Lightning Bolt» son 2
+  $('dcuenta').textContent=E.length?tx('contar',q,n(E)-q):'';
 }
 $('deck').addEventListener('input',contar);
 $('dejemplo').onclick=()=>{DECKID=null; $('deck').value=EJEMPLO; contar(); loadDeck()};
