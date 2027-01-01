@@ -3289,6 +3289,19 @@ body:has(#p3 :is(input[type=text],input[type=search],textarea):focus) .navcel{di
 #p2 .pdfegc{font-size:14px;font-weight:600;min-width:0;white-space:nowrap}
 /* Botones «?» del Creador: más grandes, y con 44 px para el dedo */
 button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;color:var(--ink);border-color:var(--mut)}button.crq::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* Tablet (721 a 899 px): la barra del intercambio tiene su propio renglón, debajo de la carta y los datos (tapaba el nombre) */
+@media (min-width:721px) and (max-width:899px){#res{grid-template-areas:"lam . cab cab cab" "car . cab cab cab" "nav . cab cab cab" "tq tq tq tq tq" "tx tx tx tx tx" "imp imp imp imp imp" "ana ana ana . fmt" "fic fic fic fic fic"}#res .fizq>.tqbarra{grid-area:tq!important;margin:20px 0 0}}
+@media (min-width:900px){.fizq .tqbarra>span{flex-basis:100%}.fizq .tqbarra button{flex:1}.fizq .tqbarra .tqver{flex-basis:100%}}
+/* Carta ampliada */
+#faces img{cursor:zoom-in}
+.lamzoom{position:absolute;z-index:4;right:-16px;top:-14px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px rgba(8,26,22,.25)}
+.lamzoom svg,.zcarta svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zcarta{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(rgba(8,24,20,.5),transparent 110px,transparent calc(100% - 110px),rgba(8,24,20,.5));color:#f3efe4;font-family:var(--sans);overflow:hidden}.zcarta[open]{display:flex;flex-direction:column}.zcarta::backdrop{background:rgba(8,24,20,.94)}@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.zcarta::backdrop{background:rgba(8,24,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+.zccab{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px}.zccab>div{flex:1;min-width:0}.zccab h2{margin:0;font:700 22px/1.15 'Barlow Condensed',sans-serif;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zccab p{margin:0;font-size:14px;color:#e3ebe7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcarta button{height:44px;min-height:44px;border-radius:12px;border:1px solid #47625a;background:#17332d;color:#f3efe4;font:700 15px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}.zcarta button[hidden]{display:none}#zcx{width:44px;padding:0;flex:none}.zcarta :focus-visible{outline:3px solid #d4a64a;outline-offset:2px}
+.zcvis{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain;cursor:default;user-select:none;-webkit-user-select:none}.zccaja{position:relative;flex:none;margin:auto;cursor:zoom-in}.zcvis.cerca .zccaja{cursor:zoom-out}.zccaja img{position:absolute;left:50%;top:50%;max-width:none;border-radius:4.75%/3.5%;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.zcacc{display:flex;justify-content:center;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+@media (max-width:720px){.zcacc button{flex:1;padding:0 8px}.lamzoom{right:-22px}}
 </style>
 <script src="/medir.js" defer></script>
 </head>
@@ -3422,7 +3435,7 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
  <div class="fizq">
   <figure class="lamina" id="lamina">
     <figcaption class="lamcab"><span class="lamt" data-i="compH">Composición del diseño</span><span class="lamres" id="lamres"></span></figcaption>
-    <div class="lamcuerpo" id="lamcuerpo"><div class="lamcarta" id="lamcarta"><div id="faces"></div><div class="lamzonas" aria-hidden="true"><div class="lamzona" id="lamzona" hidden></div></div><div class="lammarcas" id="lammarcas"></div><button type="button" class="lamvolt" id="lamvolt" hidden data-ia="voltear" aria-label="Voltear la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></button><div class="lamglobo" id="lamglobo" role="status" hidden></div></div><button type="button" class="lamver" id="lamver" aria-expanded="false" aria-controls="lamlista"><span class="lamvert" data-i="lamVer">Detalles del diseño</span><small class="lamvres" id="lamvres"></small></button></div>
+    <div class="lamcuerpo" id="lamcuerpo"><div class="lamcarta" id="lamcarta"><div id="faces"></div><div class="lamzonas" aria-hidden="true"><div class="lamzona" id="lamzona" hidden></div></div><div class="lammarcas" id="lammarcas"></div><button type="button" class="lamzoom" id="lamzoom" data-ia="zcAmpliar" aria-label="Ampliar la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button type="button" class="lamvolt" id="lamvolt" hidden data-ia="voltear" aria-label="Voltear la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></button><div class="lamglobo" id="lamglobo" role="status" hidden></div></div><button type="button" class="lamver" id="lamver" aria-expanded="false" aria-controls="lamlista"><span class="lamvert" data-i="lamVer">Detalles del diseño</span><small class="lamvres" id="lamvres"></small></button></div>
   </figure>
   <p class="lamcara" id="lamcara"></p><p class="lamguia" id="lamguia"></p>
   <div class="fnav">
@@ -3864,6 +3877,11 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
   </div>
   <div class="m2pie"><span id="mipie"></span><button type="button" class="m2quitar" id="miquitar" data-i="miQuitar" hidden>Quitar mi versión</button><button type="button" class="alt" id="micancelar" data-i="miCancelar">Cancelar</button><button type="button" id="miusar" data-i="miUsar" disabled>Usar esta imagen</button></div>
 </dialog>
+<dialog id="zcarta" class="zcarta" aria-labelledby="zcnm">
+  <div class="zccab"><div><h2 id="zcnm"></h2><p id="zcinfo"></p></div><button type="button" id="zcx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="zcvis" id="zcvis"><div class="zccaja" id="zccaja"><img id="zcimg" alt=""></div></div>
+  <div class="zcacc"><button type="button" id="zcz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span></span></button><button type="button" id="zcg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="11" height="12" rx="1.5"/><path d="M10 4h5a5 5 0 0 1 5 5v3M17 9.5l3 3 3-3"/></svg><span data-i="zcGirar">Girar</span></button><button type="button" id="zcv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg><span data-i="zcVoltear">Voltear</span></button></div>
+</dialog>
 <dialog id="visor" class="visor" aria-labelledby="visornm">
   <div class="visorcab"><h2 id="visornm"></h2><button class="alt" id="visorx" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
   <div id="visorimg" class="visorimg"></div>
@@ -3897,6 +3915,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  zcAmpliar:'Ampliar la carta',zcMas:'Acercar',zcMenos:'Ver entera',zcGirar:'Girar',zcVoltear:'Voltear',
   pdfGrupoT:g=>'Marcar todo el grupo '+g,pdfDe:(m,n)=>m+' de '+n,
   tqT:'Intercambio',tqD:'Compara lo que das con lo que recibes. Precios de referencia de Scryfall, en dólares.',tqDoy:'Lo que das',tqRec:'Lo que recibes',tqSuma:'Suma una carta',tqFoto:'Sumar con foto',tqPlata:'Más dinero (USD)',tqComp:'Compartir resumen',tqVac:'Vaciar',tqDes:'Deshacer',tqSumar:'Sumar al intercambio',tqBDoy:'La doy',tqBRec:'La recibo',tqIniT:'¿Vas a cambiar cartas?',tqIniD:'Compara lo que das con lo que recibes y mira si está parejo',tqAbrir:'Abrir intercambio',tqVacia:'Todavía no hay cartas. Escribe un nombre o usa la cámara.',tqBusc:'Buscando…',tqNo:n=>'No encontré «'+n+'». Revisa el nombre.',tqRed:'No pude conectar con Scryfall. Revisa tu conexión e inténtalo de nuevo.',tqEd:n=>'Edición de '+n,tqPr:n=>'Precio de '+n+' en dólares',tqMenos:n=>'Una copia menos de '+n,tqMas:n=>'Una copia más de '+n,tqQuitar:n=>'Quitar '+n,tqFoil:'Foil',tqTuyo:'Precio puesto por ti',tqRef:'Volver al de Scryfall',tqSinP:'Sin precio: escribe uno',tqR0:'Suma cartas de los dos lados',tqR0s:'Aquí verás si el intercambio está parejo.',tqPar:'Está parejo',tqParS:d=>d?'La diferencia es de USD '+d+'.':'Los dos lados valen lo mismo.',tqGana:d=>'Recibes USD '+d+' de más',tqPier:d=>'Das USD '+d+' de más',tqGanaS:'Para emparejar, suma ese valor en lo que das.',tqPierS:'Para emparejar, pide ese valor en lo que recibes.',tqFalta:n=>n===1?'1 carta sin precio no está sumada.':n+' cartas sin precio no están sumadas.',tqSumada:l=>'Sumada a '+(l==='d'?'lo que das':'lo que recibes'),tqVer:'Ver intercambio',tqCopia:'Resumen copiado',tqNoCopia:'No pude copiar el resumen',tqDinero:'Dinero',tqElige:'Revisa que sea la carta y la edición correctas, y súmala:',
   pieCartas:'Cartas populares en español',pieOpina:'Danos tu opinión',
@@ -4197,6 +4216,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
+  zcAmpliar:'Enlarge the card',zcMas:'Zoom in',zcMenos:'Fit to screen',zcGirar:'Rotate',zcVoltear:'Flip',
   pdfGrupoT:g=>'Mark the whole group '+g,pdfDe:(m,n)=>m+' of '+n,
   tqT:'Trade',tqD:'Compare what you give with what you get. Reference prices from Scryfall, in US dollars.',tqDoy:'You give',tqRec:'You get',tqSuma:'Add a card',tqFoto:'Add with a photo',tqPlata:'Plus cash (USD)',tqComp:'Share summary',tqVac:'Clear',tqDes:'Undo',tqSumar:'Add to trade',tqBDoy:'I give it',tqBRec:'I get it',tqIniT:'Trading cards?',tqIniD:'Compare what you give with what you get and see if it is even',tqAbrir:'Open trade',tqVacia:'No cards yet. Type a name or use the camera.',tqBusc:'Searching…',tqNo:n=>'I couldn\'t find “'+n+'”. Check the name.',tqRed:'I couldn\'t connect to Scryfall. Check your connection and try again.',tqEd:n=>'Edition of '+n,tqPr:n=>'Price of '+n+' in dollars',tqMenos:n=>'One copy less of '+n,tqMas:n=>'One more copy of '+n,tqQuitar:n=>'Remove '+n,tqFoil:'Foil',tqTuyo:'Price set by you',tqRef:'Back to Scryfall\'s',tqSinP:'No price: type one',tqR0:'Add cards on both sides',tqR0s:'You will see here if the trade is even.',tqPar:'It\'s even',tqParS:d=>d?'The difference is USD '+d+'.':'Both sides are worth the same.',tqGana:d=>'You get USD '+d+' more',tqPier:d=>'You give USD '+d+' more',tqGanaS:'To even it out, add that value to what you give.',tqPierS:'To even it out, ask for that value in what you get.',tqFalta:n=>n===1?'1 card without a price is not included.':n+' cards without a price are not included.',tqSumada:l=>'Added to '+(l==='d'?'what you give':'what you get'),tqVer:'View trade',tqCopia:'Summary copied',tqNoCopia:'I couldn\'t copy the summary',tqDinero:'Cash',tqElige:'Check that the card and edition are right, then add it:',
   pieCartas:'Popular cards in Spanish',pieOpina:'Give us your feedback',
@@ -4697,7 +4717,11 @@ const slimC=c=>{
 // no en las listas de impresiones: así el caché no crece con texto que el mazo no usa. _tx marca que el texto está.
 const TXK=['color_indicator','mana_cost','type_line','printed_type_line','oracle_text','printed_text','flavor_text','power','toughness','loyalty','defense','keywords'];
 const conTexto=(o,c)=>{for(const k of TXK)if(c[k]!==undefined)o[k]=c[k]; return o};
-const slimR=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; if(j.purchase_uris)o.purchase_uris={tcgplayer:j.purchase_uris.tcgplayer,cardmarket:j.purchase_uris.cardmarket}; conTexto(o,j); o._tx=1;
+// Impresiones en español con el texto mal cargado en Scryfall: se corrigen al recibirlas (edición|número → lo que va en cada cara)
+const ERRATAS={'cmd|198':[{},{printed_type_line:'Instantáneo',printed_text:'Gira el permanente objetivo.\nRoba una carta.'}]};
+const corregir=j=>{const E=j.lang==='es'&&ERRATAS[j.set+'|'+j.collector_number]; return E&&j.card_faces?{...j,card_faces:j.card_faces.map((f,i)=>({...f,...E[i]}))}:j};
+const slimR=j0=>{const j=j0&&j0.object==='card'?corregir(j0):j0; return slimR0(j)};
+const slimR0=j=>j&&j.object==='list'?{...j,data:j.data.map(slimC)}:j&&j.object==='card'?(o=>{o.legalities=j.legalities; if(j.purchase_uris)o.purchase_uris={tcgplayer:j.purchase_uris.tcgplayer,cardmarket:j.purchase_uris.cardmarket}; conTexto(o,j); o._tx=1;
   if(j.card_faces&&o.card_faces)o.card_faces=o.card_faces.map((f,i)=>conTexto(f,j.card_faces[i])); return o})(slimC(j)):slimC(j);
 const IDB={db:null,
   open(){return this.db||(this.db=new Promise(ok=>{try{const r=indexedDB.open('mtg-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('r'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null)}catch(e){ok(null)}}))},
@@ -6867,6 +6891,37 @@ function ponerCara(k){
   $('lamvolt').setAttribute('aria-pressed',String(k===1)); globo(-1);
 }
 $('lamvolt').onclick=()=>ponerCara(CARA?0:1);
+/* ---- Carta ampliada ---- Al tocar la carta se ve lo más grande que entra en la pantalla; al tocarla otra vez se acerca a ese punto
+   (se recorre con el dedo, la rueda o arrastrando). Las batallas y las cartas partidas se abren de costado, como se leen. */
+const ZC={cara:0,giro:false,z:1};
+function zcMedir(){
+  const V=$('zcvis'),im=$('zcimg'),C=$('zccaja'),r=488/680,g=ZC.giro,W=V.clientWidth-16,H=V.clientHeight-16; if(W<1||H<1)return;
+  const a=Math.min(W,H*(g?1/r:r)),an=(g?a*r:a)*ZC.z,al=an/r;   // an × al: la carta derecha; la caja es lo que ocupa ya girada
+  C.style.width=(g?al:an)+'px'; C.style.height=(g?an:al)+'px'; im.style.width=an+'px'; im.style.height=al+'px'; im.style.transform='translate(-50%,-50%)'+(g?' rotate(90deg)':'');
+  V.classList.toggle('cerca',ZC.z>1); $('zcz').querySelector('span').textContent=tx(ZC.z>1?'zcMenos':'zcMas'); $('zcz').setAttribute('aria-pressed',String(ZC.z>1))}
+function zcAcercar(x,y){   // x, y: punto de la carta (0 a 1) que queda en el centro
+  ZC.z=ZC.z>1?1:1.8; zcMedir(); const V=$('zcvis'),C=$('zccaja');
+  if(ZC.z>1){V.scrollLeft=C.offsetLeft+x*C.offsetWidth-V.clientWidth/2; V.scrollTop=C.offsetTop+y*C.offsetHeight-V.clientHeight/2;
+    const im=$('zcimg'),u=tamImg(im.dataset.chica,'png'); if(u!==im.src){const p=new Image(),de=im.dataset.chica; p.onload=()=>{if(im.dataset.chica===de)im.src=u}; p.src=u}}}
+function zcPintar(){
+  const F=[...document.querySelectorAll('#faces img')],f=F[ZC.cara]||F[0]; if(!f)return false; const im=$('zcimg'),u=f.getAttribute('src');
+  im.dataset.chica=u; im.alt=f.alt; im.src=u; const G=tamImg(u,'large'); if(G!==u){const p=new Image(); p.onload=()=>{if(im.dataset.chica===u&&im.src===u)im.src=G}; p.src=G}
+  $('zcnm').textContent=F.length>1&&f.alt||$('nm').textContent; $('zcv').hidden=F.length<2; zcMedir(); return true}
+const zcAcostada=k=>{const c=actual&&(actual.vista||actual.c); return !!c&&(k===0&&esBatalla(c)||c.layout==='split'||/^(Plane|Phenomenon)\b/.test(c.type_line||''))};
+function abrirZoom(){
+  if(!actual)return; ZC.cara=CARA; ZC.z=1; ZC.giro=zcAcostada(CARA); const v=actual.vista||actual.c;
+  $('zcinfo').textContent=v.set_name?v.set_name+' · #'+v.collector_number:''; LAMFIJA=-1; marcarParte(-1); globo(-1);
+  if(!$('zcarta').open)$('zcarta').showModal(); if(!zcPintar())$('zcarta').close()}
+$('faces').addEventListener('click',e=>{if(e.target.closest('img'))abrirZoom()});
+$('lamzoom').onclick=abrirZoom; $('zcx').onclick=()=>$('zcarta').close(); addEventListener('resize',()=>{if($('zcarta').open)zcMedir()});
+$('zcz').onclick=()=>zcAcercar(.5,.5); $('zcg').onclick=()=>{ZC.giro=!ZC.giro; ZC.z=1; zcMedir()};
+$('zcv').onclick=()=>{ZC.cara=ZC.cara?0:1; ZC.z=1; ZC.giro=zcAcostada(ZC.cara); ponerCara(ZC.cara); zcPintar()};
+{let a=null; const V=$('zcvis');   // arrastrar con el mouse cuando está cerca; un clic sin arrastrar acerca o aleja
+  V.addEventListener('pointerdown',e=>{a={x:e.clientX,y:e.clientY,l:V.scrollLeft,t:V.scrollTop,m:false,raton:e.pointerType==='mouse'&&e.button===0}; if(a.raton)e.preventDefault()});
+  addEventListener('pointermove',e=>{if(!a)return; if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>6)a.m=true; if(a.m&&a.raton&&ZC.z>1){V.scrollLeft=a.l-(e.clientX-a.x); V.scrollTop=a.t-(e.clientY-a.y)}});
+  addEventListener('pointerup',()=>setTimeout(()=>a=null,0)); addEventListener('pointercancel',()=>a=null);
+  V.addEventListener('click',e=>{if(a&&a.m)return; const C=$('zccaja').getBoundingClientRect(),x=(e.clientX-C.left)/C.width,y=(e.clientY-C.top)/C.height; if(x<0||x>1||y<0||y>1){$('zcarta').close(); return} zcAcercar(x,y)})}
+$('zcarta').addEventListener('close',()=>{$('zcimg').removeAttribute('src'); $('lamzoom').focus({preventScroll:true})});
 // Globo: sale del número tocado y dice qué señala
 function globo(i){
   const G=$('lamglobo'),b=i>=0?document.querySelector('#lammarcas .mk[data-i="'+i+'"]'):null;

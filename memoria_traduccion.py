@@ -82,6 +82,11 @@ def pos_clave(linea, k):
     return [m.start() for m in re.finditer(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(k), linea, re.I)]
 
 
+def empieza_clave(linea, k):
+    """El renglón empieza con la palabra clave entera: «equip {2}» sí, «equipped creature …» no."""
+    return linea.startswith(k) and not re.match(r"[a-z]", linea[len(k):])
+
+
 def con_valores_en(t, ve):
     """Como con_valores, para el recordatorio en inglés: «Fading 3 (… with three fade counters …)» -> «… with <1>ʷ fade counters …».
     Un valor que no aparece queda sin marcador: «Flashback {2}{G} (… for its flashback cost …)» no lo nombra y vale para todos.
@@ -388,9 +393,9 @@ class Memoria:
             self.est["caras_alineadas"] += 1
             ne = nombres_de(f.get("name")) + nombres_de(c.get("name"))
             ns = nombres_de(f.get("printed_name")) + nombres_de(c.get("printed_name"))
-            for le, ls, lsr in zip(en, es, sraw):
+            for le, ls, lsr, ler in zip(en, es, sraw, eraw):
                 le, ls = con_comodin(le, ne), con_comodin(ls, ns)
-                self.aprender_mecanica(c.get("keywords") or [], le, con_comodin(lsr, ns), fecha)
+                self.aprender_mecanica(c.get("keywords") or [], le, con_comodin(lsr, ns), fecha, ler)
                 self.est["pares"] += 1
                 self.exacta[le][ls] += 1
                 self.fecha[(le, ls)] = max(self.fecha.get((le, ls), ""), fecha)
@@ -457,17 +462,28 @@ class Memoria:
         X = dict(sorted(X.items()))
         return {"v": 1, "fecha": datetime.date.today().isoformat(), "k": dict(sorted(K.items())), "x": X}
 
-    def aprender_mecanica(self, kws, le, lsr, fecha):
+    def aprender_mecanica(self, kws, le, lsr, fecha, ler):
         """Del renglón impreso en español con su texto recordatorio, aprende el nombre y la explicación oficial de la mecánica."""
+        # «ler» es el renglón oficial en inglés con su recordatorio: dice de qué mecánica es la explicación. Antes se tomaba la de la
+        # primera palabra clave nombrada, aunque el paréntesis fuera de otra cosa («Amenaza» con la explicación de «histórico»).
         recs = re.findall(r"\(([^()]*)\)", lsr)
         if len(recs) != 1 or not kws:
             return
+        duena = None
+        if "(" in ler:
+            r = recordatorio_en(ler, kws)
+            if not r:
+                return
+            duena = r[0].lower()
         rec = re.sub(r"\ben juego\b", "en el campo de batalla", sin_reserva(recs[0].strip()))
         nombre = sin_recordatorio(lsr).rstrip(".").strip()
         low = le.lower()
         for K in kws:
             k = K.lower()
-            if low.startswith(k) and "," not in le and ";" not in le:   # «Ascend», «Ward {2}», «Fading 3»
+            if duena and k != duena:
+                continue
+            # «Ascend», «Ward {2}», «Fading 3»: el renglón es solo la palabra clave (no «Equipped creature …» ni «Transform all Humans. …»)
+            if empieza_clave(low, k) and tramo_mec(le, 0).lower() == low.rstrip(". ") and "," not in le and ";" not in le:
                 pe, ve = abstraer(le)
                 nt = con_valores(nombre, ve)
                 if nt is None:
@@ -477,7 +493,7 @@ class Memoria:
                 self.mec[k][clave] += 1
                 self.fecha[("mec", k) + clave] = max(self.fecha.get(("mec", k) + clave, ""), fecha)
                 return
-            if re.search(r"\b%s\b" % re.escape(k), low):   # acción dentro de una oración: «{4}, {T}: Investigate.»
+            if duena and re.search(r"\b%s\b" % re.escape(k), low):   # acción dentro de una oración: «{4}, {T}: Investigate.»
                 self.mec_acc[k][rec] += 1
                 return
 
@@ -494,15 +510,20 @@ class Memoria:
             if rn and rx:
                 out.append([K, rn, rx, 1])
                 continue
-            linea = next((l for l in renglones if l.lower().startswith(k)), None)
+            linea = next((l for l in renglones if empieza_clave(l.lower(), k)), None)
             if k in self.mec:
-                ops = [o for o, _ in sorted(self.mec[k].items(), key=lambda kv: (self.fecha.get(("mec", k) + kv[0], ""), kv[1]), reverse=True)]
+                votos = collections.Counter()
+                for o, n in self.mec[k].items():
+                    votos[o[2]] += n
+                # Una explicación que aparece una sola vez frente a otra repetida es un error de carga («Vuela» con la de Aventura)
+                raras = {t for t, n in votos.items() if n == 1 and max(votos.values()) >= 20}
+                ops = [o for o, _ in sorted(self.mec[k].items(), key=lambda kv: (self.fecha.get(("mec", k) + kv[0], ""), kv[1]), reverse=True) if o[2] not in raras]
                 pe, ve = abstraer(linea) if linea else (None, [])
                 igual = [o for o in ops if o[0] == pe]
                 sola = [o for o in ops if o[0].lower().rstrip(".") == k]   # la palabra clave sola, sin números ni colores
                 if igual:
                     nombre, rec = llenar(igual[0][1], ve), llenar(igual[0][2], ve)
-                elif sola and not ve:
+                elif sola:   # también si el renglón sigue con otra cosa («Menace as long as …»): la mecánica es la misma
                     nombre, rec = sola[0][1], sola[0][2]
             if not nombre and k in self.clave:
                 n = self.mejor(self.clave[k])
@@ -510,7 +531,7 @@ class Memoria:
             if not nombre and k in self.mec:
                 nombre = self.nombre_base(k)
             if not rec and k in self.mec_acc:
-                rec = self.mejor(self.mec_acc[k])
+                rec = self.mec_acc[k].most_common(1)[0][0]   # la más repetida
             if rn or rx:   # revisada en parte: lo cargado a mano tiene prioridad y lo demás queda como se aprendió
                 if rn and not (nombre and nombre.lower().startswith(rn.lower())):
                     nombre = rn

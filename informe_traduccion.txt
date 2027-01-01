@@ -1,10 +1,10 @@
-Informe de la prueba de traducción no oficial al español — 2026-12-28
+Informe de la prueba de traducción no oficial al español — 2027-01-01
 
 MEMORIA (aprendida de los textos oficiales en español)
   impresiones en español con texto: 45706 (sin texto cargado: 9118)
   caras alineadas renglón por renglón: 44578 (descartadas por distinta cantidad de renglones: 1947)
   frases oficiales distintas: 30579 · plantillas con números o símbolos: 17047 · palabras clave: 210
-  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): 0.54 MB sin comprimir
+  archivo para la página (traduccion_es.json, solo las cartas sin versión en español): 0.53 MB sin comprimir
 
 COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos de juego, fichas, planos ni «schemes»)
   cartas: 5642 · renglones de reglas: 9261
@@ -12,9 +12,9 @@ COBERTURA · CARTAS DE JUEGO NORMALES (en papel; sin Un-sets, digitales, modos d
   2. misma frase, otros valores:           412  (4.4 %)
   3. lista de palabras clave:               14  (0.2 %)
   4. oración por oración:                   92  (1.0 %)
-  5. revisada por la comunidad:             66  (0.7 %)
-  quedarían en inglés:                    5316  (57.4 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1154 de 5281 (21.9 %)
+  5. revisada por la comunidad:             67  (0.7 %)
+  quedarían en inglés:                    5315  (57.4 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1155 de 5281 (21.9 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 361 · con su tipo traducido: 323
 
 COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
@@ -23,9 +23,9 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   2. misma frase, otros valores:           490  (3.0 %)
   3. lista de palabras clave:               69  (0.4 %)
   4. oración por oración:                  109  (0.7 %)
-  5. revisada por la comunidad:             68  (0.4 %)
-  quedarían en inglés:                   10652  (65.4 %)
-  cartas con texto de reglas traducidas por completo (reglas y tipo): 1186 de 8717 (13.6 %)
+  5. revisada por la comunidad:             69  (0.4 %)
+  quedarían en inglés:                   10651  (65.4 %)
+  cartas con texto de reglas traducidas por completo (reglas y tipo): 1187 de 8717 (13.6 %)
   cartas sin texto de reglas (criaturas vainilla, tierras básicas…): 1039 · con su tipo traducido: 326
 
   renglones pasados a la redacción moderna («esta criatura» en lugar del nombre): 611
@@ -34,9 +34,9 @@ COBERTURA · TODAS LAS CARTAS SIN VERSIÓN EN ESPAÑOL
   renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): 287
   «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): 26
   líneas de tipo traducidas: 6779 de 9952 (68.1 %)
-  cartas guardadas para la página (con algo traducido o explicado): 7837
-  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3378 · mecánicas mostradas sin nombre en español: 227
-  mecánicas aprendidas: 227 palabras clave con explicación · 138 acciones clave
+  cartas guardadas para la página (con algo traducido o explicado): 7830
+  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): 3283 · mecánicas mostradas sin nombre en español: 43
+  mecánicas aprendidas: 217 palabras clave con explicación · 64 acciones clave
 
 MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del texto recordatorio oficial)
   palabras clave en las cartas: 941 · con explicación: 265 (28.2 %)
@@ -45,62 +45,62 @@ MECÁNICAS EN INGLÉS (mecanicas_en.json, para la página en inglés; salen del 
 
 TRADUCCIONES REVISADAS POR LA COMUNIDAD (traducciones_revisadas.json)
   frases revisadas: 3 · aplicadas en 45 renglones
-  mecánicas revisadas: 10 · usadas en 387 cartas
-  cartas revisadas aplicadas: 30 — MJ, Rising Star, Detective of the Month, Optimus Prime, Hero // Optimus Prime, Autobot Leader, Ghost-Spider, Gwen Stacy, Spider-Man, Miles Morales, Double Trouble, Megatron, Tyrant // Megatron, Destructive Force, Ravage, Lethal Protection, Twisted Spider-Clone, Amazing Alliance, Spider-Man, Peter Parker, Symbiote Spawn, Captain America, First Avenger, Prowler, Misguided Mentor, Venom, Eddie Brock, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Grendel, Spawn of Knull, Lyla, Holographic Assistant, Rampaging Classmate
+  mecánicas revisadas: 18 · usadas en 510 cartas
+  cartas revisadas aplicadas: 31 — MJ, Rising Star, Detective of the Month, Optimus Prime, Hero // Optimus Prime, Autobot Leader, Ghost-Spider, Gwen Stacy, Spider-Man, Miles Morales, Double Trouble, Reflecting Mirror, Megatron, Tyrant // Megatron, Destructive Force, Ravage, Lethal Protection, Twisted Spider-Clone, Amazing Alliance, Spider-Man, Peter Parker, Symbiote Spawn, Captain America, First Avenger, Prowler, Misguided Mentor, Venom, Eddie Brock, Arcee, Sharpshooter // Arcee, Acrobatic Coupe, Grendel, Spawn of Knull, Lyla, Holographic Assistant
   imágenes en español: 555 — Optimus Prime, Hero // Optimus Prime, Autobot Leader (BOT #13), Megatron, Tyrant // Megatron, Destructive Force (BOT #12), Soundwave, Sonic Spy // Soundwave, Superior Captain (BOT #14), Arcee, Sharpshooter // Arcee, Acrobatic Coupe (BOT #7), Ravage (TBOT #2), Laserbeak (TBOT #1), Amateur Hero (SPE #1), Amazing Alliance (SPE #2), MJ, Rising Star (SPE #3), Spider-Man, Peter Parker (SPE #4), Alchemax Slayer-Bots (SPE #5), Future Flight (SPE #6), Lyla, Holographic Assistant (SPE #7), Spider-Man 2099, Miguel O'Hara (SPE #8), Grendel, Spawn of Knull (SPE #9), Lethal Protection (SPE #10), Symbiote Spawn (SPE #11), Venom, Eddie Brock (SPE #12), Double Trouble (SPE #13), Ghost-Spider, Gwen Stacy (SPE #14)
 
 LAS 50 CARTAS MÁS JUGADAS SIN TRADUCCIÓN COMPLETA (ranking de EDHREC: para priorizar las traducciones de la comunidad)
   Para traducir una: búscala en la página, pestaña «Identificador de Carta», y usa «Sugerir una traducción».
     #250  Mox Diamond — 1 de 2 renglones sin traducir
     #305  Phyrexian Altar — 1 de 1 renglones sin traducir
-    #460  Red Elemental Blast — 2 de 3 renglones sin traducir
-    #484  Pyroblast — 2 de 3 renglones sin traducir
+    #462  Red Elemental Blast — 2 de 3 renglones sin traducir
+    #483  Pyroblast — 2 de 3 renglones sin traducir
     #728  Lion's Eye Diamond — 1 de 1 renglones sin traducir
-    #937  Demonic Consultation — 1 de 1 renglones sin traducir
-   #1003  Necromancy — 1 de 2 renglones sin traducir
-   #1108  City of Traitors — 1 de 2 renglones sin traducir
-   #1400  Carpet of Flowers — 1 de 1 renglones sin traducir
+    #938  Demonic Consultation — 1 de 1 renglones sin traducir
+   #1000  Necromancy — 1 de 2 renglones sin traducir
+   #1106  City of Traitors — 1 de 2 renglones sin traducir
+   #1405  Carpet of Flowers — 1 de 1 renglones sin traducir
    #1434  Legolas's Quick Reflexes — 1 de 2 renglones sin traducir
-   #1517  Tortured Existence — 1 de 1 renglones sin traducir
+   #1519  Tortured Existence — 1 de 1 renglones sin traducir
    #1545  Horizon of Progress — 1 de 3 renglones sin traducir
    #1617  Galadriel's Dismissal — 1 de 2 renglones sin traducir
-   #1687  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
-   #1701  Allosaurus Shepherd — 2 de 3 renglones sin traducir
-   #1771  Call Forth the Tempest — 1 de 2 renglones sin traducir
-   #1843  Lazotep Quarry — 2 de 3 renglones sin traducir
-   #1917  Eldritch Immunity — 1 de 2 renglones sin traducir
-   #2026  The Cabbage Merchant — 3 de 3 renglones sin traducir
-   #2030  Auton Soldier — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2037  Intuition — 1 de 1 renglones sin traducir
-   #2043  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
-   #2073  Horn of Greed — 1 de 1 renglones sin traducir
-   #2076  Super State — 2 de 3 renglones sin traducir
-   #2118  Everybody Lives! — 1 de 1 renglones sin traducir
-   #2122  Bubbling Muck — 1 de 1 renglones sin traducir
-   #2149  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
+   #1684  Knuckles the Echidna — 1 de 3 renglones sin traducir · tipo sin traducir
+   #1704  Allosaurus Shepherd — 2 de 3 renglones sin traducir
+   #1768  Call Forth the Tempest — 1 de 2 renglones sin traducir
+   #1838  Lazotep Quarry — 2 de 3 renglones sin traducir
+   #1916  Eldritch Immunity — 1 de 2 renglones sin traducir
+   #2016  The Cabbage Merchant — 3 de 3 renglones sin traducir
+   #2035  Auton Soldier — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2041  Intuition — 1 de 1 renglones sin traducir
+   #2049  Cybermen Squadron — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2064  Super State — 2 de 3 renglones sin traducir
+   #2072  Horn of Greed — 1 de 1 renglones sin traducir
+   #2114  Bubbling Muck — 1 de 1 renglones sin traducir
+   #2119  Everybody Lives! — 1 de 1 renglones sin traducir
+   #2147  Minas Morgul, Dark Fortress — 1 de 3 renglones sin traducir
    #2155  Food Chain — 1 de 1 renglones sin traducir
-   #2223  Dance of the Dead — 2 de 4 renglones sin traducir
-   #2246  Treasonous Ogre — 1 de 2 renglones sin traducir
-   #2257  Glacial Chasm — 3 de 4 renglones sin traducir
-   #2276  Hermit Druid — 1 de 1 renglones sin traducir
-   #2321  Constant Mists — 1 de 2 renglones sin traducir
-   #2340  Survival of the Fittest — 1 de 1 renglones sin traducir
-   #2371  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
-   #2388  Darksteel Monolith — 1 de 2 renglones sin traducir
-   #2407  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
-   #2439  Tinder Wall — 1 de 3 renglones sin traducir
-   #2482  Blood Pet — 1 de 1 renglones sin traducir
-   #2548  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
-   #2595  Eldrazi Confluence — 2 de 4 renglones sin traducir
-   #2597  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
-   #2616  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
-   #2620  Planar Nexus — 1 de 3 renglones sin traducir
-   #2646  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
-   #2657  The Lord of Pain — 1 de 3 renglones sin traducir
-   #2696  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
-   #2712  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
-   #2751  Gilded Drake — 1 de 2 renglones sin traducir
-   #2760  Cyberman Patrol — 1 de 1 renglones sin traducir · tipo sin traducir
+   #2219  Dance of the Dead — 2 de 4 renglones sin traducir
+   #2245  Treasonous Ogre — 1 de 2 renglones sin traducir
+   #2259  Glacial Chasm — 3 de 4 renglones sin traducir
+   #2277  Hermit Druid — 1 de 1 renglones sin traducir
+   #2322  Constant Mists — 1 de 2 renglones sin traducir
+   #2336  Survival of the Fittest — 1 de 1 renglones sin traducir
+   #2347  Y'shtola, Night's Blessed — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2392  Darksteel Monolith — 1 de 2 renglones sin traducir
+   #2410  Valgavoth, Harrower of Souls — 1 de 3 renglones sin traducir
+   #2438  Tinder Wall — 1 de 3 renglones sin traducir
+   #2475  Blood Pet — 1 de 1 renglones sin traducir
+   #2530  Longshot, Rebel Bowman — 0 de 3 renglones sin traducir · tipo sin traducir
+   #2595  Deadpool, Trading Card — 2 de 3 renglones sin traducir · tipo sin traducir
+   #2599  Eldrazi Confluence — 2 de 4 renglones sin traducir
+   #2622  Siege-Gang Lieutenant — 1 de 2 renglones sin traducir
+   #2625  Planar Nexus — 1 de 3 renglones sin traducir
+   #2644  Andúril, Narsil Reforged — 1 de 3 renglones sin traducir
+   #2673  The Lord of Pain — 1 de 3 renglones sin traducir
+   #2697  Danny Pink — 1 de 2 renglones sin traducir · tipo sin traducir
+   #2713  Chulane, Teller of Tales // Chulane, Teller of Tales — 2 de 6 renglones sin traducir
+   #2752  Gilded Drake — 1 de 2 renglones sin traducir
+   #2757  Urza's Bauble — 1 de 1 renglones sin traducir
 
 LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas las tienen)
      27  Doctor's companion
@@ -145,23 +145,27 @@ LAS 40 FRASES SIN TRADUCIR MÁS FRECUENTES EN CARTAS NORMALES (cuántas cartas l
       3  At the beginning of combat on your turn, flip a coin until you lose a flip.
 
 MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
-  ■ Pendrell Drake
-      EN  Creature — Drake
-      ES  Criatura — Draco
+  ■ Helionaut
+      EN  Creature — Human Soldier
+      ES  Criatura — Soldado humano
       EN  Flying
       ES  Vuela.
-      EN  Cycling {2}
-      ES  Ciclo {2}.
-  ■ Zodiac Dog
-      EN  Creature — Dog
-      ES  Criatura — Perro
-      EN  Mountainwalk
-      ES  Cruza montañas.
-  ■ Deception
-      EN  Sorcery
-      ES  Conjuro
-      EN  Target opponent discards two cards.
-      ES  El oponente objetivo descarta dos cartas.
+      EN  {1}, {T}: Add one mana of any color.
+      ES  {1}, {T}: Agrega un maná de cualquier color.
+  ■ Mystic Veil
+      EN  Enchantment — Aura
+      ES  Encantamiento — Aura
+      EN  You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.
+      ES  Puedes lanzar este hechizo como si tuviera la habilidad de destello. Si la lanzas en cualquier momento en el que no se podría haber lanzado un conjuro, el controlador del permanente en el que se convierte lo sacrifica al comienzo del próximo paso de limpieza.
+      EN  Enchant creature
+      ES  Encantar criatura.
+      EN  Enchanted creature has shroud.
+      ES  La criatura encantada tiene la habilidad de velo.
+  ■ Village Elder
+      EN  Creature — Human Druid
+      ES  Criatura — Druida humano
+      EN  {G}, {T}, Sacrifice a Forest: Regenerate target creature.
+      ES  {G}, {T}, sacrificar un bosque: Regenera la criatura objetivo.
   ■ Decaying Time Loop
       EN  Instant
       ES  Instantáneo
@@ -174,31 +178,23 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Criatura — Esqueleto pirexiano
       EN  {B}: Regenerate this creature.
       ES  {B}: Regenera esta criatura.
-  ■ Nettletooth Djinn
-      EN  Creature — Djinn
-      ES  Criatura — Djinn
-      EN  At the beginning of your upkeep, this creature deals 1 damage to you.
-      ES  Al comienzo de tu mantenimiento, esta criatura te hace 1 punto de daño.
+  ■ Jungle Troll
+      EN  Creature — Troll
+      ES  Criatura — Trol
+      EN  {R}: Regenerate this creature.
+      ES  {R}: Regenera esta criatura.
+      EN  {G}: Regenerate this creature.
+      ES  {G}: Regenera esta criatura.
   ■ Goblin War Drums
       EN  Enchantment
       ES  Encantamiento
       EN  Creatures you control have menace.
       ES  Las criaturas que controlas tienen la habilidad de amenaza.
-  ■ Arcee, Sharpshooter // Arcee, Acrobatic Coupe
-      EN  Legendary Artifact Creature — Robot
-      ES  Criatura artefacto legendaria — Robot
-      EN  Legendary Artifact — Vehicle
-      ES  Artefacto legendario — Vehículo
-      EN  More Than Meets the Eye {R}{W}
-      ES  Más de lo que uno cree {R}{W}. (Puedes lanzar esta carta convertida pagando {R}{W}.)
-      EN  First strike
-      ES  Daña primero.
-      EN  {1}, Remove one or more +1/+1 counters from CARDNAME: It deals that much damage to target creature. Convert CARDNAME.
-      ES  {1}, remover uno o más contadores +1/+1 de Arcee: Hace esa misma cantidad de daño a la criatura objetivo. Convierte a Arcee.
-      EN  Living metal
-      ES  Metal viviente. (Mientras sea tu turno, este Vehículo también es una criatura.)
-      EN  Whenever you cast a spell that targets one or more creatures or Vehicles you control, put that many +1/+1 counters on CARDNAME. Convert CARDNAME.
-      ES  Siempre que lances un hechizo que haga objetivo a una o más criaturas o Vehículos que controlas, pon esa misma cantidad de contadores +1/+1 sobre Arcee. Convierte a Arcee.
+  ■ Excavation
+      EN  Enchantment
+      ES  Encantamiento
+      EN  {1}, Sacrifice a land: Draw a card. Any player may activate this ability.
+      ES  {1}, sacrificar una tierra: Roba una carta. Cualquier jugador puede activar esta habilidad.
   ■ Hero's Resolve
       EN  Enchantment — Aura
       ES  Encantamiento — Aura
@@ -206,22 +202,18 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  Encantar criatura.
       EN  Enchanted creature gets +1/+5.
       ES  La criatura encantada obtiene +1/+5.
-  ■ Treetop Rangers
-      EN  Creature — Elf Ranger
-      ES  Criatura — Guardabosque elfo
-      EN  This creature can't be blocked except by creatures with flying.
-      ES  Esta criatura no puede ser bloqueada excepto por criaturas que tengan la habilidad de volar.
-  ■ Thirst
-      EN  Enchantment — Aura
-      ES  Encantamiento — Aura
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  When this Aura enters, tap enchanted creature.
-      ES  Cuando esta Aura entre, gira la criatura encantada.
-      EN  Enchanted creature doesn't untap during its controller's untap step.
-      ES  La criatura encantada no se endereza durante el paso de enderezar de su controlador.
-      EN  At the beginning of your upkeep, sacrifice this Aura unless you pay {U}.
-      ES  Al comienzo de tu mantenimiento, sacrifica esta Aura a menos que pagues {U}.
+  ■ Hawkeater Moth
+      EN  Creature — Insect
+      ES  Criatura — Insecto
+      EN  Flying
+      ES  Vuela.
+      EN  Shroud
+      ES  Velo.
+  ■ Lynx
+      EN  Creature — Cat
+      ES  Criatura — Felino
+      EN  Forestwalk
+      ES  Cruza bosques.
   ■ Mtenda Herder
       EN  Creature — Human Scout
       ES  Criatura — Explorador humano
@@ -236,44 +228,42 @@ MUESTRA DE CARTAS NORMALES TRADUCIDAS POR COMPLETO (para revisar la calidad)
       ES  La criatura encantada tiene la habilidad de volar.
       EN  Enchanted creature can block only creatures with flying.
       ES  La criatura encantada solo puede bloquear criaturas con la habilidad de volar.
-  ■ Wings of Hope
-      EN  Enchantment — Aura
-      ES  Encantamiento — Aura
-      EN  Enchant creature
-      ES  Encantar criatura.
-      EN  Enchanted creature gets +1/+3 and has flying.
-      ES  La criatura encantada obtiene +1/+3 y tiene la habilidad de volar.
-  ■ Hazerider Drake
-      EN  Creature — Drake
-      ES  Criatura — Draco
-      EN  Flying, protection from red
-      ES  Vuela, protección contra rojo.
+  ■ Order of Yawgmoth
+      EN  Creature — Phyrexian Zombie Knight
+      ES  Criatura — Caballero zombie
+      EN  Fear
+      ES  Inspirar temor.
+      EN  Whenever this creature deals damage to a player, that player discards a card.
+      ES  Siempre que esta criatura haga daño a un jugador, ese jugador descarta una carta de su mano.
+  ■ Gang of Elk
+      EN  Creature — Elk Beast
+      ES  Criatura — Bestia alce
+      EN  Whenever this creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it.
+      ES  Siempre que esta criatura sea bloqueada, obtiene +2/+2 hasta el final del turno por cada criatura que lo bloquee.
   ■ Raging Gorilla
       EN  Creature — Ape
       ES  Criatura — Simio
       EN  Whenever this creature blocks or becomes blocked, it gets +2/-2 until end of turn.
       ES  Siempre que esta criatura bloquee o sea bloqueada, obtiene +2/-2 hasta el final del turno.
-  ■ Viashino Cutthroat
-      EN  Creature — Lizard
-      ES  Criatura — Lagarto
-      EN  Haste
-      ES  Prisa.
-      EN  At the beginning of the end step, return this creature to its owner's hand.
-      ES  Al comienzo del paso final, regresa esta criatura a la mano de su propietario.
+  ■ Pang Tong, "Young Phoenix"
+      EN  Legendary Creature — Human Advisor
+      ES  Criatura legendaria — Consejero humano
+      EN  {T}: Target creature gets +0/+2 until end of turn. Activate only during your turn, before attackers are declared.
+      ES  {T}: La criatura objetivo obtiene +0/+2 hasta el final del turno. Activa esto solo durante tu turno, antes de que se declaren atacantes.
   ■ Craven Knight
       EN  Creature — Human Knight
       ES  Criatura — Caballero humano
       EN  This creature can't block.
       ES  Esta criatura no puede bloquear.
-  ■ Blockade Runner
-      EN  Creature — Merfolk
-      ES  Criatura — Tritón
-      EN  {U}: This creature can't be blocked this turn.
-      ES  {U}: Esta criatura es imbloqueable este turno.
-  ■ Dread Reaper
-      EN  Creature — Horror
-      ES  Criatura — Horror
+  ■ Flowstone Giant
+      EN  Creature — Giant
+      ES  Criatura — Gigante
+      EN  {R}: This creature gets +2/-2 until end of turn.
+      ES  {R}: Esta criatura obtiene +2/-2 hasta el final del turno.
+  ■ Drake Hatchling
+      EN  Creature — Drake
+      ES  Criatura — Draco
       EN  Flying
       ES  Vuela.
-      EN  When this creature enters, you lose 5 life.
-      ES  Cuando esta criatura entre, pierdes 5 vidas.
+      EN  {U}: This creature gets +1/+0 until end of turn. Activate only once each turn.
+      ES  {U}: Esta criatura obtiene +1/+0 hasta el final del turno. Activa esto solo una vez por turno.

@@ -33,16 +33,20 @@
       "explicacion": "Darle la vuelta a este permanente para que muestre su otra cara."
     },
     "Regenerate": {
-      "nombre": "Regenerar"
+      "nombre": "Regenerar",
+      "explicacion": "La próxima vez que este permanente fuera a ser destruido este turno, no lo es. En vez de eso, gíralo, remueve todo el daño de él y remuévelo del combate."
     },
     "Treasure": {
-      "nombre": "Tesoro"
+      "nombre": "Tesoro",
+      "explicacion": "Es un artefacto con \"{T}, sacrificar este artefacto: Agrega un maná de cualquier color\"."
     },
     "Food": {
-      "nombre": "Comida"
+      "nombre": "Comida",
+      "explicacion": "Es un artefacto con \"{2}, {T}, sacrificar este artefacto: Ganas 3 vidas\"."
     },
     "Fight": {
-      "nombre": "Pelear"
+      "nombre": "Pelear",
+      "explicacion": "Cada criatura hace una cantidad de daño igual a su fuerza a la otra."
     },
     "Landfall": {
       "nombre": "Aterrizaje",
@@ -51,6 +55,38 @@
     "Domain": {
       "nombre": "Dominio",
       "explicacion": "Cuenta cuántos tipos básicos de tierra (Llanura, Isla, Pantano, Montaña y Bosque) hay entre las tierras que controlas."
+    },
+    "Transform": {
+      "nombre": "Transformar",
+      "explicacion": "Dale la vuelta a la carta para que muestre su otra cara."
+    },
+    "Double": {
+      "nombre": "Duplicar",
+      "explicacion": "La cantidad pasa a ser el doble: se suma otra vez lo mismo que ya hay."
+    },
+    "Detain": {
+      "nombre": "Detener",
+      "explicacion": "Hasta tu próximo turno, ese permanente no puede atacar ni bloquear y sus habilidades activadas no pueden activarse."
+    },
+    "Airbend": {
+      "nombre": "Controlar el aire",
+      "explicacion": "Exílialo. Mientras esté exiliado, su propietario puede lanzarlo pagando {2} en vez de su coste de maná."
+    },
+    "Power-up": {
+      "nombre": "Potenciar",
+      "explicacion": "Activa cada habilidad de potenciar solo una vez. Paga su coste menos el coste de maná de la carta si entró este turno."
+    },
+    "Goad": {
+      "nombre": "Incitar",
+      "explicacion": "Hasta tu próximo turno, esa criatura ataca cada combate si puede y ataca a un jugador que no seas tú si puede."
+    },
+    "Suspect": {
+      "nombre": "Sospechar",
+      "explicacion": "Una criatura sospechosa tiene la habilidad de amenaza y no puede bloquear."
+    },
+    "Threshold": {
+      "nombre": "Umbral",
+      "explicacion": "Tienes umbral mientras haya siete o más cartas en tu cementerio."
     }
   },
   "cartas": {
