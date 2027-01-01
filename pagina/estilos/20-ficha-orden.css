@@ -1,0 +1,25 @@
+/* ===== Ficha: primero lo que más se consulta ===== */
+.lamglobo p{margin:5px 0 0;font-size:14.5px;line-height:1.4;opacity:.92}
+@media (min-width:721px){.lamglobo{width:min(290px,84%)}}
+@media (max-width:720px){
+  /* Nombre y precio, la carta, el texto, sumar a lo tuyo, impresiones, formatos; al final, los detalles */
+  .rescab{order:1}.fizq .lamina{order:2}.lamglobo.abajo{order:3}.lamcara,.lamguia{order:3}.fnav,.fizq>.fimg{order:4}.fder1>.ftexto{order:5}.fizq .tqbarra:not(.espera){order:6}.fder1>.fimp{order:7}.fizq>#secFmt{order:8}.fizq>.fanat{order:9}.fder2>.ftarj{order:10}
+  /* Tipo y coste ya están en el texto; rareza y marco, en la anatomía */
+  .rescab .fchips{display:none}
+  .fizq>.fimg{justify-content:center;margin:-6px 0 0}.fizq>.fimg .flbl{display:none}
+  .lamglobo.abajo{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto;margin:-4px 0 0;padding:14px 50px 8px 16px;border-radius:16px;box-shadow:none}.lamglobo.abajo::before,.lamglobo.abajo::after{display:none}.lamglobo.abajo b{font-size:21px}.lamglobo.abajo p{font-size:15.5px}
+  .lamglobo.abajo:not([hidden])~.lamguia{display:none}
+  .lgnav{display:flex;gap:20px;margin-top:4px}.lgnav button{min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:700 15px var(--sans);text-decoration:underline;text-underline-offset:3px}
+}
+@media (max-width:720px){#res .lamglobo.abajo:not([hidden])~#lamguia{display:none}}
+/* Una palabra larga se achica hasta entrar en su lugar, al lado de «Compartir» (en tableta quedaba debajo del botón) */
+@media (min-width:721px){.fnomtx{container-type:inline-size}#nm{--cabe:calc(100cqi/(var(--pl,1)*.72))}#nm{font-size:min(76px,var(--cabe))}#nm.largo{font-size:min(58px,var(--cabe))}#nm.muylargo{font-size:min(44px,var(--cabe))}}
+@media (min-width:721px) and (max-width:899px){#nm{font-size:min(50px,var(--cabe))}#nm.largo{font-size:min(50px,var(--cabe))}#nm.muylargo{font-size:min(40px,var(--cabe))}}
+@media (min-width:900px) and (max-width:999px){#nm{font-size:min(64px,var(--cabe))}#nm.largo{font-size:min(64px,var(--cabe))}#nm.muylargo{font-size:min(50px,var(--cabe))}}
+@media (min-width:1000px) and (max-width:1199px){#nm{font-size:min(72px,var(--cabe))}#nm.largo{font-size:min(72px,var(--cabe))}#nm.muylargo{font-size:min(56px,var(--cabe))}}
+/* Dos caras: en el celular, el nombre de la segunda va más chico, en su renglón */
+@media (max-width:720px){#nm.doscaras{font-size:min(36px,calc((100vw - 92px)/(var(--pl,1)*.72)))}#nm .nmdos{display:block;margin-top:5px;font-size:20px;line-height:1.1;letter-spacing:0}#nm .nmdos i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#nm .nmdos i{font-style:normal}
+/* El botón de ampliar tapaba el número 2 */
+#res .lamina.voltea .lamzoom{top:27%}
+@media (max-width:720px){.lamglobo.abajo{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}}

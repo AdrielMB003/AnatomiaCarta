@@ -29,13 +29,18 @@ $('zcv').onclick=()=>{ZC.cara=ZC.cara?0:1; ZC.z=1; ZC.giro=zcAcostada(ZC.cara); 
   addEventListener('pointerup',()=>setTimeout(()=>a=null,0)); addEventListener('pointercancel',()=>a=null);
   V.addEventListener('click',e=>{if(a&&a.m)return; const C=$('zccaja').getBoundingClientRect(),x=(e.clientX-C.left)/C.width,y=(e.clientY-C.top)/C.height; if(x<0||x>1||y<0||y>1){$('zcarta').close(); return} zcAcercar(x,y)})}
 $('zcarta').addEventListener('close',()=>{$('zcimg').removeAttribute('src'); $('lamzoom').focus({preventScroll:true})});
+// En el celular, la explicación va debajo de la carta (no la tapa) y el idioma de la imagen, junto al cambio de impresión
+const FCEL=matchMedia('(max-width:720px)');
+{const G=$('lamglobo'),I=$('fimg'),casa=[G.parentNode,G.nextSibling,I.parentNode,I.nextSibling],mover=()=>{if(FCEL.matches){$('lamina').after(G); document.querySelector('.fnav').after(I)} else{casa[0].insertBefore(G,casa[1]); casa[2].insertBefore(I,casa[3])}}; mover(); FCEL.addEventListener('change',()=>{LAMFIJA=-1; marcarParte(-1); globo(-1); mover()})}
 // Globo: sale del número tocado y dice qué señala
 function globo(i){
   const G=$('lamglobo'),b=i>=0?document.querySelector('#lammarcas .mk[data-i="'+i+'"]'):null;
   if(!b||!LAMIT[i]){G.hidden=true; document.querySelectorAll('#lammarcas .mk').forEach(x=>x.setAttribute('aria-expanded','false')); return}
-  const [k,v]=LAMIT[i],izq=b.classList.contains('mi'),y=parseFloat(b.style.top);
-  G.innerHTML='<span class="lgk"><i>'+(i+1)+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b><button type="button" class="lgx" aria-label="'+esc(tx('cerrar2'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-  G.className='lamglobo '+(izq?'gi':'gd')+(y>62?' arriba':''); G.style.top=y+'%'; G.hidden=false;
+  const [k,v,ex]=LAMIT[i],cel=FCEL.matches,izq=b.classList.contains('mi'),y=parseFloat(b.style.top);
+  G.innerHTML='<span class="lgk"><i>'+(i+1)+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b>'+(ex?'<p>'+esc(ex)+'</p>':'')+(cel?'<span class="lgnav"><button type="button" data-k="-1">'+esc(tx('lgAnt'))+'</button><button type="button" data-k="1">'+esc(tx('lgSig'))+'</button></span>':'')+'<button type="button" class="lgx" aria-label="'+esc(tx('cerrar2'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  G.className='lamglobo '+(cel?'abajo':(izq?'gi':'gd')+(y>62?' arriba':'')); G.style.top=cel?'':y+'%'; G.hidden=false;
+  if(cel)G.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});   // que no quede debajo del menú
+  G.querySelectorAll('.lgnav button').forEach(x=>x.onclick=e=>{e.stopPropagation(); const M=[...document.querySelectorAll('#lammarcas .mk')].map(m=>+m.dataset.i).sort((a,b)=>a-b),n=M[(M.indexOf(i)+ +x.dataset.k+M.length)%M.length]; LAMFIJA=n; marcarParte(n); globo(n); $('lamglobo').querySelector('.lgnav [data-k="'+x.dataset.k+'"]').focus({preventScroll:true})});
   G.querySelector('.lgx').onclick=()=>{LAMFIJA=-1; marcarParte(-1); globo(-1); b.focus()};
   document.querySelectorAll('#lammarcas .mk').forEach(x=>x.setAttribute('aria-expanded',String(x===b)));
 }

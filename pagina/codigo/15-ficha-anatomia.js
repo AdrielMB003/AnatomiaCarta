@@ -29,9 +29,10 @@ const tipoTexto=t=>{t=String(t||'').replace(/<[^>]+>/g,''); const a=t.match(/\((
 const COLN={W:['blanco','white'],U:['azul','blue'],B:['negro','black'],R:['rojo','red'],G:['verde','green']};
 function anatomia(c,d){
   const m=marco(c.frame),fx=c.frame_effects||[],tl=(c.card_faces?c.card_faces.map(f=>f.type_line).join(' // '):c.type_line)||'',lay=c.layout||'';
-  const nombre=[tx('lamNombre'),corto(m.titulo)],tipo=[tx('lamTipo'),corto(m.linea_tipo)],hab=[tx('lamHab'),tipoTexto(m.texto_reglas)];
-  const simb=[tx('lamSimb'),c.set_name+', '+String(tx('RAR')[c.rarity]||c.rarity||'').toLowerCase()];
-  const arts=[...new Set([c.artist,...(c.card_faces||[]).map(f=>f.artist)].filter(Boolean).flatMap(a=>a.split(' & ')))],art=[tx('lamArt'),arts.join(LANG==='es'?' y ':' and ')];
+  const epoca=/\d{4}/.test(m.periodo||'')?m.nombre+', '+m.periodo:m.nombre||'';   // el tercer dato de cada parte es su explicación
+  const nombre=[tx('lamNombre'),corto(m.titulo),tx('exNombre',epoca)],tipo=[tx('lamTipo'),corto(m.linea_tipo),tx('exTipo')],hab=[tx('lamHab'),tipoTexto(m.texto_reglas),tx('exHab')];
+  const simb=[tx('lamSimb'),c.set_name+', '+String(tx('RAR')[c.rarity]||c.rarity||'').toLowerCase(),tx('exSimb')];
+  const arts=[...new Set([c.artist,...(c.card_faces||[]).map(f=>f.artist)].filter(Boolean).flatMap(a=>a.split(' & ')))],art=[tx('lamArt'),arts.join(LANG==='es'?' y ':' and '),tx('exArt')];
   const bat=d.two&&esBatalla(c),moderno=c.frame==='2015',raro=c.border_color==='borderless'||fx.some(f=>['showcase','extendedart','etched','inverted'].includes(f));
   let it,pf=null,pb=null;
   if(d.two){

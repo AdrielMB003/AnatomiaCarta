@@ -34,9 +34,11 @@ function abrirAv(){
 $('forig').onclick=e=>{e.stopPropagation(); if($('fpop').hidden)abrirAv(); else cerrarAv()};
 document.addEventListener('click',e=>{if(!$('fpop').hidden&&!e.target.closest('#fpop,#forig'))cerrarAv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fpop').hidden)cerrarAv(true)});
+// El nombre; si tiene dos partes («Fuego // Hielo»), la segunda va aparte para poder achicarla
+function ponerNombre(n){const [a,b]=n.split(' // '); $('nm').innerHTML=esc(a)+(b?'<span class="nmdos"><i> // </i>'+esc(b)+'</span>':''); $('nm').classList.toggle('doscaras',!!b)}
 function pintarCabF(c,vista,d){
   const nom=nombreVisto(vista)||d.nombre,en=fname(c);
-  $('nm').textContent=nom; $('nm').classList.toggle('largo',nom.length>=11); $('nm').classList.toggle('muylargo',nom.length>=20); $('nm').style.setProperty('--pl',Math.max(...nom.split(/[\s-]+/).map(p=>p.length)));
+  ponerNombre(nom); $('nm').classList.toggle('largo',nom.length>=11); $('nm').classList.toggle('muylargo',nom.length>=20); $('nm').style.setProperty('--pl',Math.max(...nom.split(/[\s-]+/).map(p=>p.length)));
   $('fen').textContent=en&&en!==nom&&LANG==='es'?tx('enIngles',en):'';
   $('fchips').innerHTML=chipsCarta(c,vista);
   if(!/Coste|Cost/.test($('fchips').textContent)&&!/Land|Tierra/.test(c.type_line||'')){const ac=actual; conTextoDe(vista).then(r=>{if(r&&actual===ac&&r.mana_cost!=null)$('fchips').innerHTML=chipsCarta(r,vista)})}
@@ -51,7 +53,7 @@ function pintarCabF(c,vista,d){
     O.disabled=!O.dataset.av; O.setAttribute('aria-expanded','false');
     if(!v){$('fen').textContent=tx('sinNombreEs');
       if(esToken(c)){const ac=actual; cargarTrad().then(J=>{const T=entradaTrad(J,c.name,oidDe(c)),F=facesDe(c).map((f,i)=>T&&T.f&&T.f[i]&&T.f[i][2]||f.name||c.name),n=[...new Set(F)].join(' // ');
-        if(!T||actual!==ac||n===c.name||!F.length)return; $('nm').textContent=n; $('fen').textContent=tx('fichaEn',en)})}}
+        if(!T||actual!==ac||n===c.name||!F.length)return; ponerNombre(n); $('fen').textContent=tx('fichaEn',en)})}}
     const q=$('lnote').textContent.trim(); if([tx('esExacta'),tx('esNo'),v&&v.tipo!=='exacta'?tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4)):'#'].some(x=>x&&q.startsWith(String(x).trim())))$('lnote').textContent='';
   }
   $('enlaceurl').textContent=enlaceCompartir(c.name).replace(/^https?:\/\//,'');
