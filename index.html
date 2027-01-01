@@ -3365,6 +3365,13 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
   #p2 .dcab .colmazo{gap:8px 12px;padding:10px 0 0}#p2 .colmazo .colt{flex:1 1 100%;gap:10px}#p2 .colmazo .colt b{font-size:15px}#p2 .colmazo .colt small{font-size:13.5px;line-height:1.35;display:block}#p2 .dcab .colmazo button{flex:0 1 auto;height:36px;min-height:36px;padding:0;border:0;background:none;box-shadow:none;color:var(--gold-ink,#7a5710);font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 }
 @media (max-width:720px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) #p2 .dcab .colmazo button{color:#e3bd6a}:root:not([data-theme=light]) #p2 .fpleg small:not([hidden]){color:#f0a08c}}
+/* ===== Precio junto al nombre, colección vacía y aviso de copia ===== */
+.fprecio{align-self:flex-start;display:inline-flex;align-items:baseline;gap:10px;min-height:44px;margin:0;padding:8px 0;border:0;background:none;box-shadow:none;color:var(--ink);text-align:left;cursor:pointer}.fprecio[hidden]{display:none}.fprecio b{font:900 24px/1 var(--archivo);font-stretch:108%;color:var(--gold-ink,#7a5710)}.fprecio small{font-size:15px;color:var(--mut)}.fprecio span{font:700 15px var(--sans);text-decoration:underline;text-underline-offset:3px}.fprecio:focus-visible{outline:3px solid #2f6fb2;outline-offset:2px;border-radius:6px}
+:root[data-theme=dark] .fprecio b{color:#e3bd6a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fprecio b{color:#e3bd6a}}
+.colini{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 22px 34px}.colini[hidden],.colav[hidden]{display:none}.colinii{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--mc)}.colinii svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.colini h3{margin:4px 0 0;font:900 24px/1.1 var(--archivo);font-stretch:110%;color:var(--ink)}.colini p{margin:0 0 6px;max-width:42ch;font-size:16px;line-height:1.5;color:var(--mut)}.colini .cigo,.colini .alt{width:100%;max-width:340px;height:52px;border-radius:14px;font:700 17px var(--sans);justify-content:center}.colini .cigo{background:#d4a64a;color:#1c1606;border:0}.colini .alt{background:var(--card);border:1px solid var(--line);color:var(--ink)}.colini .lnk{min-height:44px;font-size:15.5px}
+#verficha{min-height:44px}#p4 .sincartas .colcue,#p4 .sincartas .tqpie,#p4 .sincartas .tqmon,#p4 .sincartas .tqcab p{display:none}#p4 #coldlg.sincartas{padding-bottom:8px}
+.colav{display:flex;align-items:center;gap:12px 20px;margin:4px 22px 14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid #d4a64a}.colav p{flex:1;margin:0;font-size:15px;line-height:1.4;color:var(--mut)}.colav p b{display:block;font-size:16px;color:var(--ink)}.colav>div{display:flex;align-items:center;gap:16px}.colav>div button:first-child{height:44px;padding:0 16px;border:0;border-radius:12px;background:#d4a64a;color:#1c1606;font:700 15px var(--sans)}.colav .lnk{min-height:44px}
+@media (max-width:720px){#p4 #coldlg.sincartas .tqcab{display:none}.colav{flex-direction:column;align-items:stretch;margin:2px 16px 12px}#p4 .coldlg:not(.conaviso) .colnota{display:block;margin:0 0 10px;font-size:13.5px}#sug:has(#verficha){margin:10px 0 14px!important}.fprecio{min-height:40px;padding:4px 0}.fprecio b{font-size:22px}}
 </style>
 <script src="/medir.js" defer></script>
 </head>
@@ -3470,9 +3477,10 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
         <button type="button" class="cmit" id="dbj"><span class="cmico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span class="cmtx"><b data-i="dbjC">Base de diseño</b><small>JSON</small></span></button>
       </div>
     </details></div>
+   <button type="button" class="fprecio" id="prtira" hidden></button>
    <div class="fchips" id="fchips"></div>
    <div class="fimg" id="fimg" hidden><span class="flbl" data-i="imgLbl">Imagen</span><div class="segm2" role="group" data-ia="imgIdioma" aria-label="Idioma de la imagen"><button type="button" data-l="es" aria-pressed="true" data-i="esCorto">Español</button><button type="button" data-l="en" aria-pressed="false" data-i="enCorto">Inglés</button></div><button type="button" class="forig" id="forig" aria-expanded="false" aria-controls="fpop" disabled></button><div class="fpop" id="fpop" role="dialog" hidden></div></div>
-   <p class="tag" id="lnote"></p><button type="button" class="prtira" id="prtira" hidden></button>
+   <p class="tag" id="lnote"></p>
   </div>
   <div class="ftarj ftexto" id="secTexto">
    <div class="fh"><h2><i class="fpt"></i><span data-i="ptTexto">Texto</span></h2><button class="mini" id="txvoz" aria-pressed="false" data-i="escuchar" hidden>Escuchar</button><button type="button" class="fplg" aria-expanded="true" aria-controls="secTexto" data-ia="plegarSec" aria-label="Plegar o desplegar"><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
@@ -3767,6 +3775,8 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
     <div class="colfil" id="colfil"><input type="search" id="colf" data-ip="colBusca" data-ia="colBusca" placeholder="Buscar en mi colección" autocomplete="off"><select id="colo" data-ia="colOrden" aria-label="Ordenar"></select><button type="button" id="colrep" aria-pressed="false" data-i="colRep">Repetidas</button></div>
     <p class="tqmsg" id="colm" role="status"></p>
   </div>
+  <div class="colav" id="colav" hidden><p><b id="colavt"></b><span data-i="avCopD">Si borras los datos del navegador o cambias de celular, se pierden.</span></p><div><button type="button" id="colavsi" data-i="avCopSi">Guardar una copia</button><button type="button" class="lnk" id="colavno" data-i="avCopNo">Más tarde</button></div></div>
+  <div class="colini" id="colini" hidden><span class="colinii" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3 data-i="ciT">Empieza tu colección</h3><p data-i="ciD">Pasa tus cartas por la cámara, una detrás de otra, y mira cuánto valen y qué te falta para cada mazo.</p><button type="button" class="cigo" id="cigo" data-i="ciEsc">Escanear mis cartas</button><button type="button" class="alt" id="ciimp" data-i="ciImp">Importar una lista</button><button type="button" class="lnk" id="cimz" data-i="ciMz">Sumar un mazo entero</button></div>
   <div class="colcue"><ul class="tqlis" id="cols"></ul><button type="button" class="colmas" id="colmasb" hidden></button></div>
   <div class="tqpie"><p class="colnota" data-i="colNota">Se guarda solo en este navegador. Exporta una copia cada tanto para no perderla.</p><div class="tqacc"><button type="button" class="alt" id="colimpb" data-i="colImp">Importar</button><button type="button" class="alt" id="colexp" data-i="colExp">Exportar</button><button type="button" class="alt" id="colvac"></button></div></div>
 </section>
@@ -4018,7 +4028,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
-  tab4n:'Mis cartas',fPleg:'Curva, colores y tipos',fPlegAv:n=>n===1?'1 aviso para Commander':n+' avisos para Commander',
+  tab4n:'Mis cartas',ciT:'Empieza tu colección',ciD:'Pasa tus cartas por la cámara, una detrás de otra, y mira cuánto valen y qué te falta para cada mazo.',ciEsc:'Escanear mis cartas',ciImp:'Importar una lista',ciMz:'Sumar un mazo entero',avCopT:n=>n===1?'Tienes 1 carta sin copia de seguridad':'Tienes '+n+' cartas sin copia de seguridad',avCopD:'Si borras los datos del navegador o cambias de celular, se pierden.',avCopSi:'Guardar una copia',avCopNo:'Más tarde',avCopOk:'Copia guardada en tus descargas. Para recuperarla, usa «Importar».',prTodos:'Ver precios',prEsteD:'Esta impresión',fichaEn:n=>n+' en inglés. Nombre traducido.',verFicha:(t,n)=>'Ver la ficha '+t+' ('+n+')',fPleg:'Curva, colores y tipos',fPlegAv:n=>n===1?'1 aviso para Commander':n+' avisos para Commander',
   aclT:'Aclaraciones oficiales de reglas',aclN:'Las publica Wizards solo en inglés. Ante una duda en un torneo, decide el juez.',serModo:'Cuántas cartas',serUna:'Una carta',serVarias:'Varias seguidas',serAyuda:'Toca el botón con cada carta dentro del marco. Puedes seguir con la próxima mientras leo la anterior.',serT:'Cartas escaneadas',serNota:'Revisa que cada carta y su edición sean las correctas antes de sumarlas.',serMas:'Escanear más',serFotos:'Elegir fotos',serC:'Sumar a mi colección',serD:'Sumar a lo que das',serR:'Sumar a lo que recibes',serListo:n=>'Listo ('+n+')',serLee:'Leyendo…',serNoLeida:'No pude leerla',serNo:'No pude leer esta carta',serNoD:'Elige una de estas o escribe su nombre.',serNoD2:'Escribe su nombre o quítala.',serEsc:'Nombre de la carta',serOk:'Usar',serEdD:'Edición elegida por parecido: compárala con tu foto',serTuFoto:'Tu foto',serRes:(n,l,d)=>n+(n===1?' carta':' cartas')+(l?' · leyendo '+l:'')+(d?' · '+d+' sin leer':''),serVacia:'Todavía no hay cartas. Abre la cámara o elige fotos: una carta por foto.',serSumo:(n,d)=>'Se sumaron '+n+(n===1?' carta.':' cartas.')+(d?' Quedan '+d+' sin leer.':''),serQueda:'Las cartas escaneadas siguen aquí: vuelve a escanear varias para verlas.',serSinCam:'No pude abrir la cámara. Puedes elegir fotos de tus cartas.',
   colT:'Mi colección',colAbrir:'Abrir colección',colIni0:'Guarda las cartas que tienes, mira cuánto valen y qué te falta para cada mazo',colIniN:(n,p)=>n+(n===1?' carta':' cartas')+(p?' · '+p:''),colRes:(n,d)=>n+(n===1?' carta':' cartas')+' · '+d+(d===1?' distinta':' distintas'),colBusca:'Buscar en mi colección',colOrden:'Ordenar',colOrd:{nuevas:'Últimas sumadas',valor:'Más valiosas',nombre:'Nombre',edicion:'Edición'},colRep:'Repetidas',colNota:'Se guarda solo en este navegador. Exporta una copia cada tanto para no perderla.',colImp:'Importar',colExp:'Exportar',colVac:'Vaciar',colImpT:'Importar cartas',colImpD:'Pega una lista o elige un archivo .csv o .txt de Moxfield, Archidekt, ManaBox o de esta página. Se suman a lo que ya tienes.',colArch:'Elegir archivo',colSumarL:'Sumar a mi colección',colVacia:'Todavía no hay cartas. Escribe un nombre, usa la cámara, importa una lista o suma un mazo entero desde Mazos.',colNada:'Ninguna carta coincide con la búsqueda.',colMas:n=>'Ver '+n+' más',colQuitada:v=>'Quitaste '+v+'.',colSumada:(v,q)=>'Sumaste '+v+(q>1?'. Ya tienes '+q:'')+'.',colDoy:'Sumar a lo que das',colEnT:'Está en lo que das',colTengo:'Tengo una',colQuitaUna:'Tengo una menos',colNoT:'No la tienes en tu colección',colSiT:(a,b)=>a===b?'Tienes '+a+' de esta edición':a?'Tienes '+a+' de esta edición y '+b+' en total':'Tienes '+b+' de otra edición',colSumadaC:'Sumada a tu colección',colVerC:'Ver colección',colAct:(a,b)=>'Actualizando precios: '+a+' de '+b,colLlena:'No hay más lugar en este navegador para guardar la colección. Expórtala y quita algunas cartas.',colLeyendo:(a,b)=>'Buscando las cartas: '+a+' de '+b,colListo:(n,m)=>'Listo: se sumaron '+n+(n===1?' carta.':' cartas.')+(m.length?' No encontré '+m.length+': '+m.slice(0,12).join(', ')+(m.length>12?'…':'')+'.':''),colNoLista:'No encontré cartas en ese texto.',colCada:p=>p+' cada una',colM0:'¿Ya tienes estas cartas?',colM0d:'Suma el mazo a tu colección y la página te dirá qué te falta para los demás.',colM1:'Tienes todas las cartas de este mazo',colMn:(a,b)=>'Tienes '+a+' de '+b+' cartas de este mazo',colMd:(f,p)=>(f===1?'Te falta 1':'Te faltan '+f)+(p?', por unos '+p:''),colMb:'Sin contar las tierras básicas.',colMv:'Ver lo que falta',colMs:'Sumar el mazo a mi colección',faltT:'Lo que te falta',faltR:(n,p)=>n+(n===1?' carta':' cartas')+(p?', por unos '+p+' con la edición más barata de cada una.':'.'),faltCop:'Copiar la lista',faltOk:'Lista copiada',
   tqTcU:'usado',tqAjT:'Te compartieron este intercambio',tqAjD:'Ya lo ves desde tu lado: «Lo que recibes» es lo que te ofrecen. Puedes cambiarlo y compartir tu respuesta.',tqAjQ:'Guardarlo',tqAjQ2:'Guardar en lugar del mío',tqAjV:'Volver al mío',tqAjV2:'Empezar uno mío',tqAjRoto:'El enlace del intercambio está incompleto. Pide que te lo envíen de nuevo.',tqAjPr:'Precio puesto por la otra persona',monBt:v=>'Pesos, dólar a '+v+', el de este intercambio',tqAbre:'Ábrelo con las cartas y los precios:',
@@ -4324,7 +4334,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
-  tab4n:'My cards',fPleg:'Curve, colors and types',fPlegAv:n=>n===1?'1 Commander warning':n+' Commander warnings',
+  tab4n:'My cards',ciT:'Start your collection',ciD:'Pass your cards in front of the camera, one after another, and see what they are worth and what each deck is missing.',ciEsc:'Scan my cards',ciImp:'Import a list',ciMz:'Add a whole deck',avCopT:n=>n===1?'You have 1 card without a backup':'You have '+n+' cards without a backup',avCopD:'If you clear your browser data or change phones, they are lost.',avCopSi:'Save a backup',avCopNo:'Later',avCopOk:'Backup saved to your downloads. To restore it, use “Import”.',prTodos:'See prices',prEsteD:'This printing',fichaEn:n=>n,verFicha:(t,n)=>'See the '+n+' token',fPleg:'Curve, colors and types',fPlegAv:n=>n===1?'1 Commander warning':n+' Commander warnings',
   aclT:'Official rulings',aclN:'Published by Wizards. If in doubt at a tournament, the judge decides.',serModo:'How many cards',serUna:'One card',serVarias:'Several in a row',serAyuda:'Tap the button with each card inside the frame. You can go on with the next one while I read the last.',serT:'Scanned cards',serNota:'Check that each card and its edition are right before adding them.',serMas:'Scan more',serFotos:'Choose photos',serC:'Add to my collection',serD:'Add to what you give',serR:'Add to what you get',serListo:n=>'Done ('+n+')',serLee:'Reading…',serNoLeida:'I couldn\'t read it',serNo:'I couldn\'t read this card',serNoD:'Pick one of these or type its name.',serNoD2:'Type its name or remove it.',serEsc:'Card name',serOk:'Use',serEdD:'Edition chosen by likeness: compare it with your photo',serTuFoto:'Your photo',serRes:(n,l,d)=>n+(n===1?' card':' cards')+(l?' · reading '+l:'')+(d?' · '+d+' unread':''),serVacia:'No cards yet. Open the camera or choose photos: one card per photo.',serSumo:(n,d)=>n+(n===1?' card added.':' cards added.')+(d?' '+d+' still unread.':''),serQueda:'Your scanned cards are still here: scan several again to see them.',serSinCam:'I couldn\'t open the camera. You can choose photos of your cards.',
   colT:'My collection',colAbrir:'Open collection',colIni0:'Save the cards you own, see what they are worth and what each deck is missing',colIniN:(n,p)=>n+(n===1?' card':' cards')+(p?' · '+p:''),colRes:(n,d)=>n+(n===1?' card':' cards')+' · '+d+' unique',colBusca:'Search my collection',colOrden:'Sort',colOrd:{nuevas:'Last added',valor:'Most valuable',nombre:'Name',edicion:'Edition'},colRep:'Duplicates',colNota:'Saved only in this browser. Export a copy now and then so you don\'t lose it.',colImp:'Import',colExp:'Export',colVac:'Clear',colImpT:'Import cards',colImpD:'Paste a list or choose a .csv or .txt file from Moxfield, Archidekt, ManaBox or this page. They are added to what you have.',colArch:'Choose file',colSumarL:'Add to my collection',colVacia:'No cards yet. Type a name, use the camera, import a list or add a whole deck from Decks.',colNada:'No card matches the search.',colMas:n=>'Show '+n+' more',colQuitada:v=>'You removed '+v+'.',colSumada:(v,q)=>'You added '+v+(q>1?'. You now have '+q:'')+'.',colDoy:'Add to what you give',colEnT:'It is in what you give',colTengo:'I have one',colQuitaUna:'I have one less',colNoT:'Not in your collection',colSiT:(a,b)=>a===b?'You have '+a+' of this edition':a?'You have '+a+' of this edition and '+b+' in total':'You have '+b+' from another edition',colSumadaC:'Added to your collection',colVerC:'View collection',colAct:(a,b)=>'Updating prices: '+a+' of '+b,colLlena:'There is no more room in this browser to save the collection. Export it and remove some cards.',colLeyendo:(a,b)=>'Looking up the cards: '+a+' of '+b,colListo:(n,m)=>'Done: '+n+(n===1?' card added.':' cards added.')+(m.length?' I couldn\'t find '+m.length+': '+m.slice(0,12).join(', ')+(m.length>12?'…':'')+'.':''),colNoLista:'I found no cards in that text.',colCada:p=>p+' each',colM0:'Do you already have these cards?',colM0d:'Add the deck to your collection and the page will tell you what your other decks are missing.',colM1:'You have every card in this deck',colMn:(a,b)=>'You have '+a+' of '+b+' cards in this deck',colMd:(f,p)=>'You are missing '+f+(p?', about '+p:''),colMb:'Basic lands not counted.',colMv:'See what is missing',colMs:'Add the deck to my collection',faltT:'What you are missing',faltR:(n,p)=>n+(n===1?' card':' cards')+(p?', about '+p+' with the cheapest edition of each.':'.'),faltCop:'Copy the list',faltOk:'List copied',
   tqTcU:'rate used',tqAjT:'Someone shared this trade with you',tqAjD:'You see it from your side: “You get” is what they offer. You can change it and share your answer.',tqAjQ:'Keep it',tqAjQ2:'Keep it instead of mine',tqAjV:'Back to mine',tqAjV2:'Start my own',tqAjRoto:'The trade link is incomplete. Ask for it again.',tqAjPr:'Price set by the other person',monBt:v=>'Pesos, dollar at '+v+', the rate of this trade',tqAbre:'Open it with the cards and prices:',
@@ -5103,6 +5113,7 @@ const marcaEn='<span class="txen" title="'+'%T%'+'">EN</span> ';
 function simbVoz(t,en){const D=en?SIMB_EN:SIMB_ES,o=en?' or ':' o ';
   return t.replace(/\{([^}]{1,12})\}/g,(m,x)=>' '+x.split('/').map(p=>D[codSimb(p)]||p).join(o).replace(o+(en?'Phyrexian':'pirexiano'),' '+(en?'Phyrexian':'pirexiano'))+',')
     .replace(/,(\s*[.:;)])/g,'$1').replace(/\s+/g,' ').replace(/\s+([,.:;)])/g,'$1').trim()}
+const oidDe=c=>c.oracle_id||(c.card_faces&&c.card_faces[0].oracle_id)||'', esToken=c=>/token/.test(c.layout||'');
 const facesDe=c=>c.card_faces&&c.card_faces.some(f=>f.oracle_text!==undefined)?c.card_faces:[c];
 // Línea de tipo impresa de la cara i. Scryfall no tiene la de muchas cartas en español recientes (trae la inglesa, «Artifact»):
 // en ese caso se usa la de otra impresión en español de la misma carta que sí la tiene (la que más se repite).
@@ -5129,8 +5140,9 @@ function carasTexto(c,modo,amb){
 // Si los renglones no coinciden con el texto oficial actual (Scryfall lo cambió después de generar el archivo), esa cara queda en inglés.
 // Entrada del archivo: v2 = lista de caras; v3 = {f: caras, m: mecánicas [inglés, nombre, explicación, revisada]};
 // v4 = como v3, pero los textos y las mecánicas están una sola vez en J.t y J.mec y la carta los nombra por número.
-function entradaTrad(J,nombre){
-  const T=J&&J.c&&J.c[nombre]; if(!T)return null; if(!(J.v>=4))return T;
+// Las fichas distintas que comparten nombre («Spirit» tiene más de 20) van por su oracle_id.
+function entradaTrad(J,nombre,oid){
+  const T=J&&J.c&&(oid&&J.c[oid]||J.c[nombre]); if(!T)return null; if(!(J.v>=4))return T;
   const t=i=>i==null?null:J.t[i];
   return {f:T.f.map(([ti,ls,ni])=>[t(ti),ls.map(e=>e==null?[null,null]:Array.isArray(e)?[t(e[0]),e[1]]:[t(e),1]),t(ni)]),m:(T.m||[]).map(i=>J.mec[i]).filter(Boolean)};
 }
@@ -5219,7 +5231,7 @@ async function pintarTexto(c,vista,soloEn,id){
   if(esp&&!textoEs(v)&&(vista.lang==='es'||(esListaDe(fname(vista))||[]).length)){prest=await impresoDeOtra(vista,v); if(id!==run)return; if(prest)src=prest}
   const imp=esp&&src.lang==='es'&&tieneImpreso(src);
   // Sin texto impreso en español: se busca la traducción no oficial (por el nombre en inglés de la carta)
-  let T=null; if(esp&&!imp){const J=await cargarTrad(); if(id!==run)return; T=entradaTrad(J,v.name)}
+  let T=null; if(esp&&!imp){const J=await cargarTrad(); if(id!==run)return; T=entradaTrad(J,v.name,oidDe(v))}
   const tr=hayTrad(T),modo=TXMODO==='oficial'||!(imp||tr)?'oficial':imp?'impreso':'traduccion';
   let amb=null;
   // El texto oficial va con la ambientación de la impresión inglesa (la de la versión en español está en español).
@@ -5338,12 +5350,18 @@ async function impresionNormal(c){
     return await api('/cards/'+id);
   }catch(e){return c}
 }
+// «Soldado», «Trasgo»…: las fichas no tienen impresiones en español, así que su nombre sale de traduccion_es.json
+async function fichaPorNombre(n){const J=await cargarTrad(),F=J&&J.fichas; if(!F)return ''; const k=norm(n); for(const t in F)if(norm(t)===k&&norm(F[t])!==k)return F[t]; return ''}
+const pedirFicha=async en=>((await api('/cards/search?order=released&q='+encodeURIComponent('!"'+en.replace(/"/g,'')+'" layout:token'))).data||[])[0]||null;
+const hayNombreEs=n=>{const L=nombresLocales(),k=norm(n); return !!L&&L.some(x=>norm(x.t)===k)};
+function avisoFicha(n,en){const S=$('sug'); S.innerHTML='<button type="button" class="alt mini" id="verficha"></button>'; $('verficha').textContent=tx('verFicha',n,en); $('verficha').onclick=async()=>{const id=++run; S.innerHTML=''; try{const c=await pedirFicha(en); if(id===run&&c)await show(c,false,'',id)}catch(e){msg(tx('tqRed'))}}}
 async function search(n,local){
   n=n.trim(); if(!n){msg(tx('buscaVacio'));return}
   const id=++run; if(!local){quitarFoto(); FOTOAV=null} estado(null); msg(tx('buscando',n)); verRes(false); $('note').textContent='';
   // Desde «Impresiones y precios» (o justo después de un aviso que salió de ahí) la carta nueva se abre en esa pantalla
   const enImp=IMPV.on||IMPV.retomar; IMPV.retomar=false; if(IMPV.on)cambiandoImp(true);
-  try{let c=await find(n); if(!c)throw 0; if(!local&&id===run)c=await impresionNormal(c); if(id===run){IMPV.sigue=enImp&&IMPV.on; try{await show(c,local,'',id)}finally{IMPV.sigue=false} if(id===run&&enImp){cerrarIvBusca(); abrirImpv()} if(id===run)cambiandoImp(false); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name,(c.colors||(c.card_faces&&c.card_faces[0].colors)||c.color_identity||[]).join('')); marcarUrl(c.name)}}}
+  const FT=!local&&LANG==='es'?await fichaPorNombre(n):''; if(FT)await cargarNombres().catch(()=>{}); if(id!==run)return;
+  try{let c=FT&&!hayNombreEs(n)?await pedirFicha(FT).catch(()=>null):null; if(!c)c=await find(n); if(!c)throw 0; if(!local&&esToken(c)&&c.name.includes(' // ')&&norm(c.name)!==norm(n)){const f=await pedirFicha(n).catch(()=>null); if(f)c=f}   /* «Treasure» devolvía «Dinosaur // Treasure» */ if(!local&&id===run)c=await impresionNormal(c); if(id===run){IMPV.sigue=enImp&&IMPV.on; try{await show(c,local,'',id)}finally{IMPV.sigue=false} if(id===run&&FT&&!esToken(c))avisoFicha(n,FT); if(id===run&&enImp){cerrarIvBusca(); abrirImpv()} if(id===run)cambiandoImp(false); if(id===run&&!local){agregarReciente(c.name,actual.vistaNombre||c.name,(c.colors||(c.card_faces&&c.card_faces[0].colors)||c.color_identity||[]).join('')); marcarUrl(c.name)}}}
   catch(e){if(id!==run)return; msg(''); cambiandoImp(false); if(enImp){salirImpv(); IMPV.retomar=true; $('q').focus({preventScroll:true})}
     if(e&&e.red||RED.caida)estado('red',{q:n});
     else{let L=[]; if(e&&e.ambiguo)try{L=(await api('/cards/search?unique=cards&order=edhrec&q='+encodeURIComponent('name:"'+n+'"'))).data.map(c=>({t:c.name,n:c.name}))}catch(er){}
@@ -7175,7 +7193,8 @@ async function pintarPrecio(c,vista,id=run){
   // El precio es siempre el de la impresión que se ve en pantalla (t). Scryfall pone precio y enlace de compra solo en la
   // impresión en inglés: para otro idioma se usa la inglesa del mismo set y número (la elegida, si es esa misma impresión;
   // si no, primero entre las impresiones que ya trajo el precio, sin otra consulta; si todavía no llegaron, se repinta al llegar).
-  const t=vista||c,igual=x=>x&&x.set===t.set&&String(x.collector_number)===String(t.collector_number)&&x.lang!=='es';
+  const t=vista||c; if($('prtira').dataset.k!==String(t.id))$('prtira').hidden=true;   // que no quede el precio de la carta anterior junto al nombre nuevo
+  const igual=x=>x&&x.set===t.set&&String(x.collector_number)===String(t.collector_number)&&x.lang!=='es';
   let P=PRE.get(llave(c)),en=null,full=null;
   if(!t.lang||t.lang==='en')en=t; else if(igual(c))en=c;
   else{if(!P&&ptab()==='imp')P=precios(c);
@@ -7200,7 +7219,7 @@ async function pintarPrecio(c,vista,id=run){
   h+='<div class="prcomprar"><a class="btnenl lleno" target="_blank" rel="noopener" href="'+esc(tcg)+'">TCGplayer</a><a class="btnenl" target="_blank" rel="noopener" href="'+esc(cm)+'">Cardmarket</a></div><p class="prnota">'+esc(tx('prNota'))+'</p></div>';
   box.innerHTML=h; box.classList.toggle('plegable',false); box.classList.toggle('plegada',false);
   // En el celular el detalle queda más abajo: una franja con el precio debajo del nombre lleva hasta él
-  const ti=$('prtira'); ti.hidden=!prin; if(prin)ti.innerHTML='<b>'+esc(prin)+'</b><span>'+esc(tx('prVer'))+'</span>';
+  const ti=$('prtira'); ti.hidden=!prin; ti.dataset.k=t.id; if(prin)ti.innerHTML='<b>'+esc(prin)+'</b><small>'+(tasa()&&refUsd(pr)?'USD '+numP(refUsd(pr)):esc(tx('prEsteD')))+'</small><span>'+esc(tx('prTodos'))+'</span>';
 }
 // En el celular la composición y el precio se pliegan; se recuerda si los dejaste abiertos
 const PLG={lam:LS.get('mtg-abre-lam')==='1',pr:LS.get('mtg-abre-pr')==='1'};
@@ -7216,7 +7235,7 @@ function aviso2(t){const e=$('toast'); e.textContent=t; e.classList.add('ve'); c
 const COLHEX={W:'#e8dcb0',U:'#2f6fb2',B:'#3a2e2a',R:'#c4442e',G:'#2f7d4a'};
 function chipsCarta(c,vista){
   const f=facesDe(vista)[0]||vista,ch=[],tipo=(tipoImpreso(vista)||c.type_line||'').split(/\s+[—–-]\s+/)[0].split(' // ')[0];
-  if(tipo)ch.push(esc(tipo));
+  if(tipo)ch.push(esc(LANG==='es'&&/^Token /.test(tipo)?tipoEsCorto(tipo):tipo));
   const mc=(c.mana_cost||(c.card_faces&&c.card_faces[0].mana_cost)||vista.mana_cost||(vista.card_faces&&vista.card_faces[0].mana_cost)||(actual&&actual.vEs&&actual.vEs.c&&actual.vEs.c.mana_cost)||((PR.find(p=>(p._base||p).mana_cost)||{})._base||PR.find(p=>p.mana_cost)||{}).mana_cost||'');
   if(mc){const sim=mc.match(/\{[^}]+\}/g)||[],gen=sim.filter(x=>/^\{\d+\}$/.test(x)).reduce((a,x)=>a+ +x.slice(1,-1),0),
       cnt={}; sim.forEach(x=>{const m=x.slice(1,-1).match(/[WUBRG]/g); if(m&&!/^\{\d+\}$/.test(x))[...new Set(m)].forEach(l=>cnt[l]=(cnt[l]||0)+1/new Set(m).size)});
@@ -7261,7 +7280,9 @@ function pintarCabF(c,vista,d){
     else if(otra){O.className='forig fav'; O.innerHTML=ICI+'<span>'+esc(tx('deSet',v.c.set_name))+'</span>'; O.removeAttribute('aria-label'); O.dataset.av='otra'; O.hidden=false}
     else{O.className='forig'; O.textContent=tx(vista._img==='wizards'?'origWiz':vista._img?'origCom':'origScry'); O.removeAttribute('aria-label'); delete O.dataset.av}
     O.disabled=!O.dataset.av; O.setAttribute('aria-expanded','false');
-    if(!v)$('fen').textContent=tx('sinNombreEs');
+    if(!v){$('fen').textContent=tx('sinNombreEs');
+      if(esToken(c)){const ac=actual; cargarTrad().then(J=>{const T=entradaTrad(J,c.name,oidDe(c)),F=facesDe(c).map((f,i)=>T&&T.f&&T.f[i]&&T.f[i][2]||f.name||c.name),n=[...new Set(F)].join(' // ');
+        if(!T||actual!==ac||n===c.name||!F.length)return; $('nm').textContent=n; $('fen').textContent=tx('fichaEn',en)})}}
     const q=$('lnote').textContent.trim(); if([tx('esExacta'),tx('esNo'),v&&v.tipo!=='exacta'?tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4)):'#'].some(x=>x&&q.startsWith(String(x).trim())))$('lnote').textContent='';
   }
   $('enlaceurl').textContent=enlaceCarta(c.name).replace(/^https?:\/\//,'');
@@ -8827,7 +8848,7 @@ async function carasParaPrueba(c){
   if(LANG==='es'){
     let src=v; if(!textoEs(v)){try{const p=await impresoDeOtra(vista,v); if(p)src=p}catch(e){}}
     if(src.lang==='es'&&tieneImpreso(src))return {F:carasTexto(src,'impreso'),origen:'impreso'};
-    let T=null; try{T=entradaTrad(await cargarTrad(),v.name)}catch(e){}
+    let T=null; try{T=entradaTrad(await cargarTrad(),v.name,oidDe(v))}catch(e){}
     if(hayTrad(T))return {F:carasTraducidas(v,T),origen:'traduccion'};
   }
   return {F:carasTexto(v,'oficial'),origen:'oficial'};
@@ -9243,6 +9264,7 @@ function colPintar(){
   $('colres').textContent=COL.act?tx('colAct',...COL.act):tx('colRes',n,COL.L.length); $('coltot').innerHTML=hay?esc(plata(T))+(tasa()&&T?'<small>USD '+numP(T)+'</small>':''):'';
   $('colfil').hidden=!hay; $('colo').innerHTML=Object.entries(tx('colOrd')).map(([k,t])=>'<option value="'+k+'"'+(k===COL.orden?' selected':'')+'>'+esc(t)+'</option>').join(''); $('colrep').setAttribute('aria-pressed',String(COL.rep));
   U.innerHTML=V.length?V.slice(0,COL.tope).map(([x,i])=>colFila(x,i)).join(''):'<li class="tqnada">'+esc(tx(hay?'colNada':'colVacia'))+'</li>'; U.classList.toggle('vacia',!V.length);
+  const ini=!hay&&!COL.antes; $('colini').hidden=!ini; $('coldlg').classList.toggle('sincartas',ini); copiaAviso();
   const r=V.length-COL.tope; $('colmasb').hidden=r<=0; if(r>0)$('colmasb').textContent=tx('colMas',Math.min(60,r));
   $('colvac').textContent=tx(COL.antes?'tqDes':'colVac'); $('colvac').disabled=!hay&&!COL.antes; $('colexp').disabled=!hay}
 const colAviso=t=>{$('colm').textContent=t};
@@ -9296,8 +9318,15 @@ $('colimpb').onclick=()=>{$('colim').textContent=''; $('colimp').showModal(); ca
 $('colif').onchange=async()=>{const f=$('colif').files[0]; $('colif').value=''; if(!f)return; if(f.size>5e6){$('colim').textContent=tx('colNoLista'); return} $('colit').value=(await f.text()).replace(/^\ufeff/,''); $('colig').focus()};
 $('colig').onclick=async()=>{const t=$('colit').value.trim(); if(!t||$('colig').disabled)return; $('colig').disabled=true; await cargarNombres().catch(()=>{});
   try{const r=await colImportar(t); $('colim').textContent=r?tx('colListo',r.n,r.falta):tx('colNoLista'); if(r&&r.n){$('colit').value=r.falta.join('\n'); COL.orden='nuevas'; colPintar(); if(!r.falta.length){$('colimp').close(); colAviso(tx('colListo',r.n,[]))}}}catch(e){$('colim').textContent=tx('tqRed')} $('colig').disabled=false};
+$('cigo').onclick=()=>{if(camSoportada())$('colfoto').click(); else{SER.dest='c'; abrirSer(); $('serfot').click()}}; $('ciimp').onclick=()=>$('colimpb').click(); $('cimz').onclick=()=>{tab(1); scrollTo({top:0})};
+// Copia de la colección: se avisa cuando hay 20 cartas o más que no están en la última copia, o cuando cambió y pasó un mes. «Más tarde» calla una semana
+const COPIA=(()=>{try{return JSON.parse(LS.get('mtg-copia')||'null')||{}}catch(e){return {}}})(),copiaK=()=>COL.L.map(x=>x.set+'-'+x.num+(x.foil?'f':'')+'='+x.q).join('|');
+function copiaFaltan(){const V=new Map((COPIA.k?COPIA.k.split('|'):[]).map(k=>{const i=k.lastIndexOf('='); return [k.slice(0,i),+k.slice(i+1)]})); return COL.L.reduce((a,x)=>a+Math.max(0,x.q-(V.get(x.set+'-'+x.num+(x.foil?'f':''))||0)),0)}
+function copiaAviso(){const n=colN()?copiaFaltan():0,ver=n>0&&(n>=20||(COPIA.t&&Date.now()-COPIA.t>2592e6))&&!(COPIA.calla>Date.now()); $('colav').hidden=!ver; $('coldlg').classList.toggle('conaviso',ver); if(ver)$('colavt').textContent=tx('avCopT',n)}
+function copiaGuardar(){LS.set('mtg-copia',JSON.stringify(COPIA)); copiaAviso()}
+$('colavsi').onclick=()=>$('colexp').click(); $('colavno').onclick=()=>{COPIA.calla=Date.now()+6048e5; copiaGuardar(); $('colq').focus({preventScroll:true})};
 $('colexp').onclick=()=>{const c=t=>/[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
-  dl('mi-coleccion.csv','\ufeff'+['Count,Name,Edition,Condition,Language,Foil,Collector Number'].concat(COL.L.map(x=>[x.q,c(x.n),x.set,'Near Mint','English',x.foil?'foil':'',c(x.num)].join(','))).join('\r\n'),'text/csv;charset=utf-8')};
+  dl('mi-coleccion.csv','\ufeff'+['Count,Name,Edition,Condition,Language,Foil,Collector Number'].concat(COL.L.map(x=>[x.q,c(x.n),x.set,'Near Mint','English',x.foil?'foil':'',c(x.num)].join(','))).join('\r\n'),'text/csv;charset=utf-8'); COPIA.t=Date.now(); COPIA.k=copiaK(); delete COPIA.calla; copiaGuardar(); colAviso(tx('avCopOk'))};
 /* ---- Escanear varias cartas seguidas ----
    La cámara queda abierta: cada disparo entra en una cola y se lee mientras se encuadra la próxima. Al terminar se revisa todo junto y recién ahí
    se suma a la colección o al intercambio. SER.L: [{est:'lee'|'ok'|'duda', url: la foto, ops: nombres posibles, x: la tarjeta}] */

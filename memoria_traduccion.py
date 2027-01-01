@@ -360,12 +360,13 @@ class Memoria:
                 and c.get("border_color") not in ("silver", "gold"):
             self.normal.add(oid)
         if lang == "en" and oid and oid not in self.oracle_en:
-            porcara, tipos = [], []
+            porcara, tipos, nomc = [], [], []
             for f in F:
+                nomc.append(f.get("name") or c.get("name"))
                 tipos.append(f.get("type_line") or (c.get("type_line") if len(F) == 1 else "") or "")
                 nombres = nombres_de(f.get("name")) + nombres_de(c.get("name"))
                 porcara.append([con_comodin(l, nombres) for l in (sin_recordatorio(x) for x in (f.get("oracle_text") or "").split("\n")) if l])
-            self.oracle_en[oid] = (c.get("name"), porcara, tipos, list(c.get("keywords") or []))
+            self.oracle_en[oid] = (c.get("name"), porcara, tipos, list(c.get("keywords") or []), nomc)
             self.aprender_en(F, list(c.get("keywords") or []))
         if lang != "es":
             return
@@ -590,6 +591,53 @@ class Memoria:
                 self.est["plural_descartadas"] += 1
         return None, None, False
 
+    def preparar_fichas(self):
+        """Fichas: casi no tienen impresiones en español con sus datos, así que su tipo sale de la línea oficial de las cartas
+        comunes («Creature — Spirit» -> «Criatura — Espíritu») y los subtipos sueltos, de las cartas con un solo subtipo."""
+        sub, frente = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+        for te, cs in self.tipo.items():
+            a = te.split(" — ")
+            if te.startswith("Token ") or len(a) > 2:
+                continue
+            for ts, n in cs.items():
+                b = re.split(r"\s+[—–-]\s+", ts.strip())
+                if len(b) != len(a) or ts == te:
+                    continue
+                frente[a[0]][b[0]] += n
+                if len(a) == 2 and " " not in a[1]:
+                    sub[a[1]][b[1]] += n
+        self.sub = {k: c.most_common(1)[0][0] for k, c in sub.items()}
+        self.frente = {k: c.most_common(1)[0][0] for k, c in frente.items()}
+
+    def tipo_ficha(self, t):
+        """«Token Creature — Spirit» -> «Criatura ficha — Espíritu» (el orden de las fichas impresas en español: «Artefacto ficha»).
+        None si falta alguna parte: nunca se arma con palabras adivinadas."""
+        base = t.replace("Token ", "", 1)
+        a = base.split(" — ")
+        f = self.frente.get(a[0])
+        if not f or len(a) > 2:
+            return None
+        if len(a) == 1:
+            return f + " ficha"
+        cs = self.tipo.get(base)
+        s = None
+        if cs:
+            # los subtipos de la línea oficial que más se repite («Human Soldier» -> «Soldado humano»)
+            b = re.split(r"\s+[—–-]\s+", cs.most_common(1)[0][0].strip())
+            s = b[1] if len(b) == 2 and not parece_ingles(base, cs.most_common(1)[0][0]) else None
+        s = s or self.sub.get(a[1])
+        return f + " ficha — " + s if s else None
+
+    def nombre_ficha(self, nombre, t):
+        """El nombre de una ficha es su tipo de criatura o de artefacto («Spirit» -> «Espíritu»). Las fichas con nombre propio quedan igual."""
+        a = t.split(" — ")
+        if len(a) != 2 or not nombre:
+            return None
+        if nombre == a[1]:
+            e = self.tipo_ficha(t)
+            return e.split(" — ")[1] if e else None
+        return self.sub.get(nombre) if nombre in a[1].split() else None
+
     def traducir(self, l):
         """Devuelve (traducción, nivel) o (None, None). Niveles: 1 exacta, 2 plantilla, 3 palabras clave, 4 oración por oración."""
         t, n, mod = self.una(l, self.exacta)
@@ -685,7 +733,12 @@ def main():
     porcarta, R = {}, {"todas": collections.Counter(), "normales": collections.Counter(), "mec_cartas": 0}
     faltan, ejemplos, pendientes = collections.Counter(), [], []
     tipos_ok = tipos_total = 0
-    for oid, (nombre, porcara, tipos, kws) in objetivo.items():
+    M.preparar_fichas()
+    # Fichas distintas con el mismo nombre («Spirit» tiene más de 20, cada una con su texto): van por su oracle_id, para no mezclarlas
+    veces = collections.Counter(v[0] for v in M.oracle_en.values())
+    fichas_total = fichas_nombre = 0
+    fichas = {}   # nombre en español -> nombre en inglés, para buscarlas en español
+    for oid, (nombre, porcara, tipos, kws, nomc) in objetivo.items():
         renglones = [l for cara in porcara for l in cara]
         tr = [M.traducir(l) for l in renglones]
         tt = [M.mejor(M.tipo[t], t) if t in M.tipo else None for t in tipos]
@@ -695,7 +748,15 @@ def main():
                 tr[k] = (FR[fk], 5) if fk in FR else (con_comodines(fk, l), 5) if fk in FRC else (rellenar(FRP[fk], abstraer(l)[1], {}), 5)
                 fr_usadas[fk] += 1
                 fr_renglones += 1
-        nn = [None] * len(porcara)   # nombre en español de cada cara (solo si la comunidad lo cargó)
+        nn = [None] * len(porcara)   # nombre en español de cada cara (de las fichas, o si la comunidad lo cargó)
+        for i, t in enumerate(tipos):
+            if t.startswith("Token "):
+                tt[i] = M.tipo_ficha(t) or tt[i]
+                nn[i] = M.nombre_ficha(nomc[i], t)
+                fichas_total += 1
+                fichas_nombre += bool(nn[i])
+                if nn[i] and len(tipos) == 1:
+                    fichas.setdefault(nn[i], nombre)
         if nombre in REV and REV[nombre].get("caras"):   # 5: revisada por la comunidad, con prioridad sobre todo lo demás
             caras_rev = [cr if isinstance(cr, dict) else {} for cr in REV[nombre]["caras"]]
             # una cara sin «reglas» deja sus renglones como estaban (sirve para cargar solo el nombre o el tipo)
@@ -725,7 +786,7 @@ def main():
         R["mec_cartas"] += bool(mecs)
         R["mec_sin_nombre"] = R.get("mec_sin_nombre", 0) + sum(1 for m in mecs if not m[1])
         if any(t for t, _ in tr) or any(tt) or mecs:   # las cartas sin nada traducido ni explicado no se guardan
-            porcarta[nombre] = {"f": caras_tr, **({"m": mecs} if mecs else {})}
+            porcarta[oid if veces[nombre] > 1 else nombre] = {"f": caras_tr, **({"m": mecs} if mecs else {})}
         grupos = ["todas"] + (["normales"] if oid in M.normal else [])
         tipo_ok = all(tt[i] for i, t in enumerate(tipos) if t)
         completa = bool(renglones) and all(n for _, n in tr) and tipo_ok
@@ -771,7 +832,7 @@ def main():
     for nombre, e in porcarta.items():
         caras = [[ref(cr[0]), [None if not t else ([ref(t), 5] if n == 5 else ref(t)) for t, n in cr[1]]] + ([ref(cr[2])] if len(cr) > 2 else []) for cr in e["f"]]
         compacto[nombre] = {"f": caras, **({"m": [mref(m) for m in e["m"]]} if e.get("m") else {})}
-    memoria = {"v": 4, "fecha": datetime.date.today().isoformat(), "t": TAB, "mec": MEC, "c": compacto}
+    memoria = {"v": 4, "fecha": datetime.date.today().isoformat(), "t": TAB, "mec": MEC, "c": compacto, "fichas": fichas}
     with open(a.memoria, "w", encoding="utf-8") as f:
         json.dump(memoria, f, ensure_ascii=False, separators=(",", ":"))
     mb = os.path.getsize(a.memoria) / 1048576
@@ -815,6 +876,7 @@ def main():
     L.append("  renglones con terminología puesta al día («entre», «campo de batalla», «cualquier objetivo», sin artículo ante el nombre): %d" % M.est["pulidas"])
     L.append("  «traducciones» descartadas por estar en inglés (errores de los datos de Scryfall): %d" % M.est["en_ingles_descartadas"])
     L.append("  líneas de tipo traducidas: %d de %d (%s)" % (tipos_ok, tipos_total, pc(tipos_ok, tipos_total)))
+    L.append("  fichas: %d caras · con su nombre en español: %d" % (fichas_total, fichas_nombre))
     L.append("  cartas guardadas para la página (con algo traducido o explicado): %d" % len(porcarta))
     L.append("  cartas con mecánicas explicadas (nombre y texto recordatorio oficiales): %d · mecánicas mostradas sin nombre en español: %d" % (R["mec_cartas"], R.get("mec_sin_nombre", 0)))
     L.append("  mecánicas aprendidas: %d palabras clave con explicación · %d acciones clave" % (len(M.mec), len(M.mec_acc)))
