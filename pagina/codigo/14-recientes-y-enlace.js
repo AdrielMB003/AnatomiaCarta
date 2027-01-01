@@ -10,6 +10,10 @@ $('recientes').onclick=e=>{
   const b=e.target.closest('button[data-n]'); if(b){$('q').value=b.dataset.t; search(b.dataset.n)}
 };
 const enlaceCarta=n=>location.href.split(/[?#]/)[0]+'?carta='+encodeURIComponent(n);
+// Para compartir: /c/<nombre>/ tiene la imagen y el nombre de la carta (los muestran WhatsApp y las redes) y abre la carta aquí. Las arma generar_cartas.py
+// con la misma regla para el nombre. Una carta que todavía no tiene la suya pasa por 404.html, que también la abre.
+const slugCarta=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const enlaceCompartir=n=>/^https?:$/.test(location.protocol)&&slugCarta(n)?new URL('c/'+slugCarta(n)+'/',location.href.split(/[?#]/)[0]).href:enlaceCarta(n);
 function marcarUrl(n){try{history.replaceState(null,'',enlaceCarta(n))}catch(e){}}
 async function copiarTexto(t){
   try{await navigator.clipboard.writeText(t); return true}catch(e){}
@@ -18,8 +22,8 @@ async function copiarTexto(t){
 $('cmfondo').onclick=()=>{$('compartir').open=false};
 $('cmx').onclick=()=>{$('compartir').open=false; $('compartir').querySelector('summary').focus()};
 $('cmenviar').hidden=!navigator.share;
-$('cmenviar').onclick=async()=>{if(!actual)return; $('compartir').open=false; try{await navigator.share({title:actual.vistaNombre||actual.c.name,url:enlaceCarta(actual.c.name)})}catch(e){}};
-$('enlace').onclick=async()=>{if(!actual)return; aviso2(await copiarTexto(enlaceCarta(actual.c.name))?tx('enlaceCopiado'):tx('enlaceNo'))};
+$('cmenviar').onclick=async()=>{if(!actual)return; $('compartir').open=false; try{await navigator.share({title:actual.vistaNombre||actual.c.name,url:enlaceCompartir(actual.c.name)})}catch(e){}};
+$('enlace').onclick=async()=>{if(!actual)return; aviso2(await copiarTexto(enlaceCompartir(actual.c.name))?tx('enlaceCopiado'):tx('enlaceNo'))};
 // Formatos y precio de referencia (de la impresión en inglés que se eligió)
 const FORMATOS=['commander','standard','pioneer','modern','legacy','vintage','pauper'],LEGAL=new Map();
 function pintarLegal(c){

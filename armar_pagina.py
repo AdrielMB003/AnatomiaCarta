@@ -22,7 +22,8 @@ import unir_pagina
 
 # Archivos que genera la tarea semanal (deben coincidir con .gitignore y con el paso «Guardar los índices»).
 INDICES = ["indice_disenos.js", "indice_version.js", "indice_es.js", "indice_es_version.js",
-           "indice_nombres.js", "indice_nombres_version.js", "indice_partes_version.js", "indice_partes"]
+           "indice_nombres.js", "indice_nombres_version.js", "indice_partes_version.js", "indice_partes",
+           "cartas_datos.json", "cartas_enlaces.json"]
 RAMA = "origin/indices"
 PARTES = "pagina"               # las partes de la página: se publican unidas en index.html, no sueltas
 TESTIGO = "indice_version.js"   # si este archivo está, el resto de los índices también

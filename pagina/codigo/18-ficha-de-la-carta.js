@@ -54,7 +54,7 @@ function pintarCabF(c,vista,d){
         if(!T||actual!==ac||n===c.name||!F.length)return; $('nm').textContent=n; $('fen').textContent=tx('fichaEn',en)})}}
     const q=$('lnote').textContent.trim(); if([tx('esExacta'),tx('esNo'),v&&v.tipo!=='exacta'?tx('esOtra',v.c.set_name,(v.c.released_at||'').slice(0,4)):'#'].some(x=>x&&q.startsWith(String(x).trim())))$('lnote').textContent='';
   }
-  $('enlaceurl').textContent=enlaceCarta(c.name).replace(/^https?:\/\//,'');
+  $('enlaceurl').textContent=enlaceCompartir(c.name).replace(/^https?:\/\//,'');
   // la nota de idioma solo queda si explica algo que no dicen los botones
 }
 $('fimg').addEventListener('click',e=>{const b=e.target.closest('button[data-l]'); if(!b||b.disabled||!actual||b.getAttribute('aria-pressed')==='true')return;

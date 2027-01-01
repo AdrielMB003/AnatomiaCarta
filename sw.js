@@ -23,6 +23,7 @@ async function unaVezPorVersion(req,url){
 self.addEventListener('fetch',e=>{
   const req=e.request,url=new URL(req.url);
   if(req.method!=='GET'||url.origin!==location.origin)return;
+  if(url.pathname.startsWith('/c/'))return;   // enlaces compartidos: solo llevan a la carta, no hace falta guardarlos
   // La portada se guarda como index.html; las páginas de cartas (/carta/…), cada una con su dirección
   if(req.mode==='navigate'){e.respondWith(/^\/(index\.html)?$/.test(url.pathname)?redPrimero(req,'index.html'):redPrimero(req,url.pathname)); return}
   if(/\/(indice_(disenos|es|nombres)\.js|indice_partes\/[a-z]+_(cab|\d+)\.js)$/.test(url.pathname)&&url.searchParams.has('v')){e.respondWith(unaVezPorVersion(req,url)); return}

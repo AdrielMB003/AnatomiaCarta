@@ -44,6 +44,16 @@ jobs:
       # incompleta, cambio de formato de Scryfall…). Si algo falla, no se publica y GitHub avisa por correo.
       - name: Revisar los índices antes de publicar
         run: python validar_publicacion.py indices
+      # Datos de las páginas de cartas (/carta/) y de los enlaces para compartir (/c/). Si falla, quedan los de la semana pasada.
+      - name: Datos de las páginas de cartas
+        id: cartas
+        continue-on-error: true
+        run: python generar_cartas.py --archivo all-cards.descarga
+      - name: Usar los datos anteriores si fallaron
+        if: steps.cartas.outcome == 'failure'
+        run: |
+          echo "::warning::No se prepararon los datos nuevos de las páginas de cartas: se usan los de la semana pasada."
+          for f in cartas_datos.json cartas_enlaces.json; do git show "origin/indices:$f" > "$f" || rm -f "$f"; done
       # Los índices van a la rama «indices» como un único commit sin historia (se reemplaza con --force): el repositorio
       # guarda solo la última versión y main no recibe los 50 MB. La página se arma con main + esta rama.
       - name: Guardar los índices en la rama «indices»
@@ -55,6 +65,7 @@ jobs:
           export GIT_INDEX_FILE="$RUNNER_TEMP/indices.index"
           rm -f "$GIT_INDEX_FILE"
           git add -f indice_disenos.js indice_version.js indice_es.js indice_es_version.js indice_nombres.js indice_nombres_version.js indice_partes_version.js indice_partes
+          for f in cartas_datos.json cartas_enlaces.json; do test ! -s "$f" || git add -f "$f"; done
           arbol=$(git write-tree)
           unset GIT_INDEX_FILE
           if [ "$arbol" = "$(git rev-parse -q --verify 'origin/indices^{tree}' || true)" ]; then

@@ -8,6 +8,8 @@
 /indice_partes_version.js
 /indice_partes/
 /indice_partes.nueva/
+/cartas_datos.json
+/cartas_enlaces.json
 # Descargas de Scryfall y carpeta armada para Pages
 *.descarga
 /_site/
