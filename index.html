@@ -3326,6 +3326,18 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
 .colmazo :focus-visible,.colimp :focus-visible{outline:3px solid #2f6fb2;outline-offset:2px}
 @media (max-width:820px){.inipar{grid-template-columns:1fr;gap:12px;margin:0 0 20px}#cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.colher{padding:12px 16px 10px}.colfil{grid-template-columns:minmax(0,1fr) auto}.colfil input{grid-column:1/-1}.colcue{padding:2px 16px 16px}.colnota{margin-bottom:10px;font-size:13px}.coldlg .tqpie .tqacc{margin-top:0}.colmazo>div{width:100%}#p2 .colmazo button{flex:1;padding:6px 10px;height:auto;line-height:1.2}.coldlg .tqtot{font-size:18px}.colimp{width:100vw}}
+/* Aclaraciones oficiales */
+.acl[hidden]{display:none}.acll{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}.acll li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}.acll small{display:block;color:var(--mut);font-size:13px}.textocarta.trad #acl{order:5}.textocarta.trad #txsug{order:6}
+/* Escanear varias seguidas */
+.serpar{display:flex;flex-direction:column;gap:6px;flex:none}.serpar img+img{outline:2px solid var(--gold);outline-offset:-2px}
+.sermodo{display:flex;gap:4px;align-self:center;margin:calc(10px + env(safe-area-inset-top)) 16px 8px;padding:4px;border-radius:14px;background:#17332d;position:relative;z-index:2}.sermodo button{height:40px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:none;color:#d9e2dc;font:700 15px var(--sans)}.sermodo button[aria-pressed=true]{background:#efe9da;color:#12302a}
+.serbar{padding:8px 0 0}.serbar[hidden]{display:none}.serbar ul{display:flex;gap:8px;margin:0;padding:0 16px;list-style:none;overflow-x:auto}.serbar li{display:flex;align-items:center;gap:8px;flex:none;max-width:200px;padding:6px 12px 6px 6px;border-radius:10px;background:#17332d;border:1px solid #47625a;font-size:14px;line-height:1.25;color:#efe9da}.serbar li.duda{border-color:#d4a64a}.serbar img{width:30px;height:42px;object-fit:cover;border-radius:3px;flex:none}.serbar li.lee img{opacity:.5}.serbar b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.serbar span{min-width:0}.serbar small{color:#d4a64a;font-weight:700}
+.cambotones .camsec.listo{background:#d4a64a;border-color:#d4a64a;color:#1c1408;font-weight:700}.cam :focus-visible{outline:3px solid #d4a64a;outline-offset:2px}
+.sernota{margin:0;padding:10px 22px;font-size:14.5px;color:var(--mut)}.serdlg .colcue{padding-top:12px}#sernota:not([hidden])+.colcue{padding-top:2px}#sers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#sers.vacia{grid-template-columns:minmax(0,1fr)}#sers .serdu{border:2px solid var(--gold)}#sers .serdu img{width:72px;height:100px}.serle{opacity:.7}
+.serops{display:flex;gap:6px;flex-wrap:wrap}.serops button,.serfo button{min-height:38px;height:auto;padding:6px 12px;border-radius:10px;border:1px solid var(--mut);background:none;color:var(--ink);font:700 14px/1.2 var(--sans)}.serfo{display:flex;gap:6px;margin:0}.serfo input[type=text].serin{height:40px;padding:0 10px;font-size:16px}
+.serdlg .tqpie{justify-content:space-between;flex-wrap:wrap;gap:10px}.seracc button:not(.alt){border:0;background:var(--ink);color:var(--bg)}.seracc button[hidden]{display:none}
+@media (max-width:820px){#sers{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.sernota{padding:10px 16px}.serdlg .tqpie .tqacc{margin:0 0 8px}.serdlg .seracc{flex-wrap:wrap;margin:0!important}.seracc button:not(.alt){flex:1 1 100%}.seracc button.alt{flex:1 1 40%;white-space:normal;line-height:1.15;padding:0 8px}}
 </style>
 <script src="/medir.js" defer></script>
 </head>
@@ -3444,6 +3456,7 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
       <p class="tag" id="txnota" hidden></p>
       <div id="txcaras" aria-live="off"></div>
       <section id="txmec" class="txmec" hidden></section>
+      <section id="acl" class="txmec acl" hidden></section>
       <div class="txsug" id="txsug" hidden><span class="txsugico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="txsugtx"><strong data-i="txSugH">¿Ves un error en la traducción?</strong><span data-i="txSugNota">Se abre un reporte en GitHub (requiere una cuenta).</span></span><a id="txsuga" class="btnenl" target="_blank" rel="noopener" data-i="txSug">Sugerir una traducción</a></div>
     </div>
         <p class="tag" id="sintexto" hidden></p>
@@ -3857,7 +3870,8 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
 </div>
 <button class="camflot" id="camflot" data-ia="escT" aria-label="Escanear una carta" hidden><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></button>
 <dialog id="cam" class="cam" aria-labelledby="camayuda">
-  <div class="camvista"><video id="camvideo" playsinline muted autoplay></video><div class="cammarco" id="cammarco"><i></i><i></i><i></i><i></i><b></b></div><div class="camflash" id="camflash"></div></div>
+  <div class="sermodo" role="group" data-ia="serModo" aria-label="Cuántas cartas"><button type="button" data-m="0" data-i="serUna">Una carta</button><button type="button" data-m="1" data-i="serVarias">Varias seguidas</button></div><div class="camvista"><video id="camvideo" playsinline muted autoplay></video><div class="cammarco" id="cammarco"><i></i><i></i><i></i><i></i><b></b></div><div class="camflash" id="camflash"></div></div>
+  <div class="serbar" id="serbar" hidden><ul id="serch" aria-live="polite"></ul></div>
   <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
   <div class="cambotones"><button class="camsec" id="camx" data-i="cancelar">Cancelar</button><button class="camdisparo" id="camtiro" data-ia="camTiro" aria-label="Sacar la foto" disabled></button><button class="camsec" id="camluz" aria-pressed="false" data-i="camLuz" hidden>Linterna</button></div>
 </dialog>
@@ -3872,9 +3886,15 @@ button.crq{position:relative;width:30px;height:30px;min-height:0;font-size:16px;
   <div class="colcue"><ul class="tqlis" id="cols"></ul><button type="button" class="colmas" id="colmasb" hidden></button></div>
   <div class="tqpie"><p class="colnota" data-i="colNota">Se guarda solo en este navegador. Exporta una copia cada tanto para no perderla.</p><div class="tqacc"><button type="button" class="alt" id="colimpb" data-i="colImp">Importar</button><button type="button" class="alt" id="colexp" data-i="colExp">Exportar</button><button type="button" class="alt" id="colvac"></button></div></div>
 </dialog>
+<dialog id="serdlg" class="tqdlg coldlg serdlg" aria-labelledby="serH">
+  <div class="tqcab"><div class="tqcabt"><h2 id="serH" data-i="serT">Cartas escaneadas</h2><p id="serres" role="status"></p></div><b class="tqtot" id="sertot"></b><button type="button" class="dsx" id="serx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="sernota" id="sernota" data-i="serNota">Revisa que cada carta y su edición sean las correctas antes de sumarlas.</p>
+  <div class="colcue"><ul class="tqlis" id="sers"></ul></div>
+  <div class="tqpie"><div class="tqacc sermas"><button type="button" class="alt" id="sercam" data-i="serMas">Escanear más</button><button type="button" class="alt" id="serfotb" data-i="serFotos">Elegir fotos</button></div><div class="tqacc seracc"><button type="button" data-d="c" data-i="serC">Sumar a mi colección</button><button type="button" data-d="d" data-i="serD">Sumar a lo que das</button><button type="button" data-d="r" data-i="serR">Sumar a lo que recibes</button></div><input type="file" id="serfot" accept="image/*" multiple hidden></div>
+</dialog>
 <dialog id="colimp" class="mondlg colimp" aria-labelledby="colih">
   <div class="moncab"><h2 id="colih" data-i="colImpT">Importar cartas</h2><button type="button" class="dsx" id="colix" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="colic"><p data-i="colImpD">Pega una lista o elige un archivo .csv o .txt de Moxfield, Archidekt, ManaBox o de esta página. Se suman a lo que ya tienes.</p><textarea id="colit" rows="7" spellcheck="false" data-ia="colImpT" aria-label="Importar cartas" placeholder="1 Sol Ring&#10;4 Lightning Bolt (M10) 146"></textarea><div class="tqacc"><button type="button" class="alt" id="colia" data-i="colArch">Elegir archivo</button><button type="button" id="colig" data-i="colSumarL">Sumar a mi colección</button></div><input type="file" id="colif" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden><p class="tqmsg" id="colim" role="status"></p></div>
+  <div class="colic"><p data-i="colImpD">Pega una lista o elige un archivo .csv o .txt de Moxfield, Archidekt, ManaBox o de esta página. Se suman a lo que ya tienes.</p><textarea id="colit" rows="7" spellcheck="false" data-ia="colImpT" aria-label="Importar cartas" placeholder="1 Sol Ring&#10;4 Lightning Bolt (M10) 146"></textarea><div class="tqacc"><button type="button" class="alt" id="colia" data-i="colArch">Elegir archivo</button><button type="button" class="alt" id="colif2" data-i="serFotos">Elegir fotos</button><button type="button" id="colig" data-i="colSumarL">Sumar a mi colección</button></div><input type="file" id="colif" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden><p class="tqmsg" id="colim" role="status"></p></div>
 </dialog>
 <dialog id="faltdlg" class="mondlg colimp" aria-labelledby="falth">
   <div class="moncab"><h2 id="falth" data-i="faltT">Lo que te falta</h2><button type="button" class="dsx" id="faltx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -3967,6 +3987,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let LANG=LS.get('mtg-idioma')||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es'); if(LANG!=='es'&&LANG!=='en')LANG='es';
 const TX={
 es:{
+  aclT:'Aclaraciones oficiales de reglas',aclN:'Las publica Wizards solo en inglés. Ante una duda en un torneo, decide el juez.',serModo:'Cuántas cartas',serUna:'Una carta',serVarias:'Varias seguidas',serAyuda:'Toca el botón con cada carta dentro del marco. Puedes seguir con la próxima mientras leo la anterior.',serT:'Cartas escaneadas',serNota:'Revisa que cada carta y su edición sean las correctas antes de sumarlas.',serMas:'Escanear más',serFotos:'Elegir fotos',serC:'Sumar a mi colección',serD:'Sumar a lo que das',serR:'Sumar a lo que recibes',serListo:n=>'Listo ('+n+')',serLee:'Leyendo…',serNoLeida:'No pude leerla',serNo:'No pude leer esta carta',serNoD:'Elige una de estas o escribe su nombre.',serNoD2:'Escribe su nombre o quítala.',serEsc:'Nombre de la carta',serOk:'Usar',serEdD:'Edición elegida por parecido: compárala con tu foto',serTuFoto:'Tu foto',serRes:(n,l,d)=>n+(n===1?' carta':' cartas')+(l?' · leyendo '+l:'')+(d?' · '+d+' sin leer':''),serVacia:'Todavía no hay cartas. Abre la cámara o elige fotos: una carta por foto.',serSumo:(n,d)=>'Se sumaron '+n+(n===1?' carta.':' cartas.')+(d?' Quedan '+d+' sin leer.':''),serQueda:'Las cartas escaneadas siguen aquí: vuelve a escanear varias para verlas.',serSinCam:'No pude abrir la cámara. Puedes elegir fotos de tus cartas.',
   colT:'Mi colección',colAbrir:'Abrir colección',colIni0:'Guarda las cartas que tienes, mira cuánto valen y qué te falta para cada mazo',colIniN:(n,p)=>n+(n===1?' carta':' cartas')+(p?' · '+p:''),colRes:(n,d)=>n+(n===1?' carta':' cartas')+' · '+d+(d===1?' distinta':' distintas'),colBusca:'Buscar en mi colección',colOrden:'Ordenar',colOrd:{nuevas:'Últimas sumadas',valor:'Más valiosas',nombre:'Nombre',edicion:'Edición'},colRep:'Repetidas',colNota:'Se guarda solo en este navegador. Exporta una copia cada tanto para no perderla.',colImp:'Importar',colExp:'Exportar',colVac:'Vaciar',colImpT:'Importar cartas',colImpD:'Pega una lista o elige un archivo .csv o .txt de Moxfield, Archidekt, ManaBox o de esta página. Se suman a lo que ya tienes.',colArch:'Elegir archivo',colSumarL:'Sumar a mi colección',colVacia:'Todavía no hay cartas. Escribe un nombre, usa la cámara, importa una lista o suma un mazo entero desde Mazos.',colNada:'Ninguna carta coincide con la búsqueda.',colMas:n=>'Ver '+n+' más',colQuitada:v=>'Quitaste '+v+'.',colSumada:(v,q)=>'Sumaste '+v+(q>1?'. Ya tienes '+q:'')+'.',colDoy:'Sumar a lo que das',colEnT:'Está en lo que das',colTengo:'Tengo una',colQuitaUna:'Tengo una menos',colNoT:'No la tienes en tu colección',colSiT:(a,b)=>a===b?'Tienes '+a+' de esta edición':a?'Tienes '+a+' de esta edición y '+b+' en total':'Tienes '+b+' de otra edición',colSumadaC:'Sumada a tu colección',colVerC:'Ver colección',colAct:(a,b)=>'Actualizando precios: '+a+' de '+b,colLlena:'No hay más lugar en este navegador para guardar la colección. Expórtala y quita algunas cartas.',colLeyendo:(a,b)=>'Buscando las cartas: '+a+' de '+b,colListo:(n,m)=>'Listo: se sumaron '+n+(n===1?' carta.':' cartas.')+(m.length?' No encontré '+m.length+': '+m.slice(0,12).join(', ')+(m.length>12?'…':'')+'.':''),colNoLista:'No encontré cartas en ese texto.',colCada:p=>p+' cada una',colM0:'¿Ya tienes estas cartas?',colM0d:'Suma el mazo a tu colección y la página te dirá qué te falta para los demás.',colM1:'Tienes todas las cartas de este mazo',colMn:(a,b)=>'Tienes '+a+' de '+b+' cartas de este mazo',colMd:(f,p)=>(f===1?'Te falta 1':'Te faltan '+f)+(p?', por unos '+p:''),colMb:'Sin contar las tierras básicas.',colMv:'Ver lo que falta',colMs:'Sumar el mazo a mi colección',faltT:'Lo que te falta',faltR:(n,p)=>n+(n===1?' carta':' cartas')+(p?', por unos '+p+' con la edición más barata de cada una.':'.'),faltCop:'Copiar la lista',faltOk:'Lista copiada',
   tqTcU:'usado',tqAjT:'Te compartieron este intercambio',tqAjD:'Ya lo ves desde tu lado: «Lo que recibes» es lo que te ofrecen. Puedes cambiarlo y compartir tu respuesta.',tqAjQ:'Guardarlo',tqAjQ2:'Guardar en lugar del mío',tqAjV:'Volver al mío',tqAjV2:'Empezar uno mío',tqAjRoto:'El enlace del intercambio está incompleto. Pide que te lo envíen de nuevo.',tqAjPr:'Precio puesto por la otra persona',monBt:v=>'Pesos, dólar a '+v+', el de este intercambio',tqAbre:'Ábrelo con las cartas y los precios:',
   monT:'Moneda de los precios',monUsd:'Dólares',monUsdD:'Como vienen de Scryfall',monOp:{blue:'Pesos, dólar blue',oficial:'Pesos, dólar oficial',tarjeta:'Pesos, dólar tarjeta',bolsa:'Pesos, dólar MEP',propio:'Pesos, mi propio valor'},monC:{blue:'blue',oficial:'oficial',tarjeta:'tarjeta',bolsa:'MEP',propio:'mi valor'},monB:(c,v)=>'Pesos, dólar '+c+' a '+v,monBp:v=>'Pesos, dólar a '+v,monBu:'Precios en dólares',monCambiar:'Cambiar',monPropioL:'Cuántos pesos vale un dólar',monPropioD:'El que use tu tienda o tu grupo',monSin:'sin dato',monNota:(f,t)=>'Cotización de venta de '+f+', '+t+'. Los pesos son una cuenta sobre el precio de referencia: cada tienda puede cobrar otro valor.',monNo:'No pude traer la cotización. Puedes escribir tu propio valor o ver los precios en dólares.',monCarga:'Buscando la cotización…',tqTc:(c,v)=>'Dólar '+c+': '+v,
@@ -4271,6 +4292,7 @@ es:{
   bExacta:'Impresión en español',bOtra:(s,a)=>'Versión en español de '+s+' ('+a+'): esta impresión no existe en español',bEnNoExacta:'Esta impresión no existe en español: se mantiene tu diseño',bEnNo:'Esta carta no tiene versión en español',
   },
 en:{
+  aclT:'Official rulings',aclN:'Published by Wizards. If in doubt at a tournament, the judge decides.',serModo:'How many cards',serUna:'One card',serVarias:'Several in a row',serAyuda:'Tap the button with each card inside the frame. You can go on with the next one while I read the last.',serT:'Scanned cards',serNota:'Check that each card and its edition are right before adding them.',serMas:'Scan more',serFotos:'Choose photos',serC:'Add to my collection',serD:'Add to what you give',serR:'Add to what you get',serListo:n=>'Done ('+n+')',serLee:'Reading…',serNoLeida:'I couldn\'t read it',serNo:'I couldn\'t read this card',serNoD:'Pick one of these or type its name.',serNoD2:'Type its name or remove it.',serEsc:'Card name',serOk:'Use',serEdD:'Edition chosen by likeness: compare it with your photo',serTuFoto:'Your photo',serRes:(n,l,d)=>n+(n===1?' card':' cards')+(l?' · reading '+l:'')+(d?' · '+d+' unread':''),serVacia:'No cards yet. Open the camera or choose photos: one card per photo.',serSumo:(n,d)=>n+(n===1?' card added.':' cards added.')+(d?' '+d+' still unread.':''),serQueda:'Your scanned cards are still here: scan several again to see them.',serSinCam:'I couldn\'t open the camera. You can choose photos of your cards.',
   colT:'My collection',colAbrir:'Open collection',colIni0:'Save the cards you own, see what they are worth and what each deck is missing',colIniN:(n,p)=>n+(n===1?' card':' cards')+(p?' · '+p:''),colRes:(n,d)=>n+(n===1?' card':' cards')+' · '+d+' unique',colBusca:'Search my collection',colOrden:'Sort',colOrd:{nuevas:'Last added',valor:'Most valuable',nombre:'Name',edicion:'Edition'},colRep:'Duplicates',colNota:'Saved only in this browser. Export a copy now and then so you don\'t lose it.',colImp:'Import',colExp:'Export',colVac:'Clear',colImpT:'Import cards',colImpD:'Paste a list or choose a .csv or .txt file from Moxfield, Archidekt, ManaBox or this page. They are added to what you have.',colArch:'Choose file',colSumarL:'Add to my collection',colVacia:'No cards yet. Type a name, use the camera, import a list or add a whole deck from Decks.',colNada:'No card matches the search.',colMas:n=>'Show '+n+' more',colQuitada:v=>'You removed '+v+'.',colSumada:(v,q)=>'You added '+v+(q>1?'. You now have '+q:'')+'.',colDoy:'Add to what you give',colEnT:'It is in what you give',colTengo:'I have one',colQuitaUna:'I have one less',colNoT:'Not in your collection',colSiT:(a,b)=>a===b?'You have '+a+' of this edition':a?'You have '+a+' of this edition and '+b+' in total':'You have '+b+' from another edition',colSumadaC:'Added to your collection',colVerC:'View collection',colAct:(a,b)=>'Updating prices: '+a+' of '+b,colLlena:'There is no more room in this browser to save the collection. Export it and remove some cards.',colLeyendo:(a,b)=>'Looking up the cards: '+a+' of '+b,colListo:(n,m)=>'Done: '+n+(n===1?' card added.':' cards added.')+(m.length?' I couldn\'t find '+m.length+': '+m.slice(0,12).join(', ')+(m.length>12?'…':'')+'.':''),colNoLista:'I found no cards in that text.',colCada:p=>p+' each',colM0:'Do you already have these cards?',colM0d:'Add the deck to your collection and the page will tell you what your other decks are missing.',colM1:'You have every card in this deck',colMn:(a,b)=>'You have '+a+' of '+b+' cards in this deck',colMd:(f,p)=>'You are missing '+f+(p?', about '+p:''),colMb:'Basic lands not counted.',colMv:'See what is missing',colMs:'Add the deck to my collection',faltT:'What you are missing',faltR:(n,p)=>n+(n===1?' card':' cards')+(p?', about '+p+' with the cheapest edition of each.':'.'),faltCop:'Copy the list',faltOk:'List copied',
   tqTcU:'rate used',tqAjT:'Someone shared this trade with you',tqAjD:'You see it from your side: “You get” is what they offer. You can change it and share your answer.',tqAjQ:'Keep it',tqAjQ2:'Keep it instead of mine',tqAjV:'Back to mine',tqAjV2:'Start my own',tqAjRoto:'The trade link is incomplete. Ask for it again.',tqAjPr:'Price set by the other person',monBt:v=>'Pesos, dollar at '+v+', the rate of this trade',tqAbre:'Open it with the cards and prices:',
   monT:'Price currency',monUsd:'US dollars',monUsdD:'As they come from Scryfall',monOp:{blue:'Argentine pesos, blue rate',oficial:'Argentine pesos, official rate',tarjeta:'Argentine pesos, card rate',bolsa:'Argentine pesos, MEP rate',propio:'Argentine pesos, my own rate'},monC:{blue:'blue',oficial:'official',tarjeta:'card',bolsa:'MEP',propio:'own'},monB:(c,v)=>'Pesos, '+c+' rate at '+v,monBp:v=>'Pesos, dollar at '+v,monBu:'Prices in US dollars',monCambiar:'Change',monPropioL:'How many pesos one dollar is worth',monPropioD:'The one your store or group uses',monSin:'no data',monNota:(f,t)=>'Selling rate from '+f+', '+t+'. Peso prices are calculated from the reference price: each store may charge a different amount.',monNo:'I couldn\'t get the exchange rate. You can type your own or see prices in dollars.',monCarga:'Getting the exchange rate…',tqTc:(c,v)=>'Dollar ('+c+'): '+v,
@@ -4764,7 +4786,7 @@ async function pedir(u,init){
     return r.json();
   }
 }
-const KEYS=['id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity','flavor_name','tcgplayer_id','cardmarket_id'];
+const KEYS=['digital','games','id','oracle_id','name','printed_name','lang','set','set_name','collector_number','released_at','frame','border_color','frame_effects','full_art','textless','rarity','layout','type_line','printed_type_line','artist','illustration_id','prices','cmc','color_identity','flavor_name','tcgplayer_id','cardmarket_id'];
 const slimC=c=>{
   if(!c||c.object!=='card')return c; const o={object:'card'}; for(const k of KEYS)if(c[k]!==undefined)o[k]=c[k];
   if(c.image_uris)o.image_uris={normal:c.image_uris.normal};
@@ -5195,7 +5217,7 @@ async function pintarTexto(c,vista,soloEn,id){
   // Sugerir una traducción: un reporte en GitHub con el texto de la carta y un bloque listo para pegar en traducciones_revisadas.json
   $('txsug').hidden=!(esp&&!imp); if(esp&&!imp)$('txsuga').href=urlSugerencia(v,T);
   TXEST={c,vista,soloEn,F,M,en:modo==='oficial'||LANG!=='es'};
-  $('txvoz').hidden=!('speechSynthesis' in window);
+  $('txvoz').hidden=!('speechSynthesis' in window); aclPintar(v);
 }
 // Planeswalker: el coste de lealtad en un recuadro (los negativos, relleno); saga: el número de capítulo en un recuadro
 function marcarLineas(){
@@ -5205,6 +5227,15 @@ function marcarLineas(){
     m=t.match(/^\s*((?:I|II|III|IV|V|VI)(?:\s*,\s*(?:I|II|III|IV|V|VI))*)\s*[—–-]\s/); if(m){const r=h.replace(/^\s*(?:I|II|III|IV|V|VI)(?:\s*,\s*(?:I|II|III|IV|V|VI))*\s*[—–-]\s*/,'');
       p.outerHTML='<div class="txleal"><span class="lb cap">'+esc(m[1].replace(/\s+/g,''))+'</span><p>'+r+'</p></div>'}});
 }
+/* Aclaraciones oficiales de reglas: las publica Wizards, solo en inglés, y llegan por Scryfall. Se piden un momento después de mostrar la carta;
+   si no tiene, o no hay conexión, la sección no aparece. */
+const ACL_={k:'',t:0};
+function aclPintar(v){
+  const B=$('acl'),k=v&&v.set&&v.collector_number?v.set+'/'+encodeURIComponent(v.collector_number):'',q=v?oid(v)||k:''; if(ACL_.k===q+LANG&&!B.hidden)return; ACL_.k=q+LANG; B.hidden=true; clearTimeout(ACL_.t); if(!k)return; const mio=ACL_.k;
+  ACL_.t=setTimeout(async()=>{let L; try{L=((await api('/cards/'+k+'/rulings')).data||[]).filter(r=>r&&r.comment)}catch(e){return} if(ACL_.k!==mio||!L.length)return;
+    L=L.slice().sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at))); const f=d=>new Date(d+'T12:00:00').toLocaleDateString(LANG==='es'?'es-AR':'en',{day:'numeric',month:'short',year:'numeric'});
+    B.innerHTML='<button type="button" class="mecab" id="aclb" aria-expanded="false" aria-controls="aclc"><span class="mect">'+esc(tx('aclT'))+'</span><span class="mecn" aria-hidden="true">'+L.length+'</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mecuerpo" id="aclc" hidden><p>'+esc(tx('aclN'))+'</p><ul class="acll">'+L.map(r=>'<li><small>'+esc(f(r.published_at))+(r.source==='scryfall'?' · Scryfall':'')+'</small><span lang="en">'+lineaHtml(r.comment)+'</span></li>').join('')+'</ul></div>';
+    $('aclb').onclick=()=>{const o=$('aclc').hidden; $('aclc').hidden=!o; $('aclb').setAttribute('aria-expanded',String(o)); if(o)medirUso('aclaraciones')}; B.hidden=false},700)}
 function mecAbrir(o,i){const b=$('mecab'); if(!b)return; b.setAttribute('aria-expanded',String(o)); $('mecuerpo').hidden=!o; $('txmec').classList.toggle('abierta',o);
   if(o&&i!=null){const d=$('mec'+i); if(d){d.scrollIntoView({block:'nearest',behavior:'smooth'}); d.classList.add('resalta'); setTimeout(()=>d.classList.remove('resalta'),1600)}}}
 // Las palabras clave del texto, subrayadas: al tocarlas se abre su explicación en «Mecánicas de esta carta»
@@ -5396,7 +5427,8 @@ function candLocales(txt){
   if(!TRI||TRI.n!==L.length){const m=new Map(); L.forEach((x,i)=>{for(const g of trigr(nk(x.t)))(m.get(g)||m.set(g,[]).get(g)).push(i)}); TRI={n:L.length,m,c:new Uint16Array(L.length)}}
   const c=TRI.c,toc=[]; for(const g of trigr(nk(txt))){const l=TRI.m.get(g); if(l)for(const i of l){if(!c[i])toc.push(i); c[i]++}}
   const top=toc.sort((a,b)=>c[b]-c[a]).slice(0,40); for(const i of toc)c[i]=0;
-  const out=new Map(); for(const i of top){const x=L[i],v=simV(txt,x.t); if(!out.has(x.n)||out.get(x.n)<v)out.set(x.n,v)}
+  const out=new Map(); for(const i of top){const x=L[i],v=simV(txt,x.t)-(x.t===x.n?0:.003);   // a igual parecido, gana la carta que se llama así («Lightning Bolt» también es la segunda cara de otra)
+    if(!out.has(x.n)||out.get(x.n)<v)out.set(x.n,v)}
   return out;
 }
 async function names(txt){
@@ -5420,16 +5452,33 @@ const ART=[.08,.11,.84,.42],ALL=[0,0,1,1];
 const chica=u=>u&&u.replace('/normal/','/small/');   // la huella es de 9×8: la imagen chica alcanza y pesa mucho menos
 const dist=(u,h,box)=>load(chica(u)).then(i=>ham(h,hash(i,...box))).catch(()=>99);
 const closest=async(list,h,box)=>{const d=await Promise.all(list.map(c=>dist(img0(c),h,box))),m=Math.min(...d);return m>=99?-1:d.indexOf(m)};
+/* Huella más fina para distinguir ediciones con la misma ilustración: la zona reducida a w×h en color, con media 0 y desvío 1. */
+function firma(im,[x,y,w,h],cw,ch){
+  const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,a=document.createElement('canvas'); let pw=Math.round(W*w),ph=Math.round(H*h);
+  a.width=Math.min(pw,cw*4); a.height=Math.min(ph,ch*4); const q=a.getContext('2d'); q.imageSmoothingQuality='high'; q.drawImage(im,W*x,H*y,W*w,H*h,0,0,a.width,a.height);
+  const b=document.createElement('canvas'); b.width=cw; b.height=ch; const g=b.getContext('2d',{willReadFrequently:true}); g.imageSmoothingQuality='high'; g.drawImage(a,0,0,cw,ch);
+  const d=g.getImageData(0,0,cw,ch).data,v=new Float32Array(cw*ch*3);
+  for(let c=0;c<3;c++){let m=0,s=0; for(let i=0;i<cw*ch;i++)m+=d[i*4+c]; m/=cw*ch; for(let i=0;i<cw*ch;i++)s+=(d[i*4+c]-m)**2; s=Math.sqrt(s/(cw*ch))||1; for(let i=0;i<cw*ch;i++)v[i*3+c]=(d[i*4+c]-m)/s}
+  return v}
+const parecido=(a,b)=>{let s=0; for(let i=0;i<a.length;i++)s+=a[i]*b[i]; return s/a.length};
+const SIMB=[.79,.545,.16,.075],BORDE=[0,0,1,.13],PIE=[0,.9,1,.1];
 async function bestPrint(name,url){
   try{
-    const me=await load(url),hArt=hash(me,...ART),hAll=hash(me,...ALL);
-    const r=await allPrints({name});
-    const P=r.all.filter(img0); if(P.length<2)return null;
-    const G=new Map();
-    for(const c of P){const k=iluDe(c)||c.id; if(!G.has(k))G.set(k,[]); G.get(k).push(c)}
-    const gs=[...G.values()].slice(0,12),gi=await closest(gs.map(l=>l[0]),hArt,ART); if(gi<0)return null;
-    const grp=gs[gi].slice(0,10),pi=await closest(grp,hAll,ALL);
-    return pi<0?null:grp[pi];
+    const me=await load(url),r=await allPrints({name}); let P=r.all.filter(img0);
+    try{const pap=new Set((await tqImpresiones(name)).map(c=>c.set+'|'+c.collector_number)),Q=P.filter(c=>pap.has(c.set+'|'+c.collector_number)); if(Q.length)P=Q}catch(e){}   // una foto es de una carta de papel: fuera las que solo existen en Magic Online o Arena
+    if(P.length<2)return P[0]||null;
+    const pun=async(L,f)=>{const R=[]; for(let i=0;i<L.length;i+=12)R.push(...await Promise.all(L.slice(i,i+12).map(async c=>{try{return [c,await f(c)]}catch(e){return [c,-9]}}))); return R.sort((a,b)=>b[1]-a[1])};
+    // 1. La ilustración, entre todas las que tiene la carta
+    const G=new Map(); for(const c of P){const k=iluDe(c)||c.id; if(!G.has(k))G.set(k,[]); G.get(k).push(c)}
+    const mA=firma(me,ART,16,11),ilus=await pun([...G.values()].map(l=>l[0]).slice(0,90),async c=>parecido(mA,firma(await load(chica(img0(c))),ART,16,11))); if(!ilus.length||ilus[0][1]<-1)return null;
+    let grp=G.get(iluDe(ilus[0][0])||ilus[0][0].id); if(SETL){const s=grp.filter(c=>c.set.toUpperCase()===SETL.toUpperCase()); if(s.length)grp=s} if(grp.length<2)return grp[0];
+    // 2. Entre las ediciones con esa ilustración: la carta entera (marco, borde y colores)
+    const mT=firma(me,ALL,24,34),mB=firma(me,BORDE,32,6),todo=await pun(grp.slice(0,90),async c=>{const i=await load(chica(img0(c))); return parecido(mT,firma(i,ALL,24,34))+.5*parecido(mB,firma(i,BORDE,32,6))});
+    // 3. Las más parecidas, de cerca: el símbolo de edición, con un margen por si la foto quedó corrida
+    const fin=todo.filter(x=>x[1]>todo[0][1]-.14).slice(0,14); if(fin.length<2)return fin[0][0];
+    const mS=[]; for(const dx of [-.014,0,.014])for(const dy of [-.01,0,.01])mS.push(firma(me,[SIMB[0]+dx,SIMB[1]+dy,SIMB[2],SIMB[3]],20,13));
+    const res=await pun(fin.map(x=>x[0]),async c=>{const i=await load(img0(c)),s=firma(i,SIMB,20,13); return Math.max(...mS.map(m=>parecido(m,s)))*1.2+fin.find(x=>x[0]===c)[1]*1.6});
+    return res[0][0];
   }catch(e){return null}
 }
 
@@ -6282,12 +6331,13 @@ async function barrido(cv,w,id){
     return mejor;
   }catch(e){return null}finally{await w.setParameters({tessedit_pageseg_mode:'7'}).catch(()=>{})}
 }
-async function leerFoto(f,guia){medirUso('foto');
-  if(!f)return; tab(0);
+// sal: al escanear varias seguidas, a dónde va el resultado {carta(c, cómo se leyó), duda(nombres)}; sin él, se muestra en pantalla
+async function leerFoto(f,guia,sal){medirUso('foto');
+  if(!f)return; if(!sal)tab(0); const mostrar=sal?c=>sal.carta(c,FOTOAV):show,est=sal?()=>{}:estado,Q=sal?{}:$('q');
   // Algunos sistemas no informan el tipo de un .webp: en ese caso se mira la extensión.
-  if(!(FOTO.test(f.type)||(!f.type&&/\.(png|jpe?g|webp)$/i.test(f.name||'')))){run++; FOTOAV=null; verRes(false); msg(''); estado('formato',{nombre:f.name||''}); return}
-  const id=++run; if(cur)URL.revokeObjectURL(cur); const url=cur=URL.createObjectURL(f); $('thumb').src=url; $('thumb').style.display='block'; $('slot').classList.add('foto'); FOTOAV=null; verRes(false); $('sug').innerHTML=''; msg(''); estado('leyendo',{url,paso:2});
-  const paso3=()=>{if(id===run&&ESTADO&&ESTADO.tipo==='leyendo'&&ESTADO.d.paso!==3)estado('leyendo',{url,paso:3})};
+  if(!(FOTO.test(f.type)||(!f.type&&/\.(png|jpe?g|webp)$/i.test(f.name||'')))){if(sal)return sal.duda([]); run++; FOTOAV=null; verRes(false); msg(''); estado('formato',{nombre:f.name||''}); return}
+  const id=++run; const url=sal?sal.url:URL.createObjectURL(f); FOTOAV=null; if(!sal){if(cur)URL.revokeObjectURL(cur); cur=url; $('thumb').src=url; $('thumb').style.display='block'; $('slot').classList.add('foto'); verRes(false); $('sug').innerHTML=''; msg(''); estado('leyendo',{url,paso:2})}
+  const paso3=()=>{if(!sal&&id===run&&ESTADO&&ESTADO.tipo==='leyendo'&&ESTADO.d.paso!==3)estado('leyendo',{url,paso:3})};
   try{
     // los nombres locales, si llegan a tiempo, ahorran las consultas a Scryfall; si tardan más de 1,5 s, esta foto consulta igual
     const [im,w]=await Promise.all([load(url),worker(),Promise.race([cargarNombres(),new Promise(r=>setTimeout(r,1500))])]);
@@ -6306,7 +6356,7 @@ async function leerFoto(f,guia){medirUso('foto');
     const carta=R.length&&R[0][1]>=.72&&R.im&&R.im!==im?R.im:dets[0]?vistaDe(im,dets[0])():R.im&&R.im!==im?R.im:null; FOTODET={dets,usada:carta&&carta.q};
     if(!(R.length&&R[0][1]>=.72)&&carta){
       SOLA=null; SETL=null; paso3(); const c=await leerColeccion(im,carta,w,id,null); if(id!==run)return;
-      if(c){const u=await urlDe(carta); $('q').value=fname(c); FOTOAV={tipo:'solonum',url:u}; await show(c,u,'',id); return}
+      if(c){const u=await urlDe(carta); Q.value=fname(c); FOTOAV={tipo:'solonum',url:u}; await mostrar(c,u,'',id); return}
     }
     if(R.length&&R[0][1]>=.72){
       const c0=await find(R[0][0]); paso3();
@@ -6315,21 +6365,22 @@ async function leerFoto(f,guia){medirUso('foto');
       if(!(cn&&fname(cn)===fname(c0))&&L&&fname(L)!==fname(c0)){
         const nl=[L.name,L.flavor_name,L.printed_name,...(L.card_faces||[]).flatMap(f=>[f.name,f.flavor_name,f.printed_name])].filter(Boolean);
         const sL=Math.max(0,...TXT.flatMap(t=>nl.map(n=>simV(t,n))));
-        if(R[0][1]<.9||R.c<60||sL>=R[0][1]-1e-6){const u=await urlDe(carta); $('q').value=fname(L); FOTOAV={tipo:'solonum',url:u}; await show(L,u,'',id); return}
+        if(R[0][1]<.9||R.c<60||sL>=R[0][1]-1e-6){const u=await urlDe(carta); Q.value=fname(L); FOTOAV={tipo:'solonum',url:u}; await mostrar(L,u,'',id); return}
       }
-      if(cn&&fname(cn)===fname(c0)){const u=await urlDe(carta); $('q').value=R[0][0]; FOTOAV={tipo:'num',url:u,p:Math.round(R[0][1]*100)}; await show(cn,u,'',id); return}
+      if(cn&&fname(cn)===fname(c0)){const u=await urlDe(carta); Q.value=R[0][0]; FOTOAV={tipo:'num',url:u,p:Math.round(R[0][1]*100)}; await mostrar(cn,u,'',id); return}
       // Para comparar el arte y para el símbolo de doble cara sirve más la carta enderezada que la foto entera.
       const ver=carta?await urlDe(carta):url;
-      const v=await bestPrint(fname(c0),ver); if(id!==run)return; $('q').value=R[0][0];
-      FOTOAV={tipo:'leido',url:ver,p:Math.round(R[0][1]*100),visual:!!v}; await show(v||c0,ver,'',id);
+      const v=await bestPrint(fname(c0),ver); if(id!==run)return; Q.value=R[0][0];
+      FOTOAV={tipo:'leido',url:ver,p:Math.round(R[0][1]*100),visual:!!v}; await mostrar(v||c0,ver,'',id);
     }else{
       if(dets[0]){let cv=vistaDe(im,dets[0])(),b=await barrido(cv,w,id); if(!b&&id===run){cv=vistaDe(im,dets[0],true)(); b=await barrido(cv,w,id)} if(id!==run)return;
-        if(b){paso3(); const ver=await urlDe(cv); const v=await bestPrint(b[0],ver); if(id!==run)return; $('q').value=b[0]; FOTOAV={tipo:'leido',url:ver,p:Math.round(b[1]*100),visual:!!v}; await show(v||await find(b[0]),ver,'',id); return}}
+        if(b){paso3(); const ver=await urlDe(cv); const v=await bestPrint(b[0],ver); if(id!==run)return; Q.value=b[0]; FOTOAV={tipo:'leido',url:ver,p:Math.round(b[1]*100),visual:!!v}; await mostrar(v||await find(b[0]),ver,'',id); return}}
       const sg=R.filter(r=>r[1]>=.45).slice(0,3); if(!sg.length)throw 0;
+      if(sal)return sal.duda(sg.map(([n])=>n));
       const loc=carta?await urlDe(carta):url; if(id!==run)return;
       estado('duda',{url:loc,L:sg.map(([n])=>n)});
     }
-  }catch(err){if(id===run){msg(''); estado('noleer',{url})}}
+  }catch(err){if(sal)return sal.duda([]); if(id===run){msg(''); estado('noleer',{url})}}
 }
 $('file').onchange=e=>{leerFoto(e.target.files[0]); e.target.value=''};
 $('filecam').onclick=()=>worker().catch(()=>{}); $('filecam').onchange=e=>{leerFoto(e.target.files[0]); e.target.value=''};   // permite volver a elegir la misma foto
@@ -6337,11 +6388,11 @@ $('filecam').onclick=()=>worker().catch(()=>{}); $('filecam').onchange=e=>{leerF
    Si el navegador deja usar la cámara en vivo, se abre a pantalla completa con un marco del tamaño de una carta.
    Al disparar se recorta el marco (con un poco de margen) y se le pasa a la lectura cuál era el marco dentro del recorte.
    Si no hay cámara en vivo o se niega el permiso, se usa la cámara del sistema como antes. */
-const CAM={st:null};
+const CAM={st:null},SER={on:false,dest:'',L:[],lee:false,sigue:false,calla:false,falla:false,hecho:false,n:0};
 const camSoportada=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext);
 function camParar(){if(CAM.st){CAM.st.getTracks().forEach(t=>t.stop()); CAM.st=null} $('camvideo').srcObject=null; $('camtiro').disabled=true; $('cammarco').classList.remove('lista')}
 async function abrirCamara(){
-  worker().catch(()=>{}); const d=$('cam'),v=$('camvideo'),luz=$('camluz');
+  worker().catch(()=>{}); if(!SER.sigue)SER.dest=TQ.espera||''; serModo(!!TQ.espera||SER.sigue); SER.sigue=false; const d=$('cam'),v=$('camvideo'),luz=$('camluz');
   luz.hidden=true; luz.setAttribute('aria-pressed','false'); d.showModal();
   try{
     CAM.st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}});
@@ -6353,7 +6404,7 @@ async function abrirCamara(){
     if(cap.torch)luz.hidden=false;
     $('camtiro').focus();
   }catch(e){
-    camParar(); d.close(); msg(tx('camError'));
+    camParar(); if(SER.on){SER.falla=true; d.close(); return} d.close(); msg(tx('camError'));
     $('filecam').click();   // respaldo: la cámara del sistema
   }
 }
@@ -6367,11 +6418,12 @@ function camTomar(){
   cv.getContext('2d').drawImage(v,x0,y0,x1-x0,y1-y0,0,0,cv.width,cv.height);
   const guia={x:(fx-x0)/cv.width,y:(fy-y0)/cv.height,w:fw/cv.width,h:fh/cv.height};
   const fl=$('camflash'); fl.classList.remove('si'); void fl.offsetWidth; fl.classList.add('si');
+  if(SER.on){cv.toBlob(b=>{if(b)serSumar(b,guia)},'image/jpeg',.92); try{navigator.vibrate&&navigator.vibrate(25)}catch(e){} return}
   cv.toBlob(b=>{camParar(); $('cam').close(); if(b)leerFoto(b,guia)},'image/jpeg',.92);
 }
 $('camlbl').addEventListener('click',e=>{cargarNombres(); if(camSoportada()){e.preventDefault(); abrirCamara()}});
 // Botón grande y botón flotante: la cámara guiada si se puede; si no, la cámara del sistema (el mismo campo que «Sacar foto»)
-const escanear=()=>{cargarNombres(); if(camSoportada())abrirCamara(); else $('filecam').click()};
+const escanear=()=>{cargarNombres(); if(camSoportada())abrirCamara(); else if(TQ.espera)abrirSer(); else $('filecam').click()};
 $('escanear').onclick=escanear; $('camflot').onclick=escanear;
 // El flotante aparece solo cuando el botón grande quedó fuera de la pantalla, en el Identificador
 {let fuera=false; const ver=()=>{$('camflot').hidden=!(fuera&&!$('p1').hidden&&getComputedStyle($('escaneo')).display!=='none')};
@@ -6380,7 +6432,7 @@ $('escanear').onclick=escanear; $('camflot').onclick=escanear;
 document.querySelector('label[for="file"]').addEventListener('click',()=>cargarNombres());   // mientras se elige el archivo, se van bajando los nombres
 $('camtiro').onclick=camTomar;
 $('camx').onclick=()=>$('cam').close();
-$('cam').addEventListener('close',camParar);   // también con la tecla Esc o el gesto de volver
+$('cam').addEventListener('close',()=>{camParar(); if(typeof serCerroCam==='function')serCerroCam()});   // también con la tecla Esc o el gesto de volver
 $('camluz').onclick=async()=>{const b=$('camluz'),on=b.getAttribute('aria-pressed')!=='true',tr=CAM.st&&CAM.st.getVideoTracks()[0];
   try{await tr.applyConstraints({advanced:[{torch:on}]}); b.setAttribute('aria-pressed',String(on))}catch(e){b.hidden=true}};
 /* Soltar o pegar una foto */
@@ -9135,13 +9187,13 @@ function colVer(){   // lo que se muestra: búsqueda, repetidas y orden
   const o={nuevas:(a,b)=>b[0].a-a[0].a||b[1]-a[1],valor:(a,b)=>colPrecio(b[0])*b[0].q-colPrecio(a[0])*a[0].q,nombre:(a,b)=>a[0].v.localeCompare(b[0].v,LANG),edicion:(a,b)=>b[0].y.localeCompare(a[0].y)||a[0].sn.localeCompare(b[0].sn)||a[0].num.localeCompare(b[0].num,'en',{numeric:true})}[COL.orden];
   return V.sort(o)}
 const colEd=x=>x.sn+(!x.y||x.sn.endsWith(x.y)?'':' '+x.y)+' · #'+x.num;
-function colFila(x,i){const p=colPrecio(x),P=TQ.imp.get(x.n);
-  return '<li data-i0="'+i+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" width="52" height="72" loading="lazy">':'<span class="tqsi"></span>')+'<div class="tqm"><b>'+esc(x.v)+'</b>'+
+function colFila(x,i,rev){const p=colPrecio(x),P=TQ.imp.get(x.n);
+  return '<li data-i0="'+i+'">'+(rev&&rev.duda?'<span class="serpar">':'')+(x.img?'<img src="'+esc(x.img)+'" alt="" width="52" height="72" loading="lazy">':'<span class="tqsi"></span>')+(rev&&rev.duda?'<img src="'+esc(rev.foto)+'" alt="'+esc(tx('serTuFoto'))+'" width="52" height="72"></span>':'')+'<div class="tqm"><b>'+esc(x.v)+'</b>'+
     (x.abre&&P?'<select class="tqed" aria-label="'+esc(tx('tqEd',x.v))+'">'+P.map(c=>{const k=c.set+'|'+c.collector_number; return '<option value="'+esc(k)+'"'+(k===x.set+'|'+x.num?' selected':'')+'>'+esc(c.set_name+' '+(c.released_at||'').slice(0,4)+' · #'+c.collector_number+(refUsd(c.prices)?' · '+plata(refUsd(c.prices)):''))+'</option>'}).join('')+'</select>'
       :'<button type="button" class="tqed coled" aria-label="'+esc(tx('tqEd',x.v)+': '+colEd(x))+'"><span>'+esc(colEd(x))+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>')+
     '<div class="tqf"><span class="tqq"><button type="button" class="tqmenos" aria-label="'+esc(tx('tqMenos',x.v))+'"'+(x.q<2?' disabled':'')+'>−</button><b>'+x.q+'</b><button type="button" class="tqmas" aria-label="'+esc(tx('tqMas',x.v))+'">+</button></span>'+
     (x.usd&&x.usdf?'<label class="tqfo"><input type="checkbox"'+(x.foil?' checked':'')+'>'+esc(tx('tqFoil'))+'</label>':x.usdf?'<span class="tqfo">'+esc(tx('tqFoil'))+'</span>':'')+
-    '<span class="colpr"><b>'+esc(p?plata(p*x.q):tx('sinPrecioT'))+'</b>'+(p&&x.q>1?'<small>'+esc(tx('colCada',plata(p)))+'</small>':'')+'</span></div><button type="button" class="lnk coldoy">'+esc(tx('colDoy'))+'</button></div><button type="button" class="tqqu" aria-label="'+esc(tx('tqQuitar',x.v))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>'}
+    '<span class="colpr"><b>'+esc(p?plata(p*x.q):tx('sinPrecioT'))+'</b>'+(p&&x.q>1?'<small>'+esc(tx('colCada',plata(p)))+'</small>':'')+'</span></div>'+(rev?(rev.duda?'<small class="falta">'+esc(tx('serEdD'))+'</small>':''):'<button type="button" class="lnk coldoy">'+esc(tx('colDoy'))+'</button>')+'</div><button type="button" class="tqqu" aria-label="'+esc(tx('tqQuitar',x.v))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>'}
 function colPintar(){
   if(!$('coldlg').open)return; const n=colN(),hay=n>0,T=colTotal(),V=colVer(),U=$('cols');
   $('colres').textContent=COL.act?tx('colAct',...COL.act):tx('colRes',n,COL.L.length); $('coltot').innerHTML=hay?esc(plata(T))+(tasa()&&T?'<small>USD '+numP(T)+'</small>':''):'';
@@ -9165,16 +9217,18 @@ $('colfoto').onclick=()=>{TQ.espera='c'; $('coldlg').close(); tqBarras(); tab(0)
 $('colf').addEventListener('input',()=>{COL.f=$('colf').value.trim(); COL.tope=60; colPintar()}); $('colo').onchange=()=>{COL.orden=$('colo').value; COL.tope=60; colPintar(); $('colo').focus()};
 $('colrep').onclick=()=>{COL.rep=!COL.rep; COL.tope=60; colPintar()}; $('colmasb').onclick=()=>{const k=COL.tope; COL.tope+=60; colPintar(); const li=$('cols').children[k],b=li&&li.querySelector('button'); if(b)b.focus({preventScroll:true})};
 $('colvac').onclick=()=>{if(COL.antes){COL.L=COL.antes; COL.antes=null} else{COL.antes=COL.L; COL.L=[]} colAviso(''); colGuardar(); colCambio()};
-{const U=$('cols'),de=e=>{const li=e.target.closest('li[data-i0]'); return li?COL.L[+li.dataset.i0]:null},fin=(x,q)=>{colGuardar(); colCambio(); const li=U.querySelector('li[data-i0="'+COL.L.indexOf(x)+'"]'),b=li&&li.querySelector(q); if(b)(b.disabled?li.querySelector('.tqmas'):b).focus({preventScroll:true})};
+// Edición, cantidad, foil y quitar: iguales en la colección y en la revisión de lo escaneado. G: {L(): lista, cambio(): guardar y repintar, quitar(x), aviso(t)}
+function colTarjetas(U,G){const de=e=>{const li=e.target.closest('li[data-i0]'); return li?G.L()[+li.dataset.i0]:null},fin=(x,q)=>{G.cambio(); const li=U.querySelector('li[data-i0="'+G.L().indexOf(x)+'"]'),b=li&&li.querySelector(q); if(b)(b.disabled?li.querySelector('.tqmas'):b).focus({preventScroll:true})};
   U.addEventListener('click',async e=>{const b=e.target.closest('button'),x=b&&de(e); if(!x)return;
     if(b.matches('.tqmenos')){x.q=Math.max(1,x.q-1); fin(x,'.tqmenos')} else if(b.matches('.tqmas')){x.q=Math.min(9999,x.q+1); fin(x,'.tqmas')}
-    else if(b.matches('.tqqu')){COL.antes=colFoto(); COL.L.splice(COL.L.indexOf(x),1); colGuardar(); colCambio(); colAviso(tx('colQuitada',x.v)); $('colvac').focus({preventScroll:true})}
-    else if(b.matches('.coled')){b.disabled=true; try{await tqImpresiones(x.n); COL.L.forEach(y=>delete y.abre); x.abre=1; fin(x,'.tqed'); const s=U.querySelector('select.tqed'); try{s.showPicker()}catch(e){}}catch(err){b.disabled=false; colAviso(tx('tqRed'))}}
+    else if(b.matches('.tqqu'))G.quitar(x)
+    else if(b.matches('.coled')){b.disabled=true; try{await tqImpresiones(x.n); G.L().forEach(y=>delete y.abre); x.abre=1; fin(x,'.tqed'); const s=U.querySelector('select.tqed'); try{s.showPicker()}catch(e){}}catch(err){b.disabled=false; G.aviso(tx('tqRed'))}}
     else if(b.matches('.coldoy')){const L=TQ.d,ya=L.find(y=>y.n===x.n&&y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(ya)ya.q=Math.min(99,x.q,ya.q+1); else L.unshift({n:x.n,v:x.v,q:1,foil:x.foil,man:null,set:x.set,num:x.num,sn:x.sn,y:x.y,usd:x.usd,usdf:x.usdf,img:x.img}); if(!TQ.t)TQ.t=Date.now(); TQ.antes=null; tqGuardar(); b.textContent=tx('colEnT')+(ya&&ya.q>1?' (×'+ya.q+')':'')}});
   U.addEventListener('change',e=>{const x=de(e); if(!x)return;
-    if(e.target.matches('.tqed')){const p=(TQ.imp.get(x.n)||[]).find(p=>p.set+'|'+p.collector_number===e.target.value); delete x.abre; if(p){const fo=x.foil; tqPoner(x,p); if(x.usd&&x.usdf)x.foil=fo}}
+    if(e.target.matches('.tqed')){const p=(TQ.imp.get(x.n)||[]).find(p=>p.set+'|'+p.collector_number===e.target.value); delete x.abre; x.seg=1; if(p){const fo=x.foil; tqPoner(x,p); if(x.usd&&x.usdf)x.foil=fo}}
     else if(e.target.matches('.tqfo input'))x.foil=e.target.checked; else return;
-    const ya=COL.L.find(y=>y!==x&&y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(ya){ya.q=Math.min(9999,ya.q+x.q); COL.L.splice(COL.L.indexOf(x),1); fin(ya,'.coled')} else fin(x,e.target.matches('.tqed')?'.coled':'.tqfo input')})}
+    const ya=G.L().find(y=>y!==x&&y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(ya){ya.q=Math.min(9999,ya.q+x.q); G.quitarSolo(x); fin(ya,'.coled')} else fin(x,e.target.matches('.tqed')?'.coled':'.tqfo input')})}
+colTarjetas($('cols'),{L:()=>COL.L,quitarSolo(x){COL.L.splice(COL.L.indexOf(x),1)},cambio(){colGuardar(); colCambio()},aviso:colAviso,quitar(x){COL.antes=colFoto(); COL.L.splice(COL.L.indexOf(x),1); colGuardar(); colCambio(); colAviso(tx('colQuitada',x.v)); $('colvac').focus({preventScroll:true})}});
 // Suma una carta escrita: mismas sugerencias que el intercambio
 tqBuscador($('colq'),$('coll'),$('colm'),'colo',async(c,v)=>{const x=await colSumar(c,v); return tx('colSumada',x.v,x.q)});
 /* Importar: lista de mazo o CSV (Moxfield, Archidekt, ManaBox y similares) */
@@ -9200,6 +9254,51 @@ $('colig').onclick=async()=>{const t=$('colit').value.trim(); if(!t||$('colig').
   try{const r=await colImportar(t); $('colim').textContent=r?tx('colListo',r.n,r.falta):tx('colNoLista'); if(r&&r.n){$('colit').value=r.falta.join('\n'); COL.orden='nuevas'; colPintar(); if(!r.falta.length){$('colimp').close(); colAviso(tx('colListo',r.n,[]))}}}catch(e){$('colim').textContent=tx('tqRed')} $('colig').disabled=false};
 $('colexp').onclick=()=>{const c=t=>/[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
   dl('mi-coleccion.csv','\ufeff'+['Count,Name,Edition,Condition,Language,Foil,Collector Number'].concat(COL.L.map(x=>[x.q,c(x.n),x.set,'Near Mint','English',x.foil?'foil':'',c(x.num)].join(','))).join('\r\n'),'text/csv;charset=utf-8')};
+/* ---- Escanear varias cartas seguidas ----
+   La cámara queda abierta: cada disparo entra en una cola y se lee mientras se encuadra la próxima. Al terminar se revisa todo junto y recién ahí
+   se suma a la colección o al intercambio. SER.L: [{est:'lee'|'ok'|'duda', url: la foto, ops: nombres posibles, x: la tarjeta}] */
+const serOks=()=>SER.L.filter(i=>i.est==='ok'),serX=()=>serOks().map(i=>i.x);
+function serModo(on){SER.on=on; document.querySelectorAll('.sermodo button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.m==='1')===on))); if(on&&TQ.espera)SER.dest=TQ.espera; serPintarCam()}
+document.querySelector('.sermodo').onclick=e=>{const b=e.target.closest('button'); if(b)serModo(b.dataset.m==='1')};
+function serPintarCam(){
+  const n=SER.L.reduce((a,i)=>a+(i.est==='ok'?i.x.q:1),0); $('serbar').hidden=!SER.on||!SER.L.length; $('camayuda').textContent=tx(SER.on?'serAyuda':'camAyuda'); $('camx').textContent=SER.on&&n?tx('serListo',n):tx('cancelar'); $('camx').classList.toggle('listo',!!(SER.on&&n));
+  $('serch').innerHTML=SER.L.slice(-6).reverse().map(i=>'<li class="'+i.est+'"><img src="'+esc(i.est==='ok'&&i.x.img||i.url)+'" alt=""><span><b>'+esc(i.est==='ok'?i.x.v+(i.x.q>1?' ×'+i.x.q:''):tx(i.est==='lee'?'serLee':'serNoLeida'))+'</b>'+(i.est==='ok'?'<small>'+esc(colPrecio(i.x)?plata(colPrecio(i.x)):tx('sinPrecioT'))+'</small>':'')+'</span></li>').join('')}
+function serSumar(f,guia){SER.L.push({est:'lee',url:URL.createObjectURL(f),f,guia,ops:[]}); serPintar(); serLeer()}
+async function serLeer(){
+  if(SER.lee)return; SER.lee=true; medirUso('escanear-varias');
+  for(let i;i=SER.L.find(i=>i.est==='lee');){let hecho=false; const f=i.f; i.f=null;
+    try{await leerFoto(f,i.guia,{url:i.url,duda(ops){hecho=true; i.est='duda'; i.ops=ops},async carta(c,av){await serCarta(i,c,!av||av.tipo!=='leido',!av||av.tipo!=='leido'||av.visual); hecho=true}})}catch(e){}
+    if(!hecho){i.est='duda'; i.ops=[]} serPintar()}
+  SER.lee=false}
+async function serCarta(i,c,segura,exacta){   // segura: la edición se leyó de la línea de colección; exacta: se reconoció por la imagen
+  const p=await tqElegir(c,exacta),x={n:p.name,v:c.lang==='es'?nombreVisto(c):colEs(p.name),q:1,foil:false,a:Date.now(),seg:segura?1:0}; tqPoner(x,p);
+  const ya=serX().find(y=>y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(ya&&SER.L.includes(i)){ya.q++; serQuitar(i); return} i.x=x; i.est='ok'}
+const serQuitar=i=>{const k=SER.L.indexOf(i); if(k>=0)SER.L.splice(k,1); URL.revokeObjectURL(i.url)};
+function serPintar(){serPintarCam(); if(!$('serdlg').open)return;
+  const O=serX(),n=O.reduce((a,x)=>a+x.q,0),T=O.reduce((a,x)=>a+x.q*colPrecio(x),0),l=SER.L.filter(i=>i.est==='lee').length,D=SER.L.filter(i=>i.est==='duda'),U=$('sers'),act=document.activeElement,esc0=act&&act.matches&&act.matches('.serin')?[act.closest('li').dataset.s,act.value]:null,vals=new Map([...U.querySelectorAll('.serin')].map(e=>[e.closest('li').dataset.s,e.value]));
+  SER.L.forEach(i=>i.k=i.k||++SER.n); $('serres').textContent=tx('serRes',n,l,D.length); $('sertot').innerHTML=T?esc(plata(T))+(tasa()?'<small>USD '+numP(T)+'</small>':''):''; $('sernota').hidden=!SER.L.length;
+  U.innerHTML=!SER.L.length?'<li class="tqnada">'+esc(tx('serVacia'))+'</li>':D.map(i=>'<li class="serdu" data-s="'+i.k+'"><img src="'+esc(i.url)+'" alt="" width="72" height="100"><div class="tqm"><b>'+esc(tx('serNo'))+'</b><small>'+esc(tx(i.ops.length?'serNoD':'serNoD2'))+'</small>'+(i.ops.length?'<div class="serops">'+i.ops.map(o=>'<button type="button" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div>':'')+'<form class="serfo"><input type="text" class="serin" autocomplete="off" aria-label="'+esc(tx('serEsc'))+'" placeholder="'+esc(tx('serEsc'))+'" value="'+esc(vals.get(String(i.k))||'')+'"><button>'+esc(tx('serOk'))+'</button></form></div><button type="button" class="tqqu" aria-label="'+esc(tx('tqQuitar',tx('serNo')))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>').join('')
+    +SER.L.filter(i=>i.est==='lee').map(i=>'<li class="serle"><img src="'+esc(i.url)+'" alt="" width="52" height="72"><div class="tqm"><b>'+esc(tx('serLee'))+'</b></div></li>').join('')+O.map((x,i)=>colFila(x,i,{duda:!x.seg,foto:serOks()[i].url})).reverse().join('');
+  U.classList.toggle('vacia',!SER.L.length); if(esc0){const e=U.querySelector('li[data-s="'+esc0[0]+'"] .serin'); if(e)e.focus({preventScroll:true})}
+  document.querySelectorAll('.seracc button').forEach(b=>{b.hidden=!!SER.dest&&b.dataset.d!==SER.dest; b.disabled=!O.length||l>0; b.classList.toggle('alt',!SER.dest&&b.dataset.d!=='c')})}
+function abrirSer(){if(!$('serdlg').open)$('serdlg').showModal(); cargarNombres().catch(()=>{}); serPintar()}
+function serCerroCam(){if(!SER.on)return; const falla=SER.falla; SER.falla=false; SER.on=false; TQ.espera=null; tqBarras();
+  if(SER.L.length||falla){abrirSer(); if(falla)$('serres').textContent=tx('serSinCam')} else serVolver('')}
+function serVolver(t){const d=SER.dest; SER.dest=''; if(d==='c'){abrirCol(); colAviso(t)} else if(d){abrirTrueque(); if(t)$('tqm'+d).textContent=t}}   // a la ventana desde donde se empezó
+document.querySelector('.seracc').onclick=e=>{const b=e.target.closest('button[data-d]'); if(!b)return; const d=b.dataset.d,O=serX(),n=O.reduce((a,x)=>a+x.q,0); if(!n)return;
+  const limpia=x=>{const y={...x}; delete y.seg; delete y.abre; return y};
+  if(d==='c'){COL.antes=colFoto(); O.forEach(x=>{const ya=COL.L.find(y=>y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(ya){ya.q=Math.min(9999,ya.q+x.q); ya.a=x.a} else COL.L.push(limpia(x))}); if(!COL.t)COL.t=Date.now(); if(!colGuardar()){COL.L=COL.antes; COL.antes=null; return} colPersistir(); colCambio()}
+  else{O.forEach(x=>{const ya=TQ[d].find(y=>y.n===x.n&&y.set===x.set&&y.num===x.num&&y.foil===x.foil&&y.man===null); if(ya)ya.q=Math.min(99,ya.q+x.q); else TQ[d].unshift({...limpia(x),q:Math.min(99,x.q),man:null})}); if(!TQ.t)TQ.t=Date.now(); TQ.antes=null; tqGuardar()}
+  serOks().forEach(serQuitar); const q=SER.L.length,t=tx('serSumo',n,q); if(q){serPintar(); $('serres').textContent=t} else{SER.hecho=true; $('serdlg').close(); SER.dest=d; serVolver(t)}};
+$('serx').onclick=()=>$('serdlg').close(); $('serdlg').addEventListener('close',()=>{if(SER.hecho){SER.hecho=false; return} if(SER.calla){SER.calla=false; return} if(SER.L.length)aviso2(tx('serQueda')); serVolver('')});
+$('sercam').onclick=()=>{if(!camSoportada()){$('serfot').click(); return} SER.sigue=true; SER.calla=true; $('serdlg').close(); abrirCamara()};
+$('serfotb').onclick=()=>$('serfot').click(); $('colif2').onclick=()=>{SER.dest='c'; $('colimp').close(); $('coldlg').close(); abrirSer(); $('serfot').click()};
+$('serfot').onchange=()=>{const F=[...$('serfot').files].slice(0,60); $('serfot').value=''; F.forEach(f=>serSumar(f,null))};
+colTarjetas($('sers'),{L:serX,quitarSolo(x){serQuitar(SER.L.find(i=>i.x===x))},cambio:serPintar,aviso:t=>{$('serres').textContent=t},quitar(x){serQuitar(SER.L.find(i=>i.x===x)); serPintar()}});
+{const U=$('sers'),de=e=>{const li=e.target.closest('li[data-s]'); return li&&SER.L.find(i=>String(i.k)===li.dataset.s)};
+  const usar=async(i,t)=>{const li=U.querySelector('li[data-s="'+i.k+'"]'),m=li.querySelector('small'); m.textContent=tx('tqBusc'); try{const c=await find(t); if(!c)throw 0; await serCarta(i,c,false,false); serPintar()}catch(e){m.textContent=RED.caida?tx('tqRed'):tx('tqNo',t)}};
+  U.addEventListener('click',e=>{const i=de(e),b=e.target.closest('button'); if(!i||!b)return; if(b.dataset.o)usar(i,b.dataset.o); else if(b.matches('.tqqu')){serQuitar(i); serPintar()}});
+  U.addEventListener('submit',e=>{e.preventDefault(); const i=de(e),t=e.target.querySelector('.serin').value.trim(); if(i&&t)usar(i,t)})}
 /* En el mazo: cuántas cartas ya tiene y cuáles faltan (sin las tierras básicas; vale cualquier edición) */
 function colFaltan(){const M=new Map(); TL.forEach(t=>{if(t.e.grupo!=='Mazo'||!t.c||esBasica(t))return; const n=fname(t.c),k=colK(n),o=M.get(k)||{n,v:nombreVisto(t.vista||t.c),q:0,usd:BARATO.get(n)||refUsd(t.c.prices||PRC.get(dkey(t.c.set,t.c.collector_number)))||0}; o.q+=t.e.q; M.set(k,o)});
   let pide=0,hay=0; const F=[]; for(const [k,o] of M){const h=Math.min(o.q,COL.L.reduce((a,x)=>a+(colK(x.n)===k?x.q:0),0)); pide+=o.q; hay+=h; if(o.q>h)F.push({...o,q:o.q-h})} return {pide,hay,F:F.sort((a,b)=>b.usd*b.q-a.usd*a.q)}}
