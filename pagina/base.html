@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("arranque");setTimeout(function(){document.documentElement.classList.remove("arranque")},2500)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomía de una Carta</title>
+<meta name="description" content="Identifica una carta de Magic: The Gathering, conoce su diseño y todas sus impresiones, carga tu mazo, elige el diseño de cada carta e imprímelo en PDF.">
+<meta name="theme-color" content="#e2eae5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1f1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="icono.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Dirección completa de la imagen para compartir: así la muestran WhatsApp y las redes. Si cambia el sitio, actualízala -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anatomía de una Carta">
+<meta property="og:description" content="Identifica cartas de Magic, elige el diseño de cada carta de tu mazo e imprímelo en PDF a tamaño real.">
+<meta property="og:image" content="https://anatomiadeunacarta.com/compartir.png?v=2026-12-13">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anatomía de una Carta: identifica cartas de Magic y elige el diseño de tu mazo">
+<meta property="og:url" content="https://anatomiadeunacarta.com/">
+<link rel="canonical" href="https://anatomiadeunacarta.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{const t=localStorage.getItem('mtg-tema'); if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://api.scryfall.com" crossorigin>
+<link rel="preconnect" href="https://cards.scryfall.io" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fuentes sin bloquear el primer dibujo: se ve la letra de respaldo y cambia al llegar la descarga -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap"></noscript>
+<style>
+@@estilos@@
+</style>
+<script src="/medir.js" defer></script>
+</head>
+<body>
+<main>
+@@secciones@@
+</main>
+<script>
+@@codigo@@
+</script>
+</body>
+</html>

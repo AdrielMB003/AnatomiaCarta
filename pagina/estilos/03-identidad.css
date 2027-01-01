@@ -1,0 +1,23 @@
+/* ===== Identidad «Paño y bronce» =====
+   El paño verde de una mesa de juego, con dorado de bronce. Títulos en Barlow Condensed, texto en Barlow.
+   Criterio de controles: los óvalos son acciones; las pestañas van subrayadas o unidas a su panel;
+   lo que se elige o alterna (filtros, vistas) usa esquinas casi rectas. */
+:root{--fondo:#e2eae5;--banda:#dbe5df;--bg:#eef3ef;--card:#ffffff;--ink:#12302a;--mut:#4f6a60;--line:#cfdcd5;--soft:#e2ebe5;--acc:#d4a64a;--acc-ink:#1a1406;--link:#7a5710;--gold:#7a5710;--ok:#1f6b3a;--bad:#a3301e;
+  --marco:#b9cbc2;--bronce:#d4a64a;--cuero:#eef3ef;--cuero-osc:#cfdcd5;--logo-borde:#081a16;--logo-mango:#2c5249;--logo-carta:#12302a;
+  --m-w:#efe3b8;--m-w-borde:#9c8a55;--m-u:#2f6fb2;--m-b:#3a2e2a;--m-r:#c4442e;--m-g:#2f7d4a;
+  --serif:'Barlow Condensed','Arial Narrow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#0b1f1b;--banda:#0d2420;--bg:#12302a;--card:#173a33;--ink:#efe9da;--mut:#a9bdb2;--line:#2c5249;--soft:#1d443c;--link:#d4a64a;--gold:#d4a64a;--ok:#7cc495;--bad:#f0a092;--marco:#2c5249;--cuero:#12302a;--cuero-osc:#081a16;--logo-borde:#d4a64a;--logo-mango:#d4a64a;--logo-carta:#1d443c;--m-b:#5b4a40;--m-w-borde:#c9b98a}}
+:root[data-theme=dark]{--fondo:#0b1f1b;--banda:#0d2420;--bg:#12302a;--card:#173a33;--ink:#efe9da;--mut:#a9bdb2;--line:#2c5249;--soft:#1d443c;--link:#d4a64a;--gold:#d4a64a;--ok:#7cc495;--bad:#f0a092;--marco:#2c5249;--cuero:#12302a;--cuero-osc:#081a16;--logo-borde:#d4a64a;--logo-mango:#d4a64a;--logo-carta:#1d443c;--m-b:#5b4a40;--m-w-borde:#c9b98a}
+html{background:var(--fondo);scrollbar-color:var(--marco) var(--fondo)}
+body{background:var(--fondo)}
+h1,h2,h3,.tabs .tn{letter-spacing:.2px}
+@media(max-width:600px){body{padding:8px}main{padding:58px 15px 36px}.arriba{top:14px;right:14px}}
+::selection{background:color-mix(in srgb,var(--bronce) 38%,transparent)}
+h1 .logo{width:clamp(44px,6.4vw,62px);height:auto;flex:none}
+/* Adorno con los cinco colores (debajo de la presentación y en el pie) */
+.pie::before{content:"";display:block;width:58px;height:10px;margin:0 0 12px;background:radial-gradient(circle closest-side,var(--m-w) 66%,var(--m-w-borde) 70% 86%,transparent 90%) 0 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-u) 66%,transparent 74%) 25% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-b) 66%,transparent 74%) 50% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-r) 66%,transparent 74%) 75% 50%/20% 100% no-repeat,radial-gradient(circle closest-side,var(--m-g) 66%,transparent 74%) 100% 50%/20% 100% no-repeat}
+/* Marco: borde marrón con filete de bronce, como el marco del dorso */
+.dpdf{border:1px solid var(--line);border-radius:16px}
+/* Detalles chicos (los demás están en sus reglas: foco, pestaña activa, insignia ES, avisos) */
+input[type=text]:focus,input[type=search]:focus,select:focus,#deck:focus,.pdfnum input:focus{border-color:var(--bronce);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--bronce) 25%,transparent)}
+.tile .caras:hover .cw{box-shadow:0 0 0 2px color-mix(in srgb,var(--bronce) 70%,transparent)}

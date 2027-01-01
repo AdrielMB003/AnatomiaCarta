@@ -1,0 +1,74 @@
+<button class="camflot" id="camflot" data-ia="escT" aria-label="Escanear una carta" hidden><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></button>
+<dialog id="cam" class="cam" aria-labelledby="camayuda">
+  <div class="sermodo" role="group" data-ia="serModo" aria-label="Cuántas cartas"><button type="button" data-m="0" data-i="serUna">Una carta</button><button type="button" data-m="1" data-i="serVarias">Varias seguidas</button></div><div class="camvista"><video id="camvideo" playsinline muted autoplay></video><div class="cammarco" id="cammarco"><i></i><i></i><i></i><i></i><b></b></div><div class="camflash" id="camflash"></div></div>
+  <div class="serbar" id="serbar" hidden><ul id="serch" aria-live="polite"></ul></div>
+  <p class="camayuda" id="camayuda" data-i="camAyuda">Encuadra la carta dentro del marco, con el nombre en la franja de arriba. Evita los reflejos.</p>
+  <div class="cambotones"><button class="camsec" id="camx" data-i="cancelar">Cancelar</button><button class="camdisparo" id="camtiro" data-ia="camTiro" aria-label="Sacar la foto" disabled></button><button class="camsec" id="camluz" aria-pressed="false" data-i="camLuz" hidden>Linterna</button></div>
+</dialog>
+<dialog id="serdlg" class="tqdlg coldlg serdlg" aria-labelledby="serH">
+  <div class="tqcab"><div class="tqcabt"><h2 id="serH" data-i="serT">Cartas escaneadas</h2><p id="serres" role="status"></p></div><b class="tqtot" id="sertot"></b><button type="button" class="dsx" id="serx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="sernota" id="sernota" data-i="serNota">Revisa que cada carta y su edición sean las correctas antes de sumarlas.</p>
+  <div class="colcue"><ul class="tqlis" id="sers"></ul></div>
+  <div class="tqpie"><div class="tqacc sermas"><button type="button" class="alt" id="sercam" data-i="serMas">Escanear más</button><button type="button" class="alt" id="serfotb" data-i="serFotos">Elegir fotos</button></div><div class="tqacc seracc"><button type="button" data-d="c" data-i="serC">Sumar a mi colección</button><button type="button" data-d="d" data-i="serD">Sumar a lo que das</button><button type="button" data-d="r" data-i="serR">Sumar a lo que recibes</button></div><input type="file" id="serfot" accept="image/*" multiple hidden></div>
+</dialog>
+<dialog id="colimp" class="mondlg colimp" aria-labelledby="colih">
+  <div class="moncab"><h2 id="colih" data-i="colImpT">Importar cartas</h2><button type="button" class="dsx" id="colix" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="colic"><p data-i="colImpD">Pega una lista o elige un archivo .csv o .txt de Moxfield, Archidekt, ManaBox o de esta página. Se suman a lo que ya tienes.</p><textarea id="colit" rows="7" spellcheck="false" data-ia="colImpT" aria-label="Importar cartas" placeholder="1 Sol Ring&#10;4 Lightning Bolt (M10) 146"></textarea><div class="tqacc"><button type="button" class="alt" id="colia" data-i="colArch">Elegir archivo</button><button type="button" class="alt" id="colif2" data-i="serFotos">Elegir fotos</button><button type="button" id="colig" data-i="colSumarL">Sumar a mi colección</button></div><input type="file" id="colif" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden><p class="tqmsg" id="colim" role="status"></p></div>
+</dialog>
+<dialog id="pasardlg" class="mondlg colimp pasardlg" aria-labelledby="pasarh">
+  <div class="moncab"><h2 id="pasarh" data-i="paT">Pasar a otro dispositivo</h2><button type="button" class="dsx" id="pasarx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="colic" id="pasar1"><section class="paq"><h3 data-i="paSacar">Llevar lo que hay aquí</h3><p id="pasarhay"></p><div class="tqacc"><button type="button" id="pasarenv" data-i="paEnv" hidden>Enviar el archivo</button><button type="button" id="pasargua" data-i="paGua">Guardar el archivo</button></div><p class="pasarpie" id="pasarpie" data-i="paPie">Envíatelo por WhatsApp o correo. En el otro dispositivo abre esta misma pantalla y elige el archivo.</p></section>
+  <section class="paq"><h3 data-i="paTraer">Traer un archivo a este dispositivo</h3><p data-i="paTraerD">Se suma a lo que ya tienes. No borra nada.</p><div class="tqacc"><button type="button" class="alt" id="pasarabr" data-i="paAbr">Elegir el archivo</button></div></section></div>
+  <div class="colic" id="pasar2" hidden><p data-i="paTrae">El archivo trae:</p><ul class="pasarl" id="pasarl"></ul><p data-i="paTraeD">Se suma a lo que ya tienes en este dispositivo. Si una carta está en los dos, queda la cantidad más alta.</p><div class="tqacc"><button type="button" class="alt" id="pasarno" data-i="cancelar">Cancelar</button><button type="button" id="pasarsi" data-i="paSi">Sumar a este dispositivo</button></div></div>
+  <p class="pasarm" id="pasarm" role="status"></p>
+  <input type="file" id="pasararch" accept=".json,.txt,application/json,text/plain" hidden>
+</dialog>
+<dialog id="faltdlg" class="mondlg colimp" aria-labelledby="falth">
+  <div class="moncab"><h2 id="falth" data-i="faltT">Lo que te falta</h2><button type="button" class="dsx" id="faltx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="colic"><p id="faltr"></p><ul class="faltl" id="faltl"></ul><div class="tqacc"><button type="button" id="faltc" data-i="faltCop">Copiar la lista</button></div></div>
+</dialog>
+<dialog id="mondlg" class="mondlg" aria-labelledby="monh">
+  <div class="moncab"><h2 id="monh" data-i="monT">Moneda de los precios</h2><button type="button" class="dsx" id="monx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="monl" id="monl" role="radiogroup" aria-labelledby="monh"></div>
+  <p class="monn" id="monn"></p>
+</dialog>
+<dialog id="compdlg" class="compdlg2" aria-labelledby="comph">
+  <div class="c2cab"><span class="c2ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><div class="c2cabt"><h2 id="comph" data-i="compTitulo">Compartir el mazo</h2><span id="compsub"></span></div><button type="button" class="dsx" id="compx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="c2cuerpo">
+  <p class="compayuda" data-i="compAyuda">El enlace lleva la lista con tus diseños: quien lo abre ve el mismo mazo.</p>
+  <label class="c2lbl" for="compurl" data-i="compEnlaceL">Enlace del mazo</label>
+  <input id="compurl" readonly>
+  <div class="c2bot"><button type="button" id="compcopiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i="compCopiar">Copiar enlace</span></button><button type="button" class="alt" id="compsis"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i="compSistema">Compartir en otra app…</span></button><small data-i="compSiPermite">Si tu navegador lo permite.</small></div>
+  <p id="compest" role="status" aria-live="polite"></p>
+  <div class="c2lleva"><h3 data-i="compLleva">Qué lleva el enlace</h3><p class="si"><i aria-hidden="true"></i><span data-i="compLlevaSi">La lista, con el diseño que elegiste para cada carta.</span></p><p class="no"><i aria-hidden="true"></i><span data-i="compLlevaNo">Tus imágenes de «Mi versión»: quien lo abra verá en su lugar el diseño original de esa carta.</span></p><small id="compnota"></small></div>
+  </div>
+</dialog>
+<dialog id="midlg" class="midlg2" aria-labelledby="mih" aria-describedby="mip">
+  <div class="m2cab"><span class="m2ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></svg></span><h2 id="mih"></h2><button type="button" class="dsx" id="mix" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mirec">
+    <div class="milienzo" id="milienzo"><canvas id="micanvas" width="10" height="10" hidden></canvas><svg class="miquad" id="miquad" hidden aria-hidden="true"><polygon></polygon></svg><button type="button" class="miesq" data-k="0" hidden></button><button type="button" class="miesq" data-k="1" hidden></button><button type="button" class="miesq" data-k="2" hidden></button><button type="button" class="miesq" data-k="3" hidden></button><canvas class="milupa" id="milupa" width="140" height="140" hidden aria-hidden="true"></canvas><div class="micaja" id="micaja" tabindex="0" hidden data-ia="miCaja" aria-label=""><span class="mitir" aria-hidden="true"></span></div><div class="mivacio" id="mivacio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></svg><b id="mivaciot"></b><span id="mivacios"></span></div></div>
+    <div class="miopc">
+      <p id="mip"></p>
+      <div class="micaras" id="micaras" role="group" hidden><button type="button" data-cara="0" aria-pressed="true"><span data-i="miFrente">Frente</span><small></small></button><button type="button" data-cara="1" aria-pressed="false"><span data-i="miDorso">Dorso</span><small></small></button></div>
+      <div class="mifila"><button type="button" class="alt" id="miarchb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></svg><span data-i="miArchivo">Elegir archivo</span></button><button type="button" class="alt" id="mifotob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="miFoto">Sacar foto</span></button></div>
+      <input type="file" id="miarch" accept="image/*" hidden><input type="file" id="mifoto" accept="image/*" capture="environment" hidden>
+      <p id="miest" role="status" aria-live="polite"></p>
+      <p class="miesqayuda" id="miesqayuda" hidden data-i="miEsqAyuda">La lupa muestra de cerca la esquina que mueves. Con el teclado, Tab pasa de una esquina a otra y las flechas la mueven: con Mayúsculas, más rápido.</p>
+      <div class="miasi" id="miasi" hidden><div class="miasic"><small data-i="miAsi">Así queda</small><canvas id="miprev" width="112" height="156" aria-hidden="true"></canvas><small>63 × 88 mm</small></div>
+        <label class="mimodol" id="mimodol"><input type="checkbox" role="switch" id="mimodo"><span class="pista" aria-hidden="true"></span><span data-i="miSinEnderezar">Usar la foto sin enderezar</span></label><span class="miasin" id="miasin" data-i="miConEsquinas" hidden>La carta se endereza con las cuatro esquinas que marcaste.</span></div>
+      <p class="minota" data-i="miNota"></p>
+    </div>
+  </div>
+  <div class="m2pie"><span id="mipie"></span><button type="button" class="m2quitar" id="miquitar" data-i="miQuitar" hidden>Quitar mi versión</button><button type="button" class="alt" id="micancelar" data-i="miCancelar">Cancelar</button><button type="button" id="miusar" data-i="miUsar" disabled>Usar esta imagen</button></div>
+</dialog>
+<dialog id="zcarta" class="zcarta" aria-labelledby="zcnm">
+  <div class="zccab"><div><h2 id="zcnm"></h2><p id="zcinfo"></p></div><button type="button" id="zcx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="zcvis" id="zcvis"><div class="zccaja" id="zccaja"><img id="zcimg" alt=""></div></div>
+  <div class="zcacc"><button type="button" id="zcz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span></span></button><button type="button" id="zcg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="11" height="12" rx="1.5"/><path d="M10 4h5a5 5 0 0 1 5 5v3M17 9.5l3 3 3-3"/></svg><span data-i="zcGirar">Girar</span></button><button type="button" id="zcv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg><span data-i="zcVoltear">Voltear</span></button></div>
+</dialog>
+<dialog id="visor" class="visor" aria-labelledby="visornm">
+  <div class="visorcab"><h2 id="visornm"></h2><button class="alt" id="visorx" data-ia="cerrar" aria-label="Cerrar">✕</button></div>
+  <div id="visorimg" class="visorimg"></div>
+  <p class="tag" id="visorinfo"></p>
+  <div class="visornav"><button class="alt" id="visorant" data-i="anterior">‹ Anterior</button><button class="alt" id="visorsig" data-i="siguiente">Siguiente ›</button></div>
+</dialog>

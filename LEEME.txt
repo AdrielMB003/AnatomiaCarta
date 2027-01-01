@@ -8,7 +8,12 @@ Repositorio:       https://github.com/AdrielMB003/AnatomiaCarta
 QUÉ HAY EN EL REPOSITORIO
 -------------------------
 La página
-  index.html                  la página entera (diseño, código y textos en un solo archivo)
+  pagina/                     la página, separada en partes; al publicar se unen solas en index.html
+    base.html                 el esqueleto
+    secciones/                las pantallas: inicio, identificador, mazos, mis cartas, creador, ventanas
+    estilos/                  el diseño, por sección
+    codigo/                   lo que hace la página, por función (los textos en español e inglés: 01-textos.js)
+  unir_pagina.py              une las partes y revisa que no se pisen entre sí
   manifest.webmanifest        nombre, colores e íconos para instalarla en el celular
   sw.js                       la deja abrir sin conexión y guarda cada índice una sola vez por versión
   icono-192.png, icono-512.png, icono-maskable-512.png   íconos de la app instalada
@@ -61,6 +66,15 @@ lo que estaba mal, la página sigue usando lo anterior y GitHub te avisa por cor
 También se puede correr a mano: pestaña «Actions» > «Índice semanal» > «Run workflow».
 
 
+CAMBIAR ALGO DE LA PÁGINA
+-------------------------
+1. Busca la parte en la carpeta «pagina» (el número solo marca el orden; el nombre dice qué es).
+2. Edítala y guarda con «Commit changes». No subas un index.html: la publicación se corta y te avisa.
+3. «Publicar la página» une las partes, corre las pruebas y publica. Si algo falla, la página en línea queda como estaba.
+Para verla en tu computadora antes: python unir_pagina.py (escribe index.html en la misma carpeta).
+Para volver a una versión anterior: «History» del archivo en GitHub.
+
+
 CORREGIR UNA TRADUCCIÓN O AGREGAR UNA IMAGEN EN ESPAÑOL
 -------------------------------------------------------
 Desde un reporte (lo más fácil)
@@ -111,4 +125,4 @@ ARMARLO DE NUEVO DESDE CERO (otro repositorio o otra cuenta)
 3. Settings > Pages > «Build and deployment»: Source «GitHub Actions».
 4. Pestaña «Actions» > «Índice semanal» > «Run workflow» (entre 10 y 30 minutos): genera los
    índices, los guarda en la rama «indices» y publica la página.
-5. En index.html cambia la dirección de compartir.png (meta og:image) por la del sitio nuevo.
+5. En pagina/base.html cambia la dirección de compartir.png (meta og:image) por la del sitio nuevo.

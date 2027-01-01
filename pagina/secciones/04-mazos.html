@@ -1,0 +1,190 @@
+<div id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
+  <div class="dhero" id="dhero"><h1 data-i="dheroT">¿Qué mazo imprimimos?</h1><p data-i="dheroS">Pega tu lista, elige el diseño de cada carta e imprime tu mazo a tamaño real.</p></div>
+  <div class="dentrada" id="dentrada">
+    <div class="dpega">
+      <div class="edcab"><span class="edico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><h2 id="edh" data-i="editarTit">Editar la lista</h2><button type="button" class="dsx" id="edx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="edaviso" id="edaviso" hidden><i aria-hidden="true">i</i><span id="edavisot"></span><button type="button" class="alt" id="edusar" hidden></button></div>
+      <label class="lbl" for="deck"><span class="lbln" data-i="deckLbl">Pega la lista de tu mazo</span><span class="lble" data-i="listaDelMazo">Lista del mazo</span></label>
+      <div class="tawrap"><div class="lnum" id="lnum" aria-hidden="true"></div><div class="lmark" id="lmark" hidden></div><textarea id="deck" placeholder="1 Captain America, First Avenger (sld) 1726&#10;1 Sol Ring (msc) 214&#10;8 Plains (msh) 277" spellcheck="false"></textarea></div>
+      <div class="edayuda"><p data-i="edAyuda1">La lista se abre con el diseño que elegiste para cada carta: si la vuelves a cargar, se mantienen.</p><p data-i="edAyuda2">Agrega, quita o cambia líneas y toca «Cargar mazo». Las cartas que no cambiaste no se vuelven a buscar.</p></div>
+      <div class="dacciones">
+        <button id="dload" data-i="dload">Cargar mazo</button>
+        <button class="alt" id="dejemplo"><span class="dlargo" data-i="dejemplo">Usar un mazo de ejemplo</span><span class="dcorto" data-i="dejemploC">Usar un ejemplo</span></button>
+        <button class="alt" id="dborrar" data-i="dborrar">Borrar lista</button>
+        <button type="button" class="alt" id="dcancelar" data-i="cancelar">Cancelar</button>
+        <span id="dcuenta" aria-live="polite"></span>
+      </div>
+      <details class="crsec ayuda" id="dayuda">
+        <summary><span class="crsect" data-i="ayudaH">¿Qué formato acepta?</span><small class="crres" data-i="ayudaRes">Archidekt, Moxfield o texto</small></summary>
+        <div class="crsecin">
+        <p data-i="ayuda1">Una carta por línea: cantidad, nombre, set entre paréntesis y número.</p>
+        <p><code>1x Sol Ring (cmm) 395</code></p>
+        <p data-i="ayuda2">Con set y número se muestra esa impresión exacta. Sirve la exportación en texto de Archidekt o Moxfield.</p>
+        <p data-i="ayuda3">El Maybeboard y las fichas aparecen aparte y no cuentan en el mazo.</p>
+        <p class="idxayuda" id="idxayuda" hidden></p>
+        </div>
+      </details>
+    </div>
+    <aside class="mismazos" id="mismazos" aria-labelledby="mismazosH">
+      <h3 id="mismazosH" data-i="misMazos">Mis mazos</h3>
+      <button type="button" class="mzplg" id="mzplg" aria-expanded="false" aria-controls="mazocuerpo"><span class="pt" aria-hidden="true"></span><span class="mzplgt"><span><b data-i="misMazos">Mis mazos</b><span id="mzplgn"></span></span><small id="mzplgs"></small></span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mazocuerpo" id="mazocuerpo">
+      <div class="mzbusca" id="mzbusca" hidden><input type="search" id="mzfiltro" data-ip="mzBuscar" data-ia="mzBuscar" placeholder="Buscar en tus mazos" aria-label="Buscar en tus mazos"><select id="mzorden" data-ia="mzOrden" aria-label="Ordenar mis mazos"><option value="rec" data-i="mzORec">Recientes</option><option value="nom" data-i="mzONom">Nombre</option><option value="car" data-i="mzOCar">Más cartas</option></select></div>
+      <ul id="mazolista"></ul>
+      <p class="mznada" id="mznada" hidden data-i="mzNada">Ningún mazo coincide.</p><p class="sr" id="mzest" role="status" aria-live="polite"></p>
+      <button type="button" class="alt mzvertodos" id="mzvertodos" hidden></button>
+      <div class="mazovacio" id="mazovacio" hidden><b data-i="mazoVacioT">Todavía no hay mazos guardados</b><span data-i="mazoVacio2">Se guardan solos al cargarlos. Si tienes una copia, puedes restaurarla.</span><button type="button" class="alt" id="mazoimp2" data-i="mazoImp">Restaurar copia</button></div>
+      <p class="mazoaviso" id="mazoaviso" role="status" hidden><span id="mazoavisot"></span> <button class="alt mini" id="mazorecup" hidden></button><button type="button" class="mzavx" id="mzavx" data-ia="cerrarAviso" aria-label="Cerrar el aviso">×</button></p>
+      <div class="mazocopia">
+        <p class="mzrecord" id="mzrecord" role="status" hidden><i aria-hidden="true">!</i><span></span></p>
+        <p id="mazocopianota" data-i="mazoCopiaNota3">Tus mazos se guardan solo en este navegador. Con una copia puedes pasarlos a otro dispositivo o recuperarlos si se borran los datos del navegador.</p>
+        <div class="mazocopiab"><button class="alt mini" id="mazoexp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i="mazoExp2">Guardar una copia</span></button><button class="alt mini" id="mazoimp" data-i="mazoImp">Restaurar copia</button></div>
+        <input type="file" id="mazoarch" accept=".json,application/json" hidden>
+      </div>
+      </div>
+    </aside>
+  </div>
+  <!-- El mazo cargado va en un panel: cabecera, barra de herramientas, franja de estadísticas y las cartas -->
+  <div class="dpanel" id="dpanel">
+  <!-- Con el mazo cargado, la lista se pliega en esta cabecera -->
+  <div class="dbarcel" id="dbarcel" hidden>
+    <div class="dbcfila"><span class="dbcmini" id="dbcmini" aria-hidden="true"></span><span class="dbct"><b id="dbcnom"></b><small id="dbcres"></small></span>
+      <button type="button" class="dbcpdf" id="dbcpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span data-i="pdfCorto">PDF</span></button>
+      <button type="button" class="dbcmas" id="dbcmas" aria-haspopup="menu" aria-expanded="false" aria-controls="dbcmenu" data-ia="dbcMas" aria-label="Más acciones del mazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="dbcmenu" id="dbcmenu" role="menu" hidden><button type="button" role="menuitem" data-a="disenos" data-i="estiloLbl">Cambiar diseños</button><button type="button" role="menuitem" data-a="exportar" data-i="exportMenu">Exportar</button><button type="button" role="menuitem" data-a="editar" data-i="editarLista">Editar lista</button><button type="button" role="menuitem" data-a="compartir" data-i="compartir">Compartir</button><button type="button" role="menuitem" data-a="arriba" data-i="irArriba">Ir arriba</button></div></div>
+    <nav class="dbcira" id="dbcira" data-ia="dsaltosAria" aria-label="Ir a una sección"></nav>
+  </div>
+  <div class="dcab" id="dcab" hidden>
+    <span class="dcmini" id="dcmini" aria-hidden="true"></span>
+    <div class="tit"><h2 id="dnombre"></h2><p id="dresumen" class="dres"></p><p class="dchips" id="dchips"></p><p id="dmsg" class="sr" role="status"></p></div>
+    <div class="dprecio" id="dprecio" hidden><small class="dprl" data-i="precioL">Con tus diseños</small><b id="dprecioT"></b><small id="dprecioS"></small><button type="button" class="monb" aria-haspopup="dialog"></button></div>
+    <div class="dcabpie"><p class="dcabnota" data-i="dcabNota">Precios de referencia de Scryfall, en vivo. Se guarda solo en este navegador.</p>
+    <div class="dcabacc">
+    <button class="alt" id="deditar" aria-expanded="false" aria-controls="dentrada" data-i="editarLista">Editar lista</button>
+    <button class="alt" id="dmazosbtn" aria-expanded="false" aria-controls="dentrada" data-i="misMazosBtn">Mis mazos</button>
+    <button class="alt" id="dcompartir" aria-haspopup="dialog" data-i="compartir">Compartir</button>
+    </div></div>
+  <div class="colmazo" id="colmazo" hidden><span class="colt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M16 19v0a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2M14 8v6M11 11h6"/></svg><span><b></b><small></small></span></span><div><button type="button" class="alt" id="colmf"></button><button type="button" class="alt" id="colms"></button></div></div>
+    <button class="alt mini dfranjabtn" id="dfranjabtn" aria-expanded="false" aria-controls="dfranja" data-i="franjaBtn">Estadísticas y revisión</button>
+  </div>
+  <div id="dbar" hidden><span></span></div>
+  <div class="daviso dred" id="dred" hidden role="alert"><i aria-hidden="true">!</i><div><b data-i="eRed">No pude conectar con Scryfall</b><span data-i="dRedD">Las imágenes, los precios y las cartas que no están en el índice de la página llegan desde Scryfall. Revisa tu conexión e inténtalo de nuevo.</span></div><button type="button" class="alt" id="dredb" data-i="eReint">Reintentar</button></div>
+  <div class="daviso" id="daviso" hidden role="status"><i aria-hidden="true">!</i><div><b id="davisot"></b><span id="davisod"></span></div><button type="button" class="alt" id="davisob" data-i="editarLista">Editar lista</button></div>
+  <!-- Barra de herramientas: una sola, fija arriba al bajar -->
+  <div class="dherr" id="dherr" hidden>
+    <input id="dfiltro" type="search" placeholder="Buscar en el mazo" aria-label="Buscar una carta en el mazo" data-ip="dfiltroCorto" data-ia="dfiltro">
+    <div class="vistas" role="group" aria-label="Vista del mazo" data-ia="vistasAria"><button class="alt" data-vista="galeria" aria-pressed="true" data-i="vGaleria">Galería</button><button class="alt" data-vista="lista" aria-pressed="false" data-i="vLista">Lista</button></div>
+    <div class="trad" id="trad" hidden>
+      <label class="interruptor"><input type="checkbox" id="tradchk" role="switch" checked><span class="pista" aria-hidden="true"></span><span id="tradtxt"></span></label>
+      <details class="dmenu dinfo"><summary aria-label="Qué hace" data-ia="tradInfo">?</summary><p id="tradayuda"></p></details>
+    </div>
+    <div class="dacc" id="dacc">
+    <details class="dmenu" id="destilomenu"><summary><span class="largo" data-i="estiloLbl">Cambiar diseños</span><span class="corto" data-i="estiloCorto">Diseño</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="destilo">
+        <div class="dmcab"><b data-i="estiloLbl">Cambiar diseños</b><button type="button" class="dmx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <p class="dmt" id="estiloTitP" data-i="estiloTit">Cambiar el diseño de todas las cartas</p>
+        <p class="dmn" data-i="estiloNota">Las que no tengan esa opción quedan como están. Se puede deshacer.</p>
+        <label for="estilosel" class="sr" data-i="estiloElige">Diseño para todo el mazo</label>
+        <select id="estilosel" class="sr" tabindex="-1"></select>
+        <div class="estradios" id="estradios" role="radiogroup" aria-labelledby="estiloTitP"></div>
+        <div class="dmbtn"><button type="button" class="alt" id="estilocan" data-i="cancelar">Cancelar</button><button id="estiloap" data-i="aplicar">Aplicar</button></div>
+      </div>
+    </details>
+    <button class="alt solocel" id="dcompartir2" aria-haspopup="dialog" data-i="compartir">Compartir</button>
+    <span class="dsep"></span>
+    <details class="dmenu" id="dexpmenu"><summary><span data-i="exportMenu">Exportar</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="dexport">
+        <div class="dmcab"><b data-i="exportMenu">Exportar</b><button type="button" class="dmx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <button class="alt dexpi" id="dexport"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span><b data-i="exportBtn">Copiar lista con mis diseños</b><small data-i="exportBtnD">Con el set y número de cada diseño elegido, para pegar en Moxfield, Archidekt o aquí mismo.</small></span></button>
+        <button class="alt dexpi" id="dexptxt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b data-i="exportTxt">Descargar lista (.txt)</b><small data-i="exportTxtD">El mismo texto, como archivo.</small></span></button>
+      </div>
+    </details>
+    <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span class="largo" data-i="pdfBtn">PDF para imprimir</span><span class="corto" data-i="pdfCorto">PDF</span></button>
+    </div>
+  </div>
+  <div class="dherrinfo" id="dherrinfo" hidden>
+    <nav id="dsaltos" aria-label="Ir a una sección" data-ia="dsaltosAria"></nav>
+    <p id="dherrest" role="status" aria-live="polite"></p>
+    <button class="alt mini" id="estilodes" data-i="deshacer" hidden>Deshacer</button>
+  </div>
+  <button type="button" class="fpleg" id="fpleg" aria-expanded="false" aria-controls="dfranja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V12M12 20V5M18 20v-9"/></svg><span><b data-i="fPleg">Curva, colores y tipos</b><small id="fplegav" hidden></small></span><svg class="fplegv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="dfranja" id="dfranja" hidden>
+    <h2 class="sr" data-i="fEstH">Estadísticas del mazo</h2>
+    <div class="fb fbcurva"><small data-i="fCurva">Curva de maná</small><div id="fcurva"></div><div class="fleyenda" id="fleyenda"></div></div>
+    <div class="fb fbcol"><small data-i="fColores">Colores</small><div id="fcolores"></div><p class="fnota" data-i="fColNota">Cartas de cada color, sin tierras.</p></div>
+    <div class="fb fbtipos"><small data-i="fTipos">Tipos</small><div id="ftipos"></div></div>
+    <div class="fb fbrev" id="frevb" hidden><small data-i="fRev">Revisión de Commander</small><ul class="frev" id="frev"></ul></div>
+    <button type="button" class="fver" id="fver" aria-controls="dstats" aria-expanded="false" data-i="statsVer">Ver estadísticas completas</button>
+  </div>
+  <div class="fdots" id="fdots" aria-hidden="true"><span class="fpts"></span><span data-i="fDesliza">Desliza para ver más</span></div>
+  <details class="dstats" id="dstats"><summary data-i="statsVer">Ver estadísticas completas</summary><div class="stcab"><span class="stico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V12M12 20V5M18 20v-9"/></svg></span><h3 id="sth" data-i="stTit">Estadísticas completas</h3><button type="button" class="dsx" id="stx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="dstatsc"></div></details>
+  <dialog class="dpdfdlg" id="dpdfdlg" aria-labelledby="dpdfH"><section class="dpdf" id="dpdf" hidden aria-labelledby="dpdfH">
+    <div class="pdfcab"><span class="pdfico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg></span><div class="pdfcabt"><h3 id="dpdfH" data-i="pdfH">Imprimir el mazo</h3><span id="pdfsub"></span></div><button type="button" class="dsx" id="pdfx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pdfcuerpo">
+      <div class="pdfopc">
+        <fieldset class="pdfsec"><legend data-i="pdfSecPapel">Papel y tamaño</legend>
+          <div class="pdfop">
+            <label><span data-i="pdfHoja">Tamaño de hoja</span><select id="pdfhoja"></select></label>
+            <label><span data-i="pdfTam">Tamaño de carta</span><select id="pdftam"><option value="mtg" data-i="pdfTamMtg">63 × 88 mm (Magic)</option><option value="poker" data-i="pdfTamPoker">63,5 × 88,9 mm (2,5 × 3,5 pulg., naipe estándar)</option></select></label>
+            <label class="pdfesc"><span data-i="pdfEsc">Ajuste de escala</span><span class="pdfnum"><input id="pdfesc" type="number" min="98" max="102" step="0.1" value="100" inputmode="decimal"><span aria-hidden="true">%</span></span><small data-i="pdfEscAyuda">Si la regla impresa midió 10,1 cm, pon 99 %; si midió 9,9 cm, pon 101 %.</small></label>
+          </div>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecCorte">Corte</legend>
+          <div class="pdfop">
+            <label><span data-i="pdfSep">Separación entre cartas</span><select id="pdfsep"><option value="0" data-i="pdfSep0">Sin separación (cortes compartidos)</option><option value="2" data-i="pdfSep2">2 mm, con sangrado</option><option value="3" data-i="pdfSep3">3 mm, con sangrado</option></select></label>
+            <label><span data-i="pdfMarcas">Guías de corte</span><select id="pdfmarcas"><option value="margen" data-i="pdfMarcasMargen">Marcas en el margen (guillotina)</option><option value="lineas" data-i="pdfMarcasLineas">Líneas en toda la hoja (tijera o cúter)</option><option value="no" data-i="pdfMarcasNo">Sin guías</option></select></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="pdfregla" checked><span data-i="pdfRegla">Regla de control de 10 cm y encabezado en el margen</span></label>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecCartas">Cartas</legend>
+          <div class="pdfmodo" role="radiogroup">
+            <label class="chk"><input type="radio" name="pdfmodo" value="grupos" checked><span data-i="pdfModoGrupos">Todas las cartas de estos grupos:</span></label>
+            <div id="pdfgrupos"></div>
+            <label class="chk"><input type="radio" name="pdfmodo" value="elegidas"><span data-i="pdfModoElegidas">Solo las que marque en el mazo</span></label>
+            <div class="pdfelegir" id="pdfelegir" hidden><button class="alt" id="pdfmarcar" data-i="pdfMarcarVis">Marcar las visibles</button><button class="alt" id="pdfdesmarcar" data-i="pdfDesmarcar">Desmarcar todas</button><span id="pdfnmarc"></span></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="pdfbasicas"><span data-i="pdfBasicas">Omitir las tierras básicas</span></label>
+          <label class="chk"><input type="checkbox" id="pdfcant" checked><span data-i="pdfCant">Respetar las cantidades de la lista (8× Plains se imprime 8 veces)</span></label>
+          <div class="pdfop">
+            <label><span data-i="pdfOrden">Orden</span><select id="pdforden"><option value="lista" data-i="pdfOrdenLista">Como en la lista</option><option value="nombre" data-i="pdfOrdenNombre">Alfabético</option><option value="tipo" data-i="pdfOrdenTipo">Por tipo (tierras básicas al final)</option></select></label>
+            <label><span data-i="pdfDobles">Cartas de dos caras</span><select id="pdfdobles"><option value="lado" data-i="pdfDoblesLado">Reverso al lado del frente</option><option value="detras" data-i="pdfDoblesDetras">Reverso detrás del frente (doble faz)</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset class="pdfsec"><legend data-i="pdfSecImagen">Imagen</legend>
+          <div class="pdfop"><label><span data-i="pdfCal">Calidad de imagen</span><select id="pdfcal"><option value="large"></option><option value="png"></option></select></label></div>
+          <label class="chk"><input type="checkbox" id="pdfgris"><span data-i="pdfGris">Modo borrador: escala de grises para probar el mazo gastando menos tinta de color</span></label>
+        </fieldset>
+      </div>
+      <figure class="pdfvista">
+        <canvas id="pdfcanvas" width="240" height="320" role="img"></canvas>
+        <figcaption><button class="alt pdfpag" id="pdfant" data-ia="pdfAnt" aria-label="Hoja anterior">‹</button><span id="pdfvistapie"></span><button class="alt pdfpag" id="pdfsig" data-ia="pdfSig" aria-label="Hoja siguiente">›</button></figcaption>
+      </figure>
+    </div>
+    <p id="pdfres"></p>
+    <div class="dacciones"><button type="button" class="alt" id="pdfcan" data-i="cancelar">Cancelar</button><button id="pdfgo" data-i="pdfGo">Generar PDF</button><progress id="pdfprog" max="100" value="0" hidden></progress><span id="pdfest" role="status" aria-live="polite"></span></div>
+    <div class="dacciones" id="pdfdespues" hidden><button class="alt" id="pdfotra" data-i="pdfOtra">Descargar de nuevo</button><button class="alt" id="pdfcomp" data-i="pdfComp" hidden>Compartir</button></div>
+    <p class="pdfnota" data-i="pdfNota">Al imprimir elige «Tamaño real» o «100 %». Con «Ajustar a la página» las cartas salen más chicas.</p>
+  </section></dialog>
+  <nav class="dira" id="dira" aria-label="Ir a una sección" data-ia="dsaltosAria" hidden></nav>
+  <div class="dgfila" id="dgfila" hidden><span id="dgfilan"></span><button type="button" class="alt" id="dplegar" data-i="plegarTodo">Plegar todo</button></div>
+  <div class="dvacio" id="dvacio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b data-i="dvacio">Ninguna carta del mazo coincide con esa búsqueda.</b><span data-i="dvacioD">Busca por nombre en inglés o en español, o por tipo («tierra», «artefacto»).</span><button type="button" class="alt" id="dvaciob" data-i="dvacioB">Borrar la búsqueda</button></div>
+  <div id="dgrid"></div>
+  </div>
+  <p class="minota idxnota" id="idxinfo" role="status" hidden></p>
+</div>
+<dialog class="dsdlg" id="dsdlg" aria-labelledby="dsh">
+  <div class="dscab"><span class="dsmini" id="dsmini" aria-hidden="true"></span><div class="dscabt"><h2 id="dsh"></h2><span id="dss"></span></div><button type="button" class="dsx" id="dsx" data-ia="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dscuerpo">
+    <div class="dsizq">
+      <section class="dscaja dsact"><h3 data-i="dsAhora">La que usas ahora</h3><div class="dsactc" id="dsact"></div></section>
+      <section class="dscaja dsmiac" id="dsmiac"><h3 data-i="dsMia">Mi versión</h3><div id="dsmia"></div></section>
+    </div>
+    <div class="dsder" id="dsder">
+      <div class="dsbar"><span class="dsbt" data-i="dsOrdenar">Ordenar</span><button type="button" class="dschip" data-o="nuevas" aria-pressed="true" data-i="galNuevas2">Más nuevas</button><button type="button" class="dschip" data-o="baratas" aria-pressed="false" data-i="galBaratas2">Más baratas</button><span class="dssep" aria-hidden="true"></span><span class="dsbt" data-i="dsFiltrar">Filtrar</span><button type="button" class="dschip" data-f="es" aria-pressed="false" data-i="galEs2">En español</button><button type="button" class="dschip" data-f="foil" aria-pressed="false">Foil</button>
+        <label class="dsagr"><input type="checkbox" role="switch" id="dsagr"><span class="pista" aria-hidden="true"></span><span data-i="dsAgrupar">Agrupar por estilo</span></label></div>
+      <p class="dsnota" id="dsnota" hidden></p>
+      <div class="dslista" id="dslista" role="radiogroup"></div>
+    </div>
+  </div>
+  <div class="dspie"><span id="dspien"></span><button type="button" class="alt" id="dscan" data-i="cancelar">Cancelar</button><button type="button" id="dsok"></button></div>
+</dialog>

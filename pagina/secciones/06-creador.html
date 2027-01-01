@@ -1,0 +1,139 @@
+<div id="p3" role="tabpanel" aria-labelledby="tab3" hidden>
+  <div class="crear">
+    <div class="crform">
+      <h2 class="crh" data-i="crH">Crea una carta de prueba</h2>
+      <p class="crintro" data-i="crIntro">Para jugar en casa con el texto en español, o para inventar tu propia carta. Usa un diseño propio de esta página: no es una carta de Magic ni sirve para torneos.</p>
+
+      <details class="crsec" id="crsec-forma" open>
+        <summary><span class="crsect" data-i="crSecForma">Plantilla y marco</span><small class="crres" id="crres-forma"></small></summary>
+        <div class="crsecin">
+          <div class="crsub"><span class="crsubt" id="crplth" data-i="crPlantilla">Plantilla</span><button type="button" class="crq" aria-expanded="false" aria-controls="crq-plt" data-ia="crAyudaBtn" aria-label="Ayuda">?</button></div>
+          <p class="tag crayuda" id="crq-plt" hidden data-i="crPltAyuda">«Automática» elige la forma según la línea de tipo. Al tocar otra, la carta toma esa forma sin borrar lo que escribiste; con «Cargar el ejemplo» llenas los campos con un ejemplo para editar.</p>
+          <div class="crpltgrid" id="crpltgrid" role="radiogroup" aria-labelledby="crplth"></div>
+          <div class="crfila crpltacc"><button type="button" class="alt mini" id="crcargarej" data-i="crCargarEj">Cargar el ejemplo de esta plantilla</button><button type="button" class="mini crlink" id="crtraerver" aria-expanded="false" aria-controls="crtraerbox" data-i="crTraerVer">¿Ya existe la carta? Trae su texto en español</button></div>
+          <div class="crtraerbox" id="crtraerbox" hidden>
+            <label class="crlbl" for="crbase" data-i="crDesde">Empezar desde una carta existente</label>
+            <div class="crfila"><input type="search" id="crbase" placeholder="Nombre en inglés o en español" data-ip="crDesdePh" autocomplete="off" enterkeyhint="search"><button class="alt" id="crtraer" data-i="crTraer">Traer el texto</button></div>
+          </div>
+          <p class="tag crest" id="crbaseest" role="status"></p>
+          <label class="crcaraw" id="crcaraw" hidden><span data-i="crCara">Cara</span><select id="crcara"></select></label>
+          <div class="crsub"><span class="crsubt" id="crmarcoh" data-i="crMarco">Marco</span></div>
+          <div class="crmargrid" id="crmargrid" role="radiogroup" aria-labelledby="crmarcoh"></div>
+          <div class="crcampos crcampos-c">
+            <label><span data-i="crColor">Color del marco</span><select id="crcolor"></select></label>
+            <label class="crchk crlegw"><input type="checkbox" id="crleg"><span><span data-i="crLeg">Legendaria</span> <small id="crlegauto" data-i="crLegAuto">(se marca sola si el tipo dice «legendaria»)</small></span></label>
+          </div>
+          <select id="crplantilla" hidden tabindex="-1" aria-hidden="true"></select>
+        </div>
+      </details>
+
+      <details class="crsec" id="crsec-texto" open>
+        <summary><span class="crsect" data-i="crSecTexto">Texto</span><small class="crres" id="crres-texto"></small></summary>
+        <div class="crsecin">
+          <div class="crcampos">
+            <label class="ancho"><span data-i="crNombre">Nombre</span><input type="text" id="crnombre" maxlength="80"></label>
+            <label><span data-i="crCoste">Coste de maná</span><input type="text" id="crcoste" placeholder="{2}{R}" maxlength="80" spellcheck="false"></label>
+            <label><span data-i="crFR">Fuerza/Resistencia o lealtad</span><input type="text" id="crfr" placeholder="2/2" maxlength="12"></label>
+            <label class="ancho"><span data-i="crTipo">Línea de tipo</span><input type="text" id="crtipo" placeholder="Criatura — Elfo druida" data-ip="crTipoPh" maxlength="90"></label>
+            <label class="ancho" for="crtexto"><span class="crlblq"><span data-i="crTexto">Texto de reglas</span><button type="button" class="crq" aria-expanded="false" aria-controls="crq-texto" data-ia="crAyudaBtn" aria-label="Ayuda">?</button></span><textarea id="crtexto" rows="6"></textarea></label>
+            <p class="tag ancho crayuda" id="crq-texto" hidden data-i="crSimb">Símbolos: {W} {U} {B} {R} {G} {C} {2} {X} {T}, y {G/W} para los híbridos. Un renglón que empieza con «EN:» se marca como sin traducir.</p>
+            <p class="tag ancho crayuda crayudapl" id="crayudapl" hidden></p>
+            <div class="ancho crclaves">
+              <label class="crchk"><input type="checkbox" id="crrecord"><span data-i="crRecord">Agregar recordatorios de palabras clave</span></label>
+              <button type="button" class="mini" id="cralesp" data-i="crAlEsp">Pasar palabras clave del inglés</button>
+            </div>
+            <p class="tag ancho crayuda" id="crclavesmsg" role="status"></p>
+            <details class="ancho bot crglos crsimbd" id="crsimbd">
+              <summary><span data-i="crSimbH">Símbolos</span> <span class="tag" id="crdestino"></span></summary>
+              <div class="crbotgrupos" id="crbotgrupos"></div>
+            </details>
+            <details class="ancho bot crglos" id="crglos">
+              <summary><span data-i="crGlos">Glosario de palabras clave en español</span> <span class="tag" id="crgloscount"></span></summary>
+              <input type="search" id="crglosbus" placeholder="Busca en español o en inglés" data-ip="crGlosPh" data-ia="crGlosPh" aria-label="Busca en español o en inglés">
+              <ul id="crgloslista"></ul>
+              <p class="tag crayuda" data-i="crGlosAyuda">Los nombres son los que se imprimen en las cartas en español. Los recordatorios son explicaciones propias, no el texto oficial. Toca una palabra para insertarla en el texto de reglas.</p>
+            </details>
+            <label class="ancho"><span data-i="crAmb">Ambientación (opcional, solo para cartas tuyas)</span><textarea id="cramb" rows="2" maxlength="400"></textarea></label>
+          </div>
+        </div>
+      </details>
+
+      <details class="crsec" id="crseg" open hidden>
+        <summary><span class="crsect" id="crseglegend"></span><small class="crres" id="crres-seg"></small></summary>
+        <div class="crsecin">
+          <div class="crfila3">
+            <label><span data-i="crNombre">Nombre</span><input type="text" id="crnombre2" maxlength="80"></label>
+            <label><span data-i="crCoste">Coste de maná</span><input type="text" id="crcoste2" spellcheck="false" maxlength="80"></label>
+            <label id="crfr2lbl"><span data-i="crFR">Fuerza/Resistencia o lealtad</span><input type="text" id="crfr2" maxlength="12"></label>
+          </div>
+          <label class="crcol"><span data-i="crTipo">Línea de tipo</span><input type="text" id="crtipo2" maxlength="90"></label>
+          <label class="crcol"><span data-i="crTexto">Texto de reglas</span><textarea id="crtexto2" rows="4"></textarea></label>
+          <p class="tag crayuda" id="crsegayuda"></p>
+        </div>
+      </details>
+
+      <details class="crsec" id="crsec-ed">
+        <summary><span class="crsect" data-i="crRarezaH">Rareza y símbolo de edición</span><small class="crres" id="crres-ed"></small></summary>
+        <div class="crsecin">
+          <div class="crfila3">
+            <label><span data-i="crRareza">Rareza</span><select id="crrareza"></select></label>
+            <label><span data-i="crCodigo">Código de edición</span><input type="text" id="crcodigo" maxlength="5" placeholder="ADC"></label>
+            <label><span data-i="crNumero">Número</span><input type="text" id="crnumero" maxlength="12" placeholder="001/250"></label>
+          </div>
+          <div class="crsub"><span class="crsubt" id="crsimh" data-i="crSimbEd">Símbolo de edición</span><button type="button" class="crq" aria-expanded="false" aria-controls="crq-sim" data-ia="crAyudaBtn" aria-label="Ayuda">?</button></div>
+          <p class="tag crayuda" id="crq-sim" hidden data-i="crSimEdAyuda">Diez símbolos propios, coloreados según la rareza. También puedes subir el tuyo. Los símbolos oficiales de las ediciones no están.</p>
+          <div class="crsimgrid" id="crsimgrid" role="radiogroup" aria-labelledby="crsimh"></div>
+          <input type="file" id="crsimf" accept="image/*" hidden>
+          <label class="crcol"><span data-i="crArtista">Ilustración de</span><input type="text" id="crartista" maxlength="60" placeholder="Tu nombre o el de quien dibujó la imagen" data-ip="crArtistaPh"></label>
+        </div>
+      </details>
+
+      <details class="crsec" id="crsec-img">
+        <summary><span class="crsect" data-i="crImg">Imagen</span><small class="crres" id="crres-img"></small></summary>
+        <div class="crsecin">
+          <div class="crsub" id="crimg1t" hidden><span class="crsubt" id="crimg1tt"></span></div>
+          <div class="crfila"><button class="alt mini" id="crimgb" data-i="crImgElegir">Elegir imagen</button><button class="mini" id="crimgq" data-i="crImgQuitar" hidden>Quitar imagen</button><button class="mini" id="crcentrar" data-i="crCentrar">Centrar</button><label class="crchk"><input type="checkbox" id="crcompleto"><span data-i="crCompleto">Arte completo</span></label><button type="button" class="crq" aria-expanded="false" aria-controls="crq-img" data-ia="crAyudaBtn" aria-label="Ayuda">?</button></div>
+          <p class="tag crayuda" id="crq-img" hidden data-i="crImgAviso">Usa una imagen tuya, no la ilustración de la carta. Sin imagen se dibuja un patrón en el color de la carta.</p>
+          <input type="file" id="crimgf" accept="image/*" hidden>
+          <div class="crdesl">
+            <label for="crzoom"><span><span data-i="crZoom">Zoom</span> <output id="crozoom">100 %</output></span><input type="range" id="crzoom" min="100" max="400" value="100"></label>
+            <label><span data-i="crHoriz">Horizontal</span><input type="range" id="crax" min="-100" max="100" value="0"></label>
+            <label><span data-i="crVert">Vertical</span><input type="range" id="cray" min="-100" max="100" value="0"></label>
+          </div>
+          <p class="tag crayuda" id="crppp"></p>
+          <div id="crimg2fila" hidden>
+            <div class="crsub"><span class="crsubt" id="crimg2t"></span></div>
+            <div class="crfila"><button class="alt mini" id="crimg2b"></button><button class="mini" id="crimg2q" data-i="crImgQuitar" hidden>Quitar imagen</button></div>
+            <input type="file" id="crimg2f" accept="image/*" hidden>
+          </div>
+          <div class="cropc"><label><input type="checkbox" id="crmarca" checked><span data-i="crMarca">Marca de agua «Prueba»</span></label><label><input type="checkbox" id="crsitio"><span data-i="crSitio">Nombre de la página en la carta</span></label></div>
+        </div>
+      </details>
+    </div>
+    <div class="crvista" id="crvista">
+      <button type="button" class="alt mini crcerrar" id="crcerrar" data-i="crVolverEditar">Volver a editar</button>
+      <canvas id="crcanvas" width="744" height="1039" role="img" data-ia="crVistaAlt" aria-label="Vista de la carta de prueba"></canvas>
+      <figure class="crcara2" id="crcara2" hidden><canvas id="crcanvas2" width="744" height="1039" role="img" data-ia="crVistaAlt2" aria-label="Vista de la segunda cara"></canvas><figcaption data-i="crSegCara">Segunda cara</figcaption></figure>
+      <p class="tag crest crtoca" data-i="crTocaCarta">Toca una parte de la carta para editarla.</p>
+      <p class="tag crest" id="craviso" role="status"></p>
+      <div class="crbarra" id="crbarra">
+        <button id="crguardar"><span class="crlargo" data-i="crGuardar">Guardar en Mis cartas</span><span class="crcorto" data-i="crGuardarC">Guardar</span></button>
+        <button class="alt" id="crpng"><span class="crlargo" id="crpngl">Descargar imagen</span><span class="crcorto" id="crpngc">Imagen</span></button>
+        <button class="alt" id="crmazo" hidden><span class="crlargo" data-i="crMazo">Usar en mis mazos</span><span class="crcorto" data-i="crMazoC">Al mazo</span></button>
+        <span class="crbarh"><button class="alt mini" id="crdesh" data-ia="crDeshacer" aria-label="Deshacer" title="Deshacer" data-it="crDeshacer">↶</button><button class="alt mini" id="crreh" data-ia="crRehacer" aria-label="Rehacer" title="Rehacer" data-it="crRehacer">↷</button></span>
+        <button class="alt mini crnueva" id="crnueva"><span class="crlargo" data-i="crNueva">Empezar otra</span><span class="crcorto" data-i="crNuevaC">Nueva</span></button>
+      </div>
+      <p class="tag crest" id="crest" role="status"></p>
+      <p class="tag crest"><span data-i="crBorradorNota">Lo que escribes se guarda solo como borrador en este navegador.</span> <button type="button" class="crq" aria-expanded="false" aria-controls="crq-atajos" data-ia="crAyudaBtn" aria-label="Ayuda">?</button></p>
+      <p class="tag crest" id="crq-atajos" hidden data-i="crAtajosTec">Deshacer: Ctrl+Z (⌘Z en Mac). Rehacer: Ctrl+Y o Ctrl+Mayús+Z.</p>
+    </div>
+    <button type="button" class="crmini" id="crmini" data-ia="crVerCarta" aria-label="Ver la carta" aria-controls="crvista"><canvas id="crminicv" width="150" height="210"></canvas><span data-i="crVerCarta">Ver la carta</span></button>
+  </div>
+  <section class="crmias" aria-labelledby="crmiasH">
+    <h3 id="crmiasH" data-i="crMias">Mis cartas</h3>
+    <p class="crvacio" id="crvacio" data-i="crVacio">Todavía no guardaste cartas. Las que guardes quedan en este navegador y se imprimen juntas.</p>
+    <ul id="crlista"></ul>
+    <div class="cracc" id="crpdfw" hidden><button id="crpdf" data-i="crPdf">PDF para imprimir</button><span class="tag" id="crpdfn"></span></div>
+    <p class="tag crest" id="crpdfest" role="status"></p>
+  </section>
+</div>

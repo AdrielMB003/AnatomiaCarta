@@ -11,3 +11,6 @@
 # Descargas de Scryfall y carpeta armada para Pages
 *.descarga
 /_site/
+# La página unida: la arma unir_pagina.py con las partes de la carpeta «pagina»
+/index.html
+__pycache__/

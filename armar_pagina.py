@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma la carpeta que se publica en GitHub Pages: los archivos de main más los índices generados.
+"""Arma la carpeta que se publica en GitHub Pages: la página (unir_pagina.py), los demás archivos de main y los índices.
 
 Los índices (unos 50 MB) ya no se guardan en main: la tarea «Índice semanal» los deja, sin historia,
 en la rama «indices» (cada semana la reemplaza por un solo commit nuevo). Este script junta las dos cosas:
@@ -18,10 +18,13 @@ import shutil
 import subprocess
 import sys
 
+import unir_pagina
+
 # Archivos que genera la tarea semanal (deben coincidir con .gitignore y con el paso «Guardar los índices»).
 INDICES = ["indice_disenos.js", "indice_version.js", "indice_es.js", "indice_es_version.js",
            "indice_nombres.js", "indice_nombres_version.js", "indice_partes_version.js", "indice_partes"]
 RAMA = "origin/indices"
+PARTES = "pagina"               # las partes de la página: se publican unidas en index.html, no sueltas
 TESTIGO = "indice_version.js"   # si este archivo está, el resto de los índices también
 
 
@@ -60,15 +63,19 @@ def main():
     if not ref:
         raise SystemExit("No hay índices: ni la rama «indices» ni la historia de main los tienen. "
                          "Corre a mano «Índice semanal» (pestaña Actions) para generarlos.")
+    if git("ls-files", "--", "index.html"):
+        raise SystemExit("En main hay un index.html suelto. La página ahora se arma con la carpeta «pagina»: haz el cambio ahí y borra "
+                         "ese index.html (si no, no se sabe cuál de los dos vale).")
     shutil.rmtree(a.salida, ignore_errors=True)
     os.makedirs(a.salida)
     # 1. Lo que está en main (sin los archivos ocultos como .github, igual que publicaba Pages hasta ahora)
     for ruta in git("ls-files", "-z").split("\0"):
-        if not ruta or any(p.startswith(".") for p in ruta.split("/")) or ruta.split("/")[0] in INDICES:
+        if not ruta or any(p.startswith(".") for p in ruta.split("/")) or ruta.split("/")[0] in INDICES + [PARTES]:
             continue
         destino = os.path.join(a.salida, ruta)
         os.makedirs(os.path.dirname(destino) or a.salida, exist_ok=True)
         shutil.copy2(ruta, destino)
+    unir_pagina.escribir(os.path.join(a.salida, "index.html"))
     # 2. Los índices, tal cual estaban publicados
     presentes = [x for x in INDICES if tiene(ref, x)]
     archivo = subprocess.run(["git", "archive", "--format=tar", ref, "--", *presentes], capture_output=True, check=True).stdout
