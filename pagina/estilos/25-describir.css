@@ -23,3 +23,5 @@
 }
 @media (max-width:899px){body:has(#navcel) .dpie{bottom:0;padding-bottom:calc(104px + env(safe-area-inset-bottom))}.desc{padding-bottom:120px}}
 @media (max-width:720px){.dlis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.desc h1{font-size:30px}}
+.dejem{margin:12px 0 0}.dejem[hidden]{display:none}.dejem p{margin:0 0 8px;font-size:15px;color:var(--mut)}.dejem ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.dejem button{min-height:40px;padding:8px 14px;border:1px dashed var(--bronce);border-radius:12px;background:transparent;color:var(--ink);font:500 15px/1.25 var(--sans);text-align:left}
