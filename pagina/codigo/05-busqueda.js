@@ -67,9 +67,9 @@ function estado(tipo,d){
   E.querySelectorAll('.eop').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.t||b.dataset.n; $('qx').hidden=false; if(tipo==='duda'){const u=d.url; estado(null); search(b.dataset.n,u)} else search(b.dataset.n)});
   if($('efoto'))$('efoto').onclick=()=>$('file').click();
   if($('ereint'))$('ereint').onclick=()=>search($('q').value||d.q);
-  if($('ecancel'))$('ecancel').onclick=()=>{run++; FOTOAV=null; quitarFoto(); estado(null); msg(''); $('q').focus()};
+  if($('ecancel'))$('ecancel').onclick=()=>{run++; FOTOAV=null; quitarFoto(); irInicio(); $('iq').focus()};
   if($('eotra'))$('eotra').onclick=()=>$('file').click();
-  if($('eescribir'))$('eescribir').onclick=()=>{estado(null); quitarFoto(); $('q').focus()};
+  if($('eescribir'))$('eescribir').onclick=()=>{irInicio(); $('iq').focus()};
 }
 // Aviso sobre la ficha después de leer una foto: qué leyó, qué impresión eligió y cómo cambiarla
 function pintarAvisoFoto(){

@@ -3,8 +3,8 @@ if(/^#mazo=/.test(location.hash)||!SESION||![-1,0,1,2,3].includes(SESION.tab))SE
 {const conCarta=!!new URLSearchParams(location.search).get('carta'); let espera=null;
   if(SESION&&SESION.tab===1){tab(1); if(SESION.mazo&&mazos().some(m=>m.id===SESION.mazo)){const id=SESION.mazo; espera=new Promise(r=>setTimeout(()=>{try{abrirMazoIni(id,false)}finally{r()}},0))} else plegarLista(false)}
   else if(SESION&&SESION.tab>=2)tab(SESION.tab);
-  else if(SESION&&SESION.tab===0){tab(0); if(!conCarta)inicioIdent()}
-  else if((SESION&&SESION.tab===-1)||(!conCarta&&!/^#mazo=/.test(location.hash))){tab(-1); espera=INI0}
+  else if(SESION&&SESION.tab===0&&conCarta)tab(0)
+  else if((SESION&&SESION.tab<1)||(!conCarta&&!/^#mazo=/.test(location.hash))){tab(-1); espera=INI0}
   Promise.resolve(espera).catch(()=>{}).then(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('arranque')))}
 addEventListener('pagehide',()=>{try{const t=[-1,0,1,2,3].find(i=>!$('p'+(i+1)).hidden); sessionStorage.setItem('mtg-sesion',JSON.stringify({tab:t,mazo:t===1&&TL.length?DECKID:null}))}catch(e){}});
 /* ---- Instalable (solo cuando la página está publicada en un sitio) ---- */

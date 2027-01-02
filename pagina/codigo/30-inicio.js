@@ -11,7 +11,7 @@ async function pintarInicio(){
   $('init').textContent=tx(vuelve?'iniVuelve':'iniPrimera');
   const qh=vuelve&&INIQH;   // «¿Qué hace cada sección?»: la presentación de la primera visita, con el título de quien vuelve
   $('inis').textContent=vuelve&&!qh?tx('iniResumen',R.length,M.length,C.length):tx('iniPrimeraD');
-  $('iniprueba').hidden=vuelve&&!qh; $('iniqhw').hidden=!vuelve;
+  $('iniprueba').hidden=vuelve&&!qh; $('ini').querySelector('.inifoto').hidden=vuelve&&!qh; $('iniqhw').hidden=!vuelve;
   $('iniqh').textContent=tx(INIQH?'ocultarQue':'queHace'); $('iniqh').setAttribute('aria-expanded',String(INIQH));
   // Tus mazos
   $('inimazos').hidden=!M.length;
@@ -35,15 +35,15 @@ async function pintarInicio(){
     +'<li class="ithmas"><button type="button" class="ith" id="inicrnuevo"><span class="ithimg"><span aria-hidden="true">+</span></span><span class="ithn">'+esc(tx('crearOtra'))+'</span></button></li>';
 }
 let INICRU=[];
-function irBuscar(n,t){tab(0); $('tab1').focus({preventScroll:true}); $('q').value=t||n; const b=document.querySelector('#recientes button[data-n="'+CSS.escape(n)+'"]'); if(b)b.click(); else $('go').click(); scrollTo({top:0})}
-$('iniform').onsubmit=e=>{e.preventDefault(); const v=$('iq').value.trim(); if(!v){$('iq').focus(); return} tab(0); $('q').value=v; $('go').click(); scrollTo({top:0})};
+function irBuscar(n,t){tab(0); $('tab0').focus({preventScroll:true}); $('q').value=t||n; const b=document.querySelector('#recientes button[data-n="'+CSS.escape(n)+'"]'); if(b)b.click(); else $('go').click(); scrollTo({top:0})}
+$('iniform').onsubmit=e=>{e.preventDefault(); const v=$('iq').value.trim(); if(!v){$('iq').focus(); return} ACT++; tab(0); $('q').value=v; $('qx').hidden=false; $('go').click(); scrollTo({top:0})};
 $('iniprueba').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('inirecl').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('iniborrar').onclick=()=>{LS.set('mtg-recientes','[]'); pintarRecientes(); pintarInicio()};
 $('iniqh').onclick=async()=>{INIQH=!INIQH; await pintarInicio(); if(INIQH){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); $('init').setAttribute('tabindex','-1'); $('init').focus({preventScroll:true})}};
 $('inivermz').onclick=()=>{tab(1); plegarLista(false); scrollTo({top:0})};
 $('inivercr').onclick=()=>{tab(2); scrollTo({top:0})};
-document.querySelectorAll('#ini [data-ir]').forEach(b=>b.onclick=()=>{tab(+b.dataset.ir); if(b.dataset.ir==='0')inicioIdent(); $('tab'+(+b.dataset.ir+1)).focus({preventScroll:true}); scrollTo({top:0}); if(b.dataset.ir==='1')plegarLista(false)});
+document.querySelectorAll('#ini [data-ir]').forEach(b=>b.onclick=()=>{if(b.dataset.ir==='0'){$('iq').focus(); return} tab(+b.dataset.ir); $(PEST[b.dataset.ir]).focus({preventScroll:true}); scrollTo({top:0}); if(b.dataset.ir==='1')plegarLista(false)});
 function abrirMazoIni(id,pdf){
   tab(1); scrollTo({top:0}); plegarLista(false); const b=$('mazolista').querySelector('.mazoabrir[data-id="'+CSS.escape(id)+'"]'); if(!b)return; b.click();
   if(pdf){let k=0; const t=setInterval(()=>{k++; if(TL&&TL.length&&!$('dpdfbtn').closest('[hidden]')){clearInterval(t); if($('dpdf').hidden)$('dpdfbtn').click(); $('dpdf').scrollIntoView({block:'start'})} else if(k>80)clearInterval(t)},250)}
@@ -53,6 +53,5 @@ $('inimz').onclick=e=>{const b=e.target.closest('button'); if(!b)return; if(b.id
 $('inicrl').onclick=async e=>{const b=e.target.closest('button'); if(!b)return; tab(2); scrollTo({top:0}); if(b.id==='inicrnuevo')return;
   if(!await cargarCreador())return; let k=0; while(!CRL.length&&k<40){await new Promise(r=>setTimeout(r,100)); k++} await new Promise(r=>setTimeout(r,300));
   const v=CRL.find(x=>x.id===b.dataset.cr); if(v)await abrirEnCr(v)};
-$('idmano').onclick=()=>escanear();
 document.querySelector('.pie').appendChild($('iniqhw'));
 

@@ -51,12 +51,14 @@ $('camluz').onclick=async()=>{const b=$('camluz'),on=b.getAttribute('aria-presse
   try{await tr.applyConstraints({advanced:[{torch:on}]}); b.setAttribute('aria-pressed',String(on))}catch(e){b.hidden=true}};
 /* Soltar o pegar una foto */
 // Se puede soltar en cualquier parte de la pestaña, también con una carta ya en pantalla.
-const slot=$('slot'),zona=$('p1');
-['dragenter','dragover'].forEach(ev=>zona.addEventListener(ev,e=>{if(![...(e.dataTransfer?.types||[])].includes('Files'))return; e.preventDefault(); if(!$('p1').classList.contains('concarta')&&ESTADO&&/formato|noleer|nada|ambiguo|red/.test(ESTADO.tipo))estado(null); slot.classList.add('arrastre'); worker().catch(()=>{})}));
-['dragleave','drop'].forEach(ev=>zona.addEventListener(ev,e=>{if(ev==='drop'||!zona.contains(e.relatedTarget))slot.classList.remove('arrastre')}));
-zona.addEventListener('drop',e=>{if(!e.dataTransfer?.files?.length)return; e.preventDefault(); leerFoto(e.dataTransfer.files[0])});
+const slot=$('slot');
+const marcaFoto=on=>{slot.classList.toggle('arrastre',on); $('iniform').classList.toggle('arrastre',on)};
+for(const zona of [$('p0'),$('p1')]){
+['dragenter','dragover'].forEach(ev=>zona.addEventListener(ev,e=>{if(![...(e.dataTransfer?.types||[])].includes('Files'))return; e.preventDefault(); if(!$('p1').classList.contains('concarta')&&ESTADO&&/formato|noleer|nada|ambiguo|red/.test(ESTADO.tipo))estado(null); marcaFoto(true); worker().catch(()=>{})}));
+['dragleave','drop'].forEach(ev=>zona.addEventListener(ev,e=>{if(ev==='drop'||!zona.contains(e.relatedTarget))marcaFoto(false)}));
+zona.addEventListener('drop',e=>{if(!e.dataTransfer?.files?.length)return; e.preventDefault(); leerFoto(e.dataTransfer.files[0])});}
 document.addEventListener('paste',e=>{
-  if($('p1').hidden)return; const it=[...(e.clipboardData?.items||[])].find(i=>FOTO.test(i.type)); if(!it)return;
+  if($('p1').hidden&&!enIni())return; const it=[...(e.clipboardData?.items||[])].find(i=>FOTO.test(i.type)); if(!it)return;
   e.preventDefault(); leerFoto(it.getAsFile());
 });
 /* Ejemplos para quien entra por primera vez */

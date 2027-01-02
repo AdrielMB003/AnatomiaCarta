@@ -14,7 +14,7 @@ const enlaceCarta=n=>location.href.split(/[?#]/)[0]+'?carta='+encodeURIComponent
 // con la misma regla para el nombre. Una carta que todavía no tiene la suya pasa por 404.html, que también la abre.
 const slugCarta=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const enlaceCompartir=n=>/^https?:$/.test(location.protocol)&&slugCarta(n)?new URL('c/'+slugCarta(n)+'/',location.href.split(/[?#]/)[0]).href:enlaceCarta(n);
-function marcarUrl(n){try{history.replaceState(null,'',enlaceCarta(n))}catch(e){}}
+function marcarUrl(n){try{history.replaceState(history.state,'',enlaceCarta(n))}catch(e){}}
 async function copiarTexto(t){
   try{await navigator.clipboard.writeText(t); return true}catch(e){}
   try{const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok}catch(e){return false}

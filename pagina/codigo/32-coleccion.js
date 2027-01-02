@@ -23,7 +23,7 @@ async function colSumar(c,nombre,exacta){const x=colPoner(await tqElegir(c,exact
 const colDe=()=>{const v=actual&&(actual.vista||actual.c); return v?COL.L.filter(x=>x.set===v.set&&x.num===String(v.collector_number)):[]};
 function colMenos(){const x=colDe()[0]; if(!x)return; if(x.q>1)x.q--; else COL.L.splice(COL.L.indexOf(x),1); colGuardar(); colCambio()}
 function colFicha(){if(!actual)return; const a=colDe().reduce((s,x)=>s+x.q,0),b=colTiene(actual.c.name); document.querySelectorAll('.colfila').forEach(F=>{F.querySelector('.colt span').textContent=b?tx('colSiT',a,b):tx('colNoT'); F.querySelector('.colme').hidden=!a})}
-function colInicio(){const n=colN(); $('inicolt').textContent=n?tx('colIniN',n,plata(colTotal())):tx('colIni0')}
+function colInicio(){const n=colN(); $('inicol').classList.toggle('sin',!n); $('inicolt').textContent=n?tx('colIniN',n,plata(colTotal())):tx('colIni0')}
 function colVer(){   // lo que se muestra: búsqueda, repetidas y orden
   const q=norm(COL.f); let V=COL.L.map((x,i)=>[x,i]); if(q)V=V.filter(([x])=>norm(x.v+' '+x.n+' '+x.sn+' '+x.set).includes(q));
   if(COL.rep){const c=new Map(); COL.L.forEach(x=>c.set(colK(x.n),(c.get(colK(x.n))||0)+x.q)); V=V.filter(([x])=>c.get(colK(x.n))>1)}
@@ -55,7 +55,7 @@ async function colActualizar(){
     COL.act=[Math.min(i+75,F.length),F.length]; if($('coldlg').open)$('colres').textContent=tx('colAct',...COL.act)}
   COL.act=false; if(bien&&viejo)COL.t=Date.now(); colGuardar(); const a=document.activeElement; if(!(a&&a.closest&&a.closest('#cols')))colPintar(); colInicio(); colMazo()}
 function abrirCol(){medirUso('coleccion'); COL.tope=60; colAviso(''); if(!$('coldlg').open)$('coldlg').showModal(); pintarMonb(); colPintar(); cargarNombres().catch(()=>{}); colActualizar()}
-$('inicol').onclick=abrirCol; $('inicre').onclick=()=>{tab(2); scrollTo({top:0})}; $('colx').onclick=()=>$('coldlg').close(); if(location.hash==='#coleccion')setTimeout(abrirCol,0); addEventListener('hashchange',()=>{if(location.hash==='#coleccion')abrirCol()});
+$('inicol').onclick=abrirCol; $('colx').onclick=()=>$('coldlg').close(); if(location.hash==='#coleccion')setTimeout(abrirCol,0); addEventListener('hashchange',()=>{if(location.hash==='#coleccion')abrirCol()});
 for(const id of ['colimp','faltdlg','pasardlg'])$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()});
 $('colfoto').onclick=()=>{TQ.espera='c'; $('coldlg').close(); tqBarras(); tab(0); escanear()};
 $('colf').addEventListener('input',()=>{COL.f=$('colf').value.trim(); COL.tope=60; colPintar()}); $('colo').onchange=()=>{COL.orden=$('colo').value; COL.tope=60; colPintar(); $('colo').focus()};

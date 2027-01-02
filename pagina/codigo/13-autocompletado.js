@@ -66,29 +66,31 @@ async function sugerencias(q){
   if(q.length<2)return [];
   try{const r=await pedir('/cards/autocomplete?q='+encodeURIComponent(q)); return (r.data||[]).slice(0,8).map(n=>({t:n,n,k:norm(n)}))}catch(e){return []}
 }
-function cerrarAc(){$('qlista').hidden=true; $('qdrop').hidden=true; $('qbar').classList.remove('abierta'); $('q').setAttribute('aria-expanded','false'); $('q').removeAttribute('aria-activedescendant'); ACI=-1; ACL=[]}
+function cerrarAc(){$('qlista').hidden=true; $('qdrop').hidden=true; qbarra().classList.remove('abierta'); qa().setAttribute('aria-expanded','false'); qa().removeAttribute('aria-activedescendant'); ACI=-1; ACL=[]}
 function pintarAc(){
   const ul=$('qlista'); if(!ACL.length){cerrarAc(); return}
-  const q=norm($('q').value.trim());
+  const q=norm(qa().value.trim());
   ul.innerHTML=ACL.map((x,i)=>{const j=x.k.indexOf(q),t=j>=0?esc(x.t.slice(0,j))+'<strong>'+esc(x.t.slice(j,j+q.length))+'</strong>'+esc(x.t.slice(j+q.length)):esc(x.t);
     return '<li role="option" id="qop'+i+'" aria-selected="'+(i===ACI)+'"><span>'+t+'</span>'+(x.es&&x.n!==x.t?'<small>'+esc(tx('acEs'))+' '+esc(x.n)+'</small>':'')+'</li>'}).join('');
-  ul.hidden=false; $('qdrop').hidden=false; $('qbar').classList.add('abierta'); $('q').setAttribute('aria-expanded','true');
-  if(ACI>=0){$('q').setAttribute('aria-activedescendant','qop'+ACI); const li=$('qop'+ACI); li&&li.scrollIntoView({block:'nearest'})} else $('q').removeAttribute('aria-activedescendant');
+  ul.hidden=false; $('qdrop').hidden=false; qbarra().classList.add('abierta'); qa().setAttribute('aria-expanded','true');
+  if(ACI>=0){qa().setAttribute('aria-activedescendant','qop'+ACI); const li=$('qop'+ACI); li&&li.scrollIntoView({block:'nearest'})} else qa().removeAttribute('aria-activedescendant');
 }
-function elegirAc(i){const x=ACL[i]; if(!x)return; $('q').value=x.t; cerrarAc(); search(x.n)}
-$('q').addEventListener('input',()=>{
-  $('qx').hidden=!$('q').value; const q=$('q').value.trim(),id=++ACT; if(!q){cerrarAc(); return}
-  setTimeout(async()=>{if(id!==ACT)return; const L=await sugerencias(q); if(id!==ACT||$('q').value.trim()!==q)return; ACL=L; ACI=-1; pintarAc()},nombresLocales()?60:250);
+function elegirAc(i){const x=ACL[i]; if(!x)return; cerrarAc(); if(enIni())tab(0); $('q').value=x.t; $('qx').hidden=false; search(x.n); scrollTo({top:0})}
+for(const Q of [$('q'),$('iq')]){
+Q.addEventListener('input',()=>{
+  if(Q.id==='q')$('qx').hidden=!Q.value; const q=Q.value.trim(),id=++ACT; if(!q){cerrarAc(); return}
+  setTimeout(async()=>{if(id!==ACT)return; const L=await sugerencias(q); if(id!==ACT||Q.value.trim()!==q)return; ACL=L; ACI=-1; pintarAc()},nombresLocales()?60:250);
 });
-$('q').onkeydown=e=>{
+Q.onkeydown=e=>{
   const ab=!$('qlista').hidden&&ACL.length;
   if(e.key==='ArrowDown'&&ab){e.preventDefault(); ACI=(ACI+1)%ACL.length; pintarAc()}
   else if(e.key==='ArrowUp'&&ab){e.preventDefault(); ACI=ACI<=0?ACL.length-1:ACI-1; pintarAc()}
   else if(e.key==='Escape'&&ab){e.preventDefault(); cerrarAc()}
-  else if(e.key==='Enter'){ACT++; if(ab&&ACI>=0){e.preventDefault(); elegirAc(ACI)} else {cerrarAc(); search($('q').value)}}
+  else if(e.key==='Enter'){ACT++; if(ab&&ACI>=0){e.preventDefault(); elegirAc(ACI)} else {cerrarAc(); if(Q.id==='q')search(Q.value)}}
 };
+Q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==Q)cerrarAc()},120));
+Q.addEventListener('focus',()=>{if(LANG==='es')cargarNombres()});
+}
 $('qlista').addEventListener('mousedown',e=>{const li=e.target.closest('li'); if(li){e.preventDefault(); ACT++; elegirAc(+li.id.slice(3))}});
-$('q').addEventListener('blur',()=>setTimeout(cerrarAc,120));
-$('q').addEventListener('focus',()=>{if(LANG==='es')cargarNombres()});
 $('go').addEventListener('click',()=>{ACT++; cerrarAc()});
 

@@ -1,0 +1,17 @@
+/* ===== Una sola búsqueda: Inicio busca y la ficha se abre desde ahí ===== */
+/* La ficha sin carta ya no es una pantalla de inicio: solo muestra el buscador y lo que pasó con la búsqueda */
+#p1:not(.concarta) .ejemplos,#p1:not(.concarta) .recientes,#p1:not(.concarta) #vacio:not(:has(.arrastre)){display:none}
+#p1:not(.concarta) .barfila{margin-top:18px}
+.inibusca{position:relative}.inibusca.abierta{border-color:var(--ident);border-radius:16px 16px 0 0!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ident) 20%,transparent)}
+.inibusca.arrastre{border-color:var(--ident);background:color-mix(in srgb,var(--ident) 10%,var(--card))}
+.inifoto{margin:0;font-size:14.5px;color:var(--mut)}.inifoto[hidden]{display:none}
+.ini .explorar{margin:0!important}
+.ini.vuelve .inipar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:720px){
+  .inifoto{display:none}
+  .ini.vuelve .inipar .initq{flex-direction:row;align-items:center;gap:10px;padding:14px 12px}.ini.vuelve .inipar .initq span{flex:1;width:auto}.ini.vuelve #inicol.sin small{display:none}
+}
+.ini .inibw .inifoto:not([hidden])+.iniprueba{margin-top:-12px}
+.inibusca input:focus,.inibusca input:focus-visible{outline:none;box-shadow:none}.inibusca:focus-within{border-color:var(--ident);box-shadow:0 0 0 4px color-mix(in srgb,var(--ident) 20%,transparent)}
+/* Nombres de «Buscaste hace poco»: en tablet se pisaban */
+@media (min-width:721px) and (max-width:1100px){.ini .inith{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.ini .ithn{overflow-wrap:anywhere}.ini .inidos{grid-template-columns:minmax(0,1fr)}}
