@@ -54,7 +54,7 @@ function estado(tipo,d){
   const E=$('estado'); ESTADO=tipo?{tipo,d}:null; $('p1').classList.toggle('conestado',!!tipo);
   if(!tipo){E.hidden=true; E.innerHTML=''; E.className='estado'; return}
   let h='';
-  if(tipo==='nada')h=aviso('azul',ICO.info,esc(tx('eNada',d.q)),esc(tx('eNadaD')),'<div class="eacc">'+eBtn('efoto',tx('eConFoto'),ICO.foto)+'</div>');
+  if(tipo==='nada')h=aviso('azul',ICO.info,esc(tx('eNada',d.q)),esc(tx('eNadaD')),'<div class="eacc">'+eBtn('edesc',tx('eDesc'),ICO.lapiz,true)+eBtn('efoto',tx('eConFoto'),ICO.foto)+'</div>');
   else if(tipo==='ambiguo')h=aviso('oro',ICO.duda,esc(tx('eAmb',d.q)),esc(tx('eAmbD')),'<div class="eops">'+d.L.map(x=>'<button type="button" class="eop" data-n="'+esc(x.n)+'" data-t="'+esc(x.t)+'"><span>'+resaltar(x.t,d.q)+'</span>'+ICO.flecha+'</button>').join('')+'</div>');
   else if(tipo==='red')h=aviso('rojo',ICO.alerta,esc(tx('eRed')),esc(tx('eRedD')),'<div class="eacc">'+eBtn('ereint',tx('eReint'),ICO.reint,true)+'</div>');
   else if(tipo==='formato')h='<label class="eformato" for="file"><span class="eico g">'+ICO.alerta24+'</span><span class="ecol" role="alert"><b>'+esc(tx('eFormato',d.nombre||''))+'</b><span>'+esc(tx('eFormatoD'))+'</span></span></label>';
@@ -65,6 +65,7 @@ function estado(tipo,d){
   else if(tipo==='duda')h=aviso('oro','',esc(tx('eDuda')),esc(tx('eDudaD')),'<div class="eops">'+d.L.map(n=>'<button type="button" class="eop" data-n="'+esc(n)+'"><span>'+esc(n)+'</span>'+ICO.flecha+'</button>').join('')+'</div><div class="eacc">'+eBtn('eotra',tx('eOtraFoto'),ICO.foto)+'</div>',fotoMini(d.url));
   E.className='estado e-'+tipo; E.innerHTML=h; E.hidden=false; E.setAttribute('role',tipo==='leyendo'?'group':'status');
   E.querySelectorAll('.eop').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.t||b.dataset.n; $('qx').hidden=false; if(tipo==='duda'){const u=d.url; estado(null); search(b.dataset.n,u)} else search(b.dataset.n)});
+  if($('edesc'))$('edesc').onclick=()=>abrirDesc(d.q);
   if($('efoto'))$('efoto').onclick=()=>$('file').click();
   if($('ereint'))$('ereint').onclick=()=>search($('q').value||d.q);
   if($('ecancel'))$('ecancel').onclick=()=>{run++; FOTOAV=null; quitarFoto(); irInicio(); $('iq').focus()};

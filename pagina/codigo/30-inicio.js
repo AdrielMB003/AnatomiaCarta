@@ -37,6 +37,7 @@ async function pintarInicio(){
 let INICRU=[];
 function irBuscar(n,t){tab(0); $('tab0').focus({preventScroll:true}); $('q').value=t||n; const b=document.querySelector('#recientes button[data-n="'+CSS.escape(n)+'"]'); if(b)b.click(); else $('go').click(); scrollTo({top:0})}
 $('iniform').onsubmit=e=>{e.preventDefault(); const v=$('iq').value.trim(); if(!v){$('iq').focus(); return} ACT++; tab(0); $('q').value=v; $('qx').hidden=false; $('go').click(); scrollTo({top:0})};
+$('inidesc').onclick=()=>abrirDesc();
 $('iniprueba').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('inirecl').onclick=e=>{const b=e.target.closest('button[data-n]'); if(b)irBuscar(b.dataset.n,b.dataset.t)};
 $('iniborrar').onclick=()=>{LS.set('mtg-recientes','[]'); pintarRecientes(); pintarInicio()};

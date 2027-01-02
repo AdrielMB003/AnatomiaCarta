@@ -25,6 +25,7 @@ function aplicarIdioma(){
   if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
   if($('dsg').value)pickDesign();
   pintarTrad(); TL.forEach(retraducirTile); pintarGrupos(); prog(); contar(); pintarRecientes(); pintarEstilos(); pintarMazos(); pintarStats(); pintarSubs(); pintarFranja(); pintarPrecioMazo(); pintarTema(); $('dherrest').textContent=''; if(!PDFVIVO)$('pdfest').textContent=''; if(!$('dpdf').hidden)pintarPdf();
+  if(typeof descIdioma==='function')descIdioma();
   if(typeof pintarInicio==='function')pintarInicio(); if(ESTADO&&ESTADO.tipo!=='leyendo')estado(ESTADO.tipo,ESTADO.d);
   if(LANG==='es'&&TL.length)traducirMazo(); else ESTADOES='';
   if($('dmsg').dataset.k)$('dmsg').textContent=tx($('dmsg').dataset.k);
@@ -81,3 +82,4 @@ $('compdlg').addEventListener('click',e=>{if(e.target===$('compdlg'))$('compdlg'
 abrirCompartido(); tqAbrirEnlace(); busAbrirEnlace();
 if(!matchMedia('(max-width:720px)').matches)$('guia').open=true;
 {const n=new URLSearchParams(location.search).get('carta'); if(n){if(!SESION||SESION.tab===0)tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre
+if(history.state&&history.state.desc&&!history.state.ficha&&!new URLSearchParams(location.search).get('carta')&&!location.hash)abrirDesc('',true);
