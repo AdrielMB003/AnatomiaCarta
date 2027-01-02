@@ -11,7 +11,7 @@ Las partes:
     pagina/secciones/     las pantallas y ventanas (.html)
     pagina/codigo/        lo que hace la página (.js); los textos en español están en 01-textos.js
     pagina/aparte/X/      código que no va en index.html: se publica como aparte/X.js y la página lo baja solo cuando lo usa
-                          (el Creador y los textos en inglés; ver pagina/codigo/00-aparte.js)
+                          (el Creador, el generador de QR y los textos en inglés; ver pagina/codigo/00-aparte.js)
 Se unen en el orden de su número, tal cual están. El orden importa: una regla de diseño posterior gana sobre una
 anterior, y el código usa lo que ya se definió.
 

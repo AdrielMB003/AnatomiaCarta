@@ -31,7 +31,7 @@ function busPintar(){
   const Y=A?[]:busYa(); $('busya').hidden=!Y.length; if(Y.length)$('busyat').textContent=tx('busYa',Y.length);
   // En la lista de otra persona van primero las que uno tiene; el orden no cambia al marcar
   $('bus').innerHTML=(A?A.orden:L.map((x,i)=>i)).map(i=>busFila(L[i],i)).join('');
-  $('busdlg').querySelector('.tqpie').hidden=!n&&!BUS.antes; $('busvac').hidden=!!A; $('busvac').textContent=tx(BUS.antes?'tqDes':'colVac'); $('busvac').disabled=!n&&!BUS.antes; $('buscomp').hidden=!!A; $('buscomp').disabled=!n;
+  $('busdlg').querySelector('.tqpie').hidden=!n&&!BUS.antes; $('busvac').hidden=!!A; $('busvac').textContent=tx(BUS.antes?'tqDes':'colVac'); $('busvac').disabled=!n&&!BUS.antes; for(const b of [$('buscomp'),$('busqrb')]){b.hidden=!!A; b.disabled=!n}
   for(const b of [$('busdoy'),$('busavisa')]){b.hidden=!A; b.disabled=!A||!A.si.size} $('busavisa').textContent=tx('busAvisa',A?A.si.size:0)}
 function busFicha(){if(!actual)return; const s=!!busDe(actual.c.name); document.querySelectorAll('.busb').forEach(b=>{b.setAttribute('aria-pressed',String(s)); b.textContent=tx(s?'busBsi':'busB')})}
 document.querySelectorAll('.busb').forEach(b=>b.onclick=e=>{e.stopPropagation(); if(!actual)return; const n=actual.c.name,x=busDe(n); if(x)BUS.L.splice(BUS.L.indexOf(x),1); else{busSumar(n,actual.vistaNombre||n,1); medirUso('busco'); colPersistir()} busCambio(); tqBarras(tx(x?'busFuera':'busDentro'))});
@@ -51,12 +51,36 @@ async function busEnlace(){const d=new TextEncoder().encode(JSON.stringify(BUS.L
 async function busEnviar(t,b,dice){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch(e){} return} const ok=await copiarTexto(t); b.textContent=tx(ok?dice:'tqNoCopia'); setTimeout(()=>{$('buscomp').textContent=tx('tqComp'); busPintar()},2500)}
 $('buscomp').onclick=async()=>{medirUso('busco-compartir'); busEnviar(tx('busMsg')+'\n'+busTexto(BUS.L)+'\n\n'+tx('busMsg2')+'\n'+await busEnlace(),$('buscomp'),'tqCopia')};
 $('busavisa').onclick=()=>{const A=BUS.aj; if(A)busEnviar(tx('busResp')+'\n'+busTexto(A.orden.filter(i=>A.si.has(i)).map(i=>A.L[i])),$('busavisa'),'busCop')};
+/* Código QR: el enlace «#busco=2…» lleva 4 bytes por carta (una huella de su nombre) en vez del nombre, escritos en números, que es lo que menos lugar ocupa en un QR.
+   Con 60 cartas queda un código chico y fácil de leer. Quien lo abre recupera los nombres con el índice de nombres de la página. */
+const busHuella=n=>{const k=colK(n); let h=2166136261; for(let i=0;i<k.length;i++){const c=k.charCodeAt(i); h=Math.imul(h^(c&255),16777619); h=Math.imul(h^(c>>8),16777619)} h^=h>>>15; h=Math.imul(h,2246822507); h^=h>>>13; return h>>>0};
+let BUSH=null,BUSHL=null;
+async function busNombres(){await cargarNombres(); await prepararNombres(); const L=nombresLocales(); if(!L||!L.length)throw new Error('red'); if(BUSHL!==L||BUSH.de!==L.length){BUSH=new Map(); for(const x of L){if(x.es)continue; const h=busHuella(x.n),y=BUSH.get(h); if(y===undefined)BUSH.set(h,x.n); else if(y&&colK(y)!==colK(x.n))BUSH.set(h,'')} BUSHL=L; BUSH.de=L.length} return BUSH}
+async function busCodigo(L){   // null si alguna carta no está en el índice: en ese caso el QR lleva el enlace común
+  const M=await busNombres(),n=L.length,b=[1,n>>8,n&255]; for(const x of L){const h=busHuella(x.n); if(!M.get(h))return null; b.push(h>>>24,h>>>16&255,h>>>8&255,h&255)}
+  L.forEach((x,i)=>{if(x.q>1)b.push(i>>8,i&255,x.q)}); return BigInt('0x'+b.map(v=>v.toString(16).padStart(2,'0')).join('')).toString()}
+async function busDeCodigo(t){
+  let h=BigInt(t).toString(16); if(h.length%2)h='0'+h; const b=h.match(/../g).map(v=>parseInt(v,16)),n=b[1]*256+b[2]; if(b[0]!==1||!n||n>300||b.length<3+4*n||(b.length-3-4*n)%3)throw new Error('roto');
+  const M=await busNombres(),L=[]; let no=0; for(let i=0;i<n;i++){const p=3+4*i; L.push([M.get(((b[p]<<24)|(b[p+1]<<16)|(b[p+2]<<8)|b[p+3])>>>0),1])} for(let p=3+4*n;p<b.length;p+=3){const x=L[b[p]*256+b[p+1]]; if(x)x[1]=b[p+2]}
+  const V=L.filter(x=>x[0]||!++no); if(!V.length)throw new Error('roto'); const R=busLim(V.map(x=>({n:x[0],q:x[1]}))); R.no=no; return R}
+let BUSLUZ=null;
+async function busQr(){
+  const C=$('busqrc'),t=$('busqrt'); medirUso('busco-qr'); C.innerHTML=''; C.hidden=false; t.textContent=tx('busQrHace'); if(!$('busqr').open)$('busqr').showModal();
+  try{await aparte('qr'); const L=BUS.L; let cod=null; try{cod=await busCodigo(L)}catch(e){} let q=null;
+    for(const nivel of ['M','L'])try{const x=qrcode(0,nivel); if(cod){x.addData('https://anatomiadeunacarta.com/#busco=2','Byte'); x.addData(cod,'Numeric')} else x.addData(await busEnlace(),'Byte'); x.make(); q=x; if(nivel==='L'||x.getModuleCount()<=61)break}catch(e){}
+    if(!q)throw 0; const n=q.getModuleCount(); let d=''; for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1; while(x+w<n&&q.isDark(y,x+w))w++; d+='M'+(x+4)+' '+(y+4)+'h'+w+'v1h-'+w+'z'; x+=w}
+    C.innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="'+esc(tx('busQrA'))+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>'; C.dataset.n=n; t.textContent=tx('busQrD',L.length)+(n>93?' '+tx('busQrMucho'):'')}
+  catch(e){C.hidden=true; t.textContent=tx('busQrNo')}
+  try{BUSLUZ=await navigator.wakeLock.request('screen')}catch(e){}}   // que la pantalla no se apague mientras lo leen
+$('busqrb').onclick=busQr; $('busqrx').onclick=()=>$('busqr').close(); $('busqr').addEventListener('click',e=>{if(e.target===$('busqr'))$('busqr').close()});
+$('busqr').addEventListener('close',()=>{try{BUSLUZ&&BUSLUZ.release()}catch(e){} BUSLUZ=null});
 async function busLeerEnlace(h){   // lo pudo escribir cualquiera: solo se aceptan nombres y cantidades
+  const d=h.match(/^#busco=2(\d{8,3200})$/); if(d)return busDeCodigo(d[1]);
   const m=h.match(/^#busco=1([zt])([A-Za-z0-9_-]{4,40000})$/); if(!m)throw new Error('roto'); if(m[1]==='z'&&typeof DecompressionStream!=='function')throw new Error('sincomp');
   const u=deB64u(m[2]),J=JSON.parse(new TextDecoder().decode(m[1]==='t'?u:await flujo(u,new DecompressionStream('deflate-raw')))); const L=busLim((Array.isArray(J)?J:[]).map(a=>Array.isArray(a)?{n:a[0],q:a[1]||1}:null)); if(!L.length)throw new Error('roto'); return L}
 const busSinHash=()=>{if(/^#busco=/.test(location.hash))try{history.replaceState(history.state,'',location.href.split('#')[0])}catch(e){}};
 async function busAbrirEnlace(){
-  if(!/^#busco=/.test(location.hash))return; let L; try{L=await busLeerEnlace(location.hash)}catch(e){busSinHash(); aviso2(tx(e.message==='sincomp'?'compSinComp':'busRoto')); return}
+  if(!/^#busco=/.test(location.hash))return; let L; if(/^#busco=2/.test(location.hash))aviso2(tx('busAbre')); try{L=await busLeerEnlace(location.hash)}catch(e){busSinHash(); aviso2(tx(e.message==='sincomp'?'compSinComp':e.message==='red'?'tqRed':'busRoto')); return} if(L.no)aviso2(tx('busNoEsta',L.no));
   const si=new Set(L.map((x,i)=>colTiene(x.n)?i:-1).filter(i=>i>=0)); BUS.aj={L,si,orden:L.map((x,i)=>i).sort((a,b)=>si.has(b)-si.has(a)||a-b)}; medirUso('busco-recibido'); abrirBusco()}
 $('busajv').onclick=()=>{BUS.aj=null; busSinHash(); abrirBusco()};
 // Las marcadas pasan a «Lo que das»: la copia de la colección si está; si no, una edición normal con precio
