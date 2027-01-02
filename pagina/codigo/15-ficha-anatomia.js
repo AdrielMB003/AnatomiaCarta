@@ -16,6 +16,7 @@ let LAMACT=null,LAMFIJA=-1;
 // Partes que se señalan, según el tipo de carta (lienzo «La anatomía con cartas reales»). Cada número: [parte (1…), lado, alto %, punta %]
 // lado L/R: a qué costado de la carta va el círculo; la punta es hasta dónde entra la línea, en % del ancho de la carta.
 const ANP={normal:[[1,'L',6,5],[2,'L',56.5,5],[3,'R',56.5,93],[4,'R',70,95],[5,'L',95.5,14]],
+  pw3:[[1,'L',5.5,5],[2,'L',58.3,5],[3,'R',58.3,93],[4,'L',66.3,8],[5,'R',75,95],[6,'R',91.5,92],[7,'L',96.5,14]],   // hasta tres habilidades: la línea de tipo va más abajo
   pw:[[1,'L',5.5,5],[2,'L',53.5,5],[3,'R',53.5,93],[4,'L',59.5,6],[5,'R',72,95],[6,'R',91.5,92],[7,'L',96.5,14]],pw5:[[1,'L',5.5,5],[2,'L',53.5,5],[3,'R',53.5,93],[4,'R',78,95],[5,'L',96.5,14]],
   split:[[1,'L',88,12],[2,'L',70,45],[3,'L',26,45],[4,'R',75,80],[5,'L',96.5,14]],
   saga:[[1,'L',6.5,5],[2,'L',60,12],[3,'L',87.5,4],[4,'R',87.5,93],[5,'L',96.5,14]],
@@ -26,26 +27,30 @@ const ANP={normal:[[1,'L',6,5],[2,'L',56.5,5],[3,'R',56.5,93],[4,'R',70,95],[5,'
   bat:[[1,'L',8.5,13],[2,'R',8.5,92],[3,'L',61.5,7],[4,'R',61.5,95],[5,'L',25,3]],batB:[[2,'L',6,6]]};
 const corto=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\s*\([^)]*\)/g,'').trim();
 const tipoTexto=t=>{t=String(t||'').replace(/<[^>]+>/g,''); const a=t.match(/\(([^()]*?)\s+(según la comunidad|according to the community)\)/); if(a)return a[1]+' ('+a[2]+')'; const b=t.match(/^(Sin confirmar|Unconfirmed)/); return b?b[1]:corto(t)};
+const mayusIni=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const COLN={W:['blanco','white'],U:['azul','blue'],B:['negro','black'],R:['rojo','red'],G:['verde','green']};
 function anatomia(c,d){
   const m=marco(c.frame),fx=c.frame_effects||[],tl=(c.card_faces?c.card_faces.map(f=>f.type_line).join(' // '):c.type_line)||'',lay=c.layout||'';
-  const epoca=/\d{4}/.test(m.periodo||'')?m.nombre+', '+m.periodo:m.nombre||'';   // el tercer dato de cada parte es su explicación
-  const nombre=[tx('lamNombre'),corto(m.titulo),tx('exNombre',epoca)],tipo=[tx('lamTipo'),corto(m.linea_tipo),tx('exTipo')],hab=[tx('lamHab'),tipoTexto(m.texto_reglas),tx('exHab')];
+  const pe=String(m.periodo||'').match(/^(\d{4})[–-](\d{4})?/),epoca=m.nombre?m.nombre+(pe?', '+tx('exEpoca',pe[1],pe[2]):''):'';   // el tercer dato de cada parte es su explicación
+  const nombre=[tx('lamNombre'),corto(m.titulo),tx('exNombre',epoca)],og=(typeof actual!=='undefined'&&actual&&actual.c)||c,tlo=tl+' '+(og.type_line||''),ficha=/token/.test(lay),basica=/\bBasic\b/.test(tlo)&&/\bLand\b/.test(tlo)&&c.frame!=='1993';   // og: la impresión en inglés, que trae datos que a la española le faltan
+  const tipo=[tx('lamTipo'),corto(m.linea_tipo),tx(ficha?'exTipoFicha':'exTipo')],manaB=basica&&Object.entries({Plains:'W',Island:'U',Swamp:'B',Mountain:'R',Forest:'G'}).find(([t])=>(og.type_line||'').includes(t)),
+    hab=basica?[tx('lamMana'),mayusIni(manaB?COLN[manaB[1]][LANG==='es'?0:1]:tx('fIncol')),tx('exTierra')]:[tx('lamHab'),tipoTexto(m.texto_reglas),tx('exHab')];
   const simb=[tx('lamSimb'),c.set_name+', '+String(tx('RAR')[c.rarity]||c.rarity||'').toLowerCase(),tx('exSimb')];
   const arts=[...new Set([c.artist,...(c.card_faces||[]).map(f=>f.artist)].filter(Boolean).flatMap(a=>a.split(' & ')))],art=[tx('lamArt'),arts.join(LANG==='es'?' y ':' and '),tx('exArt')];
   const bat=d.two&&esBatalla(c),moderno=c.frame==='2015',raro=c.border_color==='borderless'||fx.some(f=>['showcase','extendedart','etched','inverted'].includes(f));
   let it,pf=null,pb=null;
   if(d.two){
-    const ci=(c.card_faces&&c.card_faces[1]&&c.card_faces[1].color_indicator)||[],ind=[tx('lamCara'),lay==='modal_dfc'?tx('lamCaraMdfc'):(tx('lamCaraTxt')[fx.find(x=>/dfc$/.test(x))]||tx('lamCaraGen'))];
-    const cara=[tx('lamCadaCara'),corto(m.titulo)];
+    const ci=(c.card_faces&&c.card_faces[1]&&c.card_faces[1].color_indicator)||(og.card_faces&&og.card_faces[1]&&og.card_faces[1].color_indicator)||[],ind=[tx('lamCara'),lay==='modal_dfc'?tx('lamCaraMdfc'):(tx('lamCaraTxt')[fx.find(x=>/dfc$/.test(x))]||tx('lamCaraGen')),tx(lay==='modal_dfc'?'exCaraMdfc':'exCara')];
+    const cara=[tx('lamCadaCara'),corto(m.titulo),tx('exCadaCara')];
     if(bat){it=[ind,cara,tipo,simb,art]; if(moderno&&!raro){pf=ANP.bat; pb=ANP.batB}}
-    else{it=[ind,cara,tipo,hab]; if(ci.length)it.push([tx('lamColor'),tx('lamColorV',ci.map(k=>(COLN[k]||[k,k])[LANG==='es'?0:1]).join(LANG==='es'?' y ':' and '))]);
+    else{it=[ind,cara,tipo,hab]; if(ci.length)it.push([tx('lamColor'),tx('lamColorV',ci.map(k=>(COLN[k]||[k,k])[LANG==='es'?0:1]).join(LANG==='es'?' y ':' and ')),tx('exColor')]);
       it.push(art); const nA=it.length,nC=ci.length?5:0;
       if(moderno&&!raro){pf=ANP.dfc.map(([n,...r])=>[n||nA,...r]); pb=ANP.dfcB.filter(x=>x[0]>0||nC).map(([n,...r])=>[n<0?nC:n,...r])}}
-  }else if(lay==='split'||lay==='flip'||lay==='aftermath'){const F=c.card_faces||[],G=(actual&&actual.c.card_faces)||[],mit=k=>{if(!F[k])return ''; const ok=x=>x&&!/[.:]/.test(x)&&x.length<60,tp=j=>F[j]&&(F[j].printed_type_line||String(c.printed_type_line||'').split(' // ')[j]),en=j=>F[j]&&(F[j].type_line||(G[j]&&G[j].type_line)); let t=LANG==='en'?en(k):tp(k); if(LANG!=='en'&&!ok(t)){const o=1-k; t=ok(tp(o))&&en(o)===en(k)?tp(o):''} let nm=LANG==='en'?F[k].name:F[k].printed_name||F[k].name; if(/ \/\/ /.test(nm||''))nm=nm.split(' // ')[k]; return nm+(t?' — '+t:'')};it=[[tx('lamCadaMitad'),corto(m.titulo)],[tx('txMitad1'),mit(0)],[tx('txMitad2'),mit(1)],hab,art]; if(lay==='split'&&moderno&&!raro&&F.length===2)pf=ANP.split}
-  else if(/Planeswalker/.test(tl)&&!(c.card_faces&&c.card_faces.length)&&!raro&&moderno&&(c.loyalty||(actual&&actual.c.loyalty))){const lo=c.loyalty||actual.c.loyalty,cs=(String(c.oracle_text||(actual&&actual.c.oracle_text)||'').match(/^[+−\-]?[0-9X]+(?=:)/gm)||[]).map(x=>x.replace('-','−'));it=[nombre,tipo,simb,[tx('lamCostes'),cs.join(' · ')],hab,[tx('lamLealIni'),String(lo)],art]; pf=ANP.pw}
-  else if(lay==='saga'){it=[nombre,[tx('lamCap'),tipoTexto(m.texto_reglas)],tipo,simb,art]; if(moderno&&!raro)pf=ANP.saga}
-  else if(lay==='adventure'){it=[nombre,tipo,simb,[tx('lamAvent'),tipoTexto(m.texto_reglas)],[tx('lamCriat'),tipoTexto(m.texto_reglas)],art]; if(moderno&&!raro)pf=ANP.aventura}
+  }else if(lay==='split'||lay==='flip'||lay==='aftermath'){const F=c.card_faces||[],G=(actual&&actual.c.card_faces)||[],mit=k=>{if(!F[k])return ''; const ok=x=>x&&!/[.:]/.test(x)&&x.length<60,tp=j=>F[j]&&(F[j].printed_type_line||String(c.printed_type_line||'').split(' // ')[j]),en=j=>F[j]&&(F[j].type_line||(G[j]&&G[j].type_line)); let t=LANG==='en'?en(k):tp(k); if(LANG!=='en'&&!ok(t)){const o=1-k; t=ok(tp(o))&&en(o)===en(k)?tp(o):''} let nm=LANG==='en'?F[k].name:F[k].printed_name||F[k].name; if(/ \/\/ /.test(nm||''))nm=nm.split(' // ')[k]; return nm+(t?' — '+t:'')};it=[[tx('lamCadaMitad'),corto(m.titulo),tx('exCadaMitad')],[tx('txMitad1'),mit(0),tx('exMitad')],[tx('txMitad2'),mit(1),tx('exMitad')],hab,art]; if(lay==='split'&&moderno&&!raro&&F.length===2)pf=ANP.split}
+  else if(/Planeswalker/.test(tl)&&!(c.card_faces&&c.card_faces.length)&&!raro&&moderno&&(c.loyalty||(actual&&actual.c.loyalty))){const lo=c.loyalty||actual.c.loyalty,cs=(String(c.oracle_text||(actual&&actual.c.oracle_text)||'').match(/^[+−\-]?[0-9X]+(?=:)/gm)||[]).map(x=>x.replace('-','−'));it=[nombre,tipo,simb,[tx('lamCostes'),cs.join(' · '),tx('exCostes')],hab,[tx('lamLealIni'),String(lo),tx('exLealIni')],art]; const hb=String(c.oracle_text||(actual&&actual.c.oracle_text)||'').split('\n'),alto=hb.length>3,pc=Math.max(0,hb.findIndex(l=>/^[+−\-]?[0-9X]+:/.test(l)));
+    pf=(alto?ANP.pw:ANP.pw3).map(x=>x[0]===4?[4,'L',(alto?[59.5,68.5,76.6,85]:[66.3,75.5,84.5])[pc]||x[2],8]:x)}   // el 4 señala el primer coste, aunque antes haya una habilidad sin coste
+  else if(lay==='saga'){it=[nombre,[tx('lamCap'),tipoTexto(m.texto_reglas),tx('exCap')],tipo,simb,art]; if(moderno&&!raro)pf=ANP.saga}
+  else if(lay==='adventure'){it=[nombre,tipo,simb,/\b(Omen|Presagio)\b/.test(tlo)?[tx('lamPresagio'),tipoTexto(m.texto_reglas),tx('exPresagio')]:[tx('lamAvent'),tipoTexto(m.texto_reglas),/\b(Adventure|Aventura)\b/.test(tlo)?tx('exAvent'):''],[tx('lamCriat'),tipoTexto(m.texto_reglas),tx('exCriat')],art]; if(moderno&&!raro)pf=ANP.aventura}
   else if(/token/.test(lay)){it=[nombre,tipo,hab,art]; if(moderno&&!raro)pf=ANP.ficha}
   else if(c.full_art&&/\bLand\b|\bTierra\b/.test(tl)){it=[nombre,tipo,simb,art]; if(moderno&&!raro)pf=ANP.tierra}
   else{it=[nombre,tipo,simb,hab,art];

@@ -36,7 +36,7 @@ const FCEL=matchMedia('(max-width:720px)');
 function globo(i){
   const G=$('lamglobo'),b=i>=0?document.querySelector('#lammarcas .mk[data-i="'+i+'"]'):null;
   if(!b||!LAMIT[i]){G.hidden=true; document.querySelectorAll('#lammarcas .mk').forEach(x=>x.setAttribute('aria-expanded','false')); return}
-  const [k,v,ex]=LAMIT[i],cel=FCEL.matches,izq=b.classList.contains('mi'),y=parseFloat(b.style.top);
+  const [k,v0,ex]=LAMIT[i],v=CARA&&v0===tx('lamCaraGen')?tx('lamCaraDor'):v0,cel=FCEL.matches,izq=b.classList.contains('mi'),y=parseFloat(b.style.top);
   G.innerHTML='<span class="lgk"><i>'+(i+1)+'</i>'+esc(k)+'</span><b>'+esc(v)+'</b>'+(ex?'<p>'+esc(ex)+'</p>':'')+(cel?'<span class="lgnav"><button type="button" data-k="-1">'+esc(tx('lgAnt'))+'</button><button type="button" data-k="1">'+esc(tx('lgSig'))+'</button></span>':'')+'<button type="button" class="lgx" aria-label="'+esc(tx('cerrar2'))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   G.className='lamglobo '+(cel?'abajo':(izq?'gi':'gd')+(y>62?' arriba':'')); G.style.top=cel?'':y+'%'; G.hidden=false;
   if(cel)G.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});   // que no quede debajo del menú
