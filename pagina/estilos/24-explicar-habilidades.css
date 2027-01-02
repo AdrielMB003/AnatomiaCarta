@@ -1,0 +1,6 @@
+/* ===== La explicación de una habilidad, debajo del renglón tocado ===== */
+.kwexp{margin:8px 0 12px;padding:12px 14px;border-radius:12px;background:var(--sel-f);color:var(--ink)}
+.kwexp p{margin:0!important}.kwexp p+p{margin-top:4px!important}.kwexp p:first-child span[lang]{font-size:14px;color:var(--mut)}
+.kwexp small{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
+.kw[aria-expanded=true]{text-decoration-style:solid;font-weight:700}
+:root[data-theme=dark] .kwexp{background:#d4a64a26}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kwexp{background:#d4a64a26}}

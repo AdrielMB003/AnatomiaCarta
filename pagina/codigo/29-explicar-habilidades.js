@@ -1,0 +1,160 @@
+/* ---- Explicar las habilidades en español ----
+   Primero vale la explicación oficial (traduccion_es.json), pero solo si no depende de un coste o un número, o si su forma es la de esta carta.
+   Para las demás están estas, escritas por la página: el coste o el número sale del texto de la carta que se está viendo, nunca de otra.
+   [palabras clave en inglés, cómo se imprime (RegExp), 'c' coste | 'n' número | '', explicación, 1 si reemplaza siempre a la oficial]
+   En la explicación: {N} el coste o número · {n:uno|#} singular o plural, con # como número. */
+const EXPLICA=[
+  ['cycling','ciclo(?! de)','c','Paga {N} y descarta esta carta de tu mano: roba una carta.'],
+  [/.cycling$/,'ciclo de [\\p{L}]+(?: básicas?)?','c','Paga {N} y descarta esta carta de tu mano: busca en tu biblioteca una carta de ese tipo, muéstrala, ponla en tu mano y baraja.'],
+  ['ward','rebatir','c','Cuando un oponente lo elige como objetivo de un hechizo o habilidad, ese hechizo o habilidad se contrarresta a menos que pague {N}.'],
+  ['morph','metamorfosis','c','Puedes lanzarla boca abajo por {3}, como una criatura 2/2 sin nombre ni habilidades. La pones boca arriba en cualquier momento pagando {N}.'],
+  ['megamorph','megametamorfosis','c','Puedes lanzarla boca abajo por {3}, como una criatura 2/2 sin nombre ni habilidades. La pones boca arriba en cualquier momento pagando {N}, y entonces recibe un contador +1/+1.'],
+  ['disguise','disfrazarse','c','Puedes lanzarla boca abajo por {3}, como una criatura 2/2 con rebatir {2}. La pones boca arriba en cualquier momento pagando {N}.'],
+  ['kicker','estímulo','c','Al lanzarla puedes pagar también {N} para tener su efecto extra.'],
+  ['multikicker','multiestímulo','c','Al lanzarla puedes pagar también {N} todas las veces que quieras. La carta dice qué suma cada una.'],
+  ['equip','equipar','c','Paga {N}: une este Equipo a una criatura objetivo que controlas. Solo cuando podrías lanzar un conjuro.'],
+  ['crew','tripular','n','Gira criaturas que controlas con fuerza total de {N} o más: este Vehículo es una criatura artefacto hasta el final del turno.'],
+  ['saddle','ensill\\p{L}+','n','Gira otras criaturas que controlas con fuerza total de {N} o más: esta Montura queda ensillada hasta el final del turno. Solo cuando podrías lanzar un conjuro.'],
+  ['suspend','suspender','n','En vez de lanzarla, puedes exiliarla de tu mano con {n:un contador|# contadores} de tiempo pagando el coste que sigue al número. Quitas uno al comienzo de cada uno de tus mantenimientos y, al quitar el último, puedes lanzarla gratis.'],
+  ['unearth','desenterrar','c','Paga {N}: vuelve de tu cementerio al campo de batalla con prisa. Se exilia al comienzo del próximo paso final o si fuera a irse del campo. Solo cuando podrías lanzar un conjuro.'],
+  ['ninjutsu','ninjutsu','c','Paga {N} y regresa a la mano un atacante tuyo que no fue bloqueado: pon esta carta de tu mano en el campo de batalla, girada y atacando.'],
+  ['warp','teletransportar','c','Puedes lanzarla desde tu mano por {N}. Si lo haces, se exilia al comienzo del próximo paso final, y en un turno posterior puedes lanzarla desde el exilio.'],
+  ['backup','respaldar','n','Cuando entra, pon {n:un contador +1/+1|# contadores +1/+1} sobre una criatura objetivo. Si es otra criatura, gana hasta el final del turno las habilidades que siguen en esta carta.'],
+  ['modular','modular','n','Entra con {n:un contador +1/+1|# contadores +1/+1}. Cuando muere, puedes pasar sus contadores +1/+1 a una criatura artefacto objetivo.'],
+  ['reconfigure','reconfigurar','c','Paga {N}: une este Equipo a otra criatura objetivo que controlas, o sepáralo. Solo cuando podrías lanzar un conjuro. Mientras está unido no es una criatura.'],
+  ['level up','subir de nivel','c','Paga {N}: pon un contador de nivel sobre esta carta. Solo cuando podrías lanzar un conjuro.'],
+  ['vanishing','desmaterializarse','n','Entra con {n:un contador|# contadores} de tiempo. Quitas uno al comienzo de cada uno de tus mantenimientos y, al quitar el último, lo sacrificas.'],
+  ['mayhem','altercado','c','Si la descartaste este turno, puedes lanzarla desde tu cementerio por {N}.'],
+  ['toxic','tóxico','n','El jugador que recibe daño de combate de esta criatura también recibe {n:un contador|# contadores} de veneno.'],
+  ['offspring','cría','c','Al lanzarla puedes pagar también {N}. Si lo haces, cuando entra creas una ficha que es una copia suya, pero 1/1.'],
+  ['casualty','victimizar','n','Al lanzar este hechizo puedes sacrificar una criatura con fuerza de {N} o más. Si lo haces, copias el hechizo.'],
+  ['teamwork','colaboración','n','Al lanzar este hechizo puedes girar criaturas que controlas con fuerza total de {N} o más, como coste adicional. La carta dice qué cambia si lo haces.'],
+  ['web-slinging','balanceo','c','Puedes lanzarla por {N} si además regresas a la mano de su propietario una criatura girada que controlas.'],
+  ['annihilator','aniquilador','n','Cuando ataca, el jugador defensor sacrifica {n:un permanente|# permanentes}.'],
+  ['fabricate','fabricar','n','Cuando entra, eliges: le pones {n:un contador +1/+1|# contadores +1/+1}, o creas {n:una ficha|# fichas} de Servo 1/1.'],
+  ['mobilize','movilizar','n','Cuando ataca, creas {n:una ficha|# fichas} de Guerrero 1/1 que {n:entra girada y atacando. La sacrificas|entran giradas y atacando. Las sacrificas} al comienzo del próximo paso final.'],
+  ['rampage','ímpetu','n','Cuando la bloquean, obtiene +{N}/+{N} hasta el final del turno por cada criatura que la bloquea después de la primera.'],
+  ['firebending','controla el fuego','n','Cuando ataca, agregas {n:un maná rojo|# manás rojos}. Dura hasta el final del combate.'],
+  ['protection','protección contra','','Nada que tenga esa cualidad puede hacerle daño, bloquearla, elegirla como objetivo, encantarla ni equiparla.',1],
+  ['affinity','afinidad por','','Cuesta {1} menos lanzarla por cada permanente de ese tipo que controlas.',1],
+  [/walk$/,'cruza \\p{L}+','','No puede ser bloqueada mientras el jugador defensor controle una tierra de ese tipo.'],
+  ['explore','explor(?:a|an|e|en|ar|ó)','','Muestra la primera carta de tu biblioteca. Si es una tierra, va a tu mano. Si no, pon un contador +1/+1 sobre la criatura que explora, y eliges si la carta vuelve arriba o va a tu cementerio.'],
+  ['foretell','profetizar','c','Durante tu turno puedes pagar {2} y exiliarla de tu mano boca abajo. En un turno posterior puedes lanzarla por {N}.'],
+  ['bestow','concesión','c','Puedes lanzarla por {N} como un Aura que encanta a una criatura. Si deja de estar unida a ella, pasa a ser una criatura.'],
+  ['plot','tramar','c','Paga {N} y exíliala de tu mano, cuando podrías lanzar un conjuro. En un turno posterior puedes lanzarla gratis, también como un conjuro.'],
+  ['role token','papel de \\p{L}+','','Un Aura que se une a una criatura. Si controlas otro Papel sobre esa misma criatura, el anterior va al cementerio.'],
+  ['venture into the dungeon','ad[eé]ntr\\p{L}+ en la mazmorra','','Entra en la primera sala de una mazmorra o avanza a la siguiente. Cada sala tiene su propio efecto.'],
+  ['channel','canalizar','','Se activa desde tu mano: pagas el coste y descartas la carta. No cuenta como lanzar un hechizo.'],
+  ['evoke','evocar','c','Puedes lanzarla por {N}. Si lo haces, la sacrificas cuando entra, pero lo que hace al entrar ocurre igual.'],
+  ['bushido','bushido','n','Cuando bloquea o la bloquean, obtiene +{N}/+{N} hasta el final del turno.'],
+  ['monstrosity','monstruosidad','n','Si todavía no es monstruosa, recibe {n:un contador +1/+1|# contadores +1/+1} y pasa a ser monstruosa. Ocurre una sola vez.'],
+  ['mutate','mutación','c','Puedes lanzarla por {N} sobre una criatura objetivo de tu propiedad que no sea Humano. Forman una sola criatura: la de arriba, con las habilidades de todas.'],
+  ['max speed','velocidad máxima','','Solo funciona mientras tu velocidad es 4. Sube de a uno, una vez en cada uno de tus turnos, cuando un oponente pierde vidas.'],
+  ['entwine','entrelazar','c','Si al lanzarla pagas también {N}, eliges las dos opciones en vez de una.'],
+  ['choose a background','elige un trasfondo','','En Commander puedes tener un Trasfondo como segundo comandante.'],
+  ['manifest dread','manifiest\\p{L}+ miedo','','Mira las dos primeras cartas de tu biblioteca: pon una boca abajo en el campo de batalla, como una criatura 2/2, y la otra en tu cementerio. Si la de abajo es una carta de criatura, puedes ponerla boca arriba por su coste de maná.'],
+  ['manifest','manifiest\\p{L}+(?! miedo)','','La carta entra boca abajo, como una criatura 2/2. Si es una carta de criatura, puedes ponerla boca arriba en cualquier momento por su coste de maná.',1],
+  ['splice','empalmar','','Al lanzar un hechizo del tipo indicado, puedes mostrar esta carta de tu mano y pagar su coste de empalmar para sumarle su efecto. Esta carta sigue en tu mano.'],
+  ['clash','enfr[eé]nt\\p{L}+','','Tú y un oponente muestran la primera carta de su biblioteca, y cada uno la deja arriba o la pone en el fondo. Gana quien mostró la de mayor valor de maná.'],
+  ['sneak','infiltración','c','Durante el paso de declarar bloqueadores puedes lanzarla por {N} si además regresas a la mano un atacante tuyo que no fue bloqueado. Entra girada y atacando.'],
+  ['partner with','camarada de','','Cuando entra, el jugador objetivo puede buscar en su biblioteca la carta nombrada y ponerla en su mano. En Commander, las dos pueden ser tus comandantes.'],
+  ['soulshift','migración de almas','n','Cuando muere, puedes regresar de tu cementerio a tu mano una carta de Espíritu con valor de maná de {N} o menos.'],
+  ['imprint','estampa','','La carta exiliada así queda asociada a este permanente, que la usa en otra de sus habilidades.'],
+  ['overload','sobrecarga','c','Puedes lanzarla por {N}. Si lo haces, no elige un objetivo: afecta a todo lo que cumpla la condición.'],
+  ['disturb','perturbar','c','Puedes lanzarla desde tu cementerio por {N}. Entra ya transformada, por su otra cara.'],
+  ['encore','replicar','c','Paga {N} y exíliala de tu cementerio: por cada oponente, creas una copia con prisa que lo ataca este turno. Las sacrificas al comienzo del próximo paso final. Solo cuando podrías lanzar un conjuro.'],
+  ['echo','eco','c','Al comienzo de tu primer mantenimiento con ella en juego, pagas {N} o la sacrificas.'],
+  ['cumulative upkeep','mantenimiento acumulativo','c','Al comienzo de tu mantenimiento le pones un contador de edad y pagas {N} por cada contador de edad que tenga. Si no pagas, se sacrifica.'],
+  ['adapt','adaptar','n','Si no tiene contadores +1/+1, recibe {n:uno|#}.'],
+  ['bloodthirst','sed de sangre','n','Si un oponente recibió daño este turno, entra con {n:un contador +1/+1|# contadores +1/+1}.'],
+  ['intimidate','intimidar','','Solo pueden bloquearla criaturas artefacto o criaturas que compartan un color con ella.'],
+  ['exploit','aprovechar','','Cuando entra, puedes sacrificar una criatura. La carta dice qué pasa si lo haces.'],
+  ['devour','devorar','n','Al entrar, puedes sacrificar criaturas. Entra con {n:un contador +1/+1|# contadores +1/+1} por cada una.'],
+  ['dash','rapidez','c','Puedes lanzarla por {N}. Si lo haces, tiene prisa y vuelve a la mano de su propietario al comienzo del próximo paso final.'],
+  ['spree','arrebato','','Elige una o más opciones y paga también el coste de cada una.'],
+  ['collect evidence','rec[aá]b\\p{L}+ pruebas','n','Exilia cartas de tu cementerio con valor de maná total de {N} o más.'],
+  ['behold','contempl\\p{L}+','','Elige un permanente de ese tipo que controlas o muestra una carta de ese tipo de tu mano.'],
+  ['renown','prestigio','n','La primera vez que hace daño de combate a un jugador, recibe {n:un contador +1/+1|# contadores +1/+1} y gana prestigio.'],
+  ['living weapon','arma viviente','','Cuando entra, creas una ficha de Germen 0/0 y este Equipo se une a ella.'],
+  ['job select','elegir un trabajo','','Cuando entra, creas una ficha de Héroe 1/1 y este Equipo se une a ella.'],
+  ['craft','elaborar','','Paga el coste y exilia este permanente junto con lo que indica, del campo de batalla o de tu cementerio: vuelve transformado. Solo cuando podrías lanzar un conjuro.'],
+  ['gift','regala','','Al lanzarla puedes prometerle ese regalo a un oponente. Si lo haces, lo recibe y tú tienes el efecto mejorado que describe la carta.',1],
+  ['boast','alardear','','Puedes activarla solo si esta criatura atacó este turno, y una sola vez por turno.'],
+  ['miracle','milagro','c','Si es la primera carta que robas en el turno, puedes lanzarla en ese momento por {N}.'],
+  ['sunburst','estallido solar','','Entra con un contador por cada color de maná que usaste para lanzarla: +1/+1 si es una criatura, de carga si no lo es.'],
+  ['awaken','despertar','n','Si la lanzas por su coste de despertar, además pones {n:un contador +1/+1|# contadores +1/+1} sobre una tierra objetivo que controlas. Esa tierra pasa a ser también una criatura Elemental 0/0 con prisa.'],
+  ['hideaway','esconder','n','Cuando entra, mira las {n:|#} primeras cartas de tu biblioteca, exilia una boca abajo y pon el resto en el fondo. La carta dice cuándo puedes jugarla.'],
+  ['cipher','cifrar','','Puedes exiliar este hechizo cifrado en una criatura que controlas. Cada vez que esa criatura hace daño de combate a un jugador, puedes lanzar una copia gratis.'],
+  ['replicate','reproducir','c','Al lanzarla puedes pagar también {N} todas las veces que quieras. Por cada una, copias el hechizo.'],
+  ['embalm','embalsamar','c','Paga {N} y exíliala de tu cementerio: creas una ficha que es una copia suya, pero Zombie blanca y sin coste de maná. Solo cuando podrías lanzar un conjuro.',1],
+  ['eternalize','eternizar','c','Paga {N} y exíliala de tu cementerio: creas una ficha que es una copia suya, pero Zombie negra 4/4 y sin coste de maná. Solo cuando podrías lanzar un conjuro.',1],
+  ['transmute','transmutar','c','Paga {N} y descarta esta carta: busca en tu biblioteca una carta con su mismo valor de maná, muéstrala, ponla en tu mano y baraja. Solo cuando podrías lanzar un conjuro.'],
+  ['scavenge','carroñar','c','Paga {N} y exíliala de tu cementerio: pones sobre una criatura objetivo tantos contadores +1/+1 como la fuerza de esta carta. Solo cuando podrías lanzar un conjuro.'],
+  ['buyback','recuperar','c','Al lanzarla puedes pagar también {N}. Si lo haces, vuelve a tu mano en vez de ir al cementerio.'],
+  ['dredge','drag(?:ar|a)|dredge','n','Si fueras a robar una carta, puedes en cambio moler {n:una carta|# cartas} y regresar esta carta de tu cementerio a tu mano.'],
+  ['emerge','emerger','c','Puedes lanzarla sacrificando una criatura. Si lo haces, pagas su coste de emerger menos el valor de maná de lo sacrificado.'],
+  ['outlast','supervivencia','c','Paga {N} y gírala: recibe un contador +1/+1. Solo cuando podrías lanzar un conjuro.'],
+  ['harmonize','armonizar','c','Puedes lanzarla desde tu cementerio por {N}, y girar una criatura que controlas para pagar tanto menos como su fuerza. Después se exilia.'],
+  ['flashback','retrospectiva','c','Puedes lanzarla desde tu cementerio por {N}. Después se exilia.',1],
+  ['scry','adivin\\p{L}+','n','Mira {n:la primera carta|las # primeras cartas} de tu biblioteca. {n:Puedes ponerla en el fondo.|Pon las que quieras en el fondo y el resto arriba, en el orden que quieras.}',1],
+  ['surveil','escrut\\p{L}+','n','Mira {n:la primera carta|las # primeras cartas} de tu biblioteca. {n:Puedes ponerla en tu cementerio.|Pon las que quieras en tu cementerio y el resto arriba, en el orden que quieras.}',1],
+  ['mill','muel\\p{L}+|mol[eií]\\p{L}*','','Quien muele pone esa cantidad de cartas de arriba de su biblioteca en su cementerio.',1],
+  ['fight','luch\\p{L}+|pele[ae]\\p{L}*','','Cada una de las dos criaturas le hace a la otra un daño igual a su fuerza.',1],
+  ['regenerate','reg[eé]n[eé]r\\p{L}+','','La próxima vez que fuera a ser destruida este turno, en vez de eso se gira, sale del combate y se cura su daño.',1],
+  ['transform','transf[oó]rm\\p{L}+','','Se da vuelta la carta para mostrar su otra cara.',1],
+  ['goad','incit\\p{L}+','','Hasta tu próximo turno, esa criatura ataca en cada combate si puede, y a un jugador que no seas tú si puede.',1],
+  ['connive','confabul\\p{L}+','','Roba una carta y después descarta una. Si la descartada no es una tierra, la criatura que confabula recibe un contador +1/+1.',1],
+  ['exert','espole\\p{L}+','','A cambio del efecto que describe la carta, esa criatura no se endereza en tu próximo paso de enderezar.',1],
+  ['escape','escapatoria','','Puedes lanzarla desde tu cementerio pagando su coste de escapatoria, que incluye exiliar otras cartas de ahí.',1],
+  ['blight','perjudi[cq]\\p{L}+','','Quien perjudica pone esa cantidad de contadores -1/-1 sobre una criatura que controla.',1],
+  ['enchant','encantar (?!a\\b)\\p{L}+','','Al lanzar esta Aura eliges como objetivo algo de ese tipo, y entra unida a eso.',1]
+  ,['amass','enrola\\p{L}*','n','Pon {n:un contador +1/+1|# contadores +1/+1} sobre un Ejército que controlas. Si no controlas ninguno, antes creas una ficha de Ejército 0/0.'],
+  ['discover','descubr\\p{L}+','n','Exilia cartas de arriba de tu biblioteca hasta que salga una que no sea tierra y tenga valor de maná de {N} o menos. La lanzas gratis o la pones en tu mano; el resto va al fondo.'],
+  ['incubate','incub\\p{L}+','n','Crea una ficha de Incubadora con {n:un contador +1/+1|# contadores +1/+1}. Pagando {2} se transforma en una criatura artefacto Pirexiano 0/0.'],
+  ['earthbend','control\\p{L}+ la tierra','n','Una tierra objetivo que controlas pasa a ser también una criatura 0/0 con prisa y recibe {n:un contador +1/+1|# contadores +1/+1}. Si muere o se exilia, vuelve al campo de batalla girada.'],
+  ['bolster','fortalec\\p{L}+','n','Elige, entre tus criaturas, una con la menor resistencia: recibe {n:un contador +1/+1|# contadores +1/+1}.'],
+  ['support','apoya\\p{L}*','n','Pon un contador +1/+1 sobre cada una de hasta {n:una criatura|# criaturas} objetivo. Si quien apoya es una criatura, no puede elegirse a sí misma.'],
+  ['endure','perdur\\p{L}+','n','Eliges: le pones {n:un contador +1/+1|# contadores +1/+1}, o creas una ficha de Espíritu {N}/{N}.'],
+  ['afterlife','ultratumba','n','Cuando muere, creas {n:una ficha|# fichas} de Espíritu 1/1 con vuela.'],
+  ['afflict','afligir','n','Cuando la bloquean, el jugador defensor pierde {n:1 vida|# vidas}.'],
+  ['graft','injertar','n','Entra con {n:un contador +1/+1|# contadores +1/+1}. Cuando entra otra criatura, puedes pasarle uno de los suyos.'],
+  ['amplify','amplificar','n','Al entrar, recibe {n:un contador +1/+1|# contadores +1/+1} por cada carta de tu mano que muestres y comparta un tipo de criatura con ella.'],
+  ['ripple','ondear','n','Al lanzarla, puedes mostrar las {n:|#} primeras cartas de tu biblioteca y lanzar gratis las que tengan su mismo nombre. El resto va al fondo.'],
+  ['impending','inminente','n','Puedes lanzarla por su coste de inminente. Entra con {n:un contador|# contadores} de tiempo y no es una criatura hasta quitar el último. Quitas uno al comienzo de tu paso final.'],
+  ['station','pertrech\\p{L}+','','Gira otra criatura que controlas: pon sobre esta carta tantos contadores de carga como la fuerza de esa criatura. Solo cuando podrías lanzar un conjuro. La carta dice qué gana con cada cantidad.',1],
+  ['empower jace','empoder\\p{L}+ a jace','','Pon esa cantidad de contadores de lealtad sobre una ficha de Jace que controlas. Si no controlas ninguna, antes la creas.',1],
+  ['madness','demencia','c','Si la descartas, va al exilio en vez de al cementerio. En ese momento puedes lanzarla por {N}; si no, va al cementerio.'],
+  ['blitz','irrupción','c','Puedes lanzarla por {N}. Si lo haces, tiene prisa, robas una carta cuando muere, y la sacrificas al comienzo del próximo paso final.'],
+  ['spectacle','espectáculo','c','Si un oponente perdió vidas este turno, puedes lanzarla por {N}.'],
+  ['surge','impulso','c','Si tú o un compañero de equipo ya lanzaron otro hechizo este turno, puedes lanzarla por {N}.'],
+  ['freerunning','parkour','c','Si este turno hiciste daño de combate a un jugador con un Asesino o un comandante, puedes lanzarla por {N}.'],
+  ['squad','escuadra','c','Al lanzarla puedes pagar también {N} todas las veces que quieras. Cuando entra, creas una copia por cada vez.'],
+  ['recover','recobrar','c','Cuando una criatura va a tu cementerio desde el campo de batalla, puedes pagar {N} para regresar esta carta de tu cementerio a tu mano. Si no pagas, se exilia.'],
+  ['riot','insurgencia','','Al entrar, eliges: un contador +1/+1 o prisa.'],
+  ['exhaust','agotar','','Cada habilidad de agotar se puede activar una sola vez mientras la carta siga en el campo de batalla.'],
+  ['jump-start','recargar','','Puedes lanzarla desde tu cementerio pagando su coste y descartando una carta. Después se exilia.'],
+  ['bargain','negociar','','Al lanzarla puedes sacrificar un artefacto, un encantamiento o una ficha. La carta dice qué cambia si lo haces.']
+].map(([k,pal,tipo,t,siempre])=>({es:K=>k instanceof RegExp?k.test(K):k===K,pal,tipo,t,siempre:!!siempre||tipo==='n',
+  rx:new RegExp('(?<!\\p{L})(?:'+pal+')(?!\\p{L})'+(tipo==='c'?'(?:\\s*[—–-]?\\s*((?:\\{[^}]+\\})+)(?!\\s*(?:y|o|,|\\{)))?':tipo==='n'?'(?:\\s+(\\d+|X)(?![\\w/]))?':''),'giu')}));
+const NUMPAL=['','','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+const ADN=/\{[^}]+\}|\d/;   // la forma oficial depende de un coste o un número
+function llenarExp(e,N){
+  const t=e.t.replace(/\{n:([^|}]*)\|([^}]*)\}/g,(m,uno,mas)=>N==='1'?uno:mas.replace('#',NUMPAL[N]||N||'N'));
+  return t.replace(/\{N\}/g,N||(e.tipo==='c'?'el coste que indica la carta':'N'))}
+// lineas: el texto en español de la carta. Devuelve [clave, nombre, explicación, revisada, propia, patrón para subrayar]
+function explicarMec(claves,lineas,ofic){
+  const t=lineas.join('\n'),sinRecs=t.replace(/\([^()]*\)/g,' '),M=[];
+  for(const K of claves){const k=K.toLowerCase(),F=ofic.filter(m=>String(m[0]).toLowerCase()===k&&m[1]&&m[2]),e=EXPLICA.find(x=>x.es(k));
+    const esta=n=>new RegExp('(?<!\\p{L})'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}{\\d])','iu').test(sinRecs);
+    const o=e&&e.siempre?null:F.find(m=>ADN.test(m[1])?esta(m[1]):!F.some(x=>ADN.test(x[1]))&&(!e||!lineas.length||esta(m[1])))||null;
+    if(o){M.push([o[0],o[1],o[2],o[3],0,e?e.pal:null]); continue}
+    if(!e)continue; if(M.some(m=>m[5]===e.pal))continue;
+    const H=[...sinRecs.matchAll(e.rx)],h=H.find(x=>x[1])||H[0]||[...t.matchAll(e.rx)][0]; if(!h){if(!lineas.length)M.push([K,'',llenarExp(e,''),0,1,e.pal]); continue}   // si no está impresa, no se explica
+    const n=h[0].replace(/\s+/g,' ').trim().replace(/ (?:contra|por|de)$/i,''); M.push([K,n.charAt(0).toUpperCase()+n.slice(1),llenarExp(e,h[1]),0,1,e.pal])}
+  return M.filter((m,i)=>!M.some((x,j)=>j<i&&x[1].toLowerCase()===m[1].toLowerCase()))}
+// La explicación se abre debajo del renglón tocado; otro toque, o tocar otra palabra, la cierra
+function expAbrir(b,m){
+  const ya=$('kwexp'),mia=ya&&ya._b===b; if(ya){ya._b.setAttribute('aria-expanded','false'); ya.remove()} if(mia)return;
+  const P=b.closest('.txleal')||b.closest('p')||b.parentElement,d=document.createElement('div'); d.id='kwexp'; d.className='kwexp'; d.setAttribute('role','status'); d._b=b;
+  d.innerHTML='<p><b>'+lineaHtml(m[1]||m[0])+'</b>'+(m[1]&&LANG==='es'?' <span lang="en">'+esc(m[0])+'</span>':'')+'</p><p>'+lineaHtml(m[2])+'</p><small>'+esc(tx(m[4]?'expPropia':m[3]?'txMecRev':'expOfic'))+'</small>';
+  P.after(d); b.setAttribute('aria-expanded','true'); medirUso('habilidad'); d.scrollIntoView({block:'nearest',behavior:'smooth'})}

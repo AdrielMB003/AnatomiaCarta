@@ -44,6 +44,7 @@ function carasTexto(c,modo,amb){
     const fr=f.power!=null?[f.power,f.toughness]:null;
     let tipo=(imp&&tipoImpreso(c,i,f))||f.type_line||'',texto=(imp?f.printed_text:f.oracle_text)||'';
     if(imp&&/[.:)]\s*$/.test(tipo)&&!/[—-]/.test(tipo)){texto=tipo+(texto?'\n'+texto:''); const o=facesDe(c).findIndex((g,j)=>j!==i&&g.type_line===f.type_line); tipo=(o>=0&&tipoImpreso(c,o,facesDe(c)[o]))||f.type_line||''}
+    if(imp)texto=texto.replace(/\{(?!\d+\})(\d*)([WUBRGCXS]+)\}/g,(m,n,l)=>(n?'{'+n+'}':'')+[...l].map(x=>'{'+x+'}').join(''));   // en algunas impresas los símbolos vienen pegados: «{2WB}»
     const art=[f.artist,c.artist].filter(Boolean); if(texto&&art.length){const L=texto.split('\n'); while(L.length>1&&art.includes(L[L.length-1].trim()))L.pop(); texto=L.join('\n')}
     return {nombre:(imp&&(nombreImpreso(c,i)||f.printed_name))||f.name,coste:f.mana_cost||'',tipo,texto,
       amb:amb?(amb[i]||''):(f.flavor_text||''),fr,leal:f.loyalty,def:f.defense,en:f.name}});
@@ -162,13 +163,14 @@ async function pintarTexto(c,vista,soloEn,id){
   $('txnota').textContent=!esp?'':modo==='impreso'?(prest?tx('txNotaImpOtra',prest.set_name,(prest.released_at||'').slice(0,4)):tx('txNotaImp')):modo==='traduccion'?(todoRev?tx('txRev'):tx('txNotaTrad')+(rev?' '+tx('txRevParcial'):'')+(parcial?' '+tx('txNotaParcial'):'')):
     imp||tr?tx('txNotaOf'):v.lang==='es'?tx('txSinEs'):'';
   // Mecánicas: nombre y explicación oficiales en español de las palabras clave de la carta (salen de otras cartas impresas en español)
-  let M=esp&&!imp?mecT(T):[];
-  if(esp&&imp){const J=await cargarTrad(); if(id!==run)return; const K=new Set([...(v.keywords||[]),...(v.card_faces||[]).flatMap(f=>f.keywords||[])].map(k=>String(k).toLowerCase())),V=new Set();
-    M=(J&&J.mec||[]).filter(m=>m&&K.has(String(m[0]).toLowerCase())&&!V.has(m[0])&&V.add(m[0]))}
+  let M=[];
+  if(esp){const J=await cargarTrad(); if(id!==run)return; const K=new Set([...(v.keywords||[]),...(v.card_faces||[]).flatMap(f=>f.keywords||[])].map(String)); let of=mecT(T); of.forEach(m=>K.add(String(m[0])));
+    if(imp||!of.length)of=(J&&J.mec||[]).filter(Boolean);
+    const es=(imp?carasTexto(src,'impreso'):tr?carasTraducidas(v,T):[]).flatMap(f=>[f.tipo||'',...(f.lineas?f.lineas.map(l=>l.t):[f.texto||''])]); M=explicarMec(K,es,of)}
   if(LANG!=='es'){M=await mecEn(v); if(id!==run)return}   // en inglés: las explicaciones oficiales de mecanicas_en.json
   $('txmec').hidden=!M.length;
-  $('txmec').innerHTML=M.length?'<button type="button" class="mecab" id="mecab" aria-expanded="false" aria-controls="mecuerpo"><span class="mect">'+esc(tx('txMec'))+'</span><span class="mecn" aria-label="'+esc(tx('nMec',M.length))+'">'+M.length+'</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mecuerpo" id="mecuerpo" hidden><dl>'+M.map(([k,n,r,rv],i)=>'<dt id="mec'+i+'">'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx('txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p></div>':'';
-  if(M.length){$('mecab').onclick=()=>mecAbrir($('mecab').getAttribute('aria-expanded')!=='true'); marcarMec(M)}
+  $('txmec').innerHTML=M.length?'<button type="button" class="mecab" id="mecab" aria-expanded="false" aria-controls="mecuerpo"><span class="mect">'+esc(tx('txMec'))+'</span><span class="mecn" aria-label="'+esc(tx('nMec',M.length))+'">'+M.length+'</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mecuerpo" id="mecuerpo" hidden><dl>'+M.map(([k,n,r,rv,pr],i)=>'<dt id="mec'+i+'">'+(n?esc(n)+' <span lang="en">('+esc(k)+')</span>':'<span lang="en">'+esc(k)+'</span>')+(rv?' <span class="txrev">'+esc(tx('txMecRev'))+'</span>':'')+(pr?' <span class="txrev prop">'+esc(tx('expPropiaC'))+'</span>':'')+'</dt>'+(r?'<dd>'+lineaHtml(r)+'</dd>':'')).join('')+'</dl><p class="tag">'+esc(tx(M.every(m=>m[4])?'expPropia':M.some(m=>m[4])?'expMezcla':'txMecFuente'))+(M.some(m=>m[3])?' '+esc(tx('txMecFuenteRev')):'')+'</p></div>':'';
+  if(M.length){$('mecab').onclick=()=>mecAbrir($('mecab').getAttribute('aria-expanded')!=='true'); marcarMec(M,modo==='oficial')}
   marcarLineas(); $('texto').classList.toggle('trad',modo==='traduccion'); if(modo==='traduccion'&&$('txnota').textContent)$('txnota').hidden=false;
   if(modo==='traduccion'&&todoRev){const a=$('txcaras').querySelector('.txcara'); if(a)a.insertAdjacentHTML('afterbegin','<span class="txrevchip">'+ICO.ok+esc(tx('revComunidad'))+'</span>')}
   // Sugerir una traducción: un reporte en GitHub con el texto de la carta y un bloque listo para pegar en traducciones_revisadas.json
@@ -196,14 +198,15 @@ function aclPintar(v){
 function mecAbrir(o,i){const b=$('mecab'); if(!b)return; b.setAttribute('aria-expanded',String(o)); $('mecuerpo').hidden=!o; $('txmec').classList.toggle('abierta',o);
   if(o&&i!=null){const d=$('mec'+i); if(d){d.scrollIntoView({block:'nearest',behavior:'smooth'}); d.classList.add('resalta'); setTimeout(()=>d.classList.remove('resalta'),1600)}}}
 // Las palabras clave del texto, subrayadas: al tocarlas se abre su explicación en «Mecánicas de esta carta»
-function marcarMec(M){
-  const N=M.map(([k,n],i)=>[n||k,i]).filter(([n])=>n&&n.length>2).sort((a,b)=>b[0].length-a[0].length); if(!N.length)return;
-  const rx=new RegExp('(^|[^\\p{L}])('+N.map(([n])=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','giu');
+function marcarMec(M,enIngles){
+  // en español se subraya también como esté conjugada («luchan», «escrutar»); con el texto oficial a la vista, la palabra en inglés
+  const q=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),N=M.flatMap(([k,n,r,rv,pr,pal],i)=>[[n&&!ADN.test(n)?q(n):'',i],[pal||'',i],[k&&(!n||enIngles)?q(k):'',i]]).filter(([p])=>p.length>2).sort((a,b)=>b[0].length-a[0].length); if(!N.length)return;
+  const rx=new RegExp('(^|[^\\p{L}])('+N.map(([p])=>p).join('|')+')(?![\\p{L}])','giu'); N.forEach(x=>x.push(new RegExp('^(?:'+x[0]+')$','iu')));
   const W=document.createTreeWalker($('txcaras'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.txreglas,.txtipo')&&!n.parentElement.closest('.kw')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}),T=[];
   while(W.nextNode())T.push(W.currentNode);
   T.forEach(nd=>{const s=nd.nodeValue; if(!rx.test(s))return; rx.lastIndex=0; const f=document.createDocumentFragment(); let k=0;
-    s.replace(rx,(m,pre,w,o)=>{const a=o+pre.length; f.append(s.slice(k,a)); const i=(N.find(([n])=>n.toLowerCase()===w.toLowerCase())||[])[1];
-      const b=document.createElement('button'); b.type='button'; b.className='kw'; b.textContent=w; b.title=tx('verMec'); b.onclick=()=>mecAbrir(true,i); f.append(b); k=a+w.length; return m});
+    s.replace(rx,(m,pre,w,o)=>{const a=o+pre.length,i=(N.find(x=>x[2].test(w))||[])[1]; if(i==null)return m; f.append(s.slice(k,a));
+      const b=document.createElement('button'); b.type='button'; b.className='kw'; b.textContent=w; b.setAttribute('aria-expanded','false'); b.onclick=()=>M[i][2]?expAbrir(b,M[i]):mecAbrir(true,i); f.append(b); k=a+w.length; return m});
     f.append(s.slice(k)); nd.replaceWith(f)});
 }
 const REPO='AdrielMB003/AnatomiaCarta';
