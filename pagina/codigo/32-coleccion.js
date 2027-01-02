@@ -12,7 +12,7 @@ function colGuardar(){
 addEventListener('storage',e=>{if(e.key==='mtg-coleccion'){Object.assign(COL,colLeer(),{antes:null}); colCambio()}});   // otra pestaña la cambió
 const colK=n=>norm(String(n).split(' // ')[0]),colPrecio=x=>tqRef(x),colTotal=()=>COL.L.reduce((a,x)=>a+x.q*colPrecio(x),0),colN=()=>COL.L.reduce((a,x)=>a+x.q,0);
 function colTiene(n){const k=colK(n); return COL.L.reduce((a,x)=>a+(colK(x.n)===k?x.q:0),0)}
-function colCambio(){colPintar(); colFicha(); colMazo(); colInicio()}
+function colCambio(){colPintar(); busPintar(); colFicha(); colMazo(); colInicio()}
 const colFoto=()=>COL.L.map(x=>({...x}));   // copia para «Deshacer»
 function colPoner(p,o={}){   // suma una impresión concreta
   const x={n:p.name,v:o.v||p.name,q:o.q||1,foil:!!o.foil,a:Date.now()}; tqPoner(x,p); if(x.usd&&x.usdf)x.foil=!!o.foil;
@@ -22,7 +22,7 @@ const colPersistir=()=>{try{if(navigator.storage&&navigator.storage.persist&&!CO
 async function colSumar(c,nombre,exacta){const x=colPoner(await tqElegir(c,exacta),{v:nombre}); COL.antes=null; colGuardar(); colPersistir(); medirUso('coleccion'); colCambio(); return x}
 const colDe=()=>{const v=actual&&(actual.vista||actual.c); return v?COL.L.filter(x=>x.set===v.set&&x.num===String(v.collector_number)):[]};
 function colMenos(){const x=colDe()[0]; if(!x)return; if(x.q>1)x.q--; else COL.L.splice(COL.L.indexOf(x),1); colGuardar(); colCambio()}
-function colFicha(){if(!actual)return; const a=colDe().reduce((s,x)=>s+x.q,0),b=colTiene(actual.c.name); document.querySelectorAll('.colfila').forEach(F=>{F.querySelector('.colt span').textContent=b?tx('colSiT',a,b):tx('colNoT'); F.querySelector('.colme').hidden=!a})}
+function colFicha(){if(!actual)return; const a=colDe().reduce((s,x)=>s+x.q,0),b=colTiene(actual.c.name); document.querySelectorAll('.colfila').forEach(F=>{F.querySelector('.colt span').textContent=b?tx('colSiT',a,b):tx('colNoT'); F.querySelector('.colme').hidden=!a}); busFicha()}
 function colInicio(){const n=colN(); $('inicol').classList.toggle('sin',!n); $('inicolt').textContent=n?tx('colIniN',n,plata(colTotal())):tx('colIni0')}
 function colVer(){   // lo que se muestra: búsqueda, repetidas y orden
   const q=norm(COL.f); let V=COL.L.map((x,i)=>[x,i]); if(q)V=V.filter(([x])=>norm(x.v+' '+x.n+' '+x.sn+' '+x.set).includes(q));

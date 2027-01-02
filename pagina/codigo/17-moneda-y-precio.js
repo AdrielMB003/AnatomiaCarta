@@ -21,7 +21,7 @@ async function traerDolar(){
     const antes=tasa(); MON.r=r; MON.t=Date.now(); MON.act=act||MON.t; MON.f=f; LS.set('mtg-dolar',JSON.stringify({r,t:MON.t,act:MON.act,f})); if(tasa()!==antes)repintarMoneda(); else pintarMonb(); return true})()}
 const nomTasa=()=>{const T=tasa(),v=signoP()+numE(T,2); return !T?tx(MON.m!=='usd'&&MON.pide?'monCarga':'monBu'):MON.tmp?tx('monBt',v):MON.m==='propio'?tx('monBp',v):tx('monB',tx('monC')[MON.m],v)};
 function pintarMonb(){document.querySelectorAll('.monb').forEach(b=>b.innerHTML='<span>'+esc(nomTasa())+'</span><u>'+esc(tx('monCambiar'))+'</u>')}
-function repintarMoneda(){pintarMonb(); if(actual&&PR.length)pintarGaleria(); if(actual)pintarPrecio(actual.c,actual.vista,run); if(TL.length)pintarPrecioMazo(); pintarMazos(); if(typeof pintarInicio==='function')pintarInicio(); if(typeof tqPintar==='function')tqPintar(); if(typeof colPintar==='function'){colPintar(); colMazo(); colInicio()}}
+function repintarMoneda(){pintarMonb(); if(actual&&PR.length)pintarGaleria(); if(actual)pintarPrecio(actual.c,actual.vista,run); if(TL.length)pintarPrecioMazo(); pintarMazos(); if(typeof pintarInicio==='function')pintarInicio(); if(typeof tqPintar==='function')tqPintar(); if(typeof colPintar==='function'){colPintar(); busPintar(); colMazo(); colInicio()}}
 function pintarMonedas(){
   const op=(k,t,d,v)=>'<label class="monop"><input type="radio" name="mon" value="'+k+'"'+(MON.m===k&&!MON.tmp?' checked':'')+(v===''?' disabled':'')+'><span><b>'+esc(t)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+'</span>'+(v===undefined?'':'<em>'+esc(v||tx('monSin'))+'</em>')+'</label>';
   $('monl').innerHTML=MONS.map(k=>op(k,tx('monOp')[k],'',MON.r[k]?signoP()+numE(MON.r[k],2):'')).join('')

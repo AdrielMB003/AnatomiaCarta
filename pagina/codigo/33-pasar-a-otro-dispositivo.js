@@ -11,9 +11,9 @@ async function deTexto(v){
   const o={}; for(const k of Object.keys(v))if(k!=='__proto__')o[k]=await deTexto(v[k]); return o}
 const pasarLS=k=>{try{return JSON.parse(LS.get(k)||'null')}catch(e){return null}};
 const juntar=L=>L.length>1?L.slice(0,-1).join(', ')+(LANG==='es'?' y ':' and ')+L[L.length-1]:L[0]||'';
-async function pasarArmar(){return {app:'Anatomía de una Carta',tipo:'mis-datos',version:1,fecha:new Date().toISOString(),mazos:mazos(),mias:await miasDatos(),coleccion:pasarLS('mtg-coleccion'),intercambio:pasarLS('mtg-intercambio'),cartas:await aTexto(await CRDB.todo())}}
+async function pasarArmar(){return {app:'Anatomía de una Carta',tipo:'mis-datos',version:1,fecha:new Date().toISOString(),mazos:mazos(),mias:await miasDatos(),coleccion:pasarLS('mtg-coleccion'),intercambio:pasarLS('mtg-intercambio'),busco:pasarLS('mtg-busco'),cartas:await aTexto(await CRDB.todo())}}
 function pasarCuenta(J){const L=x=>Array.isArray(x)?x:[],col=J.coleccion&&typeof J.coleccion==='object'?colLeer(J.coleccion).L.reduce((a,x)=>a+x.q,0):0,I=J.intercambio||{};
-  return [['col',col],['maz',L(J.mazos).length],['cr',L(J.cartas).length],['mia',L(J.mias).length],['tq',L(I.d).length+L(I.r).length]].filter(x=>x[1]>0).map(([k,n])=>tx('paN')[k](n))}
+  return [['col',col],['maz',L(J.mazos).length],['cr',L(J.cartas).length],['mia',L(J.mias).length],['tq',L(I.d).length+L(I.r).length],['bus',J.busco?busN(busLim(J.busco.L)):0]].filter(x=>x[1]>0).map(([k,n])=>tx('paN')[k](n))}
 function abrirPasar(J){if(!$('pasardlg').open)$('pasardlg').showModal(); $('pasarm').textContent=''; if(J)pasarVer(J); else pasarIni()}
 async function pasarIni(){
   const id=++PASAR.run; PASAR.J=null; PASAR.f=null; $('pasar1').hidden=false; $('pasar2').hidden=true; $('pasargua').disabled=true; $('pasarenv').hidden=true; $('pasarhay').textContent=tx('paBusca');
@@ -35,6 +35,7 @@ $('pasarsi').onclick=async()=>{const J=PASAR.J; if(!J)return; $('pasarsi').disab
     if(J.coleccion&&typeof J.coleccion==='object'){const antes=colFoto(),t0=COL.t; let n=0; for(const x of colLeer(J.coleccion).L){if(x.img&&!x.img.startsWith(IMGS)&&!/^https:\/\/cards\.scryfall\.io\//.test(x.img))x.img=''; const ya=COL.L.find(y=>y.n===x.n&&y.set===x.set&&y.num===x.num&&y.foil===x.foil); if(!ya){COL.L.push(x); n+=x.q} else if(x.q>ya.q){n+=x.q-ya.q; ya.q=x.q}}
       if(n){if(!COL.t)COL.t=+J.coleccion.t||Date.now(); if(colGuardar()){COL.antes=null; colCambio(); C.push(N.col(n))} else{COL.L=antes; COL.t=t0; mal=true}}}
     const I=J.intercambio; if(I&&typeof I==='object'&&!TQ.ajeno&&!TQ.d.length&&!TQ.r.length&&(I.d||[]).length+(I.r||[]).length){LS.set('mtg-intercambio',JSON.stringify(I)); const {d,r,T,ud,ur,md,mr,cd,cr,t}=tqEstado(); Object.assign(TQ,{d,r,T,ud,ur,md,mr,cd,cr,t}); tqGuardar(); tqPintar(); C.push(N.tq(d.length+r.length))}
+    if(J.busco&&Array.isArray(J.busco.L)){let n=0; for(const x of busLim(J.busco.L).reverse()){const a=busDe(x.n),q=a?a.q:0; busSumar(x.n,x.v,x.q,x.de); n+=Math.max(0,x.q-q)} if(n){busCambio(); C.push(N.bus(n))}}
     if(Array.isArray(J.cartas)){const Y=new Map((await CRDB.todo()).map(v=>[v.id,v])); let n=0; for(const x of J.cartas.slice(0,2000)){if(!x||typeof x.id!=='string'||!/^[\w-]{1,60}$/.test(x.id)||x.id===BORR||!x.datos||typeof x.datos!=='object')continue; const ya=Y.get(x.id); if(ya&&(ya.fecha||0)>=(+x.fecha||0))continue; const v=await deTexto(x); if(!(v.img instanceof Blob))continue; try{await CRDB.poner(v); n++}catch(e){mal=true}} if(n){if(CRINI)await cargarListaCr(); C.push(N.cr(n))}}
   }catch(e){mal=true}
   pedirPersistencia(); if(typeof pintarInicio==='function')await pintarInicio(); await pasarIni(); $('pasarm').textContent=(C.length?tx('paListo',juntar(C)):mal?'':tx('paIgual'))+(mal?' '+tx('paLleno'):'')};

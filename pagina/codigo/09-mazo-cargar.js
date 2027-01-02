@@ -385,10 +385,10 @@ addEventListener('scroll',()=>{if(!$('dbarcel').hidden)requestAnimationFrame(bar
 function abrirMasMazo(barra){
   $('mzmas').classList.toggle('debarra',!!barra); const G=$('mmgraf'),n=$('fplegav').textContent; G.hidden=!n; G.textContent=n; $('mzmas').querySelector('[data-a=mazos]').hidden=$('dmazosbtn').hidden;
   $('mmpleg').textContent=$('dplegar').textContent; $('mmtradl').hidden=$('trad').hidden; $('mmtradt').textContent=$('tradtxt').textContent; $('mmtrad').checked=TRAD;
-  const c=!$('colmazo').hidden; $('mmcol').closest('.mmi').hidden=!c; if(c){$('mmcol').textContent=$('colms').textContent; $('mmcold').textContent=$('colmazo').querySelector('b').textContent}
+  const c=!$('colmazo').hidden; $('mmcol').closest('.mmi').hidden=!c; if(c){$('mmcol').textContent=$('colms').textContent; $('mmcold').textContent=$('colmazo').querySelector('b').textContent} $('mmbus').closest('.mmi').hidden=!c||$('colmf').hidden; $('mmbus').textContent=$('colmf').textContent
   $('mmmon').textContent=((document.querySelector('.monb')||{}).firstChild||{}).textContent||''; $('mzmas').showModal()}
 $('dmasbtn').onclick=()=>abrirMasMazo(false); $('dbcmas').onclick=()=>abrirMasMazo(true); $('mzmasx').onclick=()=>$('mzmas').close(); $('mmtrad').onchange=()=>$('tradchk').click();
-$('mzmas').onclick=e=>{if(e.target===$('mzmas')){$('mzmas').close(); return} const b=e.target.closest('[data-a]'); if(!b)return; $('mzmas').close(); const a=b.dataset.a;
+$('mzmas').onclick=e=>{if(e.target===$('mzmas')){$('mzmas').close(); return} const b=e.target.closest('[data-a]'); if(!b)return; $('mzmas').close(); const a=b.dataset.a; if(a==='busco'){$('colmf').click(); return}
   if(a==='disenos')abrirMenuMazo('destilomenu'); else if(a==='graf')verGraf(); else if(a==='arriba')scrollTo({top:0,behavior:'smooth'}); else if(a==='moneda')document.querySelector('.monb').click();
   else $({editar:'deditar',mazos:'dmazosbtn',compartir:'dcompartir',plegar:'dplegar',copiar:'dexport',txt:'dexptxt',col:'colms'}[a]).click()};
 function verGraf(){if(!$('dpanel').classList.contains('grafab'))$('fpleg').click(); requestAnimationFrame(()=>scrollTo({top:Math.max(0,$('fpleg').getBoundingClientRect().top+scrollY-120),behavior:'smooth'}))}

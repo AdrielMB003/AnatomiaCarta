@@ -20,7 +20,7 @@ function aplicarIdioma(){
   document.querySelectorAll('[data-it]').forEach(e=>e.title=tx(e.dataset.it));
   document.querySelectorAll('[data-ialt]').forEach(e=>e.alt=tx(e.dataset.ialt));
   pintarMonb(); document.querySelectorAll('.idioma .ban').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)); b.setAttribute('aria-haspopup','menu')});
-  llenarDsg(); pintarIdx(); if(CRINI)idiomaCr(); if(typeof tqBarras==='function')setTimeout(()=>{try{tqBarras(); tqPintar(); colPintar(); colMazo(); colInicio()}catch(e){}},0)
+  llenarDsg(); pintarIdx(); if(CRINI)idiomaCr(); if(typeof tqBarras==='function')setTimeout(()=>{try{tqBarras(); tqPintar(); colPintar(); busPintar(); colMazo(); colInicio()}catch(e){}},0)
   // Lo que ya está en pantalla se vuelve a escribir en el nuevo idioma
   if(actual&&$('res').style.display==='grid')show(actual.c,actual.local,'',++run,false,!!actual.soloEn);
   if($('dsg').value)pickDesign();
@@ -78,6 +78,6 @@ $('compurl').addEventListener('focus',e=>e.target.select());
 $('compcopiar').onclick=async()=>{const u=$('compurl').value; if(!u)return; const ok=await copiarTexto(u); $('compest').textContent=tx(ok?'compCopiado':'compNoCopia'); $('compest').classList.toggle('ok',ok)};
 $('compsis').onclick=async()=>{const u=$('compurl').value; if(!u)return; if(typeof navigator.share!=='function'){const ok=await copiarTexto(u); $('compest').textContent=ok?tx('compNoSistema'):tx('compNoCopia'); $('compest').classList.toggle('ok',ok); return} try{await navigator.share({title:$('dnombre').textContent,url:u})}catch(e){}};
 $('compdlg').addEventListener('click',e=>{if(e.target===$('compdlg'))$('compdlg').close()});
-abrirCompartido(); tqAbrirEnlace();
+abrirCompartido(); tqAbrirEnlace(); busAbrirEnlace();
 if(!matchMedia('(max-width:720px)').matches)$('guia').open=true;
 {const n=new URLSearchParams(location.search).get('carta'); if(n){if(!SESION||SESION.tab===0)tab(0); $('q').value=n; search(n)}}   // enlace compartido: …?carta=Nombre

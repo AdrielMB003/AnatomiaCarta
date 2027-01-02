@@ -16,14 +16,14 @@ function inicioIdent(sinUrl){
 }
 function tab(n,volviendo){if(n===0&&enIni()&&!volviendo)try{history.pushState({ficha:1},'',location.href)}catch(e){} cerrarAc(); if(n>=0)medirUso(['identificador','mazos','creador','mis-cartas'][n]); callar(); document.body.classList.toggle('enini',n===-1); [-1,0,1,2,3].forEach(i=>$('p'+(i+1)).hidden=i!==n); for(const id of new Set(Object.values(PEST))){const b=$(id),s=PEST[n]===id; b.setAttribute('aria-selected',s); b.tabIndex=s?0:-1} if(n<1)qbarra().append($('qdrop')); document.querySelectorAll('#navcel [data-t]').forEach(b=>{if(b.dataset.t==='esc')return; if(+b.dataset.t===(n||-1))b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current')}); if(n===1){cargarIndice(); if(LANG==='es')cargarIndiceEs()} if(n===2)abrirCrear(); if(typeof mcTab==='function')mcTab(n)}
 $('tab0').onclick=irInicio; $('tab2').onclick=()=>tab(1); $('tab3').onclick=()=>tab(2); $('tab4').onclick=()=>tab(3);
-/* ---- Mis cartas ---- La colección y el intercambio son dos partes de una misma sección. Conservan el trato de una ventana (open, showModal, close y el
+/* ---- Mis cartas ---- La colección, lo que se busca y el intercambio son las partes de una misma sección. Conservan el trato de una ventana (open, showModal, close y el
    aviso «close»), porque el escáner, los enlaces y la ficha las abren y las cierran así. */
-const MC={s:LS.get('mtg-mis')==='t'?'t':'c',de:{c:'coldlg',t:'tqdlg'}};
-for(const k of ['c','t']){const e=$(MC.de[k]); Object.defineProperty(e,'open',{get:()=>e.hasAttribute('open')});
+const MC={s:['t','b'].includes(LS.get('mtg-mis'))?LS.get('mtg-mis'):'c',de:{c:'coldlg',b:'busdlg',t:'tqdlg'},abre:{c:()=>abrirCol(),b:()=>abrirBusco(),t:()=>abrirTrueque()}};
+for(const k of ['c','b','t']){const e=$(MC.de[k]); Object.defineProperty(e,'open',{get:()=>e.hasAttribute('open')});
   e.close=()=>{if(!e.open)return; e.removeAttribute('open'); e.dispatchEvent(new Event('close'))};
-  e.showModal=()=>{$(MC.de[k==='c'?'t':'c']).close(); MC.s=k; LS.set('mtg-mis',k); e.setAttribute('open',''); document.querySelectorAll('.mcseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k))); if($('p4').hidden){tab(3); scrollTo({top:0})}}}
-function mcTab(n){if(n!==3){$('coldlg').close(); $('tqdlg').close()} else if(!$('coldlg').open&&!$('tqdlg').open)MC.s==='t'?abrirTrueque():abrirCol()}
-document.querySelector('.mcseg').onclick=e=>{const b=e.target.closest('button'); if(b&&!$(MC.de[b.dataset.s]).open)b.dataset.s==='t'?abrirTrueque():abrirCol()};
+  e.showModal=()=>{for(const o in MC.de)if(o!==k)$(MC.de[o]).close(); MC.s=k; LS.set('mtg-mis',k); e.setAttribute('open',''); document.querySelectorAll('.mcseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k))); if($('p4').hidden){tab(3); scrollTo({top:0})}}}
+function mcTab(n){const D=Object.values(MC.de).map(i=>$(i)); if(n!==3)D.forEach(d=>d.close()); else if(!D.some(d=>d.open))MC.abre[MC.s]()}
+document.querySelector('.mcseg').onclick=e=>{const b=e.target.closest('button'); if(b&&!$(MC.de[b.dataset.s]).open)MC.abre[b.dataset.s]()};
 $('cablogo').onclick=e=>{e.preventDefault(); irInicio(); $('tab0').focus()};
 document.querySelectorAll('#navcel [data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t; if(t==='esc'){escanear(); return} if(t==='-1')irInicio(); else tab(+t); scrollTo({top:0})});
 document.querySelector('#navcel [data-t="-1"]').setAttribute('aria-current','page');
