@@ -50,13 +50,14 @@
   <div class="dbarcel" id="dbarcel" hidden>
     <div class="dbcfila"><span class="dbcmini" id="dbcmini" aria-hidden="true"></span><span class="dbct"><b id="dbcnom"></b><small id="dbcres"></small></span>
       <button type="button" class="dbcpdf" id="dbcpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span data-i="pdfCorto">PDF</span></button>
-      <button type="button" class="dbcmas" id="dbcmas" aria-haspopup="menu" aria-expanded="false" aria-controls="dbcmenu" data-ia="dbcMas" aria-label="Más acciones del mazo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-      <div class="dbcmenu" id="dbcmenu" role="menu" hidden><button type="button" role="menuitem" data-a="disenos" data-i="estiloLbl">Cambiar diseños</button><button type="button" role="menuitem" data-a="exportar" data-i="exportMenu">Exportar</button><button type="button" role="menuitem" data-a="editar" data-i="editarLista">Editar lista</button><button type="button" role="menuitem" data-a="compartir" data-i="compartir">Compartir</button><button type="button" role="menuitem" data-a="arriba" data-i="irArriba">Ir arriba</button></div></div>
+      <button type="button" class="dbcmas" id="dbcmas" aria-haspopup="dialog" data-ia="dbcMas" aria-label="Más acciones del mazo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+    </div>
     <nav class="dbcira" id="dbcira" data-ia="dsaltosAria" aria-label="Ir a una sección"></nav>
   </div>
   <div class="dcab" id="dcab" hidden>
     <span class="dcmini" id="dcmini" aria-hidden="true"></span>
     <div class="tit"><h2 id="dnombre"></h2><p id="dresumen" class="dres"></p><p class="dchips" id="dchips"></p><p id="dmsg" class="sr" role="status"></p></div>
+    <button type="button" class="davcmd" id="davcmd" hidden></button>
     <div class="dprecio" id="dprecio" hidden><small class="dprl" data-i="precioL">Con tus diseños</small><b id="dprecioT"></b><small id="dprecioS"></small><button type="button" class="monb" aria-haspopup="dialog"></button></div>
     <div class="dcabpie"><p class="dcabnota" data-i="dcabNota">Precios de referencia de Scryfall, en vivo. Se guarda solo en este navegador.</p>
     <div class="dcabacc">
@@ -100,6 +101,7 @@
       </div>
     </details>
     <button id="dpdfbtn" aria-expanded="false" aria-controls="dpdf"><svg class="dimpr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg><span class="largo" data-i="pdfBtn">PDF para imprimir</span><span class="corto" data-i="pdfCorto">PDF</span></button>
+    <button type="button" class="alt dmasbtn" id="dmasbtn" aria-haspopup="dialog" data-ia="dbcMas" aria-label="Más acciones del mazo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
     </div>
   </div>
   <div class="dherrinfo" id="dherrinfo" hidden>

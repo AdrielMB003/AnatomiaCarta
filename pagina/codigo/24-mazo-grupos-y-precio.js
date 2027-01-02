@@ -146,6 +146,6 @@ function pintarPrecioMazo(){
   document.querySelectorAll('.dfuera .dgrupo').forEach(s=>{const T=[...s.querySelectorAll('.tile')].map(x=>x._t),v=T.reduce((a,t)=>a+(t.usd||0)*t.e.q,0),u=s.querySelector('.dgusd'); if(u)u.textContent=v?plata(v):''});
   const d=$('dprecio'); d.hidden=false; d.classList.remove('calc'); d.title=tx('precioAyuda');
   const nada=!tot&&sin>0; d.classList.toggle('sinp',nada);
-  $('dprecioT').textContent=nada?tx('sinPrecioT'):plata(tot); $('dprecioS').textContent=nada&&RED.caida?tx('sinPrecioRed'):(tasa()?'USD '+numP(tot)+'. ':'')+tx('precioS',plata(bar),sin); precioMazo(Math.round(tot*100)/100); avisoRed(); colMazo();
+  $('dprecioT').textContent=nada?tx('sinPrecioT'):plata(tot); $('dprecioS').textContent=nada&&RED.caida?tx('sinPrecioRed'):''; if(!(nada&&RED.caida))$('dprecioS').innerHTML=(tasa()?'<span class="dpusd">USD '+numP(tot)+'. </span>':'')+esc(tx('precioS',plata(bar),sin)); precioMazo(Math.round(tot*100)/100); avisoRed(); colMazo();
 }
 

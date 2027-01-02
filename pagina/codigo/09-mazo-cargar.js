@@ -372,7 +372,7 @@ const PDFG={};
 // Barra compacta del celular: aparece cuando la cabecera del mazo sale de la pantalla
 const CELM=matchMedia('(max-width:720px)'); let BCVIS=false;
 function barraCel(){
-  const b=$('dbarcel'),ok=CELM.matches&&BCVIS&&!$('dcab').hidden&&!$('p2').hidden; b.hidden=!ok; document.body.classList.toggle('conbarcel',ok); if(!ok){menuCel(false); return}
+  const b=$('dbarcel'),ok=CELM.matches&&BCVIS&&!$('dcab').hidden&&!$('p2').hidden; b.hidden=!ok; document.body.classList.toggle('conbarcel',ok); if(!ok)return;
   $('dbcnom').textContent=$('dnombre').textContent; const n=TL.filter(t=>t.e.grupo==='Mazo').reduce((a,t)=>a+t.e.q,0),p=$('dprecioT').textContent;
   $('dbcres').textContent=tx('rCartas',n)+(p&&!/…/.test(p)?' · '+p:''); $('dbcmini').innerHTML=$('dcmini').innerHTML;
   const S=[...document.querySelectorAll('.dsub,.dfuera .dgrupo')].filter(s=>s.querySelector('.tile')); let act=null; for(const s of S){if(s.getBoundingClientRect().top<150)act=s}
@@ -381,13 +381,19 @@ function barraCel(){
 new IntersectionObserver(E=>{BCVIS=!E[0].isIntersecting&&E[0].boundingClientRect.top<0; barraCel()}).observe($('dcab'));
 CELM.addEventListener('change',barraCel);
 addEventListener('scroll',()=>{if(!$('dbarcel').hidden)requestAnimationFrame(barraCel)},{passive:true});
-function menuCel(o){$('dbcmenu').hidden=!o; $('dbcmas').setAttribute('aria-expanded',String(o)); if(o)$('dbcmenu').querySelector('button').focus()}
-$('dbcmas').onclick=e=>{e.stopPropagation(); menuCel($('dbcmenu').hidden)};
-$('dbcmenu').onkeydown=e=>{const I=[...$('dbcmenu').querySelectorAll('button')],k=I.indexOf(document.activeElement); if(e.key==='Escape'){menuCel(false); $('dbcmas').focus()} else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault(); I[(k+(e.key==='ArrowDown'?1:I.length-1))%I.length].focus()}};
-document.addEventListener('click',e=>{if(!$('dbcmenu').hidden&&!e.target.closest('#dbcmenu,#dbcmas'))menuCel(false)});
+/* «Más» (celular): lo que no se usa todo el tiempo, en una ventana que sube desde abajo. Cada renglón usa el botón de siempre */
+function abrirMasMazo(barra){
+  $('mzmas').classList.toggle('debarra',!!barra); const G=$('mmgraf'),n=$('fplegav').textContent; G.hidden=!n; G.textContent=n; $('mzmas').querySelector('[data-a=mazos]').hidden=$('dmazosbtn').hidden;
+  $('mmpleg').textContent=$('dplegar').textContent; $('mmtradl').hidden=$('trad').hidden; $('mmtradt').textContent=$('tradtxt').textContent; $('mmtrad').checked=TRAD;
+  const c=!$('colmazo').hidden; $('mmcol').closest('.mmi').hidden=!c; if(c){$('mmcol').textContent=$('colms').textContent; $('mmcold').textContent=$('colmazo').querySelector('b').textContent}
+  $('mmmon').textContent=((document.querySelector('.monb')||{}).firstChild||{}).textContent||''; $('mzmas').showModal()}
+$('dmasbtn').onclick=()=>abrirMasMazo(false); $('dbcmas').onclick=()=>abrirMasMazo(true); $('mzmasx').onclick=()=>$('mzmas').close(); $('mmtrad').onchange=()=>$('tradchk').click();
+$('mzmas').onclick=e=>{if(e.target===$('mzmas')){$('mzmas').close(); return} const b=e.target.closest('[data-a]'); if(!b)return; $('mzmas').close(); const a=b.dataset.a;
+  if(a==='disenos')abrirMenuMazo('destilomenu'); else if(a==='graf')verGraf(); else if(a==='arriba')scrollTo({top:0,behavior:'smooth'}); else if(a==='moneda')document.querySelector('.monb').click();
+  else $({editar:'deditar',mazos:'dmazosbtn',compartir:'dcompartir',plegar:'dplegar',copiar:'dexport',txt:'dexptxt',col:'colms'}[a]).click()};
+function verGraf(){if(!$('dpanel').classList.contains('grafab'))$('fpleg').click(); requestAnimationFrame(()=>scrollTo({top:Math.max(0,$('fpleg').getBoundingClientRect().top+scrollY-120),behavior:'smooth'}))}
+$('davcmd').onclick=verGraf;
 const abrirMenuMazo=id=>{scrollTo({top:Math.max(0,$('dherr').getBoundingClientRect().top+scrollY-16),behavior:'smooth'}); setTimeout(()=>{const d=$(id); d.open=true; d.querySelector('summary').focus()},350)};
-$('dbcmenu').onclick=e=>{const b=e.target.closest('[data-a]'); if(!b)return; menuCel(false); const a=b.dataset.a;
-  if(a==='disenos')abrirMenuMazo('destilomenu'); else if(a==='exportar')abrirMenuMazo('dexpmenu'); else if(a==='editar')$('deditar').click(); else if(a==='compartir')$('dcompartir').click(); else scrollTo({top:0,behavior:'smooth'})};
 $('dbcpdf').onclick=()=>{$('dpdfbtn').click(); setTimeout(()=>{if(!$('dpdf').hidden)$('dpdf').scrollIntoView({behavior:'smooth',block:'start'})},60)};
 function pintarIrA(){
   const N=tx('TIPOSN'),G=tx('GR'),subs=[...document.querySelectorAll('.dgrupo[data-grupo="Mazo"] .dsub')].filter(s=>s.querySelector('.tile')),ap=[...document.querySelectorAll('.dfuera .dgrupo')];

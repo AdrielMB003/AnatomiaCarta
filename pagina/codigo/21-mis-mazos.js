@@ -74,7 +74,7 @@ document.addEventListener('click',e=>{if(e.target!==document.body)return; if($('
 $('dstats').addEventListener('toggle',()=>{$('fver').setAttribute('aria-expanded',String($('dstats').open)); $('fver').textContent=tx($('dstats').open?'statsOcultar':'statsVer'); document.body.classList.toggle('constats',$('dstats').open); $('dpanel').classList.toggle('constats',$('dstats').open)});
 // En el celular los gráficos empiezan plegados, para que las cartas queden más cerca; si se abren, se recuerda
 function plegarGraf(ab){$('dpanel').classList.toggle('grafab',ab); $('fpleg').setAttribute('aria-expanded',String(ab)); if(ab)puntosPronto(); else $('dstats').open=false}
-function avisoGraf(){const n=$('frevb').hidden?0:$('frev').querySelectorAll('.mal').length; $('fplegav').hidden=!n; $('fplegav').textContent=n?tx('fPlegAv',n):''}
+function avisoGraf(){const n=$('frevb').hidden?0:$('frev').querySelectorAll('.mal').length; $('fplegav').hidden=!n; $('fplegav').textContent=n?tx('fPlegAv',n):''; $('davcmd').hidden=!n; $('davcmd').textContent=$('fplegav').textContent}
 $('fpleg').onclick=()=>{const ab=!$('dpanel').classList.contains('grafab'); plegarGraf(ab); LS.set('mtg-graficos',ab?'1':'0')}; if(LS.get('mtg-graficos')==='1')plegarGraf(true);
 $('dfranjabtn').onclick=()=>{const si=$('dpanel').classList.toggle('verfranja'); $('dfranjabtn').setAttribute('aria-expanded',String(si))};
 $('dmazosbtn').onclick=()=>{const abrir=$('dentrada').hidden||$('p2').classList.contains('editando'); plegarLista(!abrir); if(abrir){const b=$('mazolista').querySelector('[aria-current] .mazoabrir')||$('mazolista').querySelector('.mazoabrir'); if(b)b.focus()}};

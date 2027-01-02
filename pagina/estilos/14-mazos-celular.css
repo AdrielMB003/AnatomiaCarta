@@ -290,11 +290,7 @@
 #p2 .dbct small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #p2 .dbcpdf{display:inline-flex;align-items:center;gap:6px;height:40px;min-height:40px;padding:0 12px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font:700 14px var(--sans);flex:none}
 #p2 .dbcmas{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
-#p2 .dbcmas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-#p2 .dbcmas[aria-expanded=true]{background:var(--bg)}
-#p2 .dbcmenu:not([hidden]){position:absolute;top:calc(100% + 6px);right:0;z-index:2;display:flex;flex-direction:column;min-width:200px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px rgba(8,26,22,.22)}
-#p2 .dbcmenu button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px var(--sans);text-align:left}
-#p2 .dbcmenu button:hover,#p2 .dbcmenu button:focus-visible{background:var(--bg)}
+#p2 .dbcmas svg{width:20px;height:20px;fill:currentColor}
 #p2 .dbcira{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
 #p2 .dbcira::-webkit-scrollbar{display:none}
 #p2 .dbcira .dirt{display:none}
