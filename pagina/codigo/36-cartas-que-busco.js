@@ -58,22 +58,12 @@ let BUSH=null,BUSHL=null;
 async function busNombres(){await cargarNombres(); await prepararNombres(); const L=nombresLocales(); if(!L||!L.length)throw new Error('red'); if(BUSHL!==L||BUSH.de!==L.length){BUSH=new Map(); for(const x of L){if(x.es)continue; const h=busHuella(x.n),y=BUSH.get(h); if(y===undefined)BUSH.set(h,x.n); else if(y&&colK(y)!==colK(x.n))BUSH.set(h,'')} BUSHL=L; BUSH.de=L.length} return BUSH}
 async function busCodigo(L){   // null si alguna carta no está en el índice: en ese caso el QR lleva el enlace común
   const M=await busNombres(),n=L.length,b=[1,n>>8,n&255]; for(const x of L){const h=busHuella(x.n); if(!M.get(h))return null; b.push(h>>>24,h>>>16&255,h>>>8&255,h&255)}
-  L.forEach((x,i)=>{if(x.q>1)b.push(i>>8,i&255,x.q)}); return BigInt('0x'+b.map(v=>v.toString(16).padStart(2,'0')).join('')).toString()}
+  L.forEach((x,i)=>{if(x.q>1)b.push(i>>8,i&255,x.q)}); return qrNumeros(b)}
 async function busDeCodigo(t){
-  let h=BigInt(t).toString(16); if(h.length%2)h='0'+h; const b=h.match(/../g).map(v=>parseInt(v,16)),n=b[1]*256+b[2]; if(b[0]!==1||!n||n>300||b.length<3+4*n||(b.length-3-4*n)%3)throw new Error('roto');
+  const b=qrBytes(t),n=b[1]*256+b[2]; if(b[0]!==1||!n||n>300||b.length<3+4*n||(b.length-3-4*n)%3)throw new Error('roto');
   const M=await busNombres(),L=[]; let no=0; for(let i=0;i<n;i++){const p=3+4*i; L.push([M.get(((b[p]<<24)|(b[p+1]<<16)|(b[p+2]<<8)|b[p+3])>>>0),1])} for(let p=3+4*n;p<b.length;p+=3){const x=L[b[p]*256+b[p+1]]; if(x)x[1]=b[p+2]}
   const V=L.filter(x=>x[0]||!++no); if(!V.length)throw new Error('roto'); const R=busLim(V.map(x=>({n:x[0],q:x[1]}))); R.no=no; return R}
-let BUSLUZ=null;
-async function busQr(){
-  const C=$('busqrc'),t=$('busqrt'); medirUso('busco-qr'); C.innerHTML=''; C.hidden=false; t.textContent=tx('busQrHace'); if(!$('busqr').open)$('busqr').showModal();
-  try{await aparte('qr'); const L=BUS.L; let cod=null; try{cod=await busCodigo(L)}catch(e){} let q=null;
-    for(const nivel of ['M','L'])try{const x=qrcode(0,nivel); if(cod){x.addData('https://anatomiadeunacarta.com/#busco=2','Byte'); x.addData(cod,'Numeric')} else x.addData(await busEnlace(),'Byte'); x.make(); q=x; if(nivel==='L'||x.getModuleCount()<=61)break}catch(e){}
-    if(!q)throw 0; const n=q.getModuleCount(); let d=''; for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1; while(x+w<n&&q.isDark(y,x+w))w++; d+='M'+(x+4)+' '+(y+4)+'h'+w+'v1h-'+w+'z'; x+=w}
-    C.innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="'+esc(tx('busQrA'))+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>'; C.dataset.n=n; t.textContent=tx('busQrD',L.length)+(n>93?' '+tx('busQrMucho'):'')}
-  catch(e){C.hidden=true; t.textContent=tx('busQrNo')}
-  try{BUSLUZ=await navigator.wakeLock.request('screen')}catch(e){}}   // que la pantalla no se apague mientras lo leen
-$('busqrb').onclick=busQr; $('busqrx').onclick=()=>$('busqr').close(); $('busqr').addEventListener('click',e=>{if(e.target===$('busqr'))$('busqr').close()});
-$('busqr').addEventListener('close',()=>{try{BUSLUZ&&BUSLUZ.release()}catch(e){} BUSLUZ=null});
+$('busqrb').onclick=()=>{medirUso('busco-qr'); abrirQr(tx('busT'),tx('busQrA'),async()=>{let c=null; try{c=await busCodigo(BUS.L)}catch(e){} return c?[['https://anatomiadeunacarta.com/#busco=2','Byte'],[c,'Numeric']]:[[await busEnlace(),'Byte']]},tx('busQrD',BUS.L.length))};
 async function busLeerEnlace(h){   // lo pudo escribir cualquiera: solo se aceptan nombres y cantidades
   const d=h.match(/^#busco=2(\d{8,3200})$/); if(d)return busDeCodigo(d[1]);
   const m=h.match(/^#busco=1([zt])([A-Za-z0-9_-]{4,40000})$/); if(!m)throw new Error('roto'); if(m[1]==='z'&&typeof DecompressionStream!=='function')throw new Error('sincomp');

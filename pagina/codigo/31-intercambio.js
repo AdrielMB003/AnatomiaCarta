@@ -49,7 +49,7 @@ function tqResumen(){
   R.querySelector('b').textContent=!dos?tx('tqR0'):par?tx('tqPar'):tx(dif>0?'tqGana':'tqPier',plata(Math.abs(dif)));
   R.querySelector('span').textContent=(!dos?tx('tqR0s'):par?tx('tqParS',dif?plata(Math.abs(dif)):''):tx(dif>0?'tqGanaS':'tqPierS'))+(f?' '+tx('tqFalta',f):'');
   R.querySelector('.tqbar i').style.width=(D+A?100*D/(D+A):50)+'%';
-  const v=$('tqvac'); v.textContent=tx(TQ.antes?'tqDes':'tqVac'); v.disabled=!hay&&!TQ.antes; $('tqcomp').disabled=!hay}
+  const v=$('tqvac'); v.textContent=tx(TQ.antes?'tqDes':'tqVac'); v.disabled=!hay&&!TQ.antes; $('tqcomp').disabled=$('tqqrb').disabled=!hay}
 async function tqActualizar(){   // precios de más de un día y lista de ediciones de lo guardado
   const viejo=Date.now()-TQ.t>864e5,de=TQ.ajeno; let ok=true;
   for(const n of new Set([...TQ.d,...TQ.r].map(x=>x.n))){if(TQ.imp.has(n)&&!viejo)continue;
@@ -61,9 +61,22 @@ async function tqEnlace(){
   const L=l=>TQ[l].map(x=>[x.n,x.v===x.n?0:x.v,x.set,x.num,x.q,x.foil?1:0,+x.usd||0,+x.usdf||0,...(x.man!==null&&x.man!==undefined?[x.man,x.mon==='ars'?1:0,x.tc||0]:[])]),P=l=>TQ['u'+l]?[TQ['u'+l],TQ['m'+l]==='ars'?1:0,TQ['c'+l]||0]:0;
   const d=new TextEncoder().encode(JSON.stringify({T:tasa(),d:L('d'),r:L('r'),pd:P('d'),pr:P('r')})),b='https://anatomiadeunacarta.com/#cambio=1';
   return typeof CompressionStream==='function'?b+'z'+b64u(await flujo(d,new CompressionStream('deflate-raw'))):b+'t'+b64u(d)}
+/* El QR («#cambio=2…», en números) lleva solo edición, número y cantidad de cada carta; nombre, imagen y precio los pide quien lo abre, así que los dos ven el precio del día.
+   Sí viajan el dólar usado, el dinero extra y los precios puestos a mano. Texto: dólar|extra que da|extra que recibe|cartas que da|cartas que recibe. Primer byte: 1 comprimido, 2 no */
+async function tqCodigo(){
+  const P=l=>TQ['u'+l]?[TQ['u'+l],TQ['m'+l]==='ars'?1:'',TQ['c'+l]||''].join().replace(/,+$/,''):'',L=l=>TQ[l].map(x=>[x.set,x.num,x.q>1?x.q:'',x.foil?1:'',...(x.man!==null&&x.man!==undefined?[x.man,x.mon==='ars'?1:'',x.tc||'']:[])].join().replace(/,+$/,'')).join(';');
+  const d=new TextEncoder().encode([tasa()||'',P('d'),P('r'),L('d'),L('r')].join('|')),z=typeof CompressionStream==='function'?await flujo(d,new CompressionStream('deflate-raw')):null; return z&&z.length<d.length?qrNumeros([1,...z]):qrNumeros([2,...d])}
+async function tqDeCodigo(t){
+  const b=qrBytes(t),u=b.slice(1); if(b[0]!==1&&b[0]!==2)throw new Error('roto'); if(b[0]===1&&typeof DecompressionStream!=='function')throw new Error('sincomp');
+  const S=new TextDecoder().decode(b[0]===2?u:await flujo(u,new DecompressionStream('deflate-raw'))).split('|'); if(S.length!==5)throw new Error('roto');
+  const P=s=>{const a=s.split(','); return s?[+a[0],+a[1]||0,+a[2]||0]:0},L=s=>s?s.split(';').slice(0,100).map(c=>{const a=c.split(','); return {set:a[0],num:a[1]||'',q:+a[2]||1,foil:a[3]==='1',man:a[4]===undefined||a[4]===''?null:+a[4],ars:+a[5]||0,tc:+a[6]||0}}).filter(x=>/^[a-z0-9]{2,8}$/i.test(x.set)&&x.num.length<=12&&!/[\s\/]/.test(x.num)):[];
+  const d=L(S[3]),r=L(S[4]),T=[...d,...r],M=new Map(); for(let i=0;i<T.length;i+=75){let j; try{j=await api('/cards/collection',true,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:T.slice(i,i+75).map(x=>({set:x.set,collector_number:x.num}))})})}catch(e){throw new Error('red')} for(const c of j.data||[])M.set(c.set+'|'+c.collector_number,c)}
+  await cargarNombres().catch(()=>{}); const F=X=>X.map(x=>{const c=M.get(x.set+'|'+x.num); if(!c)return null; const p=c.prices||{}; return [c.name,colEs(c.name),c.set,String(c.collector_number),x.q,x.foil?1:0,+p.usd||0,+(p.usd_foil||p.usd_etched)||0,...(x.man!==null&&isFinite(x.man)?[x.man,x.ars,x.tc]:[])]}).filter(Boolean);
+  if(T.length&&!M.size)throw new Error('roto'); return {T:+S[0]||0,pd:P(S[1]),pr:P(S[2]),d:F(d),r:F(r)}}
+$('tqqrb').onclick=()=>{medirUso('intercambio-qr'); abrirQr(tx('tqT'),tx('tqQrA'),async()=>[['https://anatomiadeunacarta.com/#cambio=2','Byte'],[await tqCodigo(),'Numeric']],tx('tqQrD'))};
 async function tqLeer(h){   // lo que llega en el enlace lo pudo escribir cualquiera: se revisa campo por campo
-  const m=h.match(/^#cambio=1([zt])([A-Za-z0-9_-]{4,40000})$/); if(!m)throw new Error('roto'); if(m[1]==='z'&&typeof DecompressionStream!=='function')throw new Error('sincomp');
-  const u=deB64u(m[2]),J=JSON.parse(new TextDecoder().decode(m[1]==='t'?u:await flujo(u,new DecompressionStream('deflate-raw'))));
+  const k=h.match(/^#cambio=2(\d{4,7000})$/),m=k||h.match(/^#cambio=1([zt])([A-Za-z0-9_-]{4,40000})$/); if(!m)throw new Error('roto'); if(!k&&m[1]==='z'&&typeof DecompressionStream!=='function')throw new Error('sincomp');
+  const u=k?null:deB64u(m[2]),J=k?await tqDeCodigo(k[1]):JSON.parse(new TextDecoder().decode(m[1]==='t'?u:await flujo(u,new DecompressionStream('deflate-raw'))));
   const nu=(v,mx=1e9)=>typeof v==='number'&&isFinite(v)&&v>0&&v<=mx?v:0,tx0=(v,n)=>typeof v==='string'&&v.length>0&&v.length<=n?v:'';
   const C=L=>(Array.isArray(L)?L:[]).slice(0,100).map(a=>{if(!Array.isArray(a))return null; const n=tx0(a[0],200),set=tx0(a[2],8),num=tx0(a[3],12); if(!n||!/^[a-z0-9]+$/i.test(set)||!num||/[\s\/|]/.test(num))return null;
     const x={n,v:tx0(a[1],200)||n,set,num,sn:set.toUpperCase(),y:'',img:'',q:Math.min(99,Math.max(1,a[4]|0)),foil:!!a[5],usd:nu(a[6])||null,usdf:nu(a[7])||null,man:null};
@@ -72,7 +85,7 @@ async function tqLeer(h){   // lo que llega en el enlace lo pudo escribir cualqu
   return {T:nu(J.T,1e7),d,r,ud:b.u,md:b.m,cd:b.c,ur:a.u,mr:a.m,cr:a.c}}
 const TQK=['T','d','r','ud','ur','md','mr','cd','cr','t'],tqCopia=()=>Object.fromEntries(TQK.map(k=>[k,TQ[k]])),tqSinHash=()=>{if(/^#cambio=/.test(location.hash))try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}};
 async function tqAbrirEnlace(){
-  if(!/^#cambio=/.test(location.hash))return; let X; try{X=await tqLeer(location.hash)}catch(e){tqSinHash(); aviso2(tx(e.message==='sincomp'?'compSinComp':'tqAjRoto')); return}
+  if(!/^#cambio=/.test(location.hash))return; let X; if(/^#cambio=2/.test(location.hash))aviso2(tx('tqAbreQ')); try{X=await tqLeer(location.hash)}catch(e){tqSinHash(); aviso2(tx(e.message==='sincomp'?'compSinComp':e.message==='red'?'tqRed':'tqAjRoto')); return}
   const mio=TQ.ajeno?TQ.ajeno.mio:tqCopia(); TQ.ajeno={mio}; for(const k of TQK)TQ[k]=X[k]; TQ.t=0; TQ.antes=null; medirUso('intercambio-recibido'); abrirTrueque()}
 function tqPropio(guardar){   // termina de mirar el compartido: queda guardado como propio o vuelve el que había
   const A=TQ.ajeno; if(!A)return; const mio=A.mio; TQ.ajeno=null; tqSinHash();

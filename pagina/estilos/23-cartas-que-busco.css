@@ -14,8 +14,8 @@
 }
 .busdlg.ajena .colcue{padding-top:12px}.busdlg .tqpie[hidden]{display:none}
 @media (max-width:720px){#busaj>div{width:auto}#busaj #busajv{flex:none;height:auto;min-height:32px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}#busaj{gap:4px}}
-#busqrb{display:inline-flex;align-items:center;gap:8px}#busqrb[hidden]{display:none}#busqrb svg{width:20px;height:20px}
+.tqacc .qrb{display:inline-flex;align-items:center;gap:8px}.tqacc .qrb[hidden]{display:none}.tqacc .qrb svg{width:20px;height:20px}
 /* Siempre negro sobre blanco, también en modo oscuro: muchas cámaras no leen un código invertido */
 .busqrc{width:min(100%,62vh);margin:0 auto;padding:0;border-radius:16px;overflow:hidden;background:#fff}.busqrc:empty{aspect-ratio:1}.busqrc[hidden]{display:none}#busqr .busqrc svg{display:block;width:100%;height:auto;background:#fff}#busqr .busqrc path{fill:#000;stroke:none}
 .busqr .colic p{text-align:center;color:var(--ink);font-size:16px}
-@media (max-width:720px){.busdlg .tqpie .tqacc button{padding:0 8px}.busdlg #busvac{flex:0 1 auto;padding:0 14px}}
+@media (max-width:720px){.tqpie .tqacc:has(.qrb) button{padding:0 8px}.tqpie #busvac,.tqpie #tqvac{flex:0 1 auto!important;padding:0 14px!important}}
